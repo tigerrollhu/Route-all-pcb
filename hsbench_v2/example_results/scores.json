@@ -1,0 +1,483 @@
+{
+  "kicad": "9.0.8",
+  "manifest_sha256": "b631af37b1450739b765b242a34349e7a6e19281411dac7896e2970f76bd86b3",
+  "boards": [
+    {
+      "id": "calibration",
+      "runs": [
+        {
+          "id": "routed",
+          "metrics": {
+            "CP": {
+              "value": 100,
+              "unit": "%",
+              "status": "pass"
+            },
+            "Rout": {
+              "value": 100.0,
+              "unit": "%",
+              "status": "pass"
+            },
+            "DRV": {
+              "value": 0,
+              "unit": "count",
+              "status": "pass",
+              "errors": []
+            },
+            "WL": {
+              "value": 142.0,
+              "unit": "mm",
+              "status": "measured"
+            },
+            "Via": {
+              "value": 4,
+              "unit": "count",
+              "status": "measured"
+            },
+            "Esc-k": {
+              "value": 100.0,
+              "unit": "%",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 100.0,
+                  "status": "pass",
+                  "id": "Esc-k",
+                  "hard": true,
+                  "limit": 100,
+                  "numerator": 2,
+                  "denominator": 2
+                }
+              ]
+            },
+            "Neck-L": {
+              "value": 2.0,
+              "unit": "mm",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 2.0,
+                  "status": "pass",
+                  "id": "Neck-L",
+                  "hard": true,
+                  "limit": 2.1
+                }
+              ]
+            },
+            "SPC": {
+              "value": 0,
+              "unit": "count",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 0,
+                  "status": "pass",
+                  "id": "SPC",
+                  "hard": true,
+                  "limit": 0
+                }
+              ]
+            },
+            "Ref-Max": {
+              "value": 0,
+              "unit": "mm",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 0,
+                  "status": "pass",
+                  "id": "Ref-Max",
+                  "hard": true,
+                  "limit": 0
+                }
+              ]
+            },
+            "RVR": {
+              "value": 100.0,
+              "unit": "%",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 100.0,
+                  "status": "pass",
+                  "id": "RVR",
+                  "hard": true,
+                  "limit": 100,
+                  "numerator": 1,
+                  "denominator": 1
+                }
+              ]
+            },
+            "XT-L": {
+              "value": 20.0,
+              "unit": "mm",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 20.0,
+                  "status": "pass",
+                  "id": "XT-L",
+                  "hard": true,
+                  "limit": 21
+                }
+              ]
+            },
+            "BOL": {
+              "value": 10.0,
+              "unit": "mm",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 10.0,
+                  "status": "pass",
+                  "id": "BOL",
+                  "hard": true,
+                  "limit": 21
+                }
+              ]
+            },
+            "UCL-Max": {
+              "value": 0,
+              "unit": "mm",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 0,
+                  "status": "pass",
+                  "id": "UCL-Max",
+                  "hard": true,
+                  "limit": 1
+                }
+              ]
+            },
+            "SCV": {
+              "value": 1,
+              "unit": "count",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 1,
+                  "status": "pass",
+                  "id": "SCV",
+                  "hard": true,
+                  "limit": 1
+                }
+              ]
+            },
+            "Pair-Skew": {
+              "value": 0.0,
+              "unit": "ps",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 0.0,
+                  "status": "pass",
+                  "id": "Pair-Skew",
+                  "hard": true,
+                  "limit": 1
+                }
+              ]
+            },
+            "DQ-Mar": {
+              "value": 2.0,
+              "unit": "ps",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 2.0,
+                  "status": "pass",
+                  "id": "DQ-Mar",
+                  "hard": true,
+                  "limit": 0
+                }
+              ]
+            },
+            "CA-Mar": {
+              "value": 0.0,
+              "unit": "ps",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 0.0,
+                  "status": "pass",
+                  "id": "CA-Mar",
+                  "hard": true,
+                  "limit": 0
+                }
+              ]
+            },
+            "Topo-Pass": {
+              "value": 100.0,
+              "unit": "%",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 100,
+                  "status": "pass",
+                  "id": "Topo-Pass",
+                  "hard": true,
+                  "limit": 100
+                }
+              ]
+            },
+            "Stub-L": {
+              "value": 2.0,
+              "unit": "mm",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 2.0,
+                  "status": "pass",
+                  "id": "Stub-L",
+                  "hard": true,
+                  "limit": 2.1
+                }
+              ]
+            },
+            "V-Stub": {
+              "value": 0,
+              "unit": "mm",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 0,
+                  "status": "pass",
+                  "id": "V-Stub",
+                  "hard": true,
+                  "limit": 0.01
+                }
+              ]
+            },
+            "Dec-L": {
+              "value": 1.0,
+              "unit": "mm",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 1.0,
+                  "status": "pass",
+                  "id": "Dec-L",
+                  "hard": true,
+                  "limit": 1.1
+                }
+              ]
+            },
+            "Dec-Via": {
+              "value": 100.0,
+              "unit": "%",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 100.0,
+                  "status": "pass",
+                  "id": "Dec-Via",
+                  "hard": true,
+                  "limit": 100,
+                  "numerator": 1,
+                  "denominator": 1
+                }
+              ]
+            },
+            "Pwr-W": {
+              "value": 0,
+              "unit": "count",
+              "status": "pass",
+              "objects": [
+                {
+                  "value": 0,
+                  "status": "pass",
+                  "id": "Pwr-W",
+                  "hard": true,
+                  "limit": 0
+                }
+              ]
+            },
+            "HS-Pass": {
+              "value": 100,
+              "unit": "%",
+              "status": "pass"
+            }
+          },
+          "board_sha256": "c2f03a341d756f73fae2be13b85bdda7b0a0c2bfb1e864f1d7f85ff4b13bbe50",
+          "in_time": true,
+          "fixed_layout_ok": true,
+          "groups": {
+            "initial": {
+              "P": 2,
+              "N": 2,
+              "DQ": 2,
+              "CA": 3,
+              "SERP": 2,
+              "TRANS": 2,
+              "VDD": 1,
+              "GND": 1
+            },
+            "final": {
+              "P": 1,
+              "N": 1,
+              "DQ": 1,
+              "CA": 1,
+              "SERP": 1,
+              "TRANS": 1,
+              "VDD": 1,
+              "GND": 1
+            }
+          }
+        },
+        {
+          "id": "timeout",
+          "metrics": {
+            "CP": {
+              "value": 0,
+              "unit": "%",
+              "status": "fail"
+            },
+            "Rout": {
+              "value": null,
+              "unit": "%",
+              "status": "not_enabled"
+            },
+            "DRV": {
+              "value": null,
+              "unit": "count",
+              "status": "not_enabled"
+            },
+            "WL": {
+              "value": null,
+              "unit": "mm",
+              "status": "not_enabled"
+            },
+            "Via": {
+              "value": null,
+              "unit": "count",
+              "status": "not_enabled"
+            },
+            "Esc-k": {
+              "value": null,
+              "unit": "%",
+              "status": "not_enabled"
+            },
+            "Neck-L": {
+              "value": null,
+              "unit": "mm",
+              "status": "not_enabled"
+            },
+            "SPC": {
+              "value": null,
+              "unit": "count",
+              "status": "not_enabled"
+            },
+            "Ref-Max": {
+              "value": null,
+              "unit": "mm",
+              "status": "not_enabled"
+            },
+            "RVR": {
+              "value": null,
+              "unit": "%",
+              "status": "not_enabled"
+            },
+            "XT-L": {
+              "value": null,
+              "unit": "mm",
+              "status": "not_enabled"
+            },
+            "BOL": {
+              "value": null,
+              "unit": "mm",
+              "status": "not_enabled"
+            },
+            "UCL-Max": {
+              "value": null,
+              "unit": "mm",
+              "status": "not_enabled"
+            },
+            "SCV": {
+              "value": null,
+              "unit": "count",
+              "status": "not_enabled"
+            },
+            "Pair-Skew": {
+              "value": null,
+              "unit": "ps",
+              "status": "not_enabled"
+            },
+            "DQ-Mar": {
+              "value": null,
+              "unit": "ps",
+              "status": "not_enabled"
+            },
+            "CA-Mar": {
+              "value": null,
+              "unit": "ps",
+              "status": "not_enabled"
+            },
+            "Topo-Pass": {
+              "value": null,
+              "unit": "%",
+              "status": "not_enabled"
+            },
+            "Stub-L": {
+              "value": null,
+              "unit": "mm",
+              "status": "not_enabled"
+            },
+            "V-Stub": {
+              "value": null,
+              "unit": "mm",
+              "status": "not_enabled"
+            },
+            "Dec-L": {
+              "value": null,
+              "unit": "mm",
+              "status": "not_enabled"
+            },
+            "Dec-Via": {
+              "value": null,
+              "unit": "%",
+              "status": "not_enabled"
+            },
+            "Pwr-W": {
+              "value": null,
+              "unit": "count",
+              "status": "not_enabled"
+            },
+            "HS-Pass": {
+              "value": 0,
+              "unit": "%",
+              "status": "fail"
+            }
+          },
+          "reason": "no submission"
+        }
+      ],
+      "initial_sha256": "43cc97e10fddb2539216458d555fcfab79a0deb9bfe7664ba5c09d051e42970a",
+      "enabled_hard_rules": [
+        "Esc-k",
+        "Neck-L",
+        "SPC",
+        "Ref-Max",
+        "RVR",
+        "XT-L",
+        "BOL",
+        "UCL-Max",
+        "SCV",
+        "Pair-Skew",
+        "DQ-Mar",
+        "CA-Mar",
+        "Topo-Pass",
+        "Stub-L",
+        "V-Stub",
+        "Dec-L",
+        "Dec-Via",
+        "Pwr-W"
+      ],
+      "CP": 50.0,
+      "HS-Pass": 50.0
+    }
+  ],
+  "macro_percent": {
+    "CP": 50.0,
+    "HS-Pass": 50.0
+  }
+}

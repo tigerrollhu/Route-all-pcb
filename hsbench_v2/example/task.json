@@ -1,0 +1,347 @@
+{
+  "boards": [
+    {
+      "id": "calibration",
+      "initial": "initial.kicad_pcb",
+      "budget_s": 60,
+      "nets": [
+        "P",
+        "N",
+        "DQ",
+        "CA",
+        "SERP",
+        "TRANS",
+        "VDD",
+        "GND"
+      ],
+      "timing": {
+        "mm_per_ps": {
+          "F.Cu": 0.16,
+          "B.Cu": 0.16
+        },
+        "via_ps": {
+          "B.Cu/F.Cu": 8
+        },
+        "include_package": false
+      },
+      "paths": {
+        "P": [
+          "PA.1",
+          "PB.1"
+        ],
+        "N": [
+          "NA.1",
+          "NB.1"
+        ],
+        "DQ": [
+          "DQA.1",
+          "DQB.1"
+        ],
+        "CA": [
+          "CAA.1",
+          "CAB.1"
+        ],
+        "SERP": [
+          "SERPA.1",
+          "SERPB.1"
+        ],
+        "T": [
+          "RA.1",
+          "RB.1"
+        ],
+        "CA1": [
+          "CAA.1",
+          "CA1.1"
+        ]
+      },
+      "rules": [
+        {
+          "id": "Esc-k",
+          "metric": "Esc-k",
+          "hard": true,
+          "limit": 100,
+          "boundary": [
+            [
+              2,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "pins": [
+            "PA.1",
+            "NA.1"
+          ]
+        },
+        {
+          "id": "Neck-L",
+          "metric": "Neck-L",
+          "hard": true,
+          "limit": 2.1,
+          "path": "P",
+          "nominal_mm": {
+            "F.Cu": 0.25
+          },
+          "region": [
+            [
+              2,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              2,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "SPC",
+          "metric": "SPC",
+          "hard": true,
+          "limit": 0,
+          "path": "P",
+          "reference": {
+            "F.Cu": {
+              "net": "GND",
+              "layer": "In1.Cu"
+            }
+          }
+        },
+        {
+          "id": "Ref-Max",
+          "metric": "Ref-Max",
+          "hard": true,
+          "limit": 0,
+          "path": "P",
+          "reference": {
+            "F.Cu": {
+              "net": "GND",
+              "layer": "In1.Cu"
+            }
+          }
+        },
+        {
+          "id": "RVR",
+          "metric": "RVR",
+          "hard": true,
+          "limit": 100,
+          "path": "T",
+          "radius_mm": 2.1,
+          "transitions": {
+            "B.Cu/F.Cu": {
+              "refs": [
+                {
+                  "net": "GND",
+                  "layer": "In1.Cu"
+                },
+                {
+                  "net": "GND",
+                  "layer": "In2.Cu"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "XT-L",
+          "metric": "XT-L",
+          "hard": true,
+          "limit": 21,
+          "path": "P",
+          "other": "DQ",
+          "distance_mm": 3,
+          "angle_deg": 5
+        },
+        {
+          "id": "BOL",
+          "metric": "BOL",
+          "hard": true,
+          "limit": 21,
+          "path": "P",
+          "other": "T",
+          "distance_mm": 18,
+          "angle_deg": 5,
+          "layers": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        },
+        {
+          "id": "UCL-Max",
+          "metric": "UCL-Max",
+          "hard": true,
+          "limit": 1,
+          "path": "P",
+          "other": "N",
+          "distance_mm": 0.75,
+          "tolerance_mm": 0.06,
+          "angle_deg": 5
+        },
+        {
+          "id": "SCV",
+          "metric": "SCV",
+          "hard": true,
+          "limit": 1,
+          "path": "SERP",
+          "distance_mm": 0.9,
+          "angle_deg": 5,
+          "min_parallel_mm": 4
+        },
+        {
+          "id": "Pair-Skew",
+          "metric": "Pair-Skew",
+          "hard": true,
+          "limit": 1,
+          "path": "P",
+          "other": "N"
+        },
+        {
+          "id": "DQ-Mar",
+          "metric": "DQ-Mar",
+          "hard": true,
+          "limit": 0,
+          "path": "DQ",
+          "ref": [
+            "P",
+            "N"
+          ],
+          "window_ps": [
+            -2,
+            2
+          ]
+        },
+        {
+          "id": "CA-Mar",
+          "metric": "CA-Mar",
+          "hard": true,
+          "limit": 0,
+          "path": "CA1",
+          "ref": [
+            "P",
+            "N"
+          ],
+          "window_ps": [
+            -50,
+            50
+          ]
+        },
+        {
+          "id": "Topo-Pass",
+          "metric": "Topo-Pass",
+          "hard": true,
+          "limit": 100,
+          "backbone": "CA",
+          "loads": [
+            "CA1.1"
+          ],
+          "type": "flyby"
+        },
+        {
+          "id": "Stub-L",
+          "metric": "Stub-L",
+          "hard": true,
+          "limit": 2.1,
+          "backbone": "CA",
+          "loads": [
+            "CA1.1"
+          ],
+          "type": "flyby"
+        },
+        {
+          "id": "V-Stub",
+          "metric": "V-Stub",
+          "hard": true,
+          "limit": 0.01,
+          "net": "TRANS",
+          "z_mm": {
+            "F.Cu": 0,
+            "B.Cu": 1.6
+          }
+        },
+        {
+          "id": "Dec-L",
+          "metric": "Dec-L",
+          "hard": true,
+          "limit": 1.1,
+          "caps": [
+            [
+              "CP1.1",
+              "CG1.1"
+            ]
+          ],
+          "planes": {
+            "VDD": "B.Cu",
+            "GND": "In1.Cu"
+          }
+        },
+        {
+          "id": "Dec-Via",
+          "metric": "Dec-Via",
+          "hard": true,
+          "limit": 100,
+          "caps": [
+            [
+              "CP1.1",
+              "CG1.1"
+            ]
+          ],
+          "planes": {
+            "VDD": "B.Cu",
+            "GND": "In1.Cu"
+          }
+        },
+        {
+          "id": "Pwr-W",
+          "metric": "Pwr-W",
+          "hard": true,
+          "limit": 0,
+          "net": "VDD",
+          "min_mm": 0.2,
+          "cuts": [
+            {
+              "layer": "B.Cu",
+              "xy": [
+                [
+                  2,
+                  24
+                ],
+                [
+                  30,
+                  24
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "routed",
+          "board": "routed.kicad_pcb",
+          "elapsed_s": 5
+        },
+        {
+          "id": "timeout",
+          "elapsed_s": 61
+        }
+      ]
+    }
+  ]
+}
