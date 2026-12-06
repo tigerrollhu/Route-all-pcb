@@ -62,7 +62,7 @@ def track_line(t):
 
 
 class Copper:
-    def __init__(self, path, nets, project=None):
+    def __init__(self, path, nets, project=None, refill=True):
         # pcbnew can write project-local settings. Only open private copies.
         path=Path(path)
         project=Path(project or path)
@@ -76,19 +76,39 @@ class Copper:
         self.board = b = k.LoadBoard(str(copy))
         if b is None:
             raise Unverified(f"Cannot load {path}")
-        if len(b.Zones()) and not k.ZONE_FILLER(b).Fill(b.Zones()):
+        from legacy_ids import normalize
+        self.repaired_ids=normalize(b,k)
+        if self.repaired_ids:b.BuildConnectivity()
+        if refill and len(b.Zones()) and not k.ZONE_FILLER(b).Fill(b.Zones()):
             raise Unverified("zone refill failed")
         b.BuildConnectivity()
+        self._index(b,nets)
+
+    @classmethod
+    def from_board(cls,b,nets):
+        view=cls.__new__(cls)
+        view.board=b
+        from legacy_ids import normalize
+        view.repaired_ids=normalize(b,k)
+        if view.repaired_ids:b.BuildConnectivity()
+        view._index(b,nets)
+        return view
+
+    def _index(self,b,nets):
         self.layers = [b.GetLayerName(i) for i in b.GetEnabledLayers().CuStack()]
         self.measured_nets=set(nets)
+        nets=self.measured_nets
         self.layer_id = {b.GetLayerName(i):i for i in b.GetEnabledLayers().CuStack()}
         self.pads, self.tracks, self.vias = (defaultdict(list) for _ in range(3))
         self.pad_ids = {}
         self.pins = defaultdict(list)
         self.placements = {}
+        self.placement_instances = defaultdict(list)
         for f in b.GetFootprints():
             ref = f.GetReference()
-            self.placements[ref] = (xy(f.GetPosition()), f.GetOrientationDegrees(), f.GetLayerName())
+            position=(xy(f.GetPosition()), f.GetOrientationDegrees(), f.GetLayerName())
+            self.placements[ref] = position
+            self.placement_instances[ref].append(position)
             for p in f.Pads():
                 name = f"{ref}.{p.GetNumber()}"
                 self.pins[name].append(p)
@@ -109,20 +129,24 @@ class Copper:
 
     def fixed_regions(self):
         outline=k.SHAPE_POLY_SET()
-        self.board.GetBoardPolygonOutlines(outline)
+        if int(k.GetMajorMinorVersion().split('.')[0])>=10:
+            self.board.GetBoardPolygonOutlines(outline,False)
+        else:
+            self.board.GetBoardPolygonOutlines(outline)
         boundary=polyset(outline).normalize().wkb
         zones=[]
         for z in self.board.Zones():
             zones.append((z.GetNetname(), tuple(z.GetLayerSet().Seq()),polyset(z.Outline()).normalize().wkb,
                           z.GetAssignedPriority(),z.GetLocalClearance(),z.GetMinThickness(),z.GetPadConnection(),
                           z.GetThermalReliefGap(),z.GetThermalReliefSpokeWidth(),z.GetIsRuleArea(),
-                          z.GetDoNotAllowTracks(),z.GetDoNotAllowVias(),z.GetDoNotAllowCopperPour()))
+                          z.GetDoNotAllowTracks(),z.GetDoNotAllowVias(),
+                          z.GetDoNotAllowZoneFills() if hasattr(z,'GetDoNotAllowZoneFills') else z.GetDoNotAllowCopperPour()))
         return boundary,sorted(zones)
 
-    def fixed_copper(self, editable, locked):
+    def fixed_copper(self, editable, locked, honor_board_locks=True):
         items=[]
         for t in self.board.GetTracks():
-            if t.GetNetname() in editable and t.m_Uuid.AsString() not in locked and not t.IsLocked():
+            if t.GetNetname() in editable and t.m_Uuid.AsString() not in locked and not (honor_board_locks and t.IsLocked()):
                 continue
             if isinstance(t,k.PCB_VIA):
                 layers=[lid for lid in self.layer_id.values() if t.IsOnLayer(lid)]
@@ -143,6 +167,22 @@ class Copper:
         return self.zones[key]
 
     def groups(self, net):
+        # Native electrically connected items traverse tracks/vias/PTH and
+        # individual zone islands. GetConnectedPads alone is direct adjacency.
+        if int(k.GetMajorMinorVersion().split('.')[0])<10:
+            return self.geometric_groups(net)
+        pads={p.m_Uuid.AsString():p for p in self.pads[net]}
+        count=0
+        conn=self.board.GetConnectivity()
+        while pads:
+            _,p=pads.popitem()
+            count+=1
+            for item in conn.GetConnectedItems(p):
+                if isinstance(item,k.PAD) and item.GetNetCode()==p.GetNetCode():
+                    pads.pop(item.m_Uuid.AsString(),None)
+        return count
+
+    def geometric_groups(self, net):
         parents={}
         def root(key):
             parents.setdefault(key,key)
@@ -227,7 +267,8 @@ class Graph:
                 positions.sort()
                 for (s,a),(t,b) in zip(positions,positions[1:]):
                     if t>s:
-                        link(a,b,Edge(substring(e.geom,s,t),layer,e.width,e.length*(t-s)/e.geom.length,e.uid))
+                        geom=e.geom if s==0 and t==e.geom.length else substring(e.geom,s,t)
+                        link(a,b,Edge(geom,layer,e.width,e.length*(t-s)/e.geom.length,e.uid))
             for p in board.pads[net]:
                 if not p.IsOnLayer(board.layer_id[layer]):
                     continue
@@ -259,6 +300,35 @@ class Graph:
                     seen.add(v)
                     queue.append(v)
         return seen
+
+    def unique_path(self,a,b):
+        ns,es=self.path(a,b)
+        if not hasattr(self,'bridges'):
+            self.bridges=set()
+            order={}
+            low={}
+            for root in list(self.adj):
+                if root in order:continue
+                order[root]=low[root]=len(order)
+                stack=[(root,None,None,iter(self.adj[root]))]
+                while stack:
+                    u,parent,entry,it=stack[-1]
+                    nxt=next(it,None)
+                    if nxt is None:
+                        stack.pop()
+                        if parent is not None:
+                            if low[u]>order[parent]:self.bridges.add(entry)
+                            low[parent]=min(low[parent],low[u])
+                        continue
+                    v,i=nxt
+                    if i==entry:continue
+                    if v in order:low[u]=min(low[u],order[v])
+                    else:
+                        order[v]=low[v]=len(order)
+                        stack.append((v,u,i,iter(self.adj[v])))
+        if any(i not in self.bridges for i in es):
+            raise Unverified(f"cyclic track graph on requested path {a} to {b}")
+        return ns,es
 
     def path(self,a,b):
         from collections import deque

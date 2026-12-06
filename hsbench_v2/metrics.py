@@ -43,32 +43,45 @@ def narrow_channels(copper, width):
         edges=[]
         for ring in (poly.exterior,*poly.interiors):
             edges.extend(LineString([a,b]) for a,b in zip(ring.coords,list(ring.coords)[1:]) if a!=b)
-        tree=STRtree(edges)
-        for i,edge in enumerate(edges):
-            (x,y),(xx,yy)=edge.coords
-            dx,dy=(xx-x)/edge.length,(yy-y)/edge.length
-            for j in tree.query(edge,predicate='dwithin',distance=width):
-                if j<=i:
-                    continue
-                other=edges[j]
-                p,q=other.coords
-                dot=(dx*(q[0]-p[0])+dy*(q[1]-p[1]))/other.length
-                if dot>-.85:
-                    continue
-                s,t=sorted((dx*(px-x)+dy*(py-y) for px,py in (p,q)))
-                a,b=max(s,0),min(t,edge.length)
-                if b<=a:
-                    continue
-                for fraction in (.02,.5,.98):
-                    pos=a+(b-a)*fraction
-                    start=Point(x+pos*dx,y+pos*dy)
-                    end=other.interpolate(other.project(start))
-                    gap=start.distance(end)
-                    if 1e-8<gap<width-1e-8:
-                        cut=LineString([start,end])
-                        if poly.covers(cut.interpolate(.5,normalized=True)) and cut.difference(poly).length<1e-7:
-                            sections.append((i,j))
-                            break
+        if not edges:
+            yield 0
+            continue
+        import numpy as np
+        from shapely import prepare, covers, linestrings
+        prepare(poly)
+        arr=np.asarray(edges,dtype=object)
+        tree=STRtree(arr)
+        points=np.asarray([x.coords[:] for x in edges])
+        start=points[:,0]
+        delta=points[:,1]-start
+        length=np.linalg.norm(delta,axis=1)
+        unit=delta/length[:,None]
+        dot=lambda u,v:np.einsum("ij,ij->i",u,v)
+        for offset in range(0,len(edges),256):
+            i,j=tree.query(arr[offset:offset+256],predicate="dwithin",distance=width)
+            i=i+offset
+            keep=(j>i)&(dot(unit[i],unit[j])<=-.85)
+            i,j=i[keep],j[keep]
+            u,v=unit[i],unit[j]
+            s=dot(start[j]-start[i],u)
+            t=s+dot(delta[j],u)
+            a=np.maximum(0,np.minimum(s,t))
+            b=np.minimum(length[i],np.maximum(s,t))
+            keep=b>a
+            i,j,a,b=i[keep],j[keep],a[keep],b[keep]
+            active=np.ones(len(i),dtype=bool)
+            for fraction in (.02,.5,.98):
+                at=start[i]+(a+(b-a)*fraction)[:,None]*unit[i]
+                pos=np.clip(dot(at-start[j],unit[j]),0,length[j])
+                end=start[j]+pos[:,None]*unit[j]
+                gap=np.linalg.norm(at-end,axis=1)
+                ids=np.flatnonzero(active & (gap>1e-8) & (gap<width-1e-8))
+                if not len(ids): continue
+                cuts=linestrings(np.stack([at[ids],end[ids]],axis=1))
+                # Entire cross-section must be conductive (including internal holes).
+                accepted=ids[covers(poly,cuts)]
+                sections.extend(zip(i[accepted].tolist(),j[accepted].tolist()))
+                active[accepted]=False
         # One pair of continuous boundary runs can span many CAD edges.
         pairs=set(sections)
         count=0
@@ -89,8 +102,15 @@ class Measurements:
         self.b=board
         self.spec=board_spec
         self.cache={}
+        self.via_cache={}
+        self.ref_cache={}
+        self.zone_masks={}
+        self.piece_cache={}
+        from escape_geometry import copper_fault
+        self.escape_components={}
+        self.escape_detail={}
         self.fanout_excluded={uid for kind,ids in drc_errors
-                              if kind not in ('unconnected_items','dangling_track','dangling_via')
+                              if copper_fault(kind)
                               for uid in ids}
         self.ratio_counts=None
 
@@ -105,11 +125,7 @@ class Measurements:
             if a.GetNetname()!=b.GetNetname():
                 raise Unverified(f"endpoints on different nets: {name}")
             g=self.b.graph(a.GetNetname())
-            ns,es=g.path(('pad',a.m_Uuid.AsString()),('pad',b.m_Uuid.AsString()))
-            # A unique electrical track path is required. Cycles give ambiguous delay.
-            comp=g.component(ns[0])
-            if sum(len(g.adj[n]) for n in comp)//2>=len(comp):
-                raise Unverified(f"cyclic track graph: {name}")
+            ns,es=g.unique_path(('pad',a.m_Uuid.AsString()),('pad',b.m_Uuid.AsString()))
             route=[]
             for u,i in zip(ns,es):
                 e=g.edges[i]
@@ -231,55 +247,44 @@ class Measurements:
         if 'net' in r and r['net'] not in self.b.measured_nets:
             raise Unverified(f"net outside extraction scope: {r['net']}")
         if m=='Esc-k':
-            area=Polygon(r['boundary'])
-            vals=[]
-            for id in r['pins']:
-                p=self.b.pin(id)
-                g=self.b.graph(p.GetNetname())
-                start=('pad',p.m_Uuid.AsString())
-                seen={start}
-                todo=[start]
-                escaped=False
-                while todo and not escaped:
-                    for v,i in g.adj[todo.pop()]:
-                        edge=g.edges[i]
-                        if edge.uid in self.fanout_excluded:
-                            continue
-                        if edge.geom is not None and not area.covers(edge.geom):
-                            escaped=True
-                            break
-                        if v not in seen:
-                            seen.add(v)
-                            todo.append(v)
-                vals.append(escaped)
-            return self.ratio(vals)
+            from escape_geometry import escape
+            return escape(self,r)
         if m=='Neck-L':
             longest=current=0
             prev=None
-            for e,l in self.path(r['path'])[3]:
+            area=Polygon(r['region'])
+            route=self.path(r['path'])[3]
+            if r.get('start_pin'):
+                pins=self.spec['paths'][r['path']]
+                if pins[-1]==r['start_pin']:
+                    route=[(e,LineString(list(l.coords)[::-1])) for e,l in reversed(route)]
+                elif pins[0]!=r['start_pin']:
+                    raise Unverified('fanout ball not an endpoint')
+            for e,l in route:
                 if e.layer!=prev:
                     current=0
                 prev=e.layer
+                length=e.length
+                exits=not area.covers(l)
+                if r.get('start_pin') and exits:
+                    # Only the contiguous in-courtyard prefix from this ball.
+                    if not area.covers(Point(l.coords[0])):break
+                    outside=lines(l.difference(area))
+                    first=min((min(l.project(Point(s.coords[0])),l.project(Point(s.coords[-1])))
+                               for s in outside),default=l.length)
+                    length*=first/l.length
                 if e.width<r['nominal_mm'][e.layer]-1e-9:
-                    if not Polygon(r['region']).covers(l):
+                    if not r.get('start_pin') and exits:
                         raise InvalidRoute("narrow trace outside permitted region")
-                    current+=e.length
+                    current+=length
                 else:
                     current=0
                 longest=max(longest,current)
+                if r.get('start_pin') and exits:break
             return longest
         if m in ('SPC','Ref-Max'):
-            spans=[]
-            for seg,e,s in self.route_pieces(r['path']):
-                ref=r['reference'][e.layer]
-                mask=self.b.copper(ref['net'],ref['layer'])
-                if ref.get('allow'):
-                    mask=mask.union(unary_union([Polygon(a) for a in ref['allow']]))
-                for l in lines(seg.difference(mask)):
-                    spans.append((e.layer,s+seg.project(Point(l.coords[0])),s+seg.project(Point(l.coords[-1]))))
-            runs=[(a,b) for layer in {x[0] for x in spans} for a,b in intervals(
-                [(min(lo,hi),max(lo,hi)) for ly,lo,hi in spans if ly==layer])]
-            return len(runs) if m=='SPC' else max((b-a for a,b in runs),default=0)
+            from reference_geometry import reference_measure
+            return reference_measure(self,r)[int(m=='Ref-Max')]
         if m=='RVR':
             g,ns,_,_=self.path(r['path'])
             vals=[]
@@ -300,10 +305,13 @@ class Measurements:
                 if refs[0]['net']==refs[1]['net']:
                     for v in self.b.vias[refs[0]['net']]:
                         pt=xy(v.GetPosition())
-                        if all(v.IsOnLayer(self.b.layer_id[z['layer']]) and bonded(pt,z) for z in refs):
+                        if dist(pos,pt)<=r['radius_mm'] and all(v.IsOnLayer(self.b.layer_id[z['layer']]) and
+                            self.b.copper(z['net'],z['layer']).distance(Point(pt))<=v.GetWidth(self.b.layer_id[z['layer']])/2e6+1e-6 for z in refs):
                             candidates.append(pt)
                 for pin1,pin2 in policy.get('capacitors',[]):
                     pads=[self.b.pin(pin1),self.b.pin(pin2)]
+                    if max(dist(pos,xy(p.GetPosition())) for p in pads)>r['radius_mm']:
+                        continue
                     if all(p.GetNetname()==z['net'] and ((p.IsOnLayer(self.b.layer_id[z['layer']]) and bonded(xy(p.GetPosition()),z))
                            or any(v.IsOnLayer(self.b.layer_id[z['layer']]) and bonded(xy(v.GetPosition()),z)
                                   for v,_ in self.local_vias(p))) for p,z in zip(pads,refs)):
@@ -313,6 +321,9 @@ class Measurements:
                 vals.append(any(dist(pos,pt)<=r['radius_mm'] for pt in candidates))
             return self.ratio(vals)
         if m in ('XT-L','BOL','UCL-Max','SCV'):
+            if m in ('SCV','UCL-Max'):
+                from pair_geometry import measure
+                return measure(self,r,m)
             return self.parallel(r,m)
         if m=='Pair-Skew':
             return abs(self.delay(r['path'])-self.delay(r['other']))
@@ -323,8 +334,10 @@ class Measurements:
         if m in ('Topo-Pass','Stub-L'):
             return self.topology(r,m)
         if m=='V-Stub':
+            from board import k
             values=[]
             for v in self.b.vias[r['net']]:
+                if v.GetViaType()!=k.VIATYPE_THROUGH:continue
                 uid=v.m_Uuid.AsString()
                 g=self.b.graph(r['net'])
                 ns=[a for a,_ in g.adj[('via',uid)] if len(g.adj[a])>1]
@@ -336,7 +349,7 @@ class Measurements:
                 if not top<=min(z)<=max(z)<=bot:
                     raise ValueError('invalid conductive barrel or z coordinates')
                 values.append(max(min(z)-top,bot-max(z)))
-            return max(values,default=0)
+            return max(values,default=None)
         if m in ('Dec-L','Dec-Via'):
             return self.decoupling(r,m)
         if m=='Pwr-W':
@@ -345,6 +358,9 @@ class Measurements:
             bad=[]
             for layer in self.b.layers:
                 es=[e.geom for e in self.b.tracks[r['net']] if e.layer==layer and e.width<r['min_mm']]
+                if r.get('pad_fanin_mm'):
+                    from power_v21 import fanin_lines
+                    es=fanin_lines(self,r['net'],layer,es,r['pad_fanin_mm'])
                 from shapely.ops import linemerge
                 if es:
                     u=unary_union(es)
@@ -391,6 +407,8 @@ class Measurements:
 
     def local_vias(self,p):
         import heapq
+        uid=p.m_Uuid.AsString()
+        if uid in self.via_cache: return self.via_cache[uid]
         g=self.b.graph(p.GetNetname())
         first=('pad',p.m_Uuid.AsString())
         best={first:0}
@@ -409,7 +427,9 @@ class Measurements:
                 elif nd<best.get(v,float('inf')):
                     best[v]=nd
                     heapq.heappush(q,(nd,v))
-        return [(v,d) for v in self.b.vias[p.GetNetname()] if (d:=result.get(v.m_Uuid.AsString())) is not None]
+        self.via_cache[uid]=[(v,d) for v in self.b.vias[p.GetNetname()] if (d:=result.get(v.m_Uuid.AsString())) is not None]
+
+        return self.via_cache[uid]
 
     def decoupling(self,r,m):
         usage=Counter()
@@ -417,16 +437,26 @@ class Measurements:
         for cap in r['caps']:
             endpoints=[]
             for name in cap:
+                plane=None
+                if isinstance(name,dict) and 'pin' in name:
+                    if 'direct_path' in name:
+                        _,nodes,_,route=self.path(name['direct_path'])
+                        if any(n[0]=='via' for n in nodes):
+                            raise InvalidRoute("direct chip connection uses a via")
+                        endpoints.append((sum(e.length for e,_ in route),None))
+                        continue
+                    plane=name['plane']
+                    name=name['pin']
                 if isinstance(name,dict) and m=='Dec-L':
                     length=sum(e.length for e,_ in self.path(name['path'])[3])
                     endpoints.append((length,set()))
                     continue
                 pin=self.b.pin(name)
                 candidates=self.local_vias(pin)
-                required=r['planes'][pin.GetNetname()]
+                required=plane or r['planes'][pin.GetNetname()]
                 candidates={v.m_Uuid.AsString():d for v,d in candidates
                             if v.IsOnLayer(self.b.layer_id[required]) and
-                            self.b.copper(pin.GetNetname(),required).covers(Point(xy(v.GetPosition())))}
+                            self.b.copper(pin.GetNetname(),required).distance(Point(xy(v.GetPosition())))<=v.GetWidth(self.b.layer_id[required])/2e6+1e-6}
                 if not candidates:
                     if m=='Dec-L':
                         raise InvalidRoute(f"{name}: no connected local via to required plane")
@@ -436,11 +466,11 @@ class Measurements:
                 ids={uid for uid,x in candidates.items() if abs(x-d)<1e-8}
                 endpoints.append((d,ids))
             if endpoints:
-                usage.update(set.union(*(ids for _,ids in endpoints)))
+                usage.update(set().union(*(ids for _,ids in endpoints if ids is not None)))
                 selected.append(endpoints)
         if m=='Dec-L':
             return max((d for ends in selected for d,_ in ends),default=None)
-        return self.ratio([all(any(usage[v]==1 for v in ids) for _,ids in ends) for ends in selected])
+        return self.ratio([all(ids is None or any(usage[v]==1 for v in ids) for _,ids in ends) for ends in selected])
 
 
 class InvalidRoute(ValueError):
