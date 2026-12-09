@@ -1,0 +1,86 @@
+diff --git a/py/ingest.py b/py/ingest.py
+--- a/py/ingest.py
++++ b/py/ingest.py
+@@ -163,7 +163,7 @@
+             atexit.register(shutil.rmtree, base, True)
+             d = os.path.join(base, "kicad")
+             shutil.copytree(job, d)
+-            adv = os.path.join(d, "9.0", "kicad_advanced")
++            adv = os.path.join(d, os.environ.get("PCB_KICAD_CFGDIR") or "9.0", "kicad_advanced")
+             old = ""
+             if os.path.isfile(adv):
+                 with open(adv, encoding="utf-8", errors="replace") as f:
+@@ -770,11 +770,31 @@
+ REF_ENV_KEYS = ("PCBR_A16", "PCBR_S0_FILL1", "PCBR_KICAD_THREADS", "PCBR_HUMAN_REF", "PCBR_ROLE_HUMAN", "PCBR_NECKS",
+                 "PCBR_VIP", "PCBR_GUIDE_NECK", "PCBR_PAIR_CLASSGAP", "PCBR_ROLES", "PCBR_ORACLE_CHECK", "PCBR_EXE",
+                 "KBOARD_REFILL_TIMEOUT", "PCBR_RGRID", "PCBR_RGRID_N", "PCBR_FT_ORDER", "PCBR_FT_DEBUG",
+-                "PCBR_DP_DEBUG")
++                "PCBR_DP_DEBUG", "PCBR_NET_ORDER")
+ 
+ 
+ class LeakError(Exception):
+     pass
++
++
++def net_code_order(nets_by_code):
++    """The KiCad net codes (> 0) in the order our dense net ids follow. Default (the judge 9.0.8, and every scored run):
++    ascending net code, as always; 9.0.8's codes are the board file's own `(net N "name")` table.
++    PCBR_NET_ORDER (set by pipeline.py only on a non-judge KiCad, harness/kicad_versions.py): a JSON list of net names,
++    the original file's net table order. KiCad 10 renumbers nets on load (its file format has no net numbers) and the
++    router's results follow net ids, so without this a 9-format board routes differently on 10 than on 9.0.8 (12-09 box:
++    kit-dev-coldfire 0.7116 vs 0.7397, the same file). Names not in the list keep KiCad's order after the listed ones."""
++    codes = sorted(int(c) for c in nets_by_code.keys() if int(c) > 0)
++    p = os.environ.get("PCBR_NET_ORDER")
++    if not p:
++        return codes
++    try:
++        with open(p, encoding="utf-8") as f:
++            names = json.load(f)
++    except (OSError, ValueError):
++        return codes
++    rank = {str(n): i for i, n in enumerate(names)}
++    return sorted(codes, key=lambda c: (rank.get(str(nets_by_code[c].GetNetname()), len(rank)), c))
+ 
+ 
+ def board_copper(pcbnew, b):
+@@ -3183,7 +3203,7 @@
+ 
+     # -- nets (dense ids by net code) ------------------------------------------------------------
+     nets_by_code = b.GetNetInfo().NetsByNetcode()
+-    codes = sorted(int(c) for c in nets_by_code.keys() if int(c) > 0)
++    codes = net_code_order(nets_by_code)
+     nid_of = {0: 0}
+     net_items = {0: None}
+     net_names = [""]
+@@ -5471,7 +5491,7 @@
+     lidx = {int(l): i for i, l in enumerate(cu)}
+     lname = {str(b.GetLayerName(l)): i for i, l in enumerate(cu)}
+     nets_by_code = b.GetNetInfo().NetsByNetcode()
+-    codes = sorted(int(c) for c in nets_by_code.keys() if int(c) > 0)
++    codes = net_code_order(nets_by_code)
+     net_names, nid_of, net_items = [""], {0: 0}, {0: None}
+     for c in codes:
+         nid_of[c] = len(net_names)
+diff --git a/py/pipeline.py b/py/pipeline.py
+--- a/py/pipeline.py
++++ b/py/pipeline.py
+@@ -5673,6 +5673,19 @@
+     ap.add_argument("--ingest", help="S0 script (default py\\ingest.py)")
+     ap.add_argument("--limits", help="stage limits in s, e.g. S3=300,S5=90")
+     a = ap.parse_args()
++    # a user's board saved by a newer KiCad runs on the oldest SUPPORTED install that reads it (harness/kicad_versions.py);
++    # the judge 9.0.8 otherwise. Before the first kicad_env import, so the guard and every child see one install.
++    _h = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "harness")
++    if _h not in sys.path:
++        sys.path.append(_h)
++    import kicad_versions
++    kver, kwhy = kicad_versions.auto_for_board(a.orig)
++    if kver != kicad_versions.JUDGE and "kicad_env" in sys.modules:
++        sys.stderr.write("pipeline: kicad_env was imported before KiCad %s was chosen\n" % kver)
++        sys.exit(2)
++    if kver != kicad_versions.JUDGE:   # 9.0.8's net numbering on a newer KiCad (ingest.net_code_order)
++        kwhy += "; net order %s" % ("file table" if kicad_versions.net_order_file(a.orig) else "KiCad's")
++    sys.stderr.write("pipeline: KiCad %s (%s)\n" % (kver, kwhy))
+     import kicad_step
+     try:
+         row = run_board(a.orig, a.workdir, a.id, a.pcbr, a.threads, a.from_stage, a.force,

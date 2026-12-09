@@ -1,0 +1,2192 @@
+{
+ "_about": "Expected readings of the fixture cases made by make_fixtures.py. Written by hand from MERGED.md Q2 and SPEC.md before the comparator existed. Keys per board (identity line, arm new, unless under 'forced'): verdict; diff (exact map unit -> runs where it is a difference); diff_has (subset of that map); diff_prefix {prefix: number of difference units}; diff_total; excused_prefix; excused_total; shift_has; shift_none; unsettled_has; unsettled_none; shift_report_has; noise_has {unit: {value: old runs}}; no_unit_prefix; run_status; crash_touched_n; counts {arm: {need, cap, started, clean, short}}; reasons_has; needs_more_controls. Test keys: verdict, set_aside, forced_verdict, setup_failed, not_covered_has, covered_has. 'error': the plan is refused with this text. R157: '_pred' reads the case with q2cmp.SHIFT_PRED set to that value (test_q2cmp sets it back). Each case whose expectations depend on SHIFT_PRED holds both sets: the case itself with '_pred' 0 (as ruled, RULES_GAPS 11-20 03:0x) and <case>_pred1 (fixture_from the case, '_pred' 1, option (i)); both run whatever the module's value, so a flip of SHIFT_PRED changes no test.",
+
+ "base_pass": {
+  "_why": "2.2.6: clocks named in the plan, DRC date, sig, pipeline.json code, segment/via/arc uuids, the HMS prefix and the code path all vary run to run and are left out; nothing else varies. Added 11-16 for the re-check's Y11, before the code: every fixture plan carries the key 'fixture', and its verdict line says FIXTURE PLAN.",
+  "test": {"verdict": "PASS", "set_aside": [], "covered_has": ["router/py/signoff.py:signoff"], "line_has": "FIXTURE PLAN"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0, "shift_none": true, "unsettled_none": true,
+                    "counts": {"old": {"need": 10, "cap": 30, "started": 10, "clean": 10, "short": false},
+                               "new": {"need": 3, "cap": 9, "started": 3, "clean": 3, "short": false}},
+                    "needs_more_controls": false}}
+ },
+
+ "json_units": {
+  "_why": "2.2.2 JSON: each leaf by path and value, key order as one more unit; .kicad_pro is JSON. 2.3.3 row = number and true/false leaves.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "FAIL", "diff": {"json|wd/row.json|/vias": ["new_1", "new_2", "new_3"], "row|wd/row.json": ["new_1", "new_2", "new_3"]},
+          "shift_has": ["json|wd/row.json|/vias", "row|wd/row.json"], "reasons_has": ["FAIL:difference_majority", "FAIL:shift"],
+          "needs_more_controls": true},
+   "B2": {"verdict": "FAIL", "diff": {"json-order|wd/row.json": ["new_1", "new_2", "new_3"]}},
+   "B3": {"verdict": "VOID", "diff": {"json|wd/bare.kicad_pro|/meta/version": ["new_2"]}, "reasons_has": ["VOID:difference_single"]},
+   "B4": {"verdict": "FAIL", "diff": {"json|wd/row.json|/note": ["new_1", "new_2", "new_3"]}}
+  }
+ },
+
+ "drc_units": {
+  "_why": "2.2.2 DRC report: header leaves but date; counts per list, severity, type, excluded flag; track-naming counts; entries as a multiset (uuids out). Changed 11-16 for the check's R2, before the code: the track-naming count is also formed per severity and type over every list, as the text has it (list '*'), beside the per-list counts; B2 and B4 gain those units.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "FAIL", "diff": {"drc-head|wd/drc/drc.json|/kicad_version": ["new_1", "new_2", "new_3"]}},
+   "B2": {"verdict": "FAIL", "diff_total": 8, "diff_prefix": {"drc-entry|wd/drc/drc.json|": 2},
+          "diff_has": {"drc-count|wd/drc/drc.json|violations|error|clearance|null": ["new_1", "new_2", "new_3"],
+                       "drc-count|wd/drc/drc.json|violations|error|hole_clearance|null": ["new_1", "new_2", "new_3"],
+                       "drc-track|wd/drc/drc.json|violations|error|clearance": ["new_1", "new_2", "new_3"],
+                       "drc-track|wd/drc/drc.json|violations|error|hole_clearance": ["new_1", "new_2", "new_3"],
+                       "drc-track|wd/drc/drc.json|*|error|clearance": ["new_1", "new_2", "new_3"],
+                       "drc-track|wd/drc/drc.json|*|error|hole_clearance": ["new_1", "new_2", "new_3"]},
+          "excused_total": 0},
+   "B3": {"verdict": "FAIL", "diff_total": 4, "diff_prefix": {"drc-entry|wd/drc/drc.json|": 2},
+          "diff_has": {"drc-count|wd/drc/drc.json|violations|error|clearance|null": ["new_1", "new_2", "new_3"],
+                       "drc-count|wd/drc/drc.json|violations|error|clearance|true": ["new_1", "new_2", "new_3"]}},
+   "B4": {"verdict": "FAIL", "diff": {"drc-track|wd/drc/drc.json|violations|error|clearance": ["new_1", "new_2", "new_3"],
+                                       "drc-track|wd/drc/drc.json|*|error|clearance": ["new_1", "new_2", "new_3"]}}
+  }
+ },
+
+ "no_fixed_reductions": {
+  "_why": "2.2.5: no entry reduced to fewer fields (an item's x moved 0.001), no type at kicad-cli's cap (199) read by its count alone.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "FAIL", "diff_total": 2, "diff_prefix": {"drc-entry|wd/drc/drc.json|": 2}, "excused_total": 0},
+   "B2": {"verdict": "FAIL", "diff_total": 2, "diff_prefix": {"drc-entry|wd/drc/drc.json|": 2}, "excused_total": 0}
+  }
+ },
+
+ "line_units": {
+  "_why": "2.2.2 line records: lines by number, a routes file's STAT lines by key (order not compared); other files whole after the path tokens, so another file under <CODE> still differs.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "FAIL", "diff": {"line|wd/opt.routes|4": ["new_1", "new_2", "new_3"]}, "shift_has": ["lines-file|wd/opt.routes"]},
+   "B2": {"verdict": "PASS", "diff_total": 0, "shift_none": true},
+   "B3": {"verdict": "FAIL", "diff": {"stat|wd/opt.routes|vias": ["new_1", "new_2", "new_3"]}},
+   "B4": {"verdict": "FAIL", "diff": {"raw|wd/apply.log": ["new_1", "new_2", "new_3"]}}
+  }
+ },
+
+ "pcb_canon": {
+  "_why": "2.2.3 (P7): top-level records as a multiset, order not compared; uuid dropped and a segment's ends sorted in segment/via/arc only; other records keep their ids; an arc's ends are not sorted.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "PASS", "diff_total": 0},
+   "B2": {"verdict": "FAIL", "diff_total": 2, "diff_prefix": {"pcb-rec|wd/out.kicad_pcb|footprint|": 2}},
+   "B3": {"verdict": "FAIL", "diff_total": 2, "diff_prefix": {"pcb-rec|wd/out.kicad_pcb|arc|": 2}}
+  }
+ },
+
+ "ignore_list": {
+  "_why": "2.2.6 item 1: a key ending _s is compared unless the plan names it (t_det_s is not a clock).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"json|wd/row.json|/t_det_s": ["new_1", "new_2", "new_3"], "row|wd/row.json": ["new_1", "new_2", "new_3"]}}}
+ },
+
+ "missing_clock_key": {
+  "_why": "2.2.6/2.2.7, 2.7.1: a clock key the plan does not name differs in every run, is unsettled, and keeps the board from PASS (the safe side).",
+  "test": {
+   "verdict": "VOID"
+  },
+  "boards": {
+   "B1": {
+    "verdict": "VOID",
+    "diff": {
+     "json|wd/row.json|/t_signoff_s": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ],
+     "row|wd/row.json": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ]
+    },
+    "unsettled_has": [
+     "json|wd/row.json|/t_signoff_s",
+     "row|wd/row.json"
+    ],
+    "reasons_has": [
+     "VOID:difference_unsettled"
+    ],
+    "reasons_not": [
+     "FAIL:shift"
+    ],
+    "shift_none": true
+   }
+  },
+  "_part4": "Part 4 (final 2.3.5, V5; changed after the first run of the batch A code, e24 11-17 01:51): 'a unit on which every new run shows values that at most one old run shows each is a shift'. A clock differs in every run, so each new run's value is shown by no old run: a shift, and a shift FAILs the board (2.4.1). Read as written; a question line to the coordinator. B1 FAIL (was VOID), so the test FAILs; shift_none is now shift_has.",
+  "_r157": "R157 (the director RULES_GAPS 11-19 23:4x (1); written before the code): the clock key's units are unsettled in the old runs, so they are not read for shift (MERGED :623 reads this case VOID): B1 VOID, the test VOID; FAIL:shift was B1's only FAIL line."
+ },
+
+ "hash_leaves": {
+  "_why": "2.2.8 (P10): board_pcbr_hash and a routes file's SOURCE <hash> line are compared like any value.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"json|wd/row.json|/board_pcbr_hash": ["new_1", "new_2", "new_3"], "line|wd/opt.routes|2": ["new_1", "new_2", "new_3"]}}}
+ },
+
+ "same_noise_difference": {
+  "_why": "2.3.1: same; noise (a value old runs were seen to write); difference (a value no old run shows), here in 1 of 3 new runs: VOID (2.4.1).",
+  "test": {"verdict": "VOID"},
+  "boards": {
+   "B1": {"verdict": "PASS", "diff_total": 0},
+   "B2": {"verdict": "PASS", "diff_total": 0, "noise_has": {"json|wd/row.json|/vias": {"120": 7, "121": 3}}},
+   "B3": {"verdict": "VOID", "diff": {"json|wd/row.json|/vias": ["new_2"], "row|wd/row.json": ["new_2"]}, "needs_more_controls": true}
+  }
+ },
+
+ "whole_files": {
+  "_why": "2.3.2 (P11): every file the S0 segment writes must equal, whole, that file in one single old run; a DRC report is the exception and is read entry by entry.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"seg": "S0", "verdict": "FAIL", "diff": {"whole|wd/board.pcbr": ["new_1", "new_2", "new_3"]},
+          "shift_has": ["whole|wd/board.pcbr", "lines-file|wd/board.pcbr"]},
+   "B2": {"seg": "S0", "verdict": "PASS", "diff_total": 0, "excused_total": 0, "no_unit_prefix": ["whole|wd/drc/drc.json"]}
+  }
+ },
+
+ "whole_row": {
+  "_why": "2.3.3: values that each occurred, but never together in one old run, are a difference.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"row|wd/row.json": ["new_1", "new_2", "new_3"]}, "shift_has": ["row|wd/row.json"]}}
+ },
+
+ "allowance": {
+  "_why": "2.3.4: a new entry naming other items is excused only when all four conditions hold; B2-B5 each fail one (1: old entries agree; 2: header differs; 3: the board DRC read differs; 4: the DRC argument line differs). Part 7 (F-15; the Part 6 check: fix now, it changes the self-test's reading; MERGED:252, :365; written before the code): an entry the allowance excuses is still a value outside the old set, so B1 calls for 10 more old runs (needs_more_controls).",
+  "test": {"verdict": "VOID"},
+  "boards": {
+   "B1": {"verdict": "PASS", "diff_total": 0, "excused_total": 2, "excused_prefix": {"drc-entry|wd/drc/drc.json|": 2}, "shift_none": true, "needs_more_controls": true},
+   "B2": {"verdict": "VOID", "diff_total": 2, "diff_prefix": {"drc-entry|wd/drc/drc.json|": 2}, "excused_total": 0},
+   "B3": {"verdict": "VOID", "diff_total": 2, "diff_prefix": {"drc-entry|wd/drc/drc.json|": 1}, "excused_total": 0,
+          "diff_has": {"drc-head|wd/drc/drc.json|/kicad_version": ["new_1"]}},
+   "B4": {"verdict": "VOID", "diff_total": 3, "diff_prefix": {"drc-entry|wd/drc/drc.json|": 1, "pcb-rec|wd/out.kicad_pcb|footprint|": 2}, "excused_total": 0},
+   "B5": {"verdict": "VOID", "diff_total": 2, "diff_prefix": {"drc-entry|wd/drc/drc.json|": 1}, "excused_total": 0,
+          "diff_has": {"call|2": ["new_1"]}}
+  }
+ },
+
+ "shift_and_report": {
+  "_why": "2.3.5: every new run on one value at most one old run shows is a shift (FAIL). Part 5 item 14: units where all new runs show a value fewer than one old run in ten shows are reported, not judged.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "FAIL", "diff_total": 0, "shift_has": ["json|wd/row.json|/wl_exact_mm", "row|wd/row.json"], "reasons_has": ["FAIL:shift"]},
+   "B2": {"verdict": "PASS", "diff_total": 0, "shift_none": true, "shift_report_has": ["json|wd/row.json|/wl_exact_mm", "row|wd/row.json"],
+          "counts": {"old": {"need": 30, "cap": 90, "started": 30, "clean": 30, "short": false}}}
+  }
+ },
+
+ "unsettled": {
+  "_why": "2.3.6: three or more old runs each showing a value no other old run shows make a unit unsettled; a new value there is VOID, not FAIL. Lines are read per file.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "VOID", "diff": {"json|wd/row.json|/note": ["new_1", "new_2"]}, "unsettled_has": ["json|wd/row.json|/note"], "reasons_has": ["VOID:difference_unsettled"]},
+   "B2": {"verdict": "FAIL", "diff": {"json|wd/row.json|/note": ["new_1", "new_2"]}, "unsettled_none": true, "reasons_has": ["FAIL:difference_majority"]},
+   "B3": {"verdict": "VOID", "diff": {"line|wd/opt.routes|5": ["new_1", "new_2"]}, "unsettled_has": ["lines-file|wd/opt.routes"]}
+  },
+  "_r157": "R157 (written before the code): B3's per-file value is unsettled, so its elements are read for shift (none is: no line, STAT line or line count shows one same value in every new run that no old run shows: SHIFT_PRED 0, RULES_GAPS 11-20 03:0x); the read-out names it. B1's /note is unsettled: not read (it was no shift before either). unsettled_pred1 reads the same runs with PRED 1.",
+  "_pred": 0,
+  "fields": {"boards.B3.segments.signoff.lines.new.shift_unsettled": [{"unit": "lines-file|wd/opt.routes", "against": "old",
+                                                                       "per_element": {"read": 14, "shift": [], "pred": 0, "more_controls": false}}],
+             "boards.B1.segments.signoff.lines.new.shift_unsettled.0": {"unit": "json|wd/row.json|/note", "against": "old"}}
+ },
+
+ "unsettled_pred1": {
+  "_why": "R157: unsettled's runs read with SHIFT_PRED 1 (option (i), before RULES_GAPS 11-20 03:0x's flip to 0): the same verdicts; B3's elements are no shift under either value, the read-out names PRED 1.",
+  "fixture_from": "unsettled",
+  "_pred": 1,
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "VOID", "diff": {"json|wd/row.json|/note": ["new_1", "new_2"]}, "unsettled_has": ["json|wd/row.json|/note"], "reasons_has": ["VOID:difference_unsettled"]},
+   "B2": {"verdict": "FAIL", "diff": {"json|wd/row.json|/note": ["new_1", "new_2"]}, "unsettled_none": true, "reasons_has": ["FAIL:difference_majority"]},
+   "B3": {"verdict": "VOID", "diff": {"line|wd/opt.routes|5": ["new_1", "new_2"]}, "unsettled_has": ["lines-file|wd/opt.routes"]}
+  },
+  "fields": {"boards.B3.segments.signoff.lines.new.shift_unsettled": [{"unit": "lines-file|wd/opt.routes", "against": "old",
+                                                                       "per_element": {"read": 14, "shift": [], "pred": 1, "more_controls": false}}],
+             "boards.B1.segments.signoff.lines.new.shift_unsettled.0": {"unit": "json|wd/row.json|/note", "against": "old"}}
+ },
+
+ "handoff_set": {
+  "_why": "Part 5 item 15 (b): the files a segment hands on must, as one set, equal the set of one single old run.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "S0", "verdict": "FAIL", "diff": {"handoff": ["new_1", "new_2", "new_3"]}, "shift_has": ["handoff"]}}
+ },
+
+ "test_pass_set_aside": {
+  "_why": "2.4.3: a board whose old arm could not reach its clean runs may be set aside (at most two, never a target board); the PASS does not cover it.",
+  "test": {"verdict": "PASS", "set_aside": ["B2"]},
+  "boards": {"B1": {"verdict": "PASS"},
+             "B2": {"verdict": "VOID", "reasons_has": ["VOID:old_short"],
+                    "counts": {"old": {"need": 10, "cap": 30, "started": 30, "clean": 9, "short": true}}, "crash_touched_n": 21}}
+ },
+ "test_void_target": {
+  "_why": "2.4.3: a board the change was written for is never set aside. Part 6 (Q2_P345_CHECK F-14, written before the code): a VOID test's read-out names the VOID boards and says \"not shown neutral\" (MERGED:149, :430 'neutrality is not shown').",
+  "test": {"verdict": "VOID", "set_aside": [], "line_has": "VOID boards B2: not shown neutral"},
+  "boards": {"B1": {"verdict": "PASS"}, "B2": {"verdict": "VOID"}}
+ },
+ "test_void_three_short": {
+  "_why": "2.4.3: at most two boards are set aside. Part 6 (Q2_P345_CHECK F-14, written before the code): a VOID test goes to the director as \"tool unstable\", v2's own word (MERGED:430), and the read-out says so.",
+  "test": {"verdict": "VOID", "set_aside": [], "line_has": "to the director as \"tool unstable\""},
+  "boards": {"B1": {"verdict": "PASS"}, "B2": {"verdict": "VOID"}, "B3": {"verdict": "VOID"}, "B4": {"verdict": "VOID"}}
+ },
+ "test_fail_any": {
+  "_why": "2.4.3: the test FAILs on any FAIL.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL"}, "B2": {"verdict": "VOID"}}
+ },
+ "check_false": {
+  "_why": "2.4.1: a yes/no check of the plan that is false FAILs the board.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff_total": 0, "reasons_has": ["FAIL:check_false"]}}
+ },
+
+ "crash_classes": {
+  "_why": "2.5.1 (P14): crash = signal death, Windows fault code, exit 75, kicad-cli failing the pass rule (rc not 0 nor 'violations found', or no readable report). Not a crash: 'violations found' with a readable report, KiCad's Python running our script ending 1 or 0. Changed 11-16 for the check's Y7, before the code: old_9's start with no end has no record of our time limit, so it is an unknown end, crash-touched (it was clean); so 9 old runs are clean and the old arm is short.",
+  "boards": {"B1": {"run_status": {"old_1": "clean", "old_2": "clean", "old_3": "crash_touched", "old_4": "crash_touched",
+                                   "old_5": "crash_touched", "old_6": "crash_touched", "old_7": "clean", "old_8": "clean",
+                                   "old_9": "crash_touched", "old_10": "crash_touched", "old_11": "crash_touched", "old_12": "crash_touched",
+                                   "old_13": "clean", "new_1": "clean"},
+                    "crash_touched_n": 8,
+                    "counts": {"old": {"need": 10, "started": 17, "clean": 9, "short": true}}}}
+ },
+
+ "crash_touched_cap": {
+  "_why": "2.5.3: a crash-touched run enters no old set and is not read as a new run; at most 3x the clean runs are started; new short while old reaches = FAIL; old short (or both) = VOID.",
+  "test": {
+   "verdict": "FAIL"
+  },
+  "boards": {
+   "B1": {
+    "verdict": "VOID",
+    "diff_total": 0,
+    "crash_touched_n": 8,
+    "info_crash_touched_has": [
+     "new_1",
+     "old_3"
+    ],
+    "counts": {
+     "old": {
+      "started": 12,
+      "clean": 10,
+      "short": false
+     },
+     "new": {
+      "need": 3,
+      "cap": 9,
+      "started": 9,
+      "clean": 3,
+      "short": false
+     }
+    },
+    "reasons_has": [
+     "VOID:crash_rate_moved"
+    ]
+   },
+   "B2": {
+    "verdict": "FAIL",
+    "reasons_has": [
+     "FAIL:arm_short"
+    ],
+    "counts": {
+     "new": {
+      "started": 9,
+      "clean": 2,
+      "short": true
+     }
+    }
+   },
+   "B3": {
+    "verdict": "VOID",
+    "reasons_has": [
+     "VOID:old_short"
+    ]
+   },
+   "B4": {
+    "verdict": "VOID",
+    "reasons_has": [
+     "VOID:old_short"
+    ]
+   }
+  },
+  "_part4": "Part 4 V7 (final 2.5.4, M76; changed after e24, 11-17 01:51): B1's new arm has 6 crash-touched starts of 9, the old arm 2 of 12; 6 >= 2 x 1.5 and 6 >= 1.5 + 3: crash rate moved, B1 VOID (was PASS)."
+ },
+
+ "crash_units": {
+  "_why": "2.5.4: a new-arm crash of a kind no old run showed: one run VOID, two or more FAIL; a kind the old runs showed is not a difference.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "VOID", "reasons_has": ["VOID:crash_kind"], "needs_more_controls": true},
+   "B2": {"verdict": "FAIL", "reasons_has": ["FAIL:crash_kind"], "needs_more_controls": true},
+   "B3": {"verdict": "PASS", "needs_more_controls": false}
+  }
+ },
+
+ "forced_arm": {
+  "_why": "2.5.5 (P16): a forced run counts only with exactly the planted pattern and no natural crash; its own line; crash-path functions covered only when the forced line PASSes.",
+  "test": {"verdict": "PASS", "forced_verdict": "FAIL", "not_covered_has": ["router/py/signoff.py:_kpy_apply"], "covered_has": ["router/py/signoff.py:signoff"]},
+  "boards": {
+   "B1": {"verdict": "PASS", "diff_total": 0,
+          "run_status": {"forced_1": "clean", "forced_2": "crash_touched", "forced_3": "not_counted", "forced_4": "clean",
+                         "forced_5": "crash_touched", "forced_6": "clean", "new_1": "clean", "old_3": "crash_touched"},
+          "forced": {"verdict": "PASS", "diff_total": 0, "counts": {"forced": {"need": 3, "cap": 9, "started": 6, "clean": 3, "short": false}}}},
+   "B2": {"verdict": "PASS", "diff_total": 0,
+          "forced": {"verdict": "FAIL", "diff_total": 2, "diff_prefix": {"pcb-rec|wd/out.kicad_pcb|footprint|": 2}}}
+  }
+ },
+
+ "failure_row": {
+  "_why": "2.5.6, 2.5.2 (P15): a failure row is an output: its failing step, kind and error text are compared; a timeout is an output, not a crash. C1 (strictest reading, 11-16 22:18; corrected after the first run of the code, 23:48): the failure text holds KiCad's line inside the error string ('failed:  HH:MM:SS: Font ...'), not at a line start, so its clock is compared. It differs in every run, old runs included, so B1's and B2's differences never settle: VOID (first written as FAIL). B3's row error differs too; B3 FAILs on its kind, rc and call.",
+  "test": {
+   "verdict": "FAIL"
+  },
+  "boards": {
+   "B1": {
+    "verdict": "VOID",
+    "diff": {
+     "json|wd/row.json|/error": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ],
+     "outcome|error": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ]
+    },
+    "reasons_has": [
+     "VOID:difference_unsettled"
+    ],
+    "reasons_not": [
+     "FAIL:shift"
+    ]
+   },
+   "B2": {
+    "verdict": "VOID",
+    "diff": {
+     "json|wd/row.json|/error": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ],
+     "outcome|error": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ]
+    },
+    "reasons_has": [
+     "VOID:difference_unsettled"
+    ],
+    "reasons_not": [
+     "FAIL:shift"
+    ]
+   },
+   "B3": {
+    "verdict": "FAIL",
+    "run_status": {
+     "new_1": "clean",
+     "new_2": "clean",
+     "new_3": "clean"
+    },
+    "diff": {
+     "json|wd/row.json|/kind": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ],
+     "outcome|rc": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ],
+     "outcome|kind": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ],
+     "outcome|error": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ],
+     "call|1": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ],
+     "json|wd/row.json|/error": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ]
+    }
+   }
+  },
+  "_part4": "Part 4 (final 2.3.5, V5; changed after the first run of the batch A code, e24 11-17 01:51): 'a unit on which every new run shows values that at most one old run shows each is a shift'. A clock differs in every run, so each new run's value is shown by no old run: a shift, and a shift FAILs the board (2.4.1). Read as written; a question line to the coordinator. B1 and B2 FAIL (were VOID); the test FAILs as before.",
+  "_r157": "R157 (the director RULES_GAPS 11-19 23:4x (1); written before the code): /error and outcome|error are unsettled in the old runs (the clock in the text), so they are not read for shift: B1 and B2 VOID again (FAIL:shift was their only FAIL line); B3 FAILs on its kind, rc and call, and the test FAILs."
+ },
+
+ "calls_added": {
+  "_why": "2.2.1, 2.2.4: a change that adds a KiCad call can leave every file the same; the recorder's list is compared.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"calls-n": ["new_1", "new_2", "new_3"], "call|3": ["new_1", "new_2", "new_3"]}}}
+ },
+
+ "frozen_changed": {
+  "_why": "2.0.2, 2.2.1: a frozen input must hold its source bytes after every run; a change is a unit and a set-up failure (test VOID).",
+  "test": {"verdict": "VOID", "setup_failed": true},
+  "boards": {"B1": {"verdict": "VOID", "diff": {"frozen|in/board.pcbr": ["new_2"]}}}
+ },
+
+ "nokicad_counts": {
+  "_why": "2.1.1: a segment with no KiCad process: 2 old and 3 new; if the two old runs differ in any unit, 10 old.",
+  "_part6": "Part 6 F-01 (coordinator 11-17 13:18: R83 withdrawn; MERGED:377, :392, :404): B2's old arm is short (2 of 10; the cap ended its controls) and every new run shows a value at most one old run shows: the shift line is read and holds, marked 'FAIL without evidence: old arm short' (:404); a FAIL board is never set aside, so the test FAILs. Before (R83, 9946284 - e4262cf): B2 VOID old_short, set aside, test PASS.",
+  "test": {
+   "verdict": "FAIL",
+   "set_aside": []
+  },
+  "boards": {
+   "B1": {
+    "verdict": "PASS",
+    "counts": {
+     "old": {
+      "need": 2,
+      "cap": 6,
+      "clean": 2,
+      "short": false
+     },
+     "new": {
+      "need": 3
+     }
+    }
+   },
+   "B2": {
+    "verdict": "FAIL",
+    "counts": {
+     "old": {
+      "need": 10,
+      "cap": 30,
+      "clean": 2,
+      "short": true
+     }
+    },
+    "reasons_has": [
+     "VOID:old_short",
+     "FAIL:shift"
+    ],
+    "u1": {
+     "old_clean": 2,
+     "fail_has": "FAIL:shift",
+     "class": "FAIL without evidence: old arm short"
+    }
+   }
+  }
+ },
+ "by_design": {
+  "_why": "2.2.6 item 7: an added key must be absent from every old run and a removed one from every new run, otherwise it is compared; a changed value of a key both arms write is never by design.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "PASS", "diff_total": 0, "no_unit_prefix": ["json|wd/row.json|/new_key", "json|wd/row.json|/old_key"]},
+   "B2": {"verdict": "FAIL", "diff_total": 0, "shift_has": ["json|wd/row.json|/new_key"]},
+   "B3": {"verdict": "FAIL", "diff": {"json|wd/row.json|/old_key": ["new_1", "new_3"], "row|wd/row.json": ["new_1", "new_3"],
+                                       "json-order|wd/row.json": ["new_1", "new_3"]}},
+   "B4": {"verdict": "FAIL", "diff": {"json|wd/row.json|/both": ["new_1", "new_2", "new_3"], "row|wd/row.json": ["new_1", "new_2", "new_3"]}}
+  }
+ },
+
+ "more_units": {
+  "_why": "Added after the first comparator draft, before this case was run: 2.2.2 kinds not covered above. B1: the run path (in the row, judge-side board.pcbr's SOURCE <path> line and the KiCad argument lines) reads as <RUN>. B2: an extra routes line: the line count and every later line differ. B3: a .jsonl (R1) leaf. B4: a .kicad_prl leaf. Added 11-16 (check C11, before the code): B1's new runs ran at another run path, against 2.0.4's one fixed path per board for both arms: a set-up failure. Changed 11-16 17:2x for the re-check's C3, before the code: a .jsonl is none of 2.2.2's named kinds, so it is 'any other file', compared as raw bytes after the plan's entries; B3's unit is the raw file.",
+  "test": {"verdict": "FAIL", "setup_failed": true},
+  "boards": {
+   "B1": {"verdict": "PASS", "diff_total": 0},
+   "B2": {"verdict": "FAIL", "diff": {"lines-n|wd/opt.routes": ["new_1", "new_2", "new_3"], "line|wd/opt.routes|5": ["new_1", "new_2", "new_3"],
+                                       "line|wd/opt.routes|6": ["new_1", "new_2", "new_3"], "line|wd/opt.routes|7": ["new_1", "new_2", "new_3"],
+                                       "line|wd/opt.routes|8": ["new_1", "new_2", "new_3"], "line|wd/opt.routes|9": ["new_1", "new_2", "new_3"]}},
+   "B3": {"verdict": "FAIL", "diff": {"raw|wd/kicad_steps.jsonl": ["new_1", "new_2", "new_3"]}},
+   "B4": {"verdict": "FAIL", "diff": {"json|wd/bare.kicad_prl|/board/visible_layers": ["new_1", "new_2", "new_3"]}}
+  }
+ },
+
+ "check_old_arm": {
+  "_why": "Added after the first comparator draft, before this case was run: 2.0.1 / 2.4.1, a yes/no check on the old arm is a check of the plan too; false in one old run FAILs the board. B2: the same check holding is a PASS.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:check_false"]},
+             "B2": {"verdict": "PASS", "diff_total": 0}}
+ },
+
+ "forced_s0": {
+  "_why": "Added on the coordinator's message about S0 plants, before this case was run: a forced plant on an S0 step, PCBR_TEST_KICAD_PLAN=pass1:signal:1 with a fresh PCBR_TEST_KICAD_FAIL folder outside wd and jd. The stand-in is not a KiCad process (kicad_step.py:419, sys.executable), so the recorder shows only the passing try. A run counts when kicad_steps shows pass1's try 1 with cause signal, try 2 passing and no other failed attempt, and the marker matches. forced_2: a natural fill crash; forced_3: no plant (marker missing, one try); forced_5: wrong cause. The planted attempt's own log entry is left out (R28). B2: the recovered runs' model.json differs. Part 6 F-02 (expectations unchanged, data changed before the code): the match names step pass1, try 1 and cause signal (MERGED:486); B1's planted entry has no try or cause key, as pipeline.py _run writes it (its try is its place among the pass1 entries, its cause the stand-in's argument: R89), B2's carries both as keys (kicad_step.py:717's form).",
+  "test": {"verdict": "PASS", "forced_verdict": "FAIL"},
+  "boards": {
+   "B1": {"seg": "S0", "verdict": "PASS", "diff_total": 0,
+          "run_status": {"forced_1": "clean", "forced_2": "crash_touched", "forced_3": "not_counted", "forced_4": "clean",
+                         "forced_5": "not_counted", "forced_6": "clean", "old_3": "crash_touched"},
+          "forced": {"verdict": "PASS", "diff_total": 0, "counts": {"forced": {"need": 3, "cap": 9, "started": 6, "clean": 3, "short": false}}}},
+   "B2": {"seg": "S0", "verdict": "PASS",
+          "forced": {"verdict": "FAIL", "diff": {"json|wd/model.json|/layers": ["forced_1", "forced_4", "forced_6"],
+                                                  "whole|wd/model.json": ["forced_1", "forced_4", "forced_6"]}}}
+  }
+ },
+
+ "forced_pc_exit11": {
+  "_why": "Added on the coordinator's message about S0 plants, before this case was run: on the PC PCBR_TEST_APPLY_SEGV ends KiCad's Python with exit 11 (cause exit), not a signal. 2.5.1: KiCad's Python running our script and ending 11 is not a crash. B1: the planted 11 is read by the pattern ([11, pass]) and the forced line PASSes. B2: a new run whose apply ended 11 and was rerun is not crash-touched; its KiCad list is an output and differs (VOID, 1 of 3).",
+  "test": {"verdict": "VOID", "forced_verdict": "PASS"},
+  "boards": {
+   "B1": {"verdict": "PASS", "run_status": {"forced_1": "clean", "forced_2": "clean", "forced_3": "clean"},
+          "forced": {"verdict": "PASS", "diff_total": 0}},
+   "B2": {"verdict": "VOID", "run_status": {"new_2": "clean"},
+          "diff": {"calls-n": ["new_2"], "call|1": ["new_2"], "call|2": ["new_2"], "call|3": ["new_2"]},
+          "forced": {"verdict": "PASS"}}
+  }
+ },
+
+ "excl_fn_pass": {
+  "_why": "Director's ruling 2026-11-16 on 1.11 against 2.2.6 item 7, option (b), written before the code: every project-file copy of the old arm that 1.11 names is first passed through Q1's function (the plan names the function file, its name and sha256; here a stand-in with kpro.project_text's contract). That is the old arm's expected value, and the new arm's file must be byte-equal to it (read as raw bytes, no JSON leaves). DRC `excluded` is a removed key under item 7; every other field of the entry is still compared. B1: only drc_exclusions and excluded differ: PASS. B2 (added 11-16 for the check's J1 note, before any run): the old copies are in another layout (as strip's re-dump is); the new arm writes the function's output of that copy, layout included: PASS.",
+  "test": {"verdict": "PASS"},
+  "boards": {
+   "B1": {"verdict": "PASS", "diff_total": 0, "excused_total": 0,
+          "no_unit_prefix": ["json|wd/bare.kicad_pro|/board/design_settings/drc_exclusions"]},
+   "B2": {"verdict": "PASS", "diff_total": 0}
+  },
+  "_why_v15": "Part 4 V15 (final 1.11, written before the code): the comparator no longer calls the function; it parses both copies and compares every leaf and the key order but board.design_settings.drc_exclusions (mode project_copy); the new copy's expected bytes are the plan's yes/no check (op sha256), true here on both boards. The list's leaves are no units."
+ },
+
+ "excl_fn_severity": {
+  "_why": "Director's ruling 2026-11-16 (1.11, option (b)), written before the code: as excl_fn_pass, plus the excluded entry prints another severity in every new run (MERGED 1.13: an excluded entry prints its type's board-setup severity; with the list emptied it may print its own rule's). The excluded exemption never carries that: severity, type, items, position and every count are compared, the counts differ, no allowance (condition 2), the board FAILs.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "FAIL", "excused_total": 0,
+          "diff_has": {"drc-count|wd/drc/drc.json|violations|error|clearance|*": ["new_1", "new_2", "new_3"],
+                       "drc-count|wd/drc/drc.json|violations|warning|clearance|*": ["new_1", "new_2", "new_3"]},
+          "diff_prefix": {"drc-entry|wd/drc/drc.json|": 2},
+          "reasons_has": ["FAIL:difference_majority"]}
+  }
+ },
+
+ "excl_fn_bytes": {
+  "_why": "Ruling 2026-11-16 (1.11, option (b)): byte-equal, not equal in value. Written before the code. B1: the new arm writes the emptied project file with another layout (indent 2, same values): the raw unit differs in every new run: FAIL.",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "FAIL", "reasons_has": ["FAIL:check_false"], "diff_total": 0}
+  },
+  "_why_v15": "Part 4 V15 (final 1.11, before the code): the bytes are the plan's yes/no check (the expected bytes, the function's output made before the test); the new layout makes it false: FAIL. The JSON leaves are equal."
+ },
+
+ "excl_fn_bad_sha": {"_why": "Ruling 2026-11-16 (1.11, option (b)): the function file must hold the sha256 the plan names, or the reading is refused (written before the code). Part 4 V15 (final 1.11, before the code): the function mode is withdrawn (the comparator does not call the function); a plan with it is refused.", "error": "withdrawn"},
+
+ "call_outside": {
+  "_why": "Part 2, the recorder (q2rec.py), written before the comparator change: a signal sent to the recorder from outside (SIGTERM and the like) is passed to the program and its end line carries \"outside\"; Changed 11-16 for the check's Y7, before any run of this case: like a start with no end, it is our own time limit only when the record shows it (here it does not), else an unknown end: crash-touched, read on neither side, a crash kind no old run showed (one run: VOID, 2.5.4). Four new runs, so three are clean.",
+  "test": {"verdict": "VOID"},
+  "boards": {
+   "B1": {"verdict": "VOID", "run_status": {"new_2": "crash_touched"}, "crash_touched_n": 1, "reasons_has": ["VOID:crash_kind"],
+          "diff_total": 0}
+  }
+ },
+
+ "planted_record_extra": {
+  "_why": "Director's ruling 2026-11-16 confirming R28 (basis 2.5.5: the planted attempt's records are part of the planted pattern), written before the code: the plan names the planted record; it must match exactly one element, and it is then left out. One too many is a FAIL of the forced line, in any one counted run (read like a false check, 2.4.1). B1: forced_2 holds the planted pass1 log entry twice; the run is counted (its attempts show the pattern) and the forced line FAILs.",
+  "test": {"verdict": "PASS", "forced_verdict": "FAIL"},
+  "boards": {
+   "B1": {"seg": "S0", "verdict": "PASS",
+          "forced": {"verdict": "FAIL", "run_status": {"forced_1": "clean", "forced_2": "clean", "forced_3": "clean"},
+                     "reasons_has": ["FAIL:planted_records"]}}
+  }
+ },
+
+ "planted_record_missing": {
+  "_why": "Ruling 2026-11-16 confirming R28, written before the code: one too few, or a record with other content, is a FAIL of the forced line. B1: forced_2's attempts show the plant (kicad_steps, marker) but its pipeline.json log has no planted entry. B2: forced_2's planted entry has rc 1, not -11 (wrong content). Each run is counted; each forced line FAILs.",
+  "test": {"verdict": "PASS", "forced_verdict": "FAIL"},
+  "boards": {
+   "B1": {"seg": "S0", "verdict": "PASS",
+          "forced": {"verdict": "FAIL", "run_status": {"forced_2": "clean"}, "reasons_has": ["FAIL:planted_records"]}},
+   "B2": {"seg": "S0", "verdict": "PASS",
+          "forced": {"verdict": "FAIL", "run_status": {"forced_2": "clean"}, "reasons_has": ["FAIL:planted_records"]}}
+  }
+ },
+
+ "allowance_vanish": {
+  "_why": "Check Y1 (11-16), before the code: 2.3.4 excuses only an entry of a new run's report that no old run has. new_1: the entry v2 that every old run has names another pad; the new entry is excused (all four conditions hold), the vanished stable entry is a difference (one run: VOID).",
+  "test": {"verdict": "VOID"},
+  "boards": {"B1": {"verdict": "VOID", "diff_prefix": {"drc-entry|wd/drc/drc.json|": 1},
+                    "excused_prefix": {"drc-entry|wd/drc/drc.json|": 1}, "reasons_has": ["VOID:difference_single"]}}
+ },
+
+ "forced_naming_noise": {
+  "_why": "Check Y2 (11-16), before the code: a forced arm (apply plant before the DRC) on a board whose DRC naming varies. Condition 4 finds the DRC call at its place in the compared list (planted attempts left out, R26), so forced_1's new naming is excused and the forced line PASSes.",
+  "test": {"verdict": "PASS", "forced_verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0,
+                    "forced": {"verdict": "PASS", "diff_total": 0, "excused_total": 1,
+                               "run_status": {"forced_1": "clean", "forced_2": "clean", "forced_3": "clean"}}}}
+ },
+
+ "by_design_calls_outcome": {
+  "_why": "Check Y3 (11-16), before the code: by-design entries on @outcome and @calls follow item 7. B1: an added @outcome /kind (both arms write the outcome's kind) is never active: the new kind is a difference. B2: an added @calls flag no old run's call has is left out (the matched text removed): PASS. B3: one old run's call has the flag too, so the entry is not active: every new run on a value one old run shows is a shift.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff_has": {"outcome|kind": ["new_1", "new_2", "new_3"]}},
+             "B2": {"verdict": "PASS", "diff_total": 0},
+             "B3": {"verdict": "FAIL", "shift_has": ["call|2"]}}
+ },
+
+ "ignore_report": {
+  "_why": "Check Y4 (11-16), before the code: the reading lists, per ignore entry, the units it removed (here entry 0, t_signoff_s, and entry 7, the routes STAT seconds).",
+  "test": {"verdict": "PASS", "ignore_removed_has": {"0": ["json|wd/row.json|/t_signoff_s"], "7": ["stat|wd/opt.routes|seconds"]}},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+
+ "ignore_removes_bool": {
+  "_why": "Check Y4 (11-16), before the code: 2.2.9, a verdict field is never ignored: an ignore entry that removed a true/false value is a set-up failure (the test is VOID). Data changed 11-16 for the re-check's Y4 name rule, before the code: the row's true/false key is t_all4_s (a name a clock entry may carry), so the plan check passes it and the reading meets the true/false value.",
+  "test": {"verdict": "VOID", "setup_failed": true}
+ },
+
+ "plan_ignore_outcome_rc": {"_why": "Check Y4: 2.2.9, an exit status is never ignored (refused by the plan check).", "error": "2.2.9"},
+ "plan_ignore_hash": {"_why": "Check Y4: 2.2.8, board_pcbr_hash is compared like any value (refused).", "error": "2.2.8"},
+ "plan_ignore_reach": {"_why": "Check Y4: an entry's reach is bounded: a file glob names a file kind, and a capture group holds a character class, never '.*' (refused).", "error": "reach"},
+ "plan_ignore_entry_key": {"_why": "Check Y4: 2.2.9, a DRC entry's severity is never ignored (refused).", "error": "2.2.9"},
+ "plan_ignore_routes_line": {"_why": "Check Y4: 2.2.8, a routes file's lines (SOURCE among them) are not ignored by line_regex; only its STAT lines, by key (refused).", "error": "line-record"},
+ "plan_bd_entry_key": {"_why": "Ruling 11-16 (1.11): the excluded exemption never carries a severity; a by-design drc_entry_key of severity is refused.", "error": "2.2.9"},
+
+ "old_short_empty": {
+  "_why": "Check Y5 (11-16), read again for the P2 check's P15 (乙; RULES_GAPS 17:06, coordinator 22:18; written before the code change). B1: no clean old run: the old set is empty, so every value of the three clean new runs is a value no old run shows: the difference line holds by construction: FAIL, marked 'FAIL without evidence: old arm empty', never set aside (the 17:06 row; 2.5.3 alone would read VOID). B2: no clean run in either arm: nothing to read, the old arm short: VOID. B3 PASSes. The test FAILs.",
+  "test": {
+   "verdict": "FAIL"
+  },
+  "boards": {
+   "B1": {
+    "verdict": "FAIL",
+    "reasons_has": [
+     "FAIL:difference_majority",
+     "VOID:old_short"
+    ],
+    "counts": {
+     "old": {
+      "clean": 0,
+      "short": true
+     }
+    },
+    "u1": {
+     "old_clean": 0,
+     "fail_has": "FAIL:difference_majority",
+     "class": "FAIL without evidence: old arm empty"
+    }
+   },
+   "B2": {
+    "verdict": "VOID",
+    "reasons_has": [
+     "VOID:old_short"
+    ],
+    "reasons_not": [
+     "FAIL:difference_majority"
+    ],
+    "counts": {
+     "old": {
+      "clean": 0
+     },
+     "new": {
+      "clean": 0
+     }
+    }
+   },
+   "B3": {
+    "verdict": "PASS"
+   }
+  }
+ },
+
+ "u1_fail": {
+  "_why_v4": "Part 4 V4 (final 2.4.1, before the code): each FAIL line is marked 'evidence' when it does not compare with old values, else 'FAIL without evidence: old arm short' (or '... empty') when the old arm is short: the difference line here compares with 9 old runs of the 10 needed. n3_empty_fail, u1_kinds and u1_planted: 'FAIL with evidence' is now 'evidence'.",
+  "_why": "Director's ruling 11-16 on U1, before the code: the old arm short but not empty (9 clean of 30 starts) and a FAIL line (every new run differs in vias): the board FAILs. The reading shows beside it the clean old runs reached, that 2.5.3 alone would read VOID, and which FAIL line holds on which units.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority", "VOID:old_short"],
+                    "u1": {"old_clean": 9, "fail_has": "FAIL:difference_majority", "unit_has": "json|wd/row.json|/vias", "class": "FAIL without evidence: old arm short"}}}
+ },
+
+ "u1_void": {
+  "_why": "Director's ruling 11-16 on U1, before the code: the old arm short, no FAIL line: VOID, and the board may be set aside.",
+  "test": {"verdict": "PASS", "set_aside": ["B1"]},
+  "boards": {"B1": {"verdict": "VOID", "reasons_has": ["VOID:old_short"]}, "B2": {"verdict": "PASS"}}
+ },
+
+ "u1_not_set_aside": {
+  "_why": "Director's ruling 11-16 on U1, before the code: a board on which a FAIL line holds is never set aside. B1 (old short + FAIL line) FAILs and is not set aside; B2 (old short only) is; the test FAILs.",
+  "test": {"verdict": "FAIL", "set_aside": ["B2"]},
+  "boards": {"B1": {"verdict": "FAIL"}, "B2": {"verdict": "VOID"}, "B3": {"verdict": "PASS"}}
+ },
+
+ "struck_board": {
+  "_why": "Check Y6 (11-16), before the code: 2.7.1 strikes a board from 2.1.3 (a) only. H11 (in by (a) alone) is struck and named; H14 (struck, but also in by (d)) stays in the test. Y11: board_rule (a) names the ten boards of 2.1.3 (a).",
+  "test": {"verdict": "PASS", "struck": ["H11_x signoff"]},
+  "boards": {"H14_x": {"verdict": "PASS"}, "H04_x": {"verdict": "PASS"}}
+ },
+ "plan_struck_six": {"_why": "2.7.1: at least five of the ten (a) boards must remain, or the method is not in use on that platform (refused).", "error": "five"},
+ "plan_board_rule_unknown": {"_why": "Check Y11: every board board_rule names is a board of the plan (refused).", "error": "board_rule"},
+ "plan_board_rule_a": {"_why": "Check Y11: 2.1.3 (a) is the ten hard-tier boards it names (refused).", "error": "2.1.3 (a)"},
+
+ "no_end_evidence": {
+  "_why": "Check Y7 (11-16), before the code: a start with no end is our own time limit only when the run's record shows our code's limit (here the outcome's kind timeout); old_4 is clean. old_5 has no such record: an unknown end, crash-touched, read on neither side.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "run_status": {"old_4": "clean", "old_5": "crash_touched"}}}
+ },
+
+ "runs_other_plan": {"_why": "Check Y8 (11-16): every run records the plan's sha256; a run made under another plan is refused.", "error": "recorded plan"},
+ "runs_other_platform": {"_why": "Check Y8 (11-16): every run records its platform; one test, one platform (2.6.1).", "error": "platform"},
+
+ "drc_board_missing": {
+  "_why": "Check Y9 (11-16), before the code: a DRC report whose board is not found cannot give its track-naming counts: a set-up failure, not zero counts.",
+  "test": {"verdict": "VOID", "setup_failed": true}
+ },
+
+ "selftest_missing": {
+  "_why": "Check Y10 (11-16), before the code: no 2.4.5 self-test result is not a pass: the test is VOID (the other cases are read with a fixture self-test result that passed).",
+  "_selftest": "none",
+  "test": {"verdict": "VOID", "setup_failed": false},
+  "boards": {"B1": {"verdict": "PASS"}}
+ },
+
+ "plan_coverage_old": {"_why": "Check C7: coverage names an arm on the new code (refused).", "error": "coverage"},
+ "plan_forced_old_code": {"_why": "Check C8: 2.5.5, the forced arm is the new code with a test hook (refused).", "error": "forced"},
+ "plan_frozen_text": {"_why": "Check C15: the plan names the frozen text by its sha256 (refused).", "error": "frozen_text"},
+ "plan_match_loose": {"_why": "Part 6 F-02 (MERGED:486 'the plan's match names the planted step, try and cause'; written before the code): a planted_records match naming step and rc only is refused.", "error": "names the planted step, try and cause"},
+ "plan_planted_no_record": {"_why": "Part 6 F-12 (MERGED:436 'one copper record moved 1 nm'; R87's 'any if none' withdrawn; written before the code): a pcb_move_1nm planted entry that names no record is refused.", "error": "names a copper record"},
+ "plan_planted_footprint": {"_why": "Part 6 F-12 (written before the code): a pcb_move_1nm planted entry naming a footprint, not a copper record (segment, arc, via, zone), is refused.", "error": "names a copper record"},
+ "plan_match_other_cause": {"_why": "Part 6 F-02 (MERGED:486, written before the code): a match naming cause exit while PCBR_TEST_KICAD_PLAN plants pass1:signal is refused.", "error": "planted_records[0] must name the planted step and cause pass1:signal"},
+
+ "over_cap": {
+  "_why": "Check C11 (11-16): more than 3x the clean runs an arm needs were started (10 new starts, cap 9): a set-up failure (2.5.3).",
+  "test": {"verdict": "VOID", "setup_failed": true},
+  "boards": {"B1": {"counts": {"new": {"need": 3, "cap": 9, "started": 10}}}}
+ },
+
+ "nokicad_with_calls": {
+  "_why": "Check C9 (11-16), before the code: a segment the plan marks as starting no KiCad process whose runs record KiCad processes: a set-up failure (the label would cut the old runs from 10 to 2).",
+  "test": {"verdict": "VOID", "setup_failed": true}
+ },
+
+ "plan_bad_class": {"_why": "2.2.6: the list is closed; a class outside clock, date, random_id, pid is refused.", "error": "class"},
+ "plan_no_source": {"_why": "2.2.7: a key enters only with the source line that shows it is a clock, a date or a random id.", "error": "source"},
+
+ "_recheck": "The entries below were written 11-16 after 17:05 for the re-check of the Part 1 fixes (results\\Q2_DRIVER_P1_RECHECK\\RECHECK.md) and the director's N3 ruling of 17:06, before the code, and were run on the code before the fix.",
+
+ "driver_killed": {
+  "_why": "P2 check P1 (甲, coordinator 11-16 22:18), replacing the re-check Y7 reading: 2.5.2 'Only a crash (2.5.1) takes a run out of the reading'. RUN.json driver_killed says the driver's own wall limit ended the run; that is never the code's own time limit (R15). On the new arm such a run is read like any run: a KiCad process the driver's kill ended is a crash (a signal the code under test did not send; kind <prog>|<step>|driver_killed): B1's new_2 is crash-touched, its kind no old run showed, in one new run: VOID (2.5.4). B2: all nine new starts so: the new arm short while the old arm reaches: FAIL, and the unseen kind in two or more runs: FAIL. B3: new_2 was ended while no KiCad process ran: no crash, so it stays in the reading and counts as a new run; its failed outcome and missing DRC report are values no old run shows, in one of three new runs: VOID. On the old arm R37 keeps its strict half: a killed old run enters no old set and shows no crash kind (B1 old_3 driver_killed; 10 clean old runs).",
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"verdict": "VOID", "reasons_has": ["VOID:crash_kind"], "reasons_not": ["FAIL:crash_kind", "FAIL:arm_short"],
+          "run_status": {"old_3": "driver_killed", "new_2": "crash_touched", "old_4": "clean", "new_3": "clean"},
+          "crash_touched_n": 1,
+          "counts": {"old": {"need": 10, "cap": 30, "started": 11, "clean": 10, "short": false},
+                     "new": {"need": 3, "cap": 9, "started": 4, "clean": 3, "short": false}}},
+   "B2": {"verdict": "FAIL", "reasons_has": ["FAIL:arm_short", "FAIL:crash_kind"],
+          "crash_touched_n": 9, "counts": {"new": {"started": 9, "clean": 0, "short": true}}},
+   "B3": {"verdict": "VOID", "reasons_has": ["VOID:difference_single"], "reasons_not": ["FAIL:difference_majority", "VOID:crash_kind"],
+          "run_status": {"new_2": "clean"}, "crash_touched_n": 0,
+          "counts": {"new": {"started": 3, "clean": 3, "short": false}}}
+  }
+ },
+ "empty_old_fail": {
+  "_why": "The P2 check's P15 example (乙; RULES_GAPS 17:06, coordinator 22:18; written before the code change): B1's 30 old starts all crashed or were ended by the driver's wall limit, 0 clean; 3 clean new runs; no plan check, no forced arm. The old set is empty, every new value differs: FAIL (difference in 3 of 3), marked 'FAIL without evidence: old arm empty'; the code before the change gave VOID (old_short). B2 PASSes.",
+  "test": {
+   "verdict": "FAIL"
+  },
+  "boards": {
+   "B1": {
+    "verdict": "FAIL",
+    "reasons_has": [
+     "FAIL:difference_majority",
+     "VOID:old_short"
+    ],
+    "counts": {
+     "old": {
+      "started": 30,
+      "clean": 0,
+      "short": true
+     },
+     "new": {
+      "started": 3,
+      "clean": 3,
+      "short": false
+     }
+    },
+    "u1": {
+     "old_clean": 0,
+     "fail_has": "FAIL:difference_majority",
+     "class": "FAIL without evidence: old arm empty"
+    }
+   },
+   "B2": {
+    "verdict": "PASS"
+   }
+  }
+ },
+
+ "retried_timeout": {
+  "_why": "Re-check Y7: the evidence of our code's own time limit is per call. The segment's timeout_records name the code's own attempt records (here kicad_step records in wd/pipeline.json /kicad_steps, form steps): each start with no end of plan step S needs its own timed-out attempt of S. old_2: one apply start with no end, one timed-out apply attempt, then a normal end: clean (a timed-out attempt the code retried to a normal outcome is not a crash). old_3: two apply starts with no end and one timed-out attempt: the second is an unknown end, crash-touched.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "run_status": {"old_2": "clean", "old_3": "crash_touched"}, "crash_touched_n": 1,
+                    "counts": {"old": {"started": 12, "clean": 11, "short": false}}}}
+ },
+
+ "plan_timeout_evidence": {"_why": "Re-check Y7: run-wide timeout evidence is gone; the plan names per-call timeout_records (refused).", "error": "timeout_records"},
+ "plan_timeout_records_bad": {"_why": "Re-check Y7: a failure-form timeout record names the step and kind pointers and the kind that means our time limit (refused).", "error": "timeout_records"},
+
+ "n3_empty_fail": {
+  "_why": "Director's ruling 11-16 17:06 on N3, before the code: no clean old run and a FAIL line holds: the board FAILs, the same as U1, and is never set aside; the read-out gives U1's three items and marks each FAIL line. B1: a plan check false on the new arm does not rest on old runs: 'FAIL with evidence'. B2: 30 crash-touched old runs show their crash kinds (2.5.4 reads every old run), and two new runs crash with a kind none of them showed: 'FAIL with evidence'. B4: every old start was ended by the driver's wall limit, so no old run was read: the crash-kind line holds only because the old arm is empty: 'FAIL without evidence: old arm empty'. B3 PASSes. Part 6 (Q2_P345_CHECK F-11, R67 rewritten under M87; the final text MERGED:404, after N3, gives 'evidence' to a planted-record mismatch, a forced-arm check and a check that reads no old run only; written before the code): B2's crash-kind line compares with old values (the old runs' kinds), so on an empty old arm it is 'FAIL without evidence: old arm empty' as B4's; the verdict is the same.",
+  "test": {"verdict": "FAIL", "set_aside": []},
+  "boards": {
+   "B1": {"verdict": "FAIL", "reasons_has": ["FAIL:check_false", "VOID:old_short"],
+          "u1": {"old_clean": 0, "fail_has": "FAIL:check_false", "class": "evidence"}},
+   "B2": {"verdict": "FAIL", "reasons_has": ["FAIL:crash_kind", "VOID:old_short"],
+          "u1": {"old_clean": 0, "fail_has": "FAIL:crash_kind", "class": "FAIL without evidence: old arm empty", "kinds_has": "python|apply|rc=-6"}},
+   "B3": {"verdict": "PASS"},
+   "B4": {"verdict": "FAIL", "reasons_has": ["FAIL:crash_kind", "VOID:old_short"],
+          "u1": {"old_clean": 0, "fail_has": "FAIL:crash_kind", "class": "FAIL without evidence: old arm empty", "kinds_has": "python|apply|rc=-6"}}
+  }
+ },
+
+ "u1_kinds": {
+  "_why": "Re-check N4, before the code: the U1 read-out names the units of every FAIL line; for a crash-kind line, the kinds and the runs that showed them. Part 6 (Q2_P345_CHECK F-11, R67 rewritten under M87; MERGED:404; written before the code): the crash-kind line compares with old values (the old runs' kinds), so with the old arm short (9 of 10 clean) it is 'FAIL without evidence: old arm short'; the verdict is the same.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:crash_kind", "VOID:old_short"],
+                    "u1": {"old_clean": 9, "fail_has": "FAIL:crash_kind", "kinds_has": "python|apply|rc=-6", "class": "FAIL without evidence: old arm short"}}}
+ },
+
+ "u1_planted": {
+  "_why": "Re-check N4, before the code: for a planted-record line, the U1 read-out gives the record the plan names and how many elements matched. B1 (S0): the old arm is short (9 clean of 30), forced_2 holds the planted entry twice: the forced line FAILs with the read-out.",
+  "test": {"forced_verdict": "FAIL"},
+  "boards": {"B1": {"seg": "S0", "forced": {"verdict": "FAIL", "reasons_has": ["FAIL:planted_records", "VOID:old_short"],
+                                            "u1": {"old_clean": 9, "fail_has": "FAIL:planted_records", "record_has": true,
+                                                   "class": "evidence"}}}}
+ },
+
+ "no_run_path": {
+  "_why": "Re-check N8, before the code: a run that does not record its run path cannot show 2.0.4's one fixed path per board for both arms: a set-up failure (test VOID).",
+  "test": {"verdict": "VOID", "setup_failed": true}
+ },
+ "rec_lines_bad": {
+  "_why": "P2 check P9 (丙; written before the code change): the recorder's list must hold only the recorder's own lines: each whole JSON, each end after its start, one end per start, the end's pid the start's (the recorder now writes the pid on both). B1 a half line, B2 an end with no start, B3 a second end for the first call, B4 a start and end with different pids, each in old_2: a set-up failure each (the reader cannot tell the recorder's lines from others).",
+  "test": {
+   "verdict": "VOID",
+   "setup_failed": true,
+   "setup_has": [
+    "B1 signoff old_2: recorder list",
+    "B2 signoff old_2: recorder list",
+    "B3 signoff old_2: recorder list",
+    "B4 signoff old_2: recorder list"
+   ]
+  }
+ },
+ "rec_no_job": {
+  "_why": "P2 check P11 (丙; written before the code change): on the PC the recorder puts each KiCad process in a job of its own (a kill of the recorder then takes KiCad with it) and its start line says so (job). new_1's start lines say no job was made: a set-up failure.",
+  "test": {
+   "verdict": "VOID",
+   "setup_failed": true,
+   "setup_has": [
+    "B1 signoff new_1: the recorder made no job"
+   ]
+  }
+ },
+ "hms_line_start": {
+  "_why": "C1, strictest reading (P2 check section 3; coordinator 11-16 22:18; written before the code change, corrected after the first run of it, 11-16 23:48): 2.2.6 item 2 removes the HH:MM:SS: prefix only at the start of a KiCad log line (string start or after a newline). B1 has it at line starts only: removed, PASS. B2 has it inside a line: compared. A clock reading differs in every run, the old runs' too, so the old arm never settles and the difference is unsettled: VOID (the expectation first said FAIL; the VOID that results counts).",
+  "test": {
+   "verdict": "VOID"
+  },
+  "boards": {
+   "B1": {
+    "verdict": "PASS",
+    "diff_total": 0
+   },
+   "B2": {
+    "verdict": "VOID",
+    "diff": {
+     "json|wd/row.json|/klog": [
+      "new_1",
+      "new_2",
+      "new_3"
+     ]
+    },
+    "reasons_has": [
+     "VOID:difference_unsettled"
+    ],
+    "reasons_not": [
+     "FAIL:shift"
+    ]
+   }
+  },
+  "_part4": "Part 4 (final 2.3.5, V5; changed after the first run of the batch A code, e24 11-17 01:51): 'a unit on which every new run shows values that at most one old run shows each is a shift'. A clock differs in every run, so each new run's value is shown by no old run: a shift, and a shift FAILs the board (2.4.1). Read as written; a question line to the coordinator. B2 FAIL (was VOID), so the test FAILs.",
+  "_r157": "R157 (the director RULES_GAPS 11-19 23:4x (1); written before the code): /klog is unsettled in the old runs, so it is not read for shift: B2 VOID again, the test VOID."
+ },
+ "plan_ignore_split_class": {
+  "_why": "P2 check P16 (丙; probe P-plan; written before the code change): ranges each under the single-range bound, together all printable ASCII ([ -9:-ST-mn-~]): the class's whole width counts: can match anything (refused).",
+  "error": "can match anything"
+ },
+ "plan_ignore_wide_set": {
+  "_why": "P2 check P16 (丙): a class of digits, both letter cases and punctuation ([0-9A-Za-z_.:/ -], 68 characters) can match almost any text: refused.",
+  "error": "can match anything"
+ },
+ "plan_ignore_time_steps": {
+  "_why": "P2 check P16 (丙): /time_steps names a count (steps) though it holds a class word (time): a name with a count word is refused (R36 tightened).",
+  "error": "count word"
+ },
+ "kicad_never": {
+  "_why": "P2 check P20 (乙; written before the code change): 2.1.1 counts runs by 'a segment in which a KiCad process starts' and 2.7.1's self-test must show the recorder quiet; a segment the plan marks as starting KiCad in which no run of B1 recorded a KiCad process is a set-up failure (C9 the other way round), even when both arms give the same output. B2 is normal.",
+  "test": {
+   "verdict": "VOID",
+   "setup_failed": true,
+   "setup_has": [
+    "B1 signoff: no run recorded a KiCad process"
+   ]
+  }
+ },
+ "running_at_end": {
+  "_why": "Coordinator 11-16 23:49 (JUDGE_MERGED 0.2 :36; final audit M60; crash retry 2d41ea8 py/kicad_step.py:366): the new code's failure row adds kicad_running_at_end, a key outside section 2. The plan lists it (by_design, mode added); 2.2.6 item 7: it is absent from every old run, so it is not compared. Both arms fail the same way otherwise: B1 (an object) and B2 (null) PASS.",
+  "test": {
+   "verdict": "PASS"
+  },
+  "boards": {
+   "B0": {
+    "verdict": "PASS",
+    "diff_total": 0
+   },
+   "B1": {
+    "verdict": "PASS",
+    "diff_total": 0,
+    "no_unit_prefix": [
+     "json|wd/row.json|/kicad_running_at_end"
+    ]
+   },
+   "B2": {
+    "verdict": "PASS",
+    "diff_total": 0,
+    "no_unit_prefix": [
+     "json|wd/row.json|/kicad_running_at_end"
+    ]
+   }
+  }
+ },
+ "running_at_end_unlisted": {
+  "_why": "The same runs with no by_design entry: the key the new arm adds is compared like any other (2.2.6 item 7 lets only the plan's listed keys go uncompared): every new run differs from every old run there, so both boards FAIL.",
+  "test": {
+   "verdict": "FAIL"
+  },
+  "boards": {
+   "B0": {
+    "verdict": "PASS",
+    "diff_total": 0
+   },
+   "B1": {
+    "verdict": "FAIL",
+    "diff_prefix": {
+     "json|wd/row.json|/kicad_running_at_end": 5
+    },
+    "reasons_has": [
+     "FAIL:difference_majority"
+    ]
+   },
+   "B2": {
+    "verdict": "FAIL",
+    "diff_prefix": {
+     "json|wd/row.json|/kicad_running_at_end": 1
+    },
+    "reasons_has": [
+     "FAIL:difference_majority"
+    ]
+   }
+  }
+ },
+ "drc_no_output": {
+  "_why": "P2 check P17 (丙; C5 closed by RULES_GAPS 11-16 18:18; written before the code change): a kicad-cli call without -o fails the pass rule, a crash (the recorder logs report state no_output_arg). Every new run's DRC names no report file: three crash-touched new runs, the new arm short and an unseen crash kind: FAIL.",
+  "test": {
+   "verdict": "FAIL"
+  },
+  "boards": {
+   "B1": {
+    "verdict": "FAIL",
+    "reasons_has": [
+     "FAIL:crash_kind"
+    ],
+    "crash_touched_n": 3,
+    "run_status": {
+     "new_1": "crash_touched",
+     "old_1": "clean"
+    }
+   }
+  }
+ },
+ "report_stale": {
+  "_why": "P2 check P10 (丙; JUDGE_MERGED 2.2 'report: true when every report the step must write was written by this attempt'; written before the code change): the recorder found the report as it was before the call (state stale): no report this attempt wrote: a crash, in every new run: FAIL.",
+  "test": {
+   "verdict": "FAIL"
+  },
+  "boards": {
+   "B1": {
+    "verdict": "FAIL",
+    "reasons_has": [
+     "FAIL:crash_kind"
+    ],
+    "crash_touched_n": 3,
+    "run_status": {
+     "new_1": "crash_touched",
+     "old_1": "clean"
+    }
+   }
+  }
+ },
+
+ "pcb_layout": {
+  "_why": "Re-check N2 for C2: 2.2.3, a copper record is compared as written less its uuid. B1: one more space inside the first segment record; B2: a bare token after its first child. Each is a difference in every new run.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff_prefix": {"pcb-rec|wd/out.kicad_pcb|segment|": 2}},
+             "B2": {"verdict": "FAIL", "diff_prefix": {"pcb-rec|wd/out.kicad_pcb|segment|": 2}}}
+ },
+
+ "forced_py_viol": {
+  "_why": "Re-check N2 for C6: a forced 'pass' of KiCad's Python is exit 0 only; exit 5 (kicad-cli's 'violations found' code) is no pass for it. Each forced run shows [11, 5]: not the planted pattern, not a crash: not counted; the forced arm falls short while the old arm reaches: the forced line FAILs.",
+  "test": {"verdict": "PASS", "forced_verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "PASS", "run_status": {"forced_1": "not_counted", "forced_2": "not_counted", "forced_3": "not_counted"},
+                    "forced": {"verdict": "FAIL", "reasons_has": ["FAIL:arm_short"], "counts": {"forced": {"clean": 0, "short": true}}}}}
+ },
+
+ "by_design_old_crash": {
+  "_why": "Re-check N2 for C13: 2.2.6 item 7 reads every old run, the crash-touched ones too. old_4 (crash-touched) writes the 'added' key, so the entry is not active and the key is compared; no clean old run has it, so the new value is a difference in every new run.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "run_status": {"old_4": "crash_touched"}, "by_design_active_n": 0,
+                    "diff_has": {"json|wd/row.json|/new_key": ["new_1", "new_2", "new_3"]}}}
+ },
+
+ "by_design_under_ignore": {
+  "_why": "Re-check N2 for C14: item 7 reads the raw content, before any plan entry: both arms write t_extra_s, so the by-design entry is not active although an ignore entry (a clock) also names the key; the ignore entry leaves it out.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0, "by_design_active_n": 0}}
+ },
+
+ "jsonl_raw": {
+  "_why": "Re-check C3: a .jsonl is none of 2.2.2's named kinds (JSON is .json and .kicad_pro), so it is 'any other file': raw bytes after the plan's entries. The new runs write the same values with other separators: a difference in every new run.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"raw|wd/kicad_steps.jsonl": ["new_1", "new_2", "new_3"]}}}
+ },
+
+ "plan_ignore_star": {"_why": "Re-check Y4 (V1): '/*' on every JSON file names no key; an ignore entry's last JSON segment is a key whose name says its class (R36) (refused).", "error": "(R36)"},
+ "plan_ignore_star2": {"_why": "Re-check Y4 (V1): '/*/*' likewise (refused).", "error": "(R36)"},
+ "plan_ignore_hash_glob": {"_why": "Re-check Y4 (V2): a key glob that matches board_pcbr_hash is refused like the key (2.2.8).", "error": "(2.2.8)"},
+ "plan_ignore_count": {"_why": "Re-check Y4 (V11): a count such as /vias is no clock, date, id or pid. Refused by the count-word rule (P2 check P16, R57), which reads before the name rule (R36) that also refuses it (expectation changed after P16's code, 11-16 23:48: the refusal is the same, its message is P16's).", "error": "count word"},
+ "plan_ignore_named_group": {"_why": "Re-check Y4 (V3): a named group is a capture group; '.*' in it can match anything (refused).", "error": "can match anything"},
+ "plan_ignore_nested_group": {"_why": "Re-check Y4 (V4): a capture group inside (?:...) is read too (refused).", "error": "can match anything"},
+ "plan_ignore_wide_class": {"_why": "Re-check Y4 (V5): a class range over more than 25 characters, such as [ -~], can match anything (refused).", "error": "can match anything"},
+ "plan_ignore_named_line": {"_why": "Re-check Y4: a named group in a line_regex (refused).", "error": "can match anything"},
+ "plan_ignore_named_outcome": {"_why": "Re-check Y4: a named group in an @outcome /error regex (refused).", "error": "can match anything"},
+ "plan_ignore_named_calls": {"_why": "Re-check Y4: a named group in an @calls regex (refused).", "error": "can match anything"},
+
+ "plan_b_empty": {"_why": "Re-check Y11: 2.1.3 (b) puts the 14 q_equiv boards in every test; a plan that is not a fixture with ids [] is refused.", "error": "2.1.3 (b)"},
+ "plan_b_q_equiv": {"_why": "Re-check Y11: the 14 boards of box\\q_equiv.json (git blob sha256 c46d0d0c...), each in the plan with line b: accepted.", "plan_ok": true},
+ "plan_b_thirteen": {"_why": "Re-check Y11: one of the 14 left out (refused).", "error": "2.1.3 (b)"},
+
+ "plan_struck_not_object": {"_why": "Re-check N5: a struck item that is not an object is refused by name.", "error": "struck[0]"},
+ "plan_board_rule_c_bad": {"_why": "Re-check N5: a board_rule c item that is not an object is refused by name.", "error": "board_rule c"},
+ "plan_board_rule_d_bad": {"_why": "Re-check N5: a board_rule d item that is not an object is refused by name.", "error": "board_rule d"},
+ "plan_fn_files_wide": {"_why": "Re-check N6: a by-design function entry names the project files 1.11 names (*.kicad_pro) and nothing wider (refused). Part 4 V15: the same for a project_copy entry.", "error": "kicad_pro"},
+
+ "plan_frozen_superseded": {"_why": "Part 4 V1 (before the code): the plan names the final MERGED.md (6ba25105...); the superseded text a413ba69... is refused (C15).", "error": "frozen_text"},
+
+ "shift_mixed": {
+  "_why": "Part 4 V5 (final 2.3.5, before the code): 'every new run shows values that at most one old run shows each' is a shift, though the new runs take two values. B1: each new value is shown by one old run: FAIL. B2: the new value is shown by two old runs: no shift, PASS.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff_total": 0, "shift_has": ["json|wd/row.json|/wl_exact_mm"], "reasons_has": ["FAIL:shift"]},
+             "B2": {"verdict": "PASS", "shift_none": true}}
+ },
+
+ "crash_rate_moved": {
+  "_why": "Part 4 V7 (final 2.5.4, before the code): the new arm's share of crash-touched starts at least twice the old arm's and at least 3 starts more than the old share would give: VOID ('crash rate moved'). B1: 4 of 7 against 1 of 11. B2: 3 of 6 (3 < 6/11 + 3): PASS.",
+  "test": {"verdict": "VOID"},
+  "boards": {"B1": {"verdict": "VOID", "reasons_has": ["VOID:crash_rate_moved"], "crash_touched_n": 5},
+             "B2": {"verdict": "PASS", "reasons_not": ["VOID:crash_rate_moved"]}}
+ },
+
+ "tests_count": {
+  "_why": "Part 4 V9 (final 2.4.4, before the code): an earlier VOID test of the same change, named in the plan with the unit it showed and the source lines that remove it: that unit is a yes/no check with no VOID band, so one sighting (new_2) FAILs. The read-out says this is the change's second test.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"test.tests_of_change": 2},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:earlier_unit"]}}
+ },
+
+ "earlier_stands": {
+  "_why": "Part 4 V9 (final 2.4.4, before the code): an earlier FAIL test of the same change named without the statement of what removes its units: the earlier verdict stands for the new diff, so the test reads FAIL though B1 PASSes.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"test.tests_of_change": 2},
+  "boards": {"B1": {"verdict": "PASS"}}
+ },
+
+ "plan_same_diff": {"_why": "Part 4 V9 (final 2.4.4, before the code): the same diff is never tested again: an earlier test with this plan's diff is refused.", "error": "same diff"},
+
+ "shift_parent": {
+  "_why": "Part 4 V6 (final 2.3.5, before the code): the plan names an earlier PASS on overlapping functions; the shift line is read against the old runs of the oldest such parent kept on the platform as well. Own old runs show 1234.6 twice (no shift); the parent's old runs once: FAIL.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff_total": 0, "reasons_has": ["FAIL:shift_parent"]}}
+ },
+
+ "by_design_renamed": {
+  "_why": "Part 4 V13 (final 2.2.6 item 7, before the code): a renamed key named as a pair is compared as one unit under the old name. B1: same value: PASS. B2: renamed and changed: a difference under /note: FAIL.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0},
+             "B2": {"verdict": "FAIL", "diff_has": {"json|wd/row.json|/note": ["new_1", "new_2", "new_3"]}}}
+ },
+
+ "plan_bd_unpaired": {"_why": "Part 4 V13 (final 2.2.6 item 7, before the code): an unpaired added key with neither a yes/no check that fixes its value nor the statement that it is none of 2.2.9's classes is refused.", "error": "2.2.9"},
+
+ "excl_counts_set": {
+  "_why": "Part 4 V15 (final 1.11, before the code): the yes/no check that the new arm's counts of a segment, taken together, equal one old clean run's whole set. B1: every new run holds a silk entry and a warning, which no single old run wrote: false, FAIL. B2: as old_1: PASS.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:check_false"]},
+             "B2": {"verdict": "PASS"}}
+ },
+
+ "second_arm": {
+  "_why": "Part 4 V15 (final 1.11, before the code): a second sign-off arm (the new code reading the pin) is an identity line of its own and counts in the test's verdict. Its three runs differ in vias: FAIL; the new line PASSes.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.verdict_new_pin": "FAIL"},
+  "boards": {"B1": {"verdict": "PASS"}}
+ },
+
+ "plan_segment_no_reference": {"_why": "Part 4 V15 (final 2.0.1, before the code): each segment says whether the reference is read from a pin or computed in the run (or none, with why).", "error": "reference"},
+
+ "staged_rewritten": {
+  "_why": "Part 4 V12 (final 2.0.2, before the code): the run's staged copy is checked after the run too; new_2 rewrote it and the plan does not name it: a set-up failure, the test VOID.",
+  "test": {"verdict": "VOID", "setup_failed": true, "setup_has": ["staged copy"]}
+ },
+
+ "staged_rewritten_named": {
+  "_why": "Part 4 V12 (final 2.0.2, before the code): a staged input the plan names as rewritten on purpose is left out of the check and compared as an output: PASS.",
+  "test": {"verdict": "PASS", "setup_failed": false}
+ },
+
+ "selftest_kinds": {
+  "_why": "Part 5 (final 2.4.5; written before this case's code ran, the 2.4.5 code itself at d11a424): q2cmp.selftest on base_pass's runs (signoff, B1: a board, a DRC report, JSON, route and .pcbr lines, a log), one planted copy per change: the first segment record's first coordinate moved 1 nm, the first DRC entry's type renamed, row.json's first leaf, opt.routes line 2, one byte of apply.log. Each comes out as a difference, every compared file kind (pcb, drc, json, lines) has its change: ok.",
+  "fixture_from": "base_pass",
+  "selftest": {
+   "planted": [
+    {"segment": "signoff", "kind": "pcb_move_1nm", "file": "wd/out.kicad_pcb", "record": "segment"},
+    {"segment": "signoff", "kind": "drc_type_rename", "file": "wd/drc/drc.json"},
+    {"segment": "signoff", "kind": "json_leaf", "file": "wd/row.json"},
+    {"segment": "signoff", "kind": "line_change", "file": "wd/opt.routes", "line": 2},
+    {"segment": "signoff", "kind": "raw_byte", "file": "wd/apply.log"}
+   ],
+   "want": {"ok": true, "detected": [true, true, true, true, true], "missing_kinds": []}
+  }
+ },
+
+ "selftest_left_out": {
+  "_why": "Part 5 (final 2.4.5): on base_pass's runs, a JSON leaf the reading leaves out (stages.json /S6/sig, 2.2.6's fixed item) is planted beside a seen one (row.json's first leaf); the left-out one is no difference, and the board, DRC and line kinds have no planted change: not ok (the test would read VOID).",
+  "fixture_from": "base_pass",
+  "selftest": {
+   "planted": [
+    {"segment": "signoff", "kind": "json_leaf", "file": "wd/stages.json", "json": "/S6/sig"},
+    {"segment": "signoff", "kind": "json_leaf", "file": "wd/row.json"}
+   ],
+   "want": {"ok": false, "detected": [false, true], "missing_kinds": ["signoff drc", "signoff lines", "signoff pcb"]}
+  }
+ },
+
+ "selftest_pcb_no_record": {
+  "_why": "Part 6 F-12 (MERGED:436 'one copper record moved 1 nm'; written before the code): on base_pass's runs, a pcb_move_1nm entry naming no record is not made (the self-test does not pick a record with a coordinate for it): that change is not detected, ok false, though every compared file kind has an entry. Before (R87 'any if none'): the first record with a coordinate was moved, ok true.",
+  "fixture_from": "base_pass",
+  "selftest": {
+   "planted": [
+    {"segment": "signoff", "kind": "pcb_move_1nm", "file": "wd/out.kicad_pcb"},
+    {"segment": "signoff", "kind": "drc_type_rename", "file": "wd/drc/drc.json"},
+    {"segment": "signoff", "kind": "json_leaf", "file": "wd/row.json"},
+    {"segment": "signoff", "kind": "line_change", "file": "wd/opt.routes", "line": 2}
+   ],
+   "want": {"ok": false, "detected": [false, true, true, true], "missing_kinds": []}
+  }
+ },
+
+ "void_single_not_aside": {
+  "_why": "Part 6 F-19 (MERGED:424 'only a board on which the old arm, or both arms, could not reach their clean runs'; a guard: the check's mutation c13 set every VOID board aside): B2 reads VOID on one new run's value (as allowance_vanish's B1), not on the old arm's shortfall; it has no FAIL line and is no target. It is not set aside: the test reads VOID, not PASS.",
+  "test": {"verdict": "VOID", "set_aside": []},
+  "boards": {"B1": {"verdict": "PASS"}, "B2": {"verdict": "VOID", "reasons_has": ["VOID:difference_single"]}}
+ },
+
+ "earlier_unit_excused": {
+  "_why": "Part 6 F-10 (MERGED:431 'no new run may show a value outside the old set, with no VOID band (one sighting is FAIL)'; :365; written before the code): allowance's B1 (new_1 and new_3 hold DRC entries no old run has, which 2.3.4 excuses: PASS there); an earlier VOID test of the change names new_1's entry unit: one sighting, FAIL:earlier_unit.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:earlier_unit"]}}
+ },
+
+ "old_copy_json": {
+  "_why": "Part 6 F-03 (MERGED:145 'Each old-arm copy must equal that as JSON, except for the list'; written before the code): a yes/no check on the old arm, op json_except: each clean old run's wd/bare.kicad_pro parsed equals the expected JSON (the function's output for the board's own file) with board/design_settings/drc_exclusions left out of both. B1: every old copy equals it: PASS. B2: old_3's copy has meta/version 4, a leaf outside the list; the leaf alone reads as old noise, but the check is false: FAIL:check_false (it reads old runs).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "PASS"}, "B2": {"verdict": "FAIL", "reasons_has": ["FAIL:check_false"]}}
+ },
+ "old_copy_json_short": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N15 (丙); written before the code): old_copy_json's false check (old_3's meta/version 4) with 5 clean old runs, the old arm short: FAIL:check_false; the check compares the old copies with the expected document, not with old values, so its FAIL line is marked evidence (MERGED:404 'a check that reads no old run'; R67).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:check_false"], "u1": {"old_clean": 5, "fail_has": "FAIL:check_false", "class": "evidence"}}}
+ },
+ "old_copy_json_except_wide": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N16 (丙); written before the code): MERGED:145 'Each old-arm copy must equal that as JSON, except for the list': except names the list's pointer (/board/design_settings/drc_exclusions) only; a check whose except also names /meta is refused.",
+  "error": "MERGED:145"
+ },
+ "start_load_box": {
+  "_why": "Condition 7 (the director 11-18 09:36; the coordinator 09:4x): the read-out lists each arm's load at its runs' starts, the quiet check's last sample before each run as FOREIGN.log holds it, a record only. base_pass's runs, so the verdict is base_pass's (PASS); the new arm's runs start under a higher 1-minute load (4.12, 6.05, 5.31) than the old arm's (0.18-0.55). The first, failing sample of each run and the monitor's line during it carry other loads and are not taken. old_7's sample has no load1: its foreign busy cores (0.12) are taken. old_8's line was written after its run started (next_start one more), old_9's is in FOREIGN.log twice, old_10 records no quiet check: the three are listed unmatched, with why; none is guessed.",
+  "test": {"verdict": "PASS", "set_aside": [], "line_has": "signoff: old load1 n 6, median 0.365, max 0.55; foreign_busy_cores n 1, median 0.12, max 0.12; unmatched 3 | new load1 n 3, median 5.31, max 6.05"},
+  "fields": {
+   "start_load.log": "FOREIGN.log",
+   "start_load.record_only": true,
+   "start_load.segments.signoff.old.by_measure.load1": {"n": 6, "median": 0.365, "max": 0.55},
+   "start_load.segments.signoff.old.by_measure.foreign_busy_cores": {"n": 1, "median": 0.12, "max": 0.12},
+   "start_load.segments.signoff.old.unmatched": ["B1 old_8", "B1 old_9", "B1 old_10"],
+   "start_load.segments.signoff.new.by_measure": {"load1": {"n": 3, "median": 5.31, "max": 6.05}},
+   "start_load.segments.signoff.new.unmatched": [],
+   "start_load.unmatched": [
+    {"segment": "signoff", "board": "B1", "run": "old_8", "arm": "old", "start": 10, "why": "its last quiet sample is in 0 check lines of FOREIGN.log written before the run (1 in all)"},
+    {"segment": "signoff", "board": "B1", "run": "old_9", "arm": "old", "start": 11, "why": "its last quiet sample is in 2 check lines of FOREIGN.log written before the run (2 in all)"},
+    {"segment": "signoff", "board": "B1", "run": "old_10", "arm": "old", "start": 13, "why": "RUN.json records no quiet check"}
+   ]
+  },
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0, "shift_none": true, "unsettled_none": true,
+                    "counts": {"old": {"need": 10, "cap": 30, "started": 10, "clean": 10, "short": false},
+                               "new": {"need": 3, "cap": 9, "started": 3, "clean": 3, "short": false}}}}
+ },
+ "start_load_pc": {
+  "_why": "Condition 7 on the PC: q2quiet.ps1's text, where load1 is None, so System's cores at the start are listed. FOREIGN.log as the PC writes it: CRLF, a BOM, the monitor's JSON lines between the blocks. The new arm's runs start with System at 0.92-1.41 cores, the old arm's at 0.04-0.15; the verdict is base_pass's (PASS). old_10's record keeps only the last 2000 characters of its check's text (so many processes of our own named), so it holds no whole first line: unmatched, not guessed.",
+  "test": {"verdict": "PASS", "set_aside": [], "line_has": "signoff: old system_cores n 9, median 0.09, max 0.15; unmatched 1 | new system_cores n 3, median 1.13, max 1.41"},
+  "fields": {
+   "start_load.log": "FOREIGN.log",
+   "start_load.segments.signoff.old.by_measure": {"system_cores": {"n": 9, "median": 0.09, "max": 0.15}},
+   "start_load.segments.signoff.old.unmatched": ["B1 old_10"],
+   "start_load.segments.signoff.new.by_measure": {"system_cores": {"n": 3, "median": 1.13, "max": 1.41}},
+   "start_load.unmatched": [
+    {"segment": "signoff", "board": "B1", "run": "old_10", "arm": "old", "start": 13, "why": "the run's quiet record holds no whole first line (empty, or cut to 2000 characters)"}
+   ]
+  },
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "start_load_unreadable": {
+  "_why": "R134 (the check of q2load 9144e8c..12f544b, 甲1; the coordinator 11-18 13:4x; written before the code): start_load_box's runs, but FOREIGN.log is a folder, which cannot be opened as the log. Reading it is a record only, so the read-out goes on: every run (old_10 too, which records no check) is listed unmatched as \"FOREIGN.log cannot be read: ...\" (the error as the platform gives it), no start load is listed, and the verdict is base_pass's (PASS). Before R134 the error left q2cmp.read and the driver stopped with no reading.",
+  "test": {"verdict": "PASS", "set_aside": [], "line_has": "signoff: old unmatched 10 | new unmatched 3; unmatched runs, not guessed: 13, FOREIGN.log cannot be read: "},
+  "fields": {
+   "start_load.log": "FOREIGN.log",
+   "start_load.record_only": true,
+   "start_load.segments.signoff.old.by_measure": {},
+   "start_load.segments.signoff.old.unmatched": ["B1 old_1", "B1 old_2", "B1 old_3", "B1 old_4", "B1 old_5", "B1 old_6", "B1 old_7", "B1 old_8", "B1 old_9", "B1 old_10"],
+   "start_load.segments.signoff.new.by_measure": {},
+   "start_load.segments.signoff.new.unmatched": ["B1 new_1", "B1 new_2", "B1 new_3"]
+  },
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "start_load_deep": {
+  "_why": "R134: start_load_box's runs and FOREIGN.log, plus one line nested past the JSON parser's recursion limit (json.loads raises RecursionError, not ValueError). The whole log is a read error: every run unmatched as \"FOREIGN.log cannot be read: RecursionError: ...\", the verdict base_pass's (PASS).",
+  "test": {"verdict": "PASS", "set_aside": [], "line_has": "signoff: old unmatched 10 | new unmatched 3; unmatched runs, not guessed: 13, FOREIGN.log cannot be read: RecursionError"},
+  "fields": {
+   "start_load.log": "FOREIGN.log",
+   "start_load.record_only": true,
+   "start_load.segments.signoff.old.by_measure": {},
+   "start_load.segments.signoff.old.unmatched": ["B1 old_1", "B1 old_2", "B1 old_3", "B1 old_4", "B1 old_5", "B1 old_6", "B1 old_7", "B1 old_8", "B1 old_9", "B1 old_10"],
+   "start_load.segments.signoff.new.by_measure": {},
+   "start_load.segments.signoff.new.unmatched": ["B1 new_1", "B1 new_2", "B1 new_3"]
+  },
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+
+ "bd111_calls_named": {
+  "_why": "q2bd item 1 (the director RULES_GAPS 11-18 20:0x; the coordinator 20:0x (1); written before the code): on a class (d) board the new arm's sign-off makes the reference recompute's 2 KiCad calls (ref_stats, ref_drc; signoff.py:396, :399) and writes their 2 step records in wd/row.json /kicad_steps and in wd/kicad_steps.jsonl. The plan's bounded @calls entry names 2 per board run, the steps and the record places: the 2 calls leave the numbering and calls-n, their records leave the row's list and the .jsonl, and the rest compares equal: PASS. Before: calls-n 4 against 2, the calls renumbered, the extra records: FAIL.",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.by_design_calls.runs_ok": 3, "boards.B1.segments.signoff.lines.new.by_design_calls.runs_bad": 0},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "bd111_calls_more": {
+  "_why": "q2bd item 1 (written before the code): one more such call than named (ref_drc twice, 3 calls): nothing is left out, the board's line reads FAIL:by_design_count (a yes/no reading, evidence) in every new run, and the calls are differences.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.by_design_calls.runs_bad": 3},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:by_design_count", "FAIL:difference_majority"], "diff_has": {"calls-n": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_calls_fewer": {
+  "_why": "q2bd item 1 (written before the code): one fewer (ref_drc missing, 1 call, 2 records): nothing is left out, FAIL:by_design_count, and the calls are differences.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.by_design_calls.runs_bad": 3},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:by_design_count", "FAIL:difference_majority"], "diff_has": {"calls-n": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_match": {
+  "_why": "q2bd items 2-3 (the coordinator 20:4x (1), (2); written before the code): prime's old runs write two reference caches (odd runs 8 errors / 6 clearance, even runs 9 / 7); the sign-off old arm holds prime old_1's staged copy; the new arm recomputes on the class (d) board (9 / 7, the 3 added keys, the recompute's files). The recomputed ref_stats.json matches one prime old run's whole set (old_2's), its 3 added keys left out; the recompute's ref.kicad_pcb, stats.json and refdrc/drc.json match the reference segment's new runs; the 5 files' presence is excused. PASS on every segment. Before: the recompute read against the staged copy (9 against 8) and the files' presence: FAIL.",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_from": [10, 3], "boards.B1.segments.signoff.lines.new.value_set.n_no_counterpart": 0,
+             "boards.B1.segments.signoff.lines.new.value_set.files.0.file": "jd/ref/ref_stats.json",
+             "boards.B1.segments.signoff.lines.new.value_set.files.0.multi_from": 2,
+             "boards.B1.value_set_readout.0.text": "recompute files: membership in 3 runs of reference/new, no shift line",
+             "boards.B1.value_set_readout.0.n_from_differ": 0},
+  "_why_readout": "round 2 (N1 (a), the director RULES_GAPS 11-18 23:0x; the coordinator 23:1x (3); written before the code): the board's read-out names the new-arm from-set's reading and that its reference new runs do not differ among themselves. Fails on d5396bf (no such read-out).",
+  "_why_files":"fix round (check 乙5; written before the code): the value-set files' per-file read-out (2.3.7): ref_stats.json's units, 2 of them with more than one value among the from-runs (drc_errors, drc_by_type/error:clearance). Fails on f9690e3 (no per-file read-out there).",
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "bd111_vs_ref_mixed": {
+  "_why": "q2bd item 2, the joint rule (1.11:145 'taken together ... one clean run's whole set', 20:4x (1); written before the code): the recomputed ref_stats.json writes 9 errors with clearance 6. Each leaf is a value some prime old run wrote, but no one run wrote them together: FAIL on the joint unit alone. needs_more_controls (added at the merge with q2pack; fails on 1cc6192): false, a value-set difference is read against another segment's runs, which more old runs here do not change, and the driver's mc_want reads the line with no from-runs.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.needs_more_controls": false,
+             "boards.B1.segments.signoff.lines.new.value_set.final.0.text": "2.3.1 extra controls not run; difference final at 10 runs of prime/old",
+             "boards.B1.segments.signoff.lines.new.value_set.final.0.n": 10,
+             "boards.B1.value_set_final.0.text": "2.3.1 extra controls not run; difference final at 10 runs of prime/old",
+             "boards.B1.value_set_final.0.from": "prime old"},
+  "_why_final": "fix round (甲3 (ii), the director RULES_GAPS 11-18 21:5x; fails on f9690e3): a value-set difference is final at the plan's own prime / reference runs; the read-out says so per board and line, with the from-runs' count N (10 prime old runs here).",
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"], "diff": {"vset-joint|jd/ref/ref_stats.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_ref_unwritten": {
+  "_why": "q2bd item 2 (written before the code): the recomputed ref_stats.json writes pads 101, a value no prime old run wrote: a difference on the unit and on the joint set: FAIL.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"json|jd/ref/ref_stats.json|/pads": ["new_1", "new_2", "new_3"], "vset-joint|jd/ref/ref_stats.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_stats_bad": {
+  "_why": "q2bd item 2 (written before the code): the recompute's stats.json writes pads 99, which no reference-segment new run wrote: FAIL on that unit (2.3 per unit; stats.json is outside 1.11:145's joint sentence).",
+  "test": {"verdict": "FAIL"},
+  "_why_files": "round 2 (N1 (a), joint matching; the director 23:0x): the recompute's three files together must also be one reference new run's: the whole-set unit vset-files differs too.",
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"json|jd/ref/stats.json|/pads": ["new_1", "new_2", "new_3"],
+                                                "vset-files|jd/ref/ref.kicad_pcb+jd/ref/stats.json+jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_drc_mixed": {
+  "_why": "q2bd item 2, the joint rule on DRC counts (written before the code): the reference runs (both arms) alternate clearance 2 + silk 1 and clearance 3; the recompute writes clearance 3 + silk 1. Each count and entry is one some reference new run wrote, the counts together none: FAIL on the joint unit alone.",
+  "test": {"verdict": "FAIL"},
+  "_why_files": "round 2 (N1 (a), joint matching; the director 23:0x): the three files together are no reference new run's: vset-files differs too. No shift line on the new-arm from-set (d5396bf read FAIL:shift as well).",
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"vset-joint|jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"],
+                                                "vset-files|jd/ref/ref.kicad_pcb+jd/ref/stats.json+jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_no_counterpart": {
+  "_why": "q2bd item 2, as the coordinator ruled 21:5x (甲4, per 20:1x (1)'s last sentence 'A value no such run wrote is a difference', which replaced 20:0x's listing; check 丙3): the recompute writes ref.kicad_dru, which no reference-segment new run wrote: a difference unit vset-nofile|<file> (each run's sha256 as its value), FAIL; its presence is still excused. Fails on f9690e3 (there: listed, PASS).",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_no_counterpart": 3},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"], "diff": {"vset-nofile|jd/ref/ref.kicad_dru": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_order_ok": {
+  "_why": "q2bd item 3 (the coordinator 20:4x (3), order-only; written before the code): the new arm writes the by-type counts of ref_stats.json and of the row (drc_by_type, ref_drc_by_type) in another key order, every count the same: PASS. Before: json-order differences: FAIL.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "bd111_order_count": {
+  "_why": "q2bd item 3 (written before the code): the order reversed and one count changed (error:clearance 3 in the row): every count is still compared: FAIL on that count; no order unit is a difference.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff_has": {"json|wd/row.json|/drc_by_type/error:clearance": ["new_1", "new_2", "new_3"]}, "diff_prefix": {"json-order|": 0}}}
+ },
+ "bd111_changed_ok": {
+  "_why": "q2bd item 4 (the coordinator 20:4x (4), changed on purpose, value checked; written before the code): row.json /drc_rule_severity/pro_sha256 is a... (the board's own .kicad_pro sha256, named in the plan) in every old run and b... (the function's sha256) in every new run: PASS. Before: a difference: FAIL.",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.changed.n_bad_old": 0, "boards.B1.segments.signoff.lines.new.changed.n_bad_new": 0},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "bd111_changed_bad_new": {
+  "_why": "q2bd item 4 (written before the code): the new runs write c..., not the named new value: FAIL.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.changed.n_bad_new": 3, "boards.B1.segments.signoff.lines.new.changed.n_bad_old": 0},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"json|wd/row.json|/drc_rule_severity/pro_sha256": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_changed_bad_old": {
+  "_why": "q2bd item 4 (written before the code): the old runs write d..., not the named old value (the pair is not the named one): FAIL, though the new runs write the named new value.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.changed.n_bad_old": 10, "boards.B1.segments.signoff.lines.new.changed.n_bad_new": 0},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"json|wd/row.json|/drc_rule_severity/pro_sha256": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_changed_whole": {
+  "_why": "fix round (check 乙2; written before the code): bd111_changed_ok's pair on a sign-off segment with whole_files true: the row's whole digest (whole|wd/row.json) leaves the changed leaf out as the universe does: PASS. Fails on f9690e3 (there whole|wd/row.json is a difference).",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.changed.n_bad_old": 0, "boards.B1.segments.signoff.lines.new.changed.n_bad_new": 0},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "bd111_full": {
+  "_why": "q2bd items 1-6 together (written before the code): the new arm's sign-off on a class (d) board as link 2 writes it: the 2 recompute calls and their records, the recomputed ref_stats.json (another drc_by_type order, the 3 added keys) and the recompute's files, the row's by-type orders reversed and its rule-severity sha256 changed; prime noisy, reference equal. Every entry applies: PASS. Fix round (G1 (a), the director 21:5x): the row's ref_drc_by_type is now the recomputed reference's (clearance 7, as ref_stats.json and prime old_2), read with ref_stats.json as one set; fails on f9690e3 (there the row's copy is read against the old sign-off rows' staged 6).",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.by_design_calls.runs_ok": 3, "boards.B1.segments.signoff.lines.new.value_set.n_from": [10, 3], "boards.B1.segments.signoff.lines.new.changed.n_bad_new": 0},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "bd111_hunk_span": {
+  "_why": "q2bd (the coordinator 20:0x (4); written before the code): a hunk counts as executed only when a traced line is one of its changed new-side lines (new_lines). Hunk 1 spans lines 10-20 with changed lines 12 and 15; the traced run executes line 11 (inside the span, not changed): not executed, listed. Hunk 2 (30-40, changed 33) is executed at 33. Before: any traced line in [first, last] counted.",
+  "test": {"verdict": "PASS"},
+  "fields": {"test.hunks.0.executed": false, "test.hunks.0.lines_hit": [], "test.hunks.1.executed": true, "test.hunks.1.lines_hit": [33]},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "plan_111_ok": {
+  "_why": "q2bd item 6 (the coordinator 20:4x (6); written before the code): a plan that is not a fixture, statement 'Q2 test 1.11 ...', whose by-design list is the named list (the 4 keys, the bounded calls, the 5 files, the 2 value sets, the order-only pointers, the changed-value pointer, 1.11:144's excluded key and project copies), each with its source line: accepted.",
+  "plan_ok": true
+ },
+ "plan_111_fifth_key": {
+  "_why": "q2bd item 6 (written before the code): the named list plus a fifth added key of ref_stats.json: refused, not on the allow-list.",
+  "error": "not on the 1.11 allow-list"
+ },
+ "plan_111_entry_keys_missing": {
+  "_why": "R143 乙13 (the coordinator 11-19 01:5x; written before the code): the allow-list's excluded item names both keys it removes (drc_entry_keys [excluded, comment]); the plan's entry given without that field: refused.",
+  "error": "differs in drc_entry_keys"
+ },
+ "plan_111_wrong_kind": {
+  "_why": "q2bd item 6 (written before the code): the changed-value pointer (row.json /drc_rule_severity/pro_sha256) given as an added key: refused, a wrong kind on an allowed pointer.",
+  "error": "on the 1.11 allow-list as kind changed"
+ },
+
+ "bd111_calls_same_step": {
+  "_why": "fix round (check 乙1, the coordinator 21:5x; written before the code): 2 calls of the pattern per run, but both board_stats (ref_stats) and no DRC call, with 2 ref_stats records in the row and in kicad_steps.jsonl. The calls are counted per step (per_step: exactly 1 ref_stats and 1 ref_drc): nothing is left out, FAIL:by_design_count in every new run. Fails on f9690e3 (there 2 calls of the alternation pass the count).",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.by_design_calls.runs_bad": 3},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:by_design_count"]}}
+ },
+ "bd111_vs_shift": {
+  "_why": "fix round (check 甲2, the checker's demo_shift; the coordinator 21:5x; written before the code): 9 of 10 prime old runs write 8 errors / clearance 6, only old_10 writes 9 / 7, which every recompute writes. Each value is in the from-runs' set and the joint set is old_10's, but 2.3.5 holds (every new run shows values that at most one old run shows each): FAIL:shift on the value-set units. Fails on f9690e3 (PASS there).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:shift"], "shift_has": ["json|jd/ref/ref_stats.json|/drc_errors", "vset-joint|jd/ref/ref_stats.json"], "diff_total": 0}}
+ },
+ "bd111_vs_shift_parent": {
+  "_why": "fix round (check 甲2, the final 2.3.5's parent line on value-set units; written before the code): this test's prime old runs alternate 8/6 and 9/7 (5 each: no shift); the kept PASS parent's prime old runs write 9 / clearance 7 once (old_1), the values every recompute writes: FAIL:shift_parent on the value-set units, read against the parent's runs of the entry's from (prime old). Fails on f9690e3 (PASS there).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:shift_parent"], "diff_total": 0}}
+ },
+ "bd111_vs_earlier": {
+  "_why": "fix round (check 甲2, the final 2.4.4 on value-set units; written before the code): only new_1's recompute writes ref_stats.json 9 errors with clearance 6, a joint set no prime old run wrote: alone a single difference (VOID:difference_single). An earlier VOID test of the change names vset-joint|jd/ref/ref_stats.json on B1 sign-off, so one sighting FAILs: FAIL:earlier_unit. Fails on f9690e3 (there value-set units have no status: VOID).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:earlier_unit"], "diff": {"vset-joint|jd/ref/ref_stats.json": ["new_1"]}}}
+ },
+ "bd111_vs_setup": {
+  "_why": "fix round (check 乙3; written before the code): the recompute's DRC report in sign-off names a board the run does not hold (source gone.kicad_pcb; check Y9). The file is read against the reference segment's runs, and its set-up failure is still one: listed in the test's set-up failures. This passes on f9690e3 too: read_board reads every clean run's set-up failures under the segment's base context, where no by-design entry drops a file; the case pins it.",
+  "test": {"setup_failed": true, "setup_has": ["DRC report jd/ref/refdrc/drc.json: its board"]}
+ },
+ "bd111_g1_same": {
+  "_why": "G1 (a) (the director RULES_GAPS 11-18 21:5x; written before the code): on the class (d) board the new sign-off's row copies the recomputed reference (signoff.py:551-553: ref_drc_errors 9, ref_drc_by_type clearance 7) and ref_stats.json is 9 / 7: the row's ref_* leaves and ref_stats.json together are prime old_2's set: PASS. The old sign-off rows hold the staged 8 / 6. Fails on f9690e3 (there the row's leaves are read against the old rows: FAIL).",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "bd111_g1_cross": {
+  "_why": "G1 (a) (written before the code): the row's ref_* leaves are 8 / clearance 6 (the odd prime old runs') while ref_stats.json is 9 / 7 (the even runs'): no one prime run wrote them together: FAIL on the joint unit. Fails on f9690e3 (there the row equals the old rows: PASS).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"vset-joint|jd/ref/ref_stats.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_g1_unwritten": {
+  "_why": "G1 (a) (written before the code): the row's ref_drc_errors is 10, which no prime old run wrote: a difference on that leaf (read against the from-runs' drc_errors) and on the joint unit: FAIL. Fails on f9690e3 (no joint unit there).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"json|wd/row.json|/ref_drc_errors": ["new_1", "new_2", "new_3"], "vset-joint|jd/ref/ref_stats.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "readout_uncapped": {
+  "_why": "fix round (check 乙6; written before the code): a difference whose old set holds 14 values: every reading, the driver's own included, names them all (no '14 values' past 12). Fails on f9690e3. R157 (the director RULES_GAPS 11-19 23:4x (1); written before the code): /vias (and the row) show 14 singleton old values, unsettled, so not read for shift: VOID (FAIL:shift was the only FAIL line).",
+  "test": {"verdict": "VOID"},
+  "boards": {"B1": {"verdict": "VOID", "diff_has": {"json|wd/row.json|/vias": ["new_1", "new_2", "new_3"]}, "diff_old_full": {"json|wd/row.json|/vias": 14},
+                    "reasons_not": ["FAIL:shift"]}}
+ },
+ "plan_111_reworded": {
+  "_why": "fix round (check 甲1, the coordinator 21:5x; written before the code): the named list with q2_test '1.11' under the reworded statement '1.11 identity test (Q2): ...': refused, the field and the statement must name the 1.11 plan together. Fails on f9690e3 (accepted there, as the checker showed).",
+  "error": "name the 1.11 plan together"
+ },
+ "plan_111_space": {
+  "_why": "fix round (check 甲1; written before the code): the same with one leading space before 'Q2 test 1.11': refused. Fails on f9690e3.",
+  "error": "name the 1.11 plan together"
+ },
+ "plan_bd_kinds_other": {
+  "_why": "fix round (check 甲1; written before the code): a plan that is neither a fixture nor 1.11's (no q2_test, statement 'Q2 test 1.12 ...') with a value_set entry: refused, the round-3 kinds are for the 1.11 plan or a fixture only. Fails on f9690e3 (accepted there).",
+  "error": "is for the 1.11 plan or a fixture only"
+ },
+ "plan_111_calls_pin": {
+  "_why": "fix round (check 乙7; the director 20:0x 'new-arm sign-off'; written before the code): the named list with the calls item on arms new and new_pin: refused, the calls item is for arm new only. Fails on f9690e3.",
+  "error": "is for arm new only"
+ },
+ "plan_111_records_kr": {
+  "_why": "fix round (check 甲5; the coordinator 22:0x: kicad_records.jsonl stays out until the director rules; written before the code): the calls item's records naming wd/kicad_records.jsonl too: refused. Fails on f9690e3 (it was on RECORDS_111).",
+  "error": "differs in records"
+ },
+ "plan_111_no_p": {
+  "_why": "R151 (the checker's 甲6 (1) on 38776e3; the coordinator 11-19 05:5x; written before the code): plan_111_ok's plan with no driver.read_board_peak_bytes: refused, P is required by the 1.11 plan. Fails on 14fd112 (accepted there).",
+  "error": "P is required by the 1.11 plan"
+ },
+ "plan_read_workers_no_p": {
+  "_why": "R151 (甲6 (1); written before the code): a fixture plan with driver.read_workers 2 and no P: refused. Fails on 14fd112 (accepted there).",
+  "error": "P is required with driver.read_workers 2 > 0"
+ },
+ "plan_read_workers_p": {
+  "_why": "R151 (甲6 (1); written before the code): the same with driver.read_board_peak_bytes 1000: accepted.",
+  "plan_ok": true
+ },
+ "plan_p_zero": {
+  "_why": "R151 (甲6 (1), 丙3; written before the code): driver.read_board_peak_bytes 0: refused, P is a whole number >= 1. Fails on 14fd112 (accepted there: q2plan did not read P).",
+  "error": "P, a whole number of bytes >= 1"
+ },
+
+ "plan_111_vs_pin": {
+  "_why": "round 2 (N2, the coordinator 22:5x; the checker's demo_arms; written before the code): the named list with both value_set items on arms new and new_pin: refused, the value_set items are for arm new only (the new_pin line reads the pin, no recompute). Fails on d5396bf (accepted there).",
+  "error": "is for arm new only"
+ },
+ "bd111_g1_keyorder": {
+  "_why": "round 2 (check 乙9, the coordinator 22:5x; written before the code): bd111_g1_same's values, the row's ref_drc_errors and ref_drc_by_type moved to the front of the new rows: the row's key-order unit keeps the ref_* key names in their places, so the move is a difference: FAIL on json-order|wd/row.json. Fails on d5396bf (there the ref_* keys left the order unit: PASS).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"json-order|wd/row.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_shift3": {
+  "_why": "round 2 (N1 (a), the director RULES_GAPS 11-18 23:0x; the checker's demo_shift3; written before the code): the reference runs (both arms) alternate clearance 2 + silk 1 (odd) and clearance 3 (even); every recompute writes clearance 3, reference new_2's report. The recompute files' from-set is the reference NEW arm (3 runs): membership only, no shift line, no parent line: PASS. The read-out says so and names the 4 units on which the reference new runs differ (the 2 DRC counts and 2 entries). Fails on d5396bf (FAIL:shift there).",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.value_set_readout.0.text": "recompute files: membership in 3 runs of reference/new, no shift line",
+             "boards.B1.value_set_readout.0.from": "reference new",
+             "boards.B1.value_set_readout.0.n": 3,
+             "boards.B1.value_set_readout.0.shift_line": false,
+             "boards.B1.value_set_readout.0.n_from_differ": 4,
+             "boards.B1.value_set_readout.0.from_differ.0": "drc-count|jd/ref/refdrc/drc.json|violations|error|clearance|null",
+             "boards.B1.value_set_readout.0.from_differ.1": "drc-count|jd/ref/refdrc/drc.json|violations|error|silk_over_copper|null"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "bd111_vs_files_cross": {
+  "_why": "round 2 (N1 (a), joint matching: the director 23:0x, the coordinator 23:1x (1); written before the code): the reference runs alternate (odd: clearance 2 + silk 1, stats.json pads 100; even: clearance 3, pads 101); the recompute writes the even runs' DRC report and the odd runs' stats.json. Each file, and each per-file joint set, is some reference new run's; the three files together are no one run's: FAIL on the whole-set unit vset-files alone. Fails on d5396bf (no such unit there; FAIL:shift only).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"],
+                    "diff": {"vset-files|jd/ref/ref.kicad_pcb+jd/ref/stats.json+jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_files_entries": {
+  "_why": "NOISE (b) (the director 11-19 00:3x; fixture (i), written before the code): an H12-like set. The 3 reference new runs write equal counts (2 clearance, 1 silk_over_copper) and differ on the clearance entries' places; the recompute writes its own entries (new_2's first clearance entry, new_3's second), the counts equal. The 4 clearance entries the 3 runs differ on leave the whole set and are read per unit under 2.3 (each is one some run wrote: accepted); every count, ref.kicad_pcb, stats.json and the silk entry the 3 runs agree on stay in it: PASS. 0448cd9: FAIL on vset-files.",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.value_set_readout.0.n_moved": 4,
+             "boards.B1.value_set_readout.0.n_from_differ": 4,
+             "boards.B1.value_set_readout.0.moved_text": "rule type clearance of jd/ref/refdrc/drc.json: 4 DRC entr(ies) out of the whole set (vset-files), read under 2.3.1 / 2.3.4 / 2.3.6 per unit: reference/new runs differ: 3 runs"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "bd111_vs_files_entries_count": {
+  "_why": "NOISE (b), fixture (ii) (written before the code): the set of bd111_vs_files_entries; the recompute writes 1 clearance entry (new_2's first): the clearance count stays in the whole set: FAIL on the count, its joint unit and vset-files. Each entry is one some run wrote, or absent in one: no entry difference.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"],
+                    "diff": {"drc-count|jd/ref/refdrc/drc.json|violations|error|clearance|null": ["new_1", "new_2", "new_3"],
+                             "vset-joint|jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"],
+                             "vset-files|jd/ref/ref.kicad_pcb+jd/ref/stats.json+jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_files_agreed_changed": {
+  "_why": "NOISE (b), fixture (iii) (written before the code): the silk_over_copper entry all 3 reference new runs write the same is moved (x 3.0) in the recompute, the counts equal: it stays in the whole set and is strict: FAIL on vset-files. Per unit (2.3) the agreed entry missing and the moved one unwritten are differences, unsettled (the report's entries differ among the 3 runs).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"], "diff_total": 3,
+                    "diff_prefix": {"drc-entry|jd/ref/refdrc/drc.json|": 2},
+                    "diff_has": {"vset-files|jd/ref/ref.kicad_pcb+jd/ref/stats.json+jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_files_agreed_lacked": {
+  "_why": "NOISE (b), fixture (iii) (written before the code): the recompute lacks the agreed silk_over_copper entry: FAIL on vset-files (and on the silk count and its joint unit; the entry itself an unsettled difference under 2.3).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"], "diff_total": 4,
+                    "diff_prefix": {"drc-entry|jd/ref/refdrc/drc.json|": 1},
+                    "diff_has": {"drc-count|jd/ref/refdrc/drc.json|violations|error|silk_over_copper|null": ["new_1", "new_2", "new_3"],
+                                 "vset-joint|jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"],
+                                 "vset-files|jd/ref/ref.kicad_pcb+jd/ref/stats.json+jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_files_entries_unwritten": {
+  "_why": "R143 (the director RULES_GAPS 11-19 01:3x (i), written before the code): a clearance entry no reference new run wrote (x 0.25), the counts equal. The runs differ on clearance entries, so every clearance entry unit leaves the whole set (vset-files holds) and is read under 2.3.1 / 2.3.4 / 2.3.6. 2.3.4's condition (4) fails: these sign-off runs record no kicad-cli call writing the report (the plain value-set set-up), so the entry stays a difference, unsettled (2.3.6: the 3 reports differ, one each): VOID. 2d430ba: FAIL on vset-files (the entry stayed in the whole set).",
+  "test": {"verdict": "VOID"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 0,
+             "boards.B1.value_set_readout.0.n_moved": 5},
+  "boards": {"B1": {"verdict": "VOID", "reasons_has": ["VOID:difference_unsettled"], "diff_total": 1,
+                    "diff_prefix": {"drc-entry|jd/ref/refdrc/drc.json|": 1}}}
+ },
+ "bd111_vs_type_novel": {
+  "_why": "R143 (the director RULES_GAPS 11-19 01:3x (i); written before the code): an H12-shaped entry no run wrote (clearance x 0.25), the counts equal, the sign-off runs as link 2 writes them (the recompute's 2 calls recorded and bounded). The clearance units leave the whole set; the entry is read under 2.3.4 with the reference new runs in the old runs' place: (1) they differ on clearance entries, (2) header and counts same, (3) ref.kicad_pcb same (no rule file anywhere), (4) the DRC argument line the reference new runs': excused: PASS. 2d430ba: FAIL on vset-files.",
+  "test": {"verdict": "PASS"},
+  "_why_r147": "R147 (the checker's 乙15): n_excused counts distinct DRC entries (1), n_excused_runs the runs they are excused in (3); before R147 n_excused counted entry-run pairs (3).",
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 1,
+             "boards.B1.segments.signoff.lines.new.value_set.n_excused_runs": 3,
+             "boards.B1.value_set_readout.0.n_excused": 1,
+             "boards.B1.value_set_readout.0.n_excused_runs": 3,
+             "boards.B1.segments.signoff.lines.new.by_design_calls.runs_ok": 3,
+             "boards.B1.value_set_readout.0.n_moved": 5,
+             "boards.B1.value_set_readout.0.moved_types": [{"file": "jd/ref/refdrc/drc.json", "type": "clearance", "n": 5}],
+             "boards.B1.value_set_readout.0.moved_text": "rule type clearance of jd/ref/refdrc/drc.json: 5 DRC entr(ies) out of the whole set (vset-files), read under 2.3.1 / 2.3.4 / 2.3.6 per unit: reference/new runs differ: 3 runs"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "bd111_vs_type_novel_count": {
+  "_why": "R143, the other way: the same with one count moved (a third clearance entry, x 2.0): the count stays in the whole set: FAIL on it, its joint unit and vset-files; condition (2) fails, so neither entry no run wrote is excused.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 0},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"],
+                    "diff_prefix": {"drc-entry|jd/ref/refdrc/drc.json|": 2},
+                    "diff_has": {"drc-count|jd/ref/refdrc/drc.json|violations|error|clearance|null": ["new_1", "new_2", "new_3"],
+                                 "vset-joint|jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"],
+                                 "vset-files|jd/ref/ref.kicad_pcb+jd/ref/stats.json+jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_type_novel_agreed": {
+  "_why": "R143, the other way: a new entry in the rule type the runs agree on (the silk_over_copper entry moved to x 3.0), the counts equal: silk entries stay in the whole set and are strict: FAIL on vset-files and both silk entry units (no allowance: the type is agreed). The clearance entry no run wrote is excused (its four conditions hold).",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 1},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"], "diff_total": 3,
+                    "diff_prefix": {"drc-entry|jd/ref/refdrc/drc.json|": 2},
+                    "diff_has": {"vset-files|jd/ref/ref.kicad_pcb+jd/ref/stats.json+jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_type_novel_dru": {
+  "_why": "R143, a 2.3.4 input failing: the reference runs and the recompute write ref.kicad_dru, the recompute's rule another (min 0.3mm), the rule file read as a value-set file: FAIL on it and on vset-files; condition (3) fails, so the entry no run wrote is a difference too.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 0},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"],
+                    "diff_prefix": {"drc-entry|jd/ref/refdrc/drc.json|": 1},
+                    "diff_has": {"raw|jd/ref/ref.kicad_dru": ["new_1", "new_2", "new_3"]}}}
+ },
+ "bd111_vs_type_novel_dru_unread": {
+  "_why": "R143: the same rule-file difference on a plan that reads no rule file in sign-off (out8i's form: the value set holds ref.kicad_pcb, stats.json and the report; ref.kicad_dru is an added file there), the entry-level reading. Condition (3) reads it against the reference new runs and fails, so the entry no run wrote stays a difference, unsettled under 2.3.6: VOID here, with no check in this plan. On the real plans the board's FAIL comes through the plan's own dru_ byte check of the recompute's copy (bd111_vs_type_novel_dru_check).",
+  "test": {"verdict": "VOID"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 0},
+  "boards": {"B1": {"verdict": "VOID", "reasons_has": ["VOID:difference_unsettled"], "diff_total": 1,
+                    "diff_prefix": {"drc-entry|jd/ref/refdrc/drc.json|": 1}}}
+ },
+ "bd111_vs_type_novel_dru_same": {
+  "_why": "R143: as bd111_vs_type_novel_dru_unread with the reference runs' rule file: condition (3) holds: PASS.",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 1},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "bd111_vs_type_novel_dru_check": {
+  "_why": "R143 (the coordinator 11-19 02:0x (2), the director agreeing): bd111_vs_type_novel_dru_unread with the plan's own byte check of the recompute's rule file (dru_<seg>_new_jd_ref_ref_<board>, sha256 of the reference runs' file, 20:1x (2)): the line FAILs through the check; the entry no run wrote stays a difference (condition (3)).",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 0,
+             "boards.B1.segments.signoff.lines.new.checks.dru_signoff_new_jd_ref_ref_B1": false},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:check_false", "VOID:difference_unsettled"], "diff_total": 1,
+                    "diff_prefix": {"drc-entry|jd/ref/refdrc/drc.json|": 1}}}
+ },
+ "bd111_vs_type_novel_pro_check": {
+  "_why": "R143 (the coordinator 11-19 02:0x (2)): the H12-shaped entry no run wrote, the recompute's ref.kicad_pro another than the reference runs' (min_clearance 0.3), the plan's pro_ byte check present: the line FAILs through the check; condition (3) reads the project copy against the reference new runs and fails, so the entry stays a difference.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 0,
+             "boards.B1.segments.signoff.lines.new.checks.pro_signoff_new_jd_ref_ref_kicad_pro_B1": false},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:check_false", "VOID:difference_unsettled"], "diff_total": 1,
+                    "diff_prefix": {"drc-entry|jd/ref/refdrc/drc.json|": 1}}}
+ },
+ "bd111_vs_type_novel_pro_same": {
+  "_why": "R143: as bd111_vs_type_novel_pro_check with the reference runs' project file: the check holds, condition (3) holds, the entry is excused: PASS.",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 1,
+             "boards.B1.segments.signoff.lines.new.checks.pro_signoff_new_jd_ref_ref_kicad_pro_B1": true},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "real_h12_type_novel": {
+  "_why": "R143, real shapes (fixtures/real: NOISE's kept prime reports of H12, an excerpt in link 2's form, standing in for the reference runs): the 3 reports differ on clearance entries, the counts equal; the recompute writes the first report with one clearance entry it holds and another run lacks moved by 0.0127 mm (no run wrote it): excused: PASS. 2d430ba: FAIL on vset-files.",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 1,
+             "boards.B1.value_set_readout.0.moved_types.0.type": "clearance"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "real_h12_type_count": {
+  "_why": "R143, real shapes, the other way: as real_h12_type_novel with one more clearance entry gone (a count moved): FAIL on the count; the moved entry not excused.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 0},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"],
+                    "diff_prefix": {"drc-count|jd/ref/refdrc/drc.json|violations|": 1},
+                    "diff_has": {"vset-files|jd/ref/ref.kicad_pcb+jd/ref/stats.json+jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "real_h12_type_agreed": {
+  "_why": "R143, real shapes, the other way: the first entry of a rule type the 3 reports agree on moved by 0.0127 mm instead: it stays in the whole set: FAIL on vset-files and its two entry units.",
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 0},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"],
+                    "diff_prefix": {"drc-entry|jd/ref/refdrc/drc.json|": 2},
+                    "diff_has": {"vset-files|jd/ref/ref.kicad_pcb+jd/ref/stats.json+jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "real_h10_type_novel": {
+  "_why": "R143, real shapes: NOISE's kept prime reports of H10 (they differ on unconnected_items entries, 2 each); the recompute writes the first with one such entry it holds and another run lacks moved by 0.0127 mm: excused: PASS. 2d430ba: FAIL on vset-files.",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.value_set.n_excused": 1,
+             "boards.B1.value_set_readout.0.moved_types.0.type": "unconnected_items"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "steps_t_same": {
+  "_why": "R143 (the director RULES_GAPS 11-19 01:3x (b)): no \"t\" ignore on kicad_steps.jsonl (no writer fills a \"t\" there, kicad_step.py:1412 / :1424); every run's lines carry the same \"t\": PASS.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "steps_t_compared": {
+  "_why": "R143 (the director RULES_GAPS 11-19 01:3x (b)): a \"t\" key that appears is compared: the new runs' \"t\" differs: FAIL on the file.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"],
+                    "diff_has": {"raw|wd/kicad_steps.jsonl": ["new_1", "new_2", "new_3"]}}}
+ },
+ "num_regex_excused": {
+  "_why": "json+regex on a number leaf (the coordinator 11-19 00:4x (1) B, fixture (i); written before the code): jd/human_stats.json /ingest_one_s in every run, other numbers in the new arm; the plan's ignore has the regex ^([0-9.]+)$: the key stays a unit (presence compared), its value is out: PASS. 0448cd9: a regex reads string leaves only, the numbers differ: FAIL.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "num_regex_missing": {
+  "_why": "fixture (ii): the same ignore; the new arm's human_stats.json has no ingest_one_s: a difference on the key (presence compared), and on the file's key order, which held it.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"json|jd/human_stats.json|/ingest_one_s": ["new_1", "new_2", "new_3"],
+                                                "json-order|jd/human_stats.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "num_regex_null": {
+  "_why": "fixture (iii): the same ignore; the new arm writes null where the old runs write a number: a difference (the regex reads numbers, not null).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"json|jd/human_stats.json|/ingest_one_s": ["new_1", "new_2", "new_3"]}}}
+ },
+ "num_regex_string": {
+  "_why": "fixture (iii): the same ignore; the new arm writes the string \"0.93\" where the old runs write a number: a difference (a string's value and a number's stay apart).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"json|jd/human_stats.json|/ingest_one_s": ["new_1", "new_2", "new_3"]}}}
+ },
+ "num_drop_missing": {
+  "_why": "fixture (iv): a json ignore with no regex still drops the leaf as before: the new arm's missing ingest_one_s is not read: PASS, and no unit for the key.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0, "no_unit_prefix": ["json|jd/human_stats.json|/ingest_one_s"]}}
+ },
+ "u2_pair": {
+  "_why": "R141 U2 (the director RULES_GAPS 11-19 00:4x; written before the code): the removed 'excluded' entry also removes 'comment'. The old reports' excluded entry carries excluded true and comment \"\", the new one neither key (the H41 pair): PASS. 0448cd9: the comment stays, the entry differs: FAIL. R148: the entry's own exclusion (a bare key, comment \"\") stands in wd/out.kicad_pro in every run, the via's uuid fixed (u2_no_exclusion: without one, FAIL).",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "u2_excluded_only": {
+  "_why": "R143 乙13 (the coordinator 11-19 01:5x; written before the code): the plan's removed entry names only 'excluded' (no drc_entry_keys): it removes no comment, so the old entry's comment \"\" is compared: the old entry missing and the new one no old run has: FAIL. 2d430ba: the comment is removed with any 'excluded' removal: PASS.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "reasons_has": ["FAIL:difference_majority"], "diff_total": 2,
+                    "diff_prefix": {"drc-entry|wd/drc/drc.json|": 2}}}
+ },
+ "plan_entry_keys_bad": {
+  "_why": "R143 乙13: drc_entry_keys names a key other than comment beside 'excluded': refused.",
+  "error": "drc_entry_keys"
+ },
+ "u2_old_other_text": {
+  "_why": "R141 U2: the old entry's comment is neither \"\" nor its exclusion's text in the board's .kicad_pro: a difference (drc-excl), every run of the arm.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"drc-excl|wd/drc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "u2_new_comment": {
+  "_why": "R141 U2: the new entry carries comment \"\" (no excluded): a difference.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"drc-excl|wd/drc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "u2_old_excl_false": {
+  "_why": "R141 U2: the old entry carries excluded false (comment \"\"): a difference.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"drc-excl|wd/drc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "u2_old_no_comment": {
+  "_why": "R141 U2: the old entry carries excluded true and no comment: anything else is a difference.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"drc-excl|wd/drc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "u2_old_own_text": {
+  "_why": "R141 U2: the old entry (v1) carries excluded true and the comment its exclusion has in the board's .kicad_pro beside the board the report names (wd/out.kicad_pro, [key, text]): PASS.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "u2_old_own_text_wrong": {
+  "_why": "R141 U2: the same exclusion; the old entry's comment is another text: a difference.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"drc-excl|wd/drc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "u2_real_h41": {
+  "_why": "R141 U2, real files (fixtures/real: R5's DIAG pull, H41 reference jd/ref/refdrc/drc.json old_1 / old_2 / new_1 / new_2 and jd/ref/ref.kicad_pro): 13 entries excluded true with comment \"\" on link 1, neither key on link 2, nothing else apart: PASS (0448cd9: 26 entry units).",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"seg": "reference", "verdict": "PASS", "diff_total": 0}}
+ },
+ "u2_real_h41_planted": {
+  "_why": "R141 U2, real files, the other way: the new reports' first entry carries comment \"\": a difference.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "reference", "verdict": "FAIL", "diff": {"drc-excl|jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "u2_no_exclusion": {
+  "_why": "R148 (the director RULES_GAPS 11-19 02:2x (1); written before the code): the board's .kicad_pro beside the board the report names (wd/out.kicad_pro) holds an exclusion of another entry only; the old entry (v2) carries excluded true and comment \"\" with no exclusion of its own: a difference (drc-excl), every run of the arm. 5896a6e: \"\" passed without an exclusion: PASS.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff": {"drc-excl|wd/drc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "u2_real_h37": {
+  "_why": "R148 (the director RULES_GAPS 11-19 02:2x (1); written before the code), real files (fixtures/real, extract_r147.py: R5's rt5d_1118, H37 reference jd/ref/refdrc/drc.json old_1 / old_2 / old_3 / new_1 and jd/ref/ref.kicad_pro old_1 / new_1): 107 excluded entries on link 1, 85 with a comment, each equal (parsed) to its own exclusion's comment in jd/ref/ref.kicad_pro; 2 starved_thermal keys carry a layer name after the uuids (only uuid parts are item ids); neither key on link 2: PASS. 5896a6e: PASS (comment \"\" passed without its exclusion).",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"seg": "reference", "verdict": "PASS", "diff_total": 0}},
+  "fields": {"boards.B1.segments.reference.lines.new.excluded_check.n_multiset_groups": 0}
+ },
+ "u2_real_h37_text": {
+  "_why": "R148, real H37 the other way: one entry's comment with one more space at its end in the old reports (white space): not its exclusion's comment: a difference, every run of the arm. 5896a6e: FAIL as well.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "reference", "verdict": "FAIL", "diff": {"drc-excl|jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "u2_real_h37_unlisted": {
+  "_why": "R148, real H37 the other way: one entry with comment \"\" whose own exclusion is left out of the old copies of jd/ref/ref.kicad_pro (the project copies compared but the list): a comment with no exclusion: a difference, every run of the arm. 5896a6e: PASS.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "reference", "verdict": "FAIL", "diff": {"drc-excl|jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}}
+ },
+ "u2_real_h37_one_excl": {
+  "_why": "R149 (甲6 (a); the director RULES_GAPS 11-19 03:2x; written before the code): real H37 with the B.Cu starved_thermal exclusion left out of the old copies of jd/ref/ref.kicad_pro; the two starved_thermal entries (the same items and positions, comment \"\") now share one exclusion: per (type, uuid set) group each exclusion is used once, so one entry has none: a difference, every run of the arm. 590de61: PASS (each entry's comment was looked up alone).",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "reference", "verdict": "FAIL", "diff": {"drc-excl|jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}},
+  "fields": {"boards.B1.segments.reference.lines.new.excluded_check.multiset_groups": []}
+ },
+ "u2_real_h37_layers_swapped": {
+  "_why": "R149 (甲6 (b) accepted, the director RULES_GAPS 11-19 03:2x): the old copies' starved_thermal exclusions carry F.Cu \"ok\" and B.Cu \"check later\"; the two entries (the layer is not in the entry) carry \"check later\" and \"ok\": the group's comments as a multiset: PASS, and the read-out names the group: 'layer not in the entry; matched as a multiset'. 590de61: PASS, no group named. R150 (the director RULES_GAPS 11-19 04:0x; the checker on 027e117): the note reads 'layer named only in the locale-dependent description, not matched; matched as a multiset' (KiCad 9 names the layer only in the entry's description, e.g. '(在 Top Layer; ...)'; the check does not join through that text).",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"seg": "reference", "verdict": "PASS", "diff_total": 0}},
+  "fields": {"boards.B1.segments.reference.lines.new.excluded_check.multiset_groups.0.note": "layer named only in the locale-dependent description, not matched; matched as a multiset",
+             "boards.B1.segments.reference.lines.new.excluded_check.multiset_groups.0.file": "jd/ref/refdrc/drc.json",
+             "boards.B1.segments.reference.lines.new.excluded_check.multiset_groups.0.type": "starved_thermal",
+             "boards.B1.segments.reference.lines.new.excluded_check.multiset_groups.0.comments": ["check later", "ok"],
+             "boards.B1.segments.reference.lines.new.excluded_check.multiset_groups.0.uuids": ["82720c6c-8361-4484-ae3f-6d926d305be2", "a6323306-22a3-451e-97f2-39b1fea3f7e5"],
+             "boards.B1.segments.reference.lines.new.excluded_check.n_multiset_groups": 1}
+ },
+ "u2_real_h37_layers_dup": {
+  "_why": "R149 (甲6 (a)): as u2_real_h37_layers_swapped, the two entries carrying \"ok\" and \"ok\": the group holds one \"ok\", used once: a difference, every run of the arm. 590de61: PASS.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "reference", "verdict": "FAIL", "diff": {"drc-excl|jd/ref/refdrc/drc.json": ["new_1", "new_2", "new_3"]}}},
+  "fields": {"boards.B1.segments.reference.lines.new.excluded_check.n_multiset_groups": 1}
+ },
+ "u1_vary": {
+  "_why": "R142 U1 (the director RULES_GAPS 11-19 00:4x (a); written before the code): the plan names the uuid value of .kicad_pcb records a fresh random id (pcb_uuid). The pad's uuid differs among the old runs and in every new run: masked, PASS. 0448cd9: the plan's field is refused.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "u1_agreed": {
+  "_why": "R142 U1: the footprint's own uuid, the same in every old run, changes in the new runs: kept (2.2.3), a difference on the record.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff_total": 2, "diff_prefix": {"pcb-rec|wd/out.kicad_pcb|footprint|": 2}}}
+ },
+ "u1_missing": {
+  "_why": "R142 U1: the pad's uuid token missing in the new runs: the token's presence is compared, a difference.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff_total": 2, "diff_prefix": {"pcb-rec|wd/out.kicad_pcb|footprint|": 2}}}
+ },
+ "u1_token": {
+  "_why": "R142 U1: another token of the masked record (the pad's size) changed: a difference.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"verdict": "FAIL", "diff_total": 2, "diff_prefix": {"pcb-rec|wd/out.kicad_pcb|footprint|": 2}}}
+ },
+ "u1_whole": {
+  "_why": "R142 U1, whole files (S0, whole_files true): the whole digest of wd/bare.kicad_pcb is taken after the mask: PASS.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"seg": "S0", "verdict": "PASS", "diff_total": 0}}
+ },
+ "u1_whole_agreed": {
+  "_why": "R142 U1, whole files: the agreed footprint uuid changed in the new runs: the whole unit and the record differ.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "S0", "verdict": "FAIL", "diff_total": 3, "diff_prefix": {"pcb-rec|wd/bare.kicad_pcb|footprint|": 2},
+                    "diff_has": {"whole|wd/bare.kicad_pcb": ["new_1", "new_2", "new_3"]}}}
+ },
+ "u1_real_h11": {
+  "_why": "R142 U1, real files (fixtures/real: R5's DIAG pull, H11 reference jd/bare.kicad_pcb old_1 / old_2 / new_1 / new_2, an excerpt of whole records): no two runs byte-equal, the footprints' children's and some drawings' uuids fresh on every load: PASS (0448cd9: the plan's field is refused).",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"seg": "reference", "verdict": "PASS", "diff_total": 0}}
+ },
+ "u1_real_h11_planted": {
+  "_why": "R142 U1, real files, the other way: one footprint's own uuid (the same in all four runs) changed in the new runs: a difference on that record.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "reference", "verdict": "FAIL", "diff_total": 2, "diff_prefix": {"pcb-rec|jd/bare.kicad_pcb|footprint|": 2}}}
+ },
+ "u1_real_h11_whole": {
+  "_why": "R142 U1, real files, the reference segment with whole_files true: the whole digest after the mask: PASS.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"seg": "reference", "verdict": "PASS", "diff_total": 0}}
+ },
+ "u1_real_h14": {
+  "_why": "R148 (the director RULES_GAPS 11-19 02:2x (2); written before the code), real files (fixtures/real, extract_r147.py: R5's rt5d_1118, H14 reference jd/bare.kicad_pcb old_1 / old_2 / new_1 / new_2, an excerpt of 47 whole records): a KiCad 5 board, the children's uuids fresh on every load, the fp_text children of footprints U17 and XA1 in another order among the runs. After the mask the children of a record holding a masked uuid are read as a multiset: PASS. 5896a6e: the two records differ as written.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"seg": "reference", "verdict": "PASS", "diff_total": 0}}
+ },
+ "u1_real_h14_token": {
+  "_why": "R148, real H14 the other way: in the new runs U17's fp_text \"CTS\" stands at another place (a child's token other than the masked uuid): a difference on that record.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "reference", "verdict": "FAIL", "diff_total": 2, "diff_prefix": {"pcb-rec|jd/bare.kicad_pcb|footprint|": 2}}}
+ },
+ "u1_real_h14_drop": {
+  "_why": "R148, real H14 the other way: in the new runs U17's fp_text \"CTS\" is dropped (a child's count): a difference on that record.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "reference", "verdict": "FAIL", "diff_total": 2, "diff_prefix": {"pcb-rec|jd/bare.kicad_pcb|footprint|": 2}}}
+ },
+ "u1_real_h14_dup": {
+  "_why": "R148, real H14 the other way: in the new runs U17's fp_text \"CTS\" stands twice (a child's count): a difference on that record.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "reference", "verdict": "FAIL", "diff_total": 2, "diff_prefix": {"pcb-rec|jd/bare.kicad_pcb|footprint|": 2}}}
+ },
+ "u1_real_h14_strict": {
+  "_why": "R148, real H14 the other way: in the new runs a gr_line whose uuid every old run holds (no masked uuid) has its start and end children swapped: its child order stays strict, a difference on that record.",
+  "test": {"verdict": "FAIL"},
+  "boards": {"B1": {"seg": "reference", "verdict": "FAIL", "diff_total": 2, "diff_prefix": {"pcb-rec|jd/bare.kicad_pcb|gr_line|": 2}}}
+ },
+ "u1_real_h14_whole": {
+  "_why": "R148, real H14 with whole_files true on the reference segment: the whole digest follows the records, a file equal only after the multiset reading reads same: PASS.",
+  "test": {"verdict": "PASS"},
+  "boards": {"B1": {"seg": "reference", "verdict": "PASS", "diff_total": 0}}
+ },
+ "u1_gap_vs": {
+  "_why": "R143 乙14 (the coordinator 11-19 01:5x; written before the code): the read-out names where the U1 mask does not follow. bd111_vs_match's set with the U1 ignore: no clean sign-off old run holds the recompute's jd/ref/ref.kicad_pcb, so it is masked in no run (read strict): named, per line and file.",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.uuid_not_masked.0.file": "jd/ref/ref.kicad_pcb",
+             "boards.B1.segments.signoff.lines.new.uuid_not_masked.0.where": "no clean old run of the line holds it: not masked, read strict",
+             "boards.B1.segments.signoff.lines.new.uuid_not_masked.0.runs": ["new_1", "new_2", "new_3"]},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "u1_gap_vs_keep": {
+  "_why": "R143 乙14: the sign-off old runs hold the recompute's files too: jd/ref/ref.kicad_pcb's value-set from-runs (reference/new) are masked with the sign-off line's keep, not their own: named.",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.uuid_not_masked.0.file": "jd/ref/ref.kicad_pcb",
+             "boards.B1.segments.signoff.lines.new.uuid_not_masked.0.where": "value-set from-runs (reference/new) masked with this line's keep, not their own"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+ "u1_gap_raw": {
+  "_why": "R143 乙14: no run's wd/out.kicad_pcb parses as records (raw fallback) and old_1's copy is not UTF-8: both named for that file (every such run raw, strict).",
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.signoff.lines.new.uuid_not_masked.0.file": "wd/out.kicad_pcb",
+             "boards.B1.segments.signoff.lines.new.uuid_not_masked.0.where": "an old run's copy is not UTF-8: not masked, read strict",
+             "boards.B1.segments.signoff.lines.new.uuid_not_masked.0.runs": ["old_1"],
+             "boards.B1.segments.signoff.lines.new.uuid_not_masked.1.where": "not read as records (raw fallback): not masked, read strict"},
+  "boards": {"B1": {"verdict": "PASS", "diff_total": 0}}
+ },
+
+ "shift_uns_jitter": {
+  "_why": "R157 (the director RULES_GAPS 11-19 23:4x (1) (2) (3), 11-20 01:2x (a), 03:0x; written before the code): prime's reference DRC report jitters (every run one clearance entry of its own, every count equal, ten singleton old entry multisets): the per-file value is unsettled and not read for shift; its elements are read instead and none is a shift (no entry in every new run at a count no old run shows: SHIFT_PRED 0). B1 PASS (each new run's own entry excused, 2.3.4), the read-out names the unit not read. B2: new_1 lacks c1, which every old run has: a difference, VOID on the unsettled file, never FAIL. B3: old_4 lacks c1 too: accepted. B4: one more silk entry in new_1: the count's single difference and new_1's own entry not excused (2.3.4 condition 2): VOID. B5: 2 old runs, the per-file value not unsettled (2.3.6 asks three): FAIL:shift per file, as b2386cc. Each of B1-B4 FAILs on b2386cc (FAIL:shift on drc-entries). shift_uns_jitter_pred1 reads the same runs with PRED 1: the same verdicts.",
+  "_pred": 0,
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.prime.lines.new.shift_unsettled": [{"unit": "drc-entries|jd/ref/refdrc/drc.json", "against": "old",
+                                                                     "per_element": {"read": 16, "shift": [], "pred": 0, "more_controls": false}}],
+             "boards.B5.segments.prime.lines.new.shift_unsettled": null},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "PASS", "diff_total": 0, "shift_none": true, "unsettled_has": ["drc-entries|jd/ref/refdrc/drc.json"],
+          "excused_total": 3, "needs_more_controls": true},
+   "B2": {"seg": "prime", "verdict": "VOID", "diff": {"drc-entry|jd/ref/refdrc/drc.json|2397582a5d2c4c89": ["new_1"]},
+          "reasons_has": ["VOID:difference_unsettled"], "reasons_not": ["FAIL:shift", "FAIL:difference_majority"], "shift_none": true},
+   "B3": {"seg": "prime", "verdict": "PASS", "diff_total": 0, "shift_none": true},
+   "B4": {"seg": "prime", "verdict": "VOID", "diff_has": {"drc-count|jd/ref/refdrc/drc.json|violations|error|silk_over_copper|null": ["new_1"]},
+          "reasons_has": ["VOID:difference_single", "VOID:difference_unsettled"], "reasons_not": ["FAIL:shift"], "shift_none": true},
+   "B5": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entries|jd/ref/refdrc/drc.json"], "reasons_has": ["FAIL:shift", "VOID:old_short"]}
+  }
+ },
+
+ "shift_uns_jitter_pred1": {
+  "_why": "R157: shift_uns_jitter's runs read with SHIFT_PRED 1 (option (i) of RULES_GAPS 11-20 01:2x, before 03:0x's flip to 0): the same verdicts (jitter is no element shift under either value; B5 is not unsettled, so not read per element); the read-out names PRED 1.",
+  "fixture_from": "shift_uns_jitter",
+  "_pred": 1,
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.prime.lines.new.shift_unsettled": [{"unit": "drc-entries|jd/ref/refdrc/drc.json", "against": "old",
+                                                                     "per_element": {"read": 16, "shift": [], "pred": 1, "more_controls": false}}],
+             "boards.B5.segments.prime.lines.new.shift_unsettled": null},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "PASS", "diff_total": 0, "shift_none": true, "unsettled_has": ["drc-entries|jd/ref/refdrc/drc.json"],
+          "excused_total": 3, "needs_more_controls": true},
+   "B2": {"seg": "prime", "verdict": "VOID", "diff": {"drc-entry|jd/ref/refdrc/drc.json|2397582a5d2c4c89": ["new_1"]},
+          "reasons_has": ["VOID:difference_unsettled"], "reasons_not": ["FAIL:shift", "FAIL:difference_majority"], "shift_none": true},
+   "B3": {"seg": "prime", "verdict": "PASS", "diff_total": 0, "shift_none": true},
+   "B4": {"seg": "prime", "verdict": "VOID", "diff_has": {"drc-count|jd/ref/refdrc/drc.json|violations|error|silk_over_copper|null": ["new_1"]},
+          "reasons_has": ["VOID:difference_single", "VOID:difference_unsettled"], "reasons_not": ["FAIL:shift"], "shift_none": true},
+   "B5": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entries|jd/ref/refdrc/drc.json"], "reasons_has": ["FAIL:shift", "VOID:old_short"]}
+  }
+ },
+
+ "shift_uns_same_entry": {
+  "_why": "R157 (2), as the director ruled it 11-20 01:2x (a) (an entry's value is its count, 0 included; a shift when every new run's count is one that at most PRED old runs show) with PRED 0 (03:0x: no old run shows it), and (b) (an element shift below 50 clean old runs asks for 10 more): jitter, but every new run's own entry is the same entry E. B1: no old run has E: a shift on E (excused in all three runs, still a shift: D4). B2: old_7 has E: no shift, and nothing asks for more controls: PASS. B3: old_7 and old_8 have E: no shift. B4: E in two new runs of three: no shift (new_3's count 0 is shown by every old run). B5: E twice in new_2 (counts 1, 2, 1, each shown by no old run): a shift; the clearance count's single difference. shift_uns_same_entry_pred1 reads the same runs with PRED 1 (B2 FAILs there). Every board FAILs on b2386cc but B3.",
+  "_pred": 0,
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B2.segments.prime.lines.new.shift_unsettled.0.per_element": {"read": 13, "shift": [], "pred": 0, "more_controls": false}},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"]},
+   "B2": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "needs_more_controls": false},
+   "B3": {"seg": "prime", "verdict": "PASS", "shift_none": true},
+   "B4": {"seg": "prime", "verdict": "PASS", "shift_none": true},
+   "B5": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"]}
+  }
+ },
+
+ "shift_uns_same_entry_pred1": {
+  "_why": "R157: shift_uns_same_entry's runs read with SHIFT_PRED 1 (option (i) of RULES_GAPS 11-20 01:2x, before 03:0x's flip to 0): B2's E, in one old run (old_7), is a shift too, and it alone asks for more controls (nothing differs or is excused): FAIL. The other boards as with PRED 0.",
+  "fixture_from": "shift_uns_same_entry",
+  "_pred": 1,
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.prime.lines.new.shift_unsettled.0.per_element": {"read": 14, "shift": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"], "pred": 1, "more_controls": true},
+             "boards.B2.segments.prime.lines.new.shift_unsettled.0.per_element": {"read": 13, "shift": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"], "pred": 1, "more_controls": true}},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"], "reasons_has": ["FAIL:shift"],
+          "excused_total": 1, "diff_total": 0, "needs_more_controls": true},
+   "B2": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"], "reasons_has": ["FAIL:shift"],
+          "excused_total": 0, "diff_total": 0, "needs_more_controls": true},
+   "B3": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "needs_more_controls": false},
+   "B4": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "excused_total": 2},
+   "B5": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"],
+          "reasons_has": ["FAIL:shift", "VOID:difference_single"],
+          "diff_has": {"drc-count|jd/ref/refdrc/drc.json|violations|error|clearance|null": ["new_2"]}}
+  }
+ },
+
+ "shift_uns_drop": {
+  "_why": "R157, the director RULES_GAPS 11-20 01:2x (a) (the drop case) and (b), with PRED 0 (03:0x): on a jittering report every new run lacks c1, which all old runs but one (B1, B2) or two (B3) have; each new run's count 0 is shown by an old run: no shift, PASS. B1 asks for more controls for its excused entries (2.1.1, as before R157), not through (b); B2 at 50 old runs asks for none. The lacked c1 is no difference (an old run lacks it too). Each FAILs on b2386cc on the per-file value instead. shift_uns_drop_pred1 reads the same runs with PRED 1 (B1, B2 FAIL:shift on c1 there).",
+  "_pred": 0,
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.prime.lines.new.shift_unsettled.0.per_element": {"read": 20, "shift": [], "pred": 0, "more_controls": false}},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "needs_more_controls": true},
+   "B2": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "needs_more_controls": false},
+   "B3": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0}
+  }
+ },
+
+ "shift_uns_drop_pred1": {
+  "_why": "R157: shift_uns_drop's runs read with SHIFT_PRED 1 (option (i) of RULES_GAPS 11-20 01:2x (a), the drop case, before 03:0x's flip to 0): each new run's count 0 of c1 is shown by one old run: a shift on c1. B1 at 10 old runs: FAIL:shift and more controls (b). B2 at 50: FAIL:shift, no more controls. B3: two old runs lack c1: no shift.",
+  "fixture_from": "shift_uns_drop",
+  "_pred": 1,
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|2397582a5d2c4c89"], "reasons_has": ["FAIL:shift"],
+          "diff_total": 0, "needs_more_controls": true},
+   "B2": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|2397582a5d2c4c89"], "reasons_has": ["FAIL:shift"],
+          "diff_total": 0, "needs_more_controls": false},
+   "B3": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0}
+  }
+ },
+
+ "shift_uns_mc": {
+  "_why": "R157, the director RULES_GAPS 11-20 01:2x (b), with PRED 0 (03:0x): E in every new run and in one old run (old_7), nothing else differs or is excused: no element shift, so nothing asks for more controls at 10 / 20 / 40 / 50 old runs: B1-B4 PASS. B5: a jittering report whose new runs hold old_1-3's reports: no element shift, PASS. On b2386cc all five FAIL (per file) and none asks for more controls. shift_uns_mc_pred1 reads the same runs with PRED 1, where E is a shift: more controls below 50 (B1-B3), FAIL:shift at 50 (B4).",
+  "_pred": 0,
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.prime.lines.new.shift_unsettled.0.per_element": {"read": 13, "shift": [], "pred": 0, "more_controls": false},
+             "boards.B5.segments.prime.lines.new.shift_unsettled.0.per_element": {"read": 13, "shift": [], "pred": 0, "more_controls": false}},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "excused_total": 0, "needs_more_controls": false},
+   "B2": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "excused_total": 0, "needs_more_controls": false},
+   "B3": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "excused_total": 0, "needs_more_controls": false},
+   "B4": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "excused_total": 0, "needs_more_controls": false},
+   "B5": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "excused_total": 0, "needs_more_controls": false}
+  }
+ },
+
+ "shift_uns_mc_pred1": {
+  "_why": "R157: shift_uns_mc's runs read with SHIFT_PRED 1 (option (i) of RULES_GAPS 11-20 01:2x (b), before 03:0x's flip to 0): E in every new run and in one old run is an element shift: it alone asks for 10 more old runs while the line has fewer than 50 clean old runs (B1 10, B2 20, B3 40), not at 50 (B4: FAIL:shift). B5: no element shift, no more controls through (b), PASS.",
+  "fixture_from": "shift_uns_mc",
+  "_pred": 1,
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B5.segments.prime.lines.new.shift_unsettled.0.per_element": {"read": 13, "shift": [], "pred": 1, "more_controls": false}},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"], "diff_total": 0, "excused_total": 0, "needs_more_controls": true},
+   "B2": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"], "diff_total": 0, "excused_total": 0, "needs_more_controls": true},
+   "B3": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"], "diff_total": 0, "excused_total": 0, "needs_more_controls": true},
+   "B4": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"], "reasons_has": ["FAIL:shift"], "needs_more_controls": false},
+   "B5": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "excused_total": 0, "needs_more_controls": false}
+  }
+ },
+
+ "shift_uns_count": {
+  "_why": "R157 (3): the DRC counts keep their own line on a jittering report (R68, not PRED). B1: the silk count is 5 in nine old runs and 6 in one and in every new run (each run's sixth silk entry its own): FAIL:shift on the count unit (settled: one singleton), no element shift. B2: the count 5 x7, 6, 7, 8 in the old runs (three singletons: unsettled) and 9 in every new run: not read for shift (ruling (1) on a single unit), a difference VOID; the new runs' extra entries not excused (condition 2): VOID. b2386cc: B1 FAIL with the per-file value in shift too, B2 FAIL:shift on the count and per file. shift_uns_count_pred1 reads the same runs with PRED 1: the same verdicts.",
+  "_pred": 0,
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.prime.lines.new.shift": ["drc-count|jd/ref/refdrc/drc.json|violations|error|silk_over_copper|null"],
+             "boards.B1.segments.prime.lines.new.shift_unsettled.0.per_element": {"read": 24, "shift": [], "pred": 0, "more_controls": false}},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "FAIL", "reasons_has": ["FAIL:shift"], "diff_total": 0, "excused_total": 6},
+   "B2": {"seg": "prime", "verdict": "VOID", "shift_none": true, "reasons_has": ["VOID:difference_unsettled"], "reasons_not": ["FAIL:shift"],
+          "unsettled_has": ["drc-count|jd/ref/refdrc/drc.json|violations|error|silk_over_copper|null", "drc-entries|jd/ref/refdrc/drc.json"],
+          "diff_has": {"drc-count|jd/ref/refdrc/drc.json|violations|error|silk_over_copper|null": ["new_1", "new_2", "new_3"]}}
+  }
+ },
+
+ "shift_uns_count_pred1": {
+  "_why": "R157: shift_uns_count's runs read with SHIFT_PRED 1 (option (i), before RULES_GAPS 11-20 03:0x's flip to 0): the same verdicts; the read-out names PRED 1.",
+  "fixture_from": "shift_uns_count",
+  "_pred": 1,
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.prime.lines.new.shift": ["drc-count|jd/ref/refdrc/drc.json|violations|error|silk_over_copper|null"],
+             "boards.B1.segments.prime.lines.new.shift_unsettled.0.per_element": {"read": 24, "shift": [], "pred": 1, "more_controls": false}},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "FAIL", "reasons_has": ["FAIL:shift"], "diff_total": 0, "excused_total": 6},
+   "B2": {"seg": "prime", "verdict": "VOID", "shift_none": true, "reasons_has": ["VOID:difference_unsettled"], "reasons_not": ["FAIL:shift"],
+          "unsettled_has": ["drc-count|jd/ref/refdrc/drc.json|violations|error|silk_over_copper|null", "drc-entries|jd/ref/refdrc/drc.json"],
+          "diff_has": {"drc-count|jd/ref/refdrc/drc.json|violations|error|silk_over_copper|null": ["new_1", "new_2", "new_3"]}}
+  }
+ },
+
+ "shift_uns_lines": {
+  "_why": "R157 (2), lines (the director RULES_GAPS 11-20 01:3x: one same value in every new run, not absent, shown by at most PRED old runs; (b) with the same PRED; PRED 0, 03:0x): jd/jit.routes, line 2 a text of each run's own (the per-file value unsettled). B1: no shift, and no more controls through (b) (the jitter line's differences VOID). B2: line 4 'y' in one old run and every new run: no shift (and no difference): VOID on the jitter line alone. B3: three new texts no old run shows: no one same value, VOID. B4: one line more in every new run: FAIL:shift on lines-n and on line 6 (and the lines after it). B5: a fixed new text on line 4 in every new run, no old run shows it: FAIL:shift and more controls at 10 old runs; B6 the same at 50: FAIL:shift, no more controls. b2386cc: every board FAIL:shift per file. shift_uns_lines_pred1 reads the same runs with PRED 1 (B2 FAIL:shift on line 4 there).",
+  "_pred": 0,
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.prime.lines.new.shift_unsettled": [{"unit": "lines-file|jd/jit.routes", "against": "old",
+                                                                     "per_element": {"read": 8, "shift": [], "pred": 0, "more_controls": false}}],
+             "boards.B5.segments.prime.lines.new.shift_unsettled.0.per_element.more_controls": true,
+             "boards.B6.segments.prime.lines.new.shift_unsettled.0.per_element.more_controls": false},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "VOID", "shift_none": true, "unsettled_has": ["lines-file|jd/jit.routes"], "reasons_has": ["VOID:difference_unsettled"],
+          "diff": {"line|jd/jit.routes|2": ["new_1", "new_2", "new_3"]}},
+   "B2": {"seg": "prime", "verdict": "VOID", "shift_none": true, "reasons_has": ["VOID:difference_unsettled"], "reasons_not": ["FAIL:shift"],
+          "diff": {"line|jd/jit.routes|2": ["new_1", "new_2", "new_3"]}},
+   "B3": {"seg": "prime", "verdict": "VOID", "shift_none": true, "reasons_not": ["FAIL:shift"]},
+   "B4": {"seg": "prime", "verdict": "FAIL", "shift_has": ["lines-n|jd/jit.routes", "line|jd/jit.routes|6"]},
+   "B5": {"seg": "prime", "verdict": "FAIL", "shift_has": ["line|jd/jit.routes|4"], "reasons_has": ["FAIL:shift", "VOID:difference_unsettled"], "needs_more_controls": true},
+   "B6": {"seg": "prime", "verdict": "FAIL", "shift_has": ["line|jd/jit.routes|4"], "reasons_has": ["FAIL:shift"], "needs_more_controls": false}
+  }
+ },
+
+ "shift_uns_lines_pred1": {
+  "_why": "R157: shift_uns_lines' runs read with SHIFT_PRED 1 (option (i) of RULES_GAPS 11-20 01:2x / 01:3x, before 03:0x's flip to 0): B2's line 4 'y', in one old run and every new run, is a shift: FAIL:shift on line 4. The other boards as with PRED 0.",
+  "fixture_from": "shift_uns_lines",
+  "_pred": 1,
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.prime.lines.new.shift_unsettled": [{"unit": "lines-file|jd/jit.routes", "against": "old",
+                                                                     "per_element": {"read": 8, "shift": [], "pred": 1, "more_controls": false}}],
+             "boards.B5.segments.prime.lines.new.shift_unsettled.0.per_element.more_controls": true,
+             "boards.B6.segments.prime.lines.new.shift_unsettled.0.per_element.more_controls": false},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "VOID", "shift_none": true, "unsettled_has": ["lines-file|jd/jit.routes"], "reasons_has": ["VOID:difference_unsettled"],
+          "diff": {"line|jd/jit.routes|2": ["new_1", "new_2", "new_3"]}},
+   "B2": {"seg": "prime", "verdict": "FAIL", "shift_has": ["line|jd/jit.routes|4"], "reasons_has": ["FAIL:shift"]},
+   "B3": {"seg": "prime", "verdict": "VOID", "shift_none": true, "reasons_not": ["FAIL:shift"]},
+   "B4": {"seg": "prime", "verdict": "FAIL", "shift_has": ["lines-n|jd/jit.routes", "line|jd/jit.routes|6"]},
+   "B5": {"seg": "prime", "verdict": "FAIL", "shift_has": ["line|jd/jit.routes|4"], "reasons_has": ["FAIL:shift", "VOID:difference_unsettled"], "needs_more_controls": true},
+   "B6": {"seg": "prime", "verdict": "FAIL", "shift_has": ["line|jd/jit.routes|4"], "reasons_has": ["FAIL:shift"], "needs_more_controls": false}
+  }
+ },
+
+ "shift_uns_parent": {
+  "_why": "R157 D1 on the parent line: unsettled is read in the kept PASS parent's own old runs. B1: the parent's old runs jitter too: neither line reads the per-file value, no element is a shift: PASS, and the read-out names the unit against old and against parent. B2: E in every new run, in old_7 and in the parent's old_3: with PRED 0 (RULES_GAPS 11-20 03:0x) no shift and no shift_parent: PASS, and no more controls through (b). b2386cc: FAIL:shift and FAIL:shift_parent per file on both. shift_uns_parent_pred1 reads the same runs with PRED 1 (B2 FAIL:shift and FAIL:shift_parent on E there).",
+  "_pred": 0,
+  "test": {"verdict": "PASS"},
+  "fields": {"boards.B1.segments.prime.lines.new.shift_parent": [],
+             "boards.B1.segments.prime.lines.new.shift_unsettled": [
+               {"unit": "drc-entries|jd/ref/refdrc/drc.json", "against": "old", "per_element": {"read": 16, "shift": [], "pred": 0, "more_controls": false}},
+               {"unit": "drc-entries|jd/ref/refdrc/drc.json", "against": "parent", "per_element": {"read": 16, "shift": [], "pred": 0}}],
+             "boards.B2.segments.prime.lines.new.shift_parent": []},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0},
+   "B2": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0, "needs_more_controls": false}
+  }
+ },
+
+ "shift_uns_parent_pred1": {
+  "_why": "R157: shift_uns_parent's runs read with SHIFT_PRED 1 (option (i), before RULES_GAPS 11-20 03:0x's flip to 0): B2's E (in old_7 and in the parent's old_3) is a shift on both lines: FAIL:shift and FAIL:shift_parent. B1 as with PRED 0.",
+  "fixture_from": "shift_uns_parent",
+  "_pred": 1,
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.prime.lines.new.shift_parent": [],
+             "boards.B1.segments.prime.lines.new.shift_unsettled": [
+               {"unit": "drc-entries|jd/ref/refdrc/drc.json", "against": "old", "per_element": {"read": 16, "shift": [], "pred": 1, "more_controls": false}},
+               {"unit": "drc-entries|jd/ref/refdrc/drc.json", "against": "parent", "per_element": {"read": 16, "shift": [], "pred": 1}}],
+             "boards.B2.segments.prime.lines.new.shift_parent": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"]},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "PASS", "shift_none": true, "diff_total": 0},
+   "B2": {"seg": "prime", "verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"], "reasons_has": ["FAIL:shift", "FAIL:shift_parent"]}
+  }
+ },
+
+ "bd111_vs_shift_uns": {
+  "_why": "R157 D1 / D3 on the value-set units (an old-arm from-set, the sign-off recompute's jd/ref/refdrc/drc.json against prime's old runs). B1: the from-runs' reports jitter and so do the recompute's: the per-file value is unsettled in the from-runs and not read; no element shift; the recompute's own entries are differences against the from-runs, VOID: no FAIL:shift (b2386cc: FAIL:shift per file). B2: every recompute has E, which one from-run (prime old_7) has: with PRED 0 (RULES_GAPS 11-20 03:0x) no shift: PASS (b2386cc: FAIL:shift per file). B3: no jitter; ref_stats /drc_errors 8 x7, 9, 10, 11 in prime's old runs, 12 in the recompute: the leaf and the joint value unsettled in the from-runs: VOID, no FAIL:shift (b2386cc: FAIL:shift on both). The test reads VOID. bd111_vs_shift_uns_pred1 reads the same runs with PRED 1 (B2 FAIL:shift on E there).",
+  "_pred": 0,
+  "test": {"verdict": "VOID"},
+  "fields": {"boards.B1.segments.signoff.lines.new.shift_unsettled": [{"unit": "drc-entries|jd/ref/refdrc/drc.json", "against": "prime old",
+                                                                       "per_element": {"read": 16, "shift": [], "pred": 0}}]},
+  "boards": {
+   "B1": {"verdict": "VOID", "shift_none": true, "reasons_has": ["VOID:difference_unsettled"], "reasons_not": ["FAIL:shift"]},
+   "B2": {"verdict": "PASS", "shift_none": true, "diff_total": 0},
+   "B3": {"verdict": "VOID", "shift_none": true, "reasons_has": ["VOID:difference_unsettled"], "reasons_not": ["FAIL:shift"],
+          "diff_has": {"json|jd/ref/ref_stats.json|/drc_errors": ["new_1", "new_2", "new_3"]}}
+  }
+ },
+
+ "bd111_vs_shift_uns_pred1": {
+  "_why": "R157: bd111_vs_shift_uns' runs read with SHIFT_PRED 1 (option (i), before RULES_GAPS 11-20 03:0x's flip to 0): B2's E, in every recompute and in one from-run (prime old_7), is a shift: FAIL:shift on E; the test reads FAIL. B1 and B3 as with PRED 0.",
+  "fixture_from": "bd111_vs_shift_uns",
+  "_pred": 1,
+  "test": {"verdict": "FAIL"},
+  "fields": {"boards.B1.segments.signoff.lines.new.shift_unsettled": [{"unit": "drc-entries|jd/ref/refdrc/drc.json", "against": "prime old",
+                                                                       "per_element": {"read": 16, "shift": [], "pred": 1}}]},
+  "boards": {
+   "B1": {"verdict": "VOID", "shift_none": true, "reasons_has": ["VOID:difference_unsettled"], "reasons_not": ["FAIL:shift"]},
+   "B2": {"verdict": "FAIL", "shift_has": ["drc-entry|jd/ref/refdrc/drc.json|86208e37d1472530"], "reasons_has": ["FAIL:shift"], "diff_total": 0},
+   "B3": {"verdict": "VOID", "shift_none": true, "reasons_has": ["VOID:difference_unsettled"], "reasons_not": ["FAIL:shift"],
+          "diff_has": {"json|jd/ref/ref_stats.json|/drc_errors": ["new_1", "new_2", "new_3"]}}
+  }
+ },
+
+ "real_h12_shift_uns": {
+  "_why": "R157 on a real shape (fixtures/real: NOISE's kept prime reports of H12, R143's excerpts) as the old runs, each multiset its own: the per-file value unsettled at 3 old runs (the arm short of its 10: VOID:old_short). B1: each new run one old run's report: no element is in every new run at a count no old run shows: no shift (b2386cc: FAIL:shift per file, each new multiset shown by one old run). B2: every new run old_3's report: its entries are in every new run at a count one old run (old_3) shows: with PRED 0 (RULES_GAPS 11-20 03:0x) no shift: VOID:old_short only (b2386cc: FAIL:shift per file). real_h12_shift_uns_pred1 reads the same runs with PRED 1 (B2 FAIL:shift there).",
+  "_pred": 0,
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "VOID", "shift_none": true, "reasons_has": ["VOID:old_short"], "reasons_not": ["FAIL:shift"], "diff_total": 0},
+   "B2": {"seg": "prime", "verdict": "VOID", "shift_none": true, "reasons_has": ["VOID:old_short"], "reasons_not": ["FAIL:shift"], "diff_total": 0,
+          "needs_more_controls": false}
+  }
+ },
+
+ "real_h12_shift_uns_pred1": {
+  "_why": "R157: real_h12_shift_uns' runs read with SHIFT_PRED 1 (option (i), before RULES_GAPS 11-20 03:0x's flip to 0): B2, every new run old_3's report: the entries only old_3 has, and those only old_3 lacks, are in every new run at a count one old run shows: FAIL:shift.",
+  "fixture_from": "real_h12_shift_uns",
+  "_pred": 1,
+  "test": {"verdict": "FAIL"},
+  "boards": {
+   "B1": {"seg": "prime", "verdict": "VOID", "shift_none": true, "reasons_has": ["VOID:old_short"], "reasons_not": ["FAIL:shift"], "diff_total": 0},
+   "B2": {"seg": "prime", "verdict": "FAIL", "reasons_has": ["FAIL:shift"]}
+  }
+ },
+
+ "real_h10_shift_uns": {
+  "_why": "R157 on H10's real shape (one unconnected_items entry of its own per report), as real_h12_shift_uns B1: no shift (b2386cc: FAIL:shift per file).",
+  "boards": {"B1": {"seg": "prime", "verdict": "VOID", "shift_none": true, "reasons_has": ["VOID:old_short"], "reasons_not": ["FAIL:shift"], "diff_total": 0}}
+ }
+}

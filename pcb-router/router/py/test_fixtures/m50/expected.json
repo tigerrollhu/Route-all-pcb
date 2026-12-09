@@ -1,0 +1,32 @@
+{
+ "_about": "test_m50 (K, 11-17; AUDIT_MERGED M50, final JUDGE_MERGED X1.5 first bullet). base_row passes C2 (clearance 2 against the pin's 2, no fab type). Written before the code.",
+ "base_row": {"id": "x", "unconnected": 0, "vias": 10, "wl_exact_mm": 100.0, "time_s": 10.0,
+              "vias_ref": 12, "wl_ref_mm": 120.0, "wl_ref_trim_mm": 101.0, "wl_ref_trim_src": "pcbr-opt-human",
+              "ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 2}, "ref_drc_route_by_type": {"error:clearance": 2},
+              "ref_drc_capped_types": [],
+              "drc_by_type": {"error:clearance": 2}, "drc_route_by_type": {"error:clearance": 2},
+              "fab_floor_by_type": {"fab_floor_width": 0, "fab_floor_clearance": 0, "impedance_neck": 0, "pair_neck_mismatch": 0},
+              "fab_floor": {"fab_floor_version": 7},
+              "router_contract_by_type": {"via_below_class": 0, "via_in_pad": 0}, "router_contract_checked": true},
+ "rows": {
+  "R1 control: the base row passes C2": {"want": {"c2": true, "c2_not_comparable": []}},
+  "R2 our board capped with warnings only, its rules give the type error: capped, not comparable, the cause names it": {
+    "set": {"drc_by_type": {"error:clearance": 2, "warning:silk_overlap": 199},
+            "drc_rule_severity": {"setup": {"silk_overlap": "error"}, "dru_severity_error": false}},
+    "want": {"c2": false, "c2_not_comparable": ["silk_overlap"], "cause_contains": "capped, not comparable (silk_overlap)"}},
+  "R3 the same with the rules at warning and no (severity error) rule: C2 holds": {
+    "set": {"drc_by_type": {"error:clearance": 2, "warning:silk_overlap": 199},
+            "drc_rule_severity": {"setup": {"silk_overlap": "warning"}, "dru_severity_error": false}},
+    "want": {"c2": true, "c2_not_comparable": []}},
+  "R4 the same with no drc_rule_severity on the row: not proven, not comparable": {
+    "set": {"drc_by_type": {"error:clearance": 2, "warning:silk_overlap": 199}},
+    "want": {"c2": false, "c2_not_comparable": ["silk_overlap"]}},
+  "R5 a .kicad_dru rule with (severity error): not comparable": {
+    "set": {"drc_by_type": {"error:clearance": 2, "warning:silk_overlap": 250},
+            "drc_rule_severity": {"setup": {"silk_overlap": "warning"}, "dru_severity_error": true}},
+    "want": {"c2": false, "c2_not_comparable": ["silk_overlap"]}}
+ },
+ "signoff_source": {
+  "R6 signoff's C2 call hands the row's drc_rule_severity to excess_by_type": "\"rule_severity\": row.get(\"drc_rule_severity\")"
+ }
+}

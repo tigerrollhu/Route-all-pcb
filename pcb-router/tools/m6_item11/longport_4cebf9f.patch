@@ -1,0 +1,18 @@
+M6 item 11 revision 3 step 1, switch 2 (design\ITEM11_NEXT_FABLE.md step 1, judge a87e0e7): PCBR_LONGPORT=1, the
+mirror of PCBR_SHORTPORT: the long-limit restart rule (LONG_LIMIT_S = 120 s: phase budgets limit x 0.5 / 0.75 with no
+20 / 30 s cap, and escapes first after an open plain attempt, detail.rs 4733 and 4765) at any limit. Unset (or any value
+other than "1") is off: `long` is computed as before. One line, on the router 4cebf9f tree (line numbers are
+4cebf9f's); the exe of step 1 is built from that tree plus this line. Tree: runs\m6\src_4cebf9f_alone\rs (git archive
+4cebf9f rs, rs.tar beside it; the untouched file in orig\).
+
+--- a/rs/src/detail.rs
++++ b/rs/src/detail.rs
+@@ -4690,7 +4690,7 @@ pub fn run(chk: &mut Checker, opts: &StageOpts) -> Routes {
+     // pin groups of the open nets, then the portfolio again
+     let mut esc_added = 0usize;
+     let mut cur_is_best = false;
+-    let long = limit > LONG_LIMIT_S && std::env::var_os("PCBR_SHORTPORT").is_none();
++    let long = (limit > LONG_LIMIT_S || std::env::var("PCBR_LONGPORT").map_or(false, |v| v == "1")) && std::env::var_os("PCBR_SHORTPORT").is_none();
+     let noesc = std::env::var("PCBR_NOESC").is_ok();
+     // long limits: nets open after the plain attempt get their escape stubs before any further
+     // attempt (phase 1 right away). Else whether the planar attempt ran first depended on how long the

@@ -1,0 +1,170 @@
+{
+ "note": "FX-EVAL (JUDGE_MERGED X1.1-X1.8, X2 c3_raw, X13). Expected outputs written by hand before the code. Sides: by_type = every severity key as run_drc writes it; route_by_type = error entries naming a track, arc or via (null = the split is missing).",
+ "excess_by_type": {
+  "E1 formula": {"ours": {"by_type": {"error:clearance": 5}, "route_by_type": {"error:clearance": 3}},
+                 "human": {"by_type": {"error:clearance": 4}, "route_by_type": {"error:clearance": 3}},
+                 "want": {"excess_by_type": {"clearance": 1}, "not_comparable": [], "split_missing": false, "c2": false}},
+  "E2 human split missing: not checked, never the raw totals": {"ours": {"by_type": {"error:clearance": 5}, "route_by_type": {"error:clearance": 5}},
+                 "human": {"by_type": {"error:clearance": 5}, "route_by_type": null},
+                 "want": {"excess_by_type": {}, "not_comparable": [], "split_missing": true, "c2": false}},
+  "E3 only the human capped, listed excess 0: passes": {"ours": {"by_type": {"error:clearance": 3}, "route_by_type": {"error:clearance": 3}},
+                 "human": {"by_type": {"error:clearance": 400, "warning:clearance": 99}, "route_by_type": {"error:clearance": 200}},
+                 "want": {"excess_by_type": {}, "not_comparable": [], "split_missing": false, "c2": true}},
+  "E4 only the human capped, listed excess above 0: not comparable": {"ours": {"by_type": {"error:clearance": 300}, "route_by_type": {"error:clearance": 300}},
+                 "human": {"by_type": {"error:clearance": 499}, "route_by_type": {"error:clearance": 10}},
+                 "want": {"excess_by_type": {}, "not_comparable": ["clearance"], "split_missing": false, "c2": false}},
+  "E5 only ours capped, listed excess above 0: fails with at least it": {"ours": {"by_type": {"error:track_width": 199}, "route_by_type": {"error:track_width": 150}},
+                 "human": {"by_type": {"error:track_width": 10}, "route_by_type": {"error:track_width": 5}},
+                 "want": {"excess_by_type": {"track_width": 189}, "not_comparable": [], "split_missing": false, "c2": false}},
+  "E6 only ours capped (warnings count toward the cap), listed excess 0: not comparable": {"ours": {"by_type": {"error:track_width": 5, "warning:track_width": 194}, "route_by_type": {"error:track_width": 5}},
+                 "human": {"by_type": {"error:track_width": 5}, "route_by_type": {"error:track_width": 5}},
+                 "want": {"excess_by_type": {}, "not_comparable": ["track_width"], "split_missing": false, "c2": false}},
+  "E7 both capped: not comparable": {"ours": {"by_type": {"error:via_diameter": 199}, "route_by_type": {"error:via_diameter": 199}},
+                 "human": {"by_type": {"error:via_diameter": 250}, "route_by_type": {"error:via_diameter": 250}},
+                 "want": {"excess_by_type": {}, "not_comparable": ["via_diameter"], "split_missing": false, "c2": false}},
+  "E8 a warning-only type does not enter C2, capped or not": {"ours": {"by_type": {"warning:silk_overlap": 250}, "route_by_type": {}, "rule_severity": {"setup": {"silk_overlap": "warning"}, "dru_severity_error": false}},
+                 "human": {"by_type": {}, "route_by_type": {}},
+                 "want": {"excess_by_type": {}, "not_comparable": [], "split_missing": false, "c2": true}},
+  "E9 a type listed on the human only": {"ours": {"by_type": {}, "route_by_type": {}},
+                 "human": {"by_type": {"error:clearance": 3}, "route_by_type": {"error:clearance": 1}},
+                 "want": {"excess_by_type": {}, "not_comparable": [], "split_missing": false, "c2": true}},
+  "E10 clearance at 250 is not capped (limit 499)": {"ours": {"by_type": {"error:clearance": 250}, "route_by_type": {"error:clearance": 250}},
+                 "human": {"by_type": {"error:clearance": 300}, "route_by_type": {"error:clearance": 300}},
+                 "want": {"excess_by_type": {}, "not_comparable": [], "split_missing": false, "c2": true}},
+  "E11 one type cannot pay for another": {"ours": {"by_type": {"error:clearance": 2, "error:track_width": 0}, "route_by_type": {"error:clearance": 2}},
+                 "human": {"by_type": {"error:clearance": 0, "error:track_width": 5}, "route_by_type": {"error:clearance": 0, "error:track_width": 5}},
+                 "want": {"excess_by_type": {"clearance": 2}, "not_comparable": [], "split_missing": false, "c2": false}},
+  "K1 M50 ours capped, warnings only, board setup severity error: capped, not comparable": {"ours": {"by_type": {"warning:silk_overlap": 199}, "route_by_type": {}, "rule_severity": {"setup": {"silk_overlap": "error"}, "dru_severity_error": false}},
+                 "human": {"by_type": {}, "route_by_type": {}},
+                 "want": {"excess_by_type": {}, "not_comparable": ["silk_overlap"], "split_missing": false, "c2": false}},
+  "K2 M50 ours capped, warnings only, setup warning but a .kicad_dru rule carries (severity error): not comparable": {"ours": {"by_type": {"warning:silk_overlap": 250}, "route_by_type": {}, "rule_severity": {"setup": {"silk_overlap": "warning"}, "dru_severity_error": true}},
+                 "human": {"by_type": {}, "route_by_type": {}},
+                 "want": {"excess_by_type": {}, "not_comparable": ["silk_overlap"], "split_missing": false, "c2": false}},
+  "K3 M50 ours capped, warnings only, setup warning and no (severity error) rule: the type does not enter C2": {"ours": {"by_type": {"warning:silk_overlap": 250}, "route_by_type": {}, "rule_severity": {"setup": {"silk_overlap": "warning"}, "dru_severity_error": false}},
+                 "human": {"by_type": {}, "route_by_type": {}},
+                 "want": {"excess_by_type": {}, "not_comparable": [], "split_missing": false, "c2": true}},
+  "K4 M50 ours capped, warnings only, the board's rules not recorded: not proven, not comparable": {"ours": {"by_type": {"warning:silk_overlap": 250}, "route_by_type": {}},
+                 "human": {"by_type": {}, "route_by_type": {}},
+                 "want": {"excess_by_type": {}, "not_comparable": ["silk_overlap"], "split_missing": false, "c2": false}},
+  "K5 M50 ours capped, warnings only, the board setup names no severity for the type (KiCad's default): not comparable": {"ours": {"by_type": {"warning:silk_overlap": 250}, "route_by_type": {}, "rule_severity": {"setup": {"clearance": "error"}, "dru_severity_error": false}},
+                 "human": {"by_type": {}, "route_by_type": {}},
+                 "want": {"excess_by_type": {}, "not_comparable": ["silk_overlap"], "split_missing": false, "c2": false}},
+  "K6 M50 warnings only, not capped (198), setup error: the type does not enter C2": {"ours": {"by_type": {"warning:silk_overlap": 198}, "route_by_type": {}, "rule_severity": {"setup": {"silk_overlap": "error"}, "dru_severity_error": true}},
+                 "human": {"by_type": {}, "route_by_type": {}},
+                 "want": {"excess_by_type": {}, "not_comparable": [], "split_missing": false, "c2": true}},
+  "K7 M50 only the human capped with warnings only: the rule reads our board only": {"ours": {"by_type": {}, "route_by_type": {}, "rule_severity": {"setup": {"silk_overlap": "error"}, "dru_severity_error": true}},
+                 "human": {"by_type": {"warning:silk_overlap": 250}, "route_by_type": {}},
+                 "want": {"excess_by_type": {}, "not_comparable": [], "split_missing": false, "c2": true}},
+  "K8 M50 clearance warnings 300 (limit 499, not capped), setup error: does not enter C2": {"ours": {"by_type": {"warning:clearance": 300}, "route_by_type": {}, "rule_severity": {"setup": {"clearance": "error"}, "dru_severity_error": false}},
+                 "human": {"by_type": {}, "route_by_type": {}},
+                 "want": {"excess_by_type": {}, "not_comparable": [], "split_missing": false, "c2": true}},
+  "K9 M50 clearance warnings 499 (capped), setup error: not comparable": {"ours": {"by_type": {"warning:clearance": 499}, "route_by_type": {}, "rule_severity": {"setup": {"clearance": "error"}, "dru_severity_error": false}},
+                 "human": {"by_type": {}, "route_by_type": {}},
+                 "want": {"excess_by_type": {}, "not_comparable": ["clearance"], "split_missing": false, "c2": false}},
+  "K10 M50 a split missing stays not checked (nothing added)": {"ours": {"by_type": {"warning:silk_overlap": 250}, "route_by_type": null, "rule_severity": {"setup": {"silk_overlap": "error"}, "dru_severity_error": false}},
+                 "human": {"by_type": {}, "route_by_type": {}},
+                 "want": {"excess_by_type": {}, "not_comparable": [], "split_missing": true, "c2": false}}
+ },
+ "K_board_rule_severity (M50: evaluate.board_rule_severity(pro, dru) -> setup = board.design_settings.rule_severities, null when the .kicad_pro is unreadable, {} when there is none; dru_severity_error = a rule of the .kicad_dru carries (severity error), comment lines skipped)": {
+  "K11 setup and a (severity error) rule": {"pro": {"board": {"design_settings": {"rule_severities": {"silk_overlap": "warning", "clearance": "error"}}}},
+       "dru": "(version 1)\n(rule \"a\"\n  (constraint clearance (min 0.1mm))\n  (severity error)\n  (condition \"A.NetClass == 'x'\"))\n",
+       "want": {"setup": {"silk_overlap": "warning", "clearance": "error"}, "dru_severity_error": true}},
+  "K12 only (severity warning), and (severity error) in a comment": {"pro": {"board": {"design_settings": {"rule_severities": {"silk_overlap": "warning"}}}},
+       "dru": "(version 1)\n# (severity error) in a comment\n(rule \"b\" (constraint track_width (min 0.1mm)) (severity warning))\n",
+       "want": {"setup": {"silk_overlap": "warning"}, "dru_severity_error": false}},
+  "K13 no .kicad_pro, no .kicad_dru": {"pro": null, "dru": null, "want": {"setup": {}, "dru_severity_error": false}},
+  "K14 an unreadable .kicad_pro": {"pro": "{not json", "dru": null, "want": {"setup": null, "dru_severity_error": false}}
+ },
+ "K_run_drc_rule_severity (M50: run_drc records the rules beside the board it checks, <stem>.kicad_pro / .kicad_dru)": {
+  "pro": {"board": {"design_settings": {"rule_severities": {"silk_overlap": "error"}}}},
+  "dru": "(version 1)\n(rule \"c\" (constraint clearance (min 0.2mm)) (severity error))\n",
+  "want": {"setup": {"silk_overlap": "error"}, "dru_severity_error": true}},
+ "K_score_rule_severity (M50: score writes run_drc's rule_severity as the row's drc_rule_severity)": {
+  "rule_severity": {"setup": {"silk_overlap": "error"}, "dru_severity_error": false}},
+ "capped_types": {
+  "clearance total 499 over severities": {"by_type": {"error:clearance": 300, "warning:clearance": 199}, "unconnected": 0, "want": ["clearance"]},
+  "clearance 300 not capped": {"by_type": {"error:clearance": 300}, "unconnected": 0, "want": []},
+  "track_width total 199": {"by_type": {"error:track_width": 100, "warning:track_width": 99}, "unconnected": 0, "want": ["track_width"]},
+  "unconnected 499": {"by_type": {}, "unconnected": 499, "want": ["unconnected_items"]}
+ },
+ "limits": {"ERROR_LIMIT": 199, "EXTENDED_ERROR_LIMIT": 499},
+ "strict_c2": {
+  "S1 an uncapped excess: fail": {"ours": {"by_type": {"error:hole_clearance": 2}, "route_by_type": {"error:hole_clearance": 2}},
+                                  "human": {"by_type": {}, "route_by_type": {}}, "counts": null, "want": "fail"},
+  "S2 capped, not comparable; pcbr check counts printed only, never a pass": {"ours": {"by_type": {"error:annular_width": 199}, "route_by_type": {"error:annular_width": 199}},
+                                  "human": {"by_type": {"error:annular_width": 250}, "route_by_type": {"error:annular_width": 250}},
+                                  "counts": [{"via_size": 0}, {"via_size": 0}], "want": "not comparable", "want_pcbr_printed": true},
+  "S3 clean: pass": {"ours": {"by_type": {}, "route_by_type": {}}, "human": {"by_type": {}, "route_by_type": {}}, "counts": null, "want": "pass"},
+  "K15 M50 strict C2: ours capped, warnings only, the strict copy's setup error: not comparable": {"ours": {"by_type": {"warning:annular_width": 199}, "route_by_type": {}, "rule_severity": {"setup": {"annular_width": "error"}, "dru_severity_error": false}},
+                                  "human": {"by_type": {}, "route_by_type": {}}, "counts": null, "want": "not comparable"}
+ },
+ "score": {"drc": {"drc_errors": 0, "drc_warnings": 1, "drc_route_errors": 0, "route_by_type": {}, "capped_types": [], "unconnected": 0, "by_type": {"warning:x": 1}, "report": "r.json"},
+           "stats": {"vias": 3, "wirelength_mm": 105.0, "min_track_width_mm": 0.2},
+           "ref": {"vias": 3, "wirelength_mm": 100.0, "min_track_width_mm": 0.2},
+           "want_keys": {"drc_zero": true, "c3_raw": false}, "absent_keys": ["c2_drc_clean", "c3_vias_wl"]},
+ "run_drc_capped (X13.2: each type's total over its severity keys against the type's limit; added at phase 2, before the run_drc change)": {
+   "counts": {"error:clearance": 300, "warning:clearance": 199, "error:track_width": 150, "warning:track_width": 49, "error:hole_clearance": 10, "error:silk_overlap": 198},
+   "unconnected": 0,
+   "want": ["error:clearance", "error:track_width", "warning:clearance", "warning:track_width"]},
+ "cap_view (RULES_GAPS 11-18 01:28, CAP-L: wherever the judge compares DRC per-type counts for equality, every count of a type capped under X13.2 compares as the token 'capped'; a type below its limit compares by its exact number. evaluate.drc_compare_form(a) == evaluate.drc_compare_form(b) for every pair of a case's sets, the form of J3's pins/pin_tool.py drc_compare_form (pin1 bc5523d); added before the code)": {
+  "equal": {
+   "V1 H24-style hole_clearance 244 / 249 / 246 / 250 / 248 / 250 (limit 199), route counts overshooting too": {"sets": [
+     {"vias_ref": 5, "ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 1, "error:hole_clearance": 244}, "ref_drc_route_by_type": {"error:clearance": 0, "error:hole_clearance": 40}},
+     {"vias_ref": 5, "ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 1, "error:hole_clearance": 249}, "ref_drc_route_by_type": {"error:clearance": 0, "error:hole_clearance": 42}},
+     {"vias_ref": 5, "ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 1, "error:hole_clearance": 246}, "ref_drc_route_by_type": {"error:clearance": 0, "error:hole_clearance": 41}},
+     {"vias_ref": 5, "ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 1, "error:hole_clearance": 250}, "ref_drc_route_by_type": {"error:clearance": 0, "error:hole_clearance": 44}},
+     {"vias_ref": 5, "ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 1, "error:hole_clearance": 248}, "ref_drc_route_by_type": {"error:clearance": 0, "error:hole_clearance": 39}},
+     {"vias_ref": 5, "ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 1, "error:hole_clearance": 250}, "ref_drc_route_by_type": {"error:clearance": 0, "error:hole_clearance": 43}}], "want": true},
+   "V2 clearance 250 against 251 (limit 499: below it, exact)": {"sets": [
+     {"ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 250}, "ref_drc_route_by_type": {"error:clearance": 250}},
+     {"ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 251}, "ref_drc_route_by_type": {"error:clearance": 250}}], "want": false},
+   "V2b clearance 250 against 250 (below the limit, the same number)": {"sets": [
+     {"ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 250}, "ref_drc_route_by_type": {"error:clearance": 7}},
+     {"ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 250}, "ref_drc_route_by_type": {"error:clearance": 7}}], "want": true},
+   "V3 hole_clearance 198 against 199 (199 is capped, 198 is not)": {"sets": [
+     {"ref_unconnected": 0, "ref_drc_by_type": {"error:hole_clearance": 198}, "ref_drc_route_by_type": {}},
+     {"ref_unconnected": 0, "ref_drc_by_type": {"error:hole_clearance": 199}, "ref_drc_route_by_type": {}}], "want": false},
+   "V4 ref_unconnected 500 against 520 (unconnected_items, limit 499)": {"sets": [
+     {"ref_unconnected": 500, "ref_drc_by_type": {}, "ref_drc_route_by_type": {}},
+     {"ref_unconnected": 520, "ref_drc_by_type": {}, "ref_drc_route_by_type": {}}], "want": true},
+   "V5 ref_unconnected 498 against 499": {"sets": [
+     {"ref_unconnected": 498, "ref_drc_by_type": {}, "ref_drc_route_by_type": {}},
+     {"ref_unconnected": 499, "ref_drc_by_type": {}, "ref_drc_route_by_type": {}}], "want": false},
+   "V6 a type capped by its total over two severity keys (100 + 99, 120 + 90)": {"sets": [
+     {"ref_drc_by_type": {"error:track_width": 100, "warning:track_width": 99}, "ref_drc_route_by_type": {"error:track_width": 60}},
+     {"ref_drc_by_type": {"error:track_width": 120, "warning:track_width": 90}, "ref_drc_route_by_type": {"error:track_width": 66}}], "want": true},
+   "V7 a capped type beside a below-limit type that moved (clearance 3 against 4)": {"sets": [
+     {"ref_drc_by_type": {"error:clearance": 3, "error:hole_clearance": 244}, "ref_drc_route_by_type": {"error:clearance": 3, "error:hole_clearance": 40}},
+     {"ref_drc_by_type": {"error:clearance": 4, "error:hole_clearance": 250}, "ref_drc_route_by_type": {"error:clearance": 3, "error:hole_clearance": 40}}], "want": false},
+   "V8 a below-limit type's route count still exact (hole_clearance 150, route 40 against 41)": {"sets": [
+     {"ref_drc_by_type": {"error:hole_clearance": 150}, "ref_drc_route_by_type": {"error:hole_clearance": 40}},
+     {"ref_drc_by_type": {"error:hole_clearance": 150}, "ref_drc_route_by_type": {"error:hole_clearance": 41}}], "want": false},
+   "V9 clearance 499 against 520 (the extended limit reached)": {"sets": [
+     {"ref_drc_by_type": {"error:clearance": 499}, "ref_drc_route_by_type": {"error:clearance": 300}},
+     {"ref_drc_by_type": {"error:clearance": 520}, "ref_drc_route_by_type": {"error:clearance": 310}}], "want": true},
+   "V10 the other keys stay exact (vias_ref 5 against 6, the capped type equal)": {"sets": [
+     {"vias_ref": 5, "ref_drc_by_type": {"error:hole_clearance": 244}, "ref_drc_route_by_type": {}},
+     {"vias_ref": 6, "ref_drc_by_type": {"error:hole_clearance": 249}, "ref_drc_route_by_type": {}}], "want": false},
+   "V11 the severity total decides: error 150 + warning 49 against error 160 + warning 60 (both capped)": {"sets": [
+     {"ref_drc_by_type": {"error:track_width": 150, "warning:track_width": 49}, "ref_drc_route_by_type": {}},
+     {"ref_drc_by_type": {"error:track_width": 160, "warning:track_width": 60}, "ref_drc_route_by_type": {}}], "want": true},
+   "V12 the severity total decides: error 150 + warning 48 against error 150 + warning 49 (198 is not capped)": {"sets": [
+     {"ref_drc_by_type": {"error:track_width": 150, "warning:track_width": 48}, "ref_drc_route_by_type": {}},
+     {"ref_drc_by_type": {"error:track_width": 150, "warning:track_width": 49}, "ref_drc_route_by_type": {}}], "want": false}
+  },
+  "view": {
+   "W1 drc_compare_form: each key of a capped type is the token, the rest as it is": {"in": {"vias_ref": 5, "ref_unconnected": 520, "ref_drc_by_type": {"error:clearance": 250, "error:hole_clearance": 200, "warning:hole_clearance": 44}, "ref_drc_route_by_type": {"error:clearance": 9, "error:hole_clearance": 40}, "ref_drc_capped_types": ["error:hole_clearance", "warning:hole_clearance", "unconnected_items"]},
+     "want": {"vias_ref": 5, "ref_unconnected": "capped", "ref_drc_by_type": {"error:clearance": 250, "error:hole_clearance": "capped", "warning:hole_clearance": "capped"}, "ref_drc_route_by_type": {"error:clearance": 9, "error:hole_clearance": "capped"}, "ref_drc_capped_types": ["error:hole_clearance", "warning:hole_clearance", "unconnected_items"]}},
+   "W2 drc_compare_form: nothing capped, the set as it is": {"in": {"ref_unconnected": 3, "ref_drc_by_type": {"error:hole_clearance": 198}, "ref_drc_route_by_type": {"error:hole_clearance": 198}},
+     "want": {"ref_unconnected": 3, "ref_drc_by_type": {"error:hole_clearance": 198}, "ref_drc_route_by_type": {"error:hole_clearance": 198}}},
+   "W3 drc_compare_form: no DRC list and no number of unconnected items, the set as it is": {"in": {"ref_drc_by_type": null, "ref_unconnected": null},
+     "want": {"ref_drc_by_type": null, "ref_unconnected": null}},
+   "W4 drc_compare_form: a value that is not a number counts toward no total; a capped type's every key is the token whatever its value": {"in": {"ref_drc_by_type": {"error:hole_clearance": 244, "warning:hole_clearance": null, "error:clearance": "n/a"}, "ref_drc_route_by_type": {"error:hole_clearance": "x", "error:clearance": 2}},
+     "want": {"ref_drc_by_type": {"error:hole_clearance": "capped", "warning:hole_clearance": "capped", "error:clearance": "n/a"}, "ref_drc_route_by_type": {"error:hole_clearance": "capped", "error:clearance": 2}}},
+   "W5 drc_compare_form: the route list is not a total of its own (route 250 of a type at 150 stays a number)": {"in": {"ref_drc_by_type": {"error:hole_clearance": 150}, "ref_drc_route_by_type": {"error:hole_clearance": 250}},
+     "want": {"ref_drc_by_type": {"error:hole_clearance": 150}, "ref_drc_route_by_type": {"error:hole_clearance": 250}}}
+  },
+  "token": "capped"
+ },
+ "judge_hard_imports": {"CAP_DEFAULT": 199, "CAP_BY_TYPE": {"clearance": 499}, "is_capped clearance 499": true, "is_capped clearance 498": false}
+}

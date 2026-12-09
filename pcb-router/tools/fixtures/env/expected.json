@@ -1,0 +1,164 @@
+{
+ "note": "FX-ENV (JUDGE_MERGED 3.1-3.6, A4): written by hand before box/kcfg.py, box/jenv.py and the kicad_env.py change. The template is two files: kicad/9.0/kicad_common.json = '{\"system\": {\"language\": \"Default\"}}\\n' and kicad/9.0/fp-lib-table = '(fp_lib_table)\\n'. Listing hash (3.2) = sha256 over the sorted lines '<relative path with /> <sha256>', each followed by a newline.",
+ "kcfg": {
+  "template listing sha256": "b1aaf8b58492854962b88a2cf87ac11878020461a5e5119ce97446b8a35deb0e",
+  "template files": 2,
+  "fresh copy has the template's hash": true,
+  "a second copy into the same dir is refused": true,
+  "a copy changed after copying fails the check": true,
+  "job dirs: board and judge copies, each with an empty cache": true,
+  "POSIX env keys": ["KICAD_CACHE_HOME", "KICAD_CONFIG_HOME", "PCBR_KICAD_JOBDIR", "XDG_CACHE_HOME", "XDG_CONFIG_HOME"],
+  "Windows env keys": ["KICAD_CACHE_HOME", "KICAD_CONFIG_HOME", "PCBR_KICAD_JOBDIR"],
+  "Windows KICAD_CONFIG_HOME is the copy's kicad dir": true,
+  "two jobs never share a copy": true,
+  "each side's PCBR_KICAD_JOBDIR is its own folder (<job>/board, <job>/judge)": true,
+  "<JOBDIR>/config and <JOBDIR>/cache are the side's copy and cache": true,
+  "PCBR_KICAD_JOBDIR equals the job dir or lies under it": true
+ },
+ "kcfg_linux_kicad_home": {
+  "_note": "Added 11-17 01:4x before the code (coordinator 01:2x item 1: JM 3.4 bullet 5, JUDGE_MERGED:246, read strictly, a v2 F7 fix): 'On every platform, every KiCad process we start, scored or not, has KICAD_CONFIG_HOME and KICAD_CACHE_HOME set to a private copy of the pinned template.' On Linux a job's variables are XDG_CONFIG_HOME / XDG_CACHE_HOME (bullet 2) and KICAD_CONFIG_HOME = <XDG_CONFIG_HOME>/kicad, KICAD_CACHE_HOME = <XDG_CACHE_HOME>/kicad: the same pair of folders KiCad reads under XDG alone. Under PCB_JENV a step on Linux needs all four, the pairs agreeing (kicad_env.check_jenv). The 'POSIX env keys' value above gains KICAD_CACHE_HOME and KICAD_CONFIG_HOME (changed with this note).",
+  "POSIX job: KICAD_CONFIG_HOME = <XDG_CONFIG_HOME>/kicad and KICAD_CACHE_HOME = <XDG_CACHE_HOME>/kicad, in the board env and the judge env": true,
+  "POSIX check_jenv: the four variables set and agreeing: runs": true,
+  "POSIX check_jenv: XDG_* set, KICAD_* not: refused": true,
+  "POSIX check_jenv: KICAD_CONFIG_HOME is not <XDG_CONFIG_HOME>/kicad: refused": true,
+  "POSIX check_jenv: KICAD_CACHE_HOME missing: refused": true
+ },
+ "kcfg_language": {
+  "_note": "RULES_GAPS 11-16 18:18 (v2 F4, strict): on the PC every KiCad process starts from a pinned config template that names its language (system.language); a template that does not is refused and KiCad is not started; the run records the language. 18:23: \"Default\" names no language. The Windows job here is made from template_w (system.language = KiCad 9's label for Simplified Chinese).",
+  "Windows job: a template naming no language (Default) is refused, no job dir made": true,
+  "Windows job records the language of each copy": ["简体中文", "简体中文"],
+  "POSIX job: no language check, none recorded": [null, null],
+  "env_language: a Windows job's judge env, a POSIX job's, a Windows env with no KICAD_CONFIG_HOME": ["简体中文", null, null],
+  "template_language of kicad_common.json": {
+   "names Simplified Chinese": "{\"system\": {\"language\": \"\\u7b80\\u4f53\\u4e2d\\u6587\"}}\n",
+   "names English": "{\"system\": {\"language\": \"English\"}}\n",
+   "Default": "{\"system\": {\"language\": \"Default\"}}\n",
+   "default, other case and spaces": "{\"system\": {\"language\": \" default \"}}\n",
+   "empty": "{\"system\": {\"language\": \"\"}}\n",
+   "no language key": "{\"system\": {}}\n",
+   "no system block": "{}\n",
+   "not a string": "{\"system\": {\"language\": 3}}\n",
+   "not JSON": "system language\n",
+   "no kicad_common.json": null
+  },
+  "template_language gives": {
+   "names Simplified Chinese": "简体中文",
+   "names English": "English",
+   "Default": null,
+   "default, other case and spaces": null,
+   "empty": null,
+   "no language key": null,
+   "no system block": null,
+   "not a string": null,
+   "not JSON": null,
+   "no kicad_common.json": null
+  }
+ },
+ "jenv": {
+  "top keys": ["env", "kicad", "kicad_config_template", "language", "online_cpus", "platform", "preload", "python"],
+  "env keeps the prefixes KICAD, PCB_KICAD, LC_, LANG": ["KICAD9_FOOTPRINT_DIR", "LANG", "LC_ALL", "PCB_KICAD_LANG"],
+  "env has no PCBR_ key and no per-job path": true,
+  "kicad block": ["cli_sha256", "cli_version", "kicad_cli", "kicad_py", "pcbnew_version"],
+  "python block": ["kicad", "venv"],
+  "written twice: same bytes, same id": true,
+  "a template file changed: a new id": true,
+  "the id is the sha256 of the file": true
+ },
+ "kicad_env": {
+  "POSIX language from PCB_KICAD_LANG": {"PCB_KICAD_LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "LANG": "C.UTF-8"},
+  "no PCB_JENV: no check": true,
+  "PCB_JENV, same language, job config set: runs": true,
+  "PCB_JENV, another language: refused": true,
+  "PCB_JENV, no job config variable: refused": true
+ },
+ "run_record_prefixes (RUN_RECORDS rule 3 + A4)": ["APPDATA", "CARGO_", "DISPLAY", "JAVA", "JDK_", "KICAD", "LANG", "LC_", "LD_", "MKL_", "OMP_", "OPENBLAS_", "PCBR_", "PCB_JAVA", "PCB_KICAD", "PLACE_", "PYTHON", "RAYON_", "RUSTUP_", "S5U_", "TEMP", "TMP", "TMPDIR", "TZ", "USERPROFILE", "XDG_", "_JAVA"],
+ "jenv_m15": {
+  "_note": "AUDIT_MERGED M15 (D): JM 3.2 adds 'JENV.json also holds the prefixes LD_ and DISPLAY, the sha256 of any preload library, and the number of online CPUs; all are in the id.' RF 4's run-record ledger adds LD_, DISPLAY, PLACE_, _JAVA, JDK_, TZ, TMP, TEMP, TMPDIR, APPDATA, USERPROFILE; RUN_RECORDS rule 3 already lists CARGO_ and RUSTUP_ (added 11-16 07:40), which the code lacked (v2 F7).",
+  "top keys": ["env", "kicad", "kicad_config_template", "language", "online_cpus", "platform", "preload", "python"],
+  "env keeps LD_ and DISPLAY": ["DISPLAY", "LD_LIBRARY_PATH", "LD_PRELOAD"],
+  "preload: each library of LD_PRELOAD and of ld.so.preload with its sha256": true,
+  "online_cpus: the machine's online CPU count": true,
+  "a preload library's bytes changed: a new id": true,
+  "no preload: empty lists": {"LD_PRELOAD": [], "ld.so.preload": []},
+  "a missing library is listed with sha256 null": true
+ },
+ "jenv_m15_remeasure": {
+  "_note": "AUDIT_MERGED M15: JM:234 adds J-A-31 'At a set's start the driver measures every item of 3.2 again and refuses to start when one differs from JENV.json; each job records the kicad-cli binary's sha256 and version line in the job ledger, and 5.5 compares them.' jenv.remeasure(JENV, ...) -> the dotted items that differ ([] = the same); the template's path is not an item (its listing hash is), so a template copied elsewhere with the same bytes measures the same.",
+  "remeasure gives the items that differ": {
+   "same machine": [],
+   "another LC_ALL": ["env.LC_ALL"],
+   "another kicad-cli version": ["kicad.cli_version"],
+   "a preload library added": ["env.LD_PRELOAD", "preload.LD_PRELOAD"],
+   "a template file added": ["kicad_config_template.files", "kicad_config_template.listing_sha256"]
+  },
+  "the template elsewhere with the same bytes (path is not an item)": [],
+  "kicad_cli_record: path, sha256 of the binary, the version line": true
+ },
+ "kcfg_libs (M54)": {
+  "_note": "AUDIT_MERGED M54 (D), JM 3.2 addition (J-A-26): 'A template with a footprint or symbol library table that names a path outside the template is refused.' Reading (v2 F4, strict): every (uri ...) of every fp-lib-table and sym-lib-table under the template is outside unless it is an absolute path that lies inside the template after normalisation; a variable (${...}, $(...)) resolves outside it, a URL is outside, and a relative path is read against the process's working dir, never the template. An entry with no uri names no path. @TPL@ = the template's path, @OUT@ = a folder beside it (both with / separators).",
+  "templates": {
+   "no library table": {},
+   "empty tables (version only)": {"fp-lib-table": "(fp_lib_table\n  (version 7)\n)\n", "sym-lib-table": "(sym_lib_table\n  (version 7)\n)\n"},
+   "KiCad's default form: ${KICAD9_FOOTPRINT_DIR}": {"fp-lib-table": "(fp_lib_table\n  (version 7)\n  (lib (name \"Audio_Module\")(type \"KiCad\")(uri \"${KICAD9_FOOTPRINT_DIR}/Audio_Module.pretty\")(options \"\")(descr \"Audio Module footprints\"))\n)\n"},
+   "an absolute path outside (sym-lib-table)": {"sym-lib-table": "(sym_lib_table\n  (version 7)\n  (lib (name \"x\")(type \"KiCad\")(uri \"@OUT@/x.kicad_sym\")(options \"\")(descr \"\"))\n)\n"},
+   "a relative path (read against the process's working dir)": {"fp-lib-table": "(fp_lib_table\n  (version 7)\n  (lib (name \"m\")(type \"KiCad\")(uri \"libs/mine.pretty\")(options \"\")(descr \"\"))\n)\n"},
+   "a URL": {"fp-lib-table": "(fp_lib_table\n  (version 7)\n  (lib (name \"u\")(type \"KiCad\")(uri \"https://example.invalid/x.pretty\")(options \"\")(descr \"\"))\n)\n"},
+   "an absolute path inside the template": {"fp-lib-table": "(fp_lib_table\n  (version 7)\n  (lib (name \"m\")(type \"KiCad\")(uri \"@TPL@/kicad/9.0/libs/mine.pretty\")(options \"\")(descr \"\"))\n)\n"},
+   "a library entry with no uri": {"fp-lib-table": "(fp_lib_table\n  (version 7)\n  (lib (name \"y\")(type \"KiCad\"))\n)\n"},
+   "two tables: ${KIPRJMOD} and an outside path": {"fp-lib-table": "(fp_lib_table\n  (version 7)\n  (lib (name \"a\")(type \"KiCad\")(uri \"${KIPRJMOD}/a.pretty\")(options \"\")(descr \"\"))\n)\n", "sym-lib-table": "(sym_lib_table\n  (version 7)\n  (lib (name \"b\")(type \"KiCad\")(uri \"@OUT@/b.kicad_sym\")(options \"\")(descr \"\"))\n)\n"},
+   "a path that leaves the template by ..": {"fp-lib-table": "(fp_lib_table\n  (version 7)\n  (lib (name \"z\")(type \"KiCad\")(uri \"@TPL@/kicad/../../x.pretty\")(options \"\")(descr \"\"))\n)\n"}
+  },
+  "libs_outside gives": {
+   "no library table": [],
+   "empty tables (version only)": [],
+   "KiCad's default form: ${KICAD9_FOOTPRINT_DIR}": [["kicad/9.0/fp-lib-table", "${KICAD9_FOOTPRINT_DIR}/Audio_Module.pretty"]],
+   "an absolute path outside (sym-lib-table)": [["kicad/9.0/sym-lib-table", "@OUT@/x.kicad_sym"]],
+   "a relative path (read against the process's working dir)": [["kicad/9.0/fp-lib-table", "libs/mine.pretty"]],
+   "a URL": [["kicad/9.0/fp-lib-table", "https://example.invalid/x.pretty"]],
+   "an absolute path inside the template": [],
+   "a library entry with no uri": [],
+   "two tables: ${KIPRJMOD} and an outside path": [["kicad/9.0/fp-lib-table", "${KIPRJMOD}/a.pretty"], ["kicad/9.0/sym-lib-table", "@OUT@/b.kicad_sym"]],
+   "a path that leaves the template by ..": [["kicad/9.0/fp-lib-table", "@TPL@/kicad/../../x.pretty"]]
+  },
+  "job_env refuses it on POSIX and on Windows, before any dir": [true, true],
+  "job_env takes a template whose tables name only paths inside it": true,
+  "the refusal is kcfg.TemplateLibOutside, a ValueError": true,
+  "jenv.collect refuses such a template (no JENV.json for it)": true
+ },
+ "run_record (M15 part c)": {
+  "_note": "RUN_RECORDS.md rules 1-3; AUDIT_MERGED M15 (JM 5.6: 'Every job of a scored set has its run record. ... the exe sha256 values are equal'); JM 3.4: the copy's path and hash go in the job's run record. jenv.run_record(argv, cwd, env, cmd, extra) is made before the process starts: argv as started (a command string is split as its program reads it, and kept as cmd); cwd; an `env K=V ...` prefix gives launcher {path, sha256} and env_prefix {K: V}; exe_index = argv's index of the program run; exe {path, sha256}; script {path, sha256}, the first .py argument after the exe; pcbr {path, sha256}, the --pcbr argument; env = run_record_env of the process's variables with the prefix's assignments; extra's keys at the top. A program or file that cannot be found has sha256 null.",
+  "a job line with an env prefix": {
+   "keys": ["argv", "cmd", "cwd", "env", "env_prefix", "exe", "exe_index", "id", "launcher", "pcbr", "script"],
+   "argv as started": true,
+   "cmd": "the line",
+   "cwd": "/r",
+   "launcher: env's path and sha256": true,
+   "env_prefix": {"PCBR_KICAD_LOCK": "/r/locks/w0.lock", "XDG_CONFIG_HOME": "/r/kcfg/b1/board/config"},
+   "exe_index": 3,
+   "exe: python's path and sha256": true,
+   "script: pipeline.py's path and sha256": true,
+   "pcbr: the --pcbr binary's path and sha256": true,
+   "env": {"OMP_NUM_THREADS": "1", "PATH": "/usr/bin:/bin", "PCBR_KICAD_LOCK": "/r/locks/w0.lock", "PCBR_SEED0": "1",
+           "XDG_CONFIG_HOME": "/r/kcfg/b1/board/config"},
+   "extra id": "b1"
+  },
+  "a line with no prefix": {"launcher": null, "env_prefix": {}, "exe_index": 0, "exe: path and sha256": true,
+                            "script after a flag": true, "pcbr": null},
+  "a program and a script that cannot be found": {"exe": {"path": "no-such-program-x", "sha256": null},
+                                                  "script": {"path": "gone.py", "sha256": null}},
+  "a command string is split as its program reads it": [
+   {"is_win": true, "in": "\"C:\\a b\\py.exe\" \"C:\\x\\pipeline.py\" \"C:\\q\\b 1.kicad_pcb\" --id \"b1\" --threads 4",
+    "out": ["C:\\a b\\py.exe", "C:\\x\\pipeline.py", "C:\\q\\b 1.kicad_pcb", "--id", "b1", "--threads", "4"]},
+   {"is_win": true, "in": "env \"PCBR_KICAD_LOCK=C:\\r\\w0.lock\" x\\\\\"y z\" a\\\"b c\\d",
+    "out": ["env", "PCBR_KICAD_LOCK=C:\\r\\w0.lock", "x\\y z", "a\"b", "c\\d"]},
+   {"is_win": false, "in": "env \"PCBR_KICAD_LOCK=/r/w0.lock\" \"/v/bin/python\" \"/c/pipeline.py\" --id \"b 1\"",
+    "out": ["env", "PCBR_KICAD_LOCK=/r/w0.lock", "/v/bin/python", "/c/pipeline.py", "--id", "b 1"]}
+  ],
+  "a command string given as argv: split, cmd kept, exe found": true,
+  "write_run_record: the file reads back as the record": true
+ },
+ "run_record_env of an M15 sample": {"in": {"LD_PRELOAD": "x", "DISPLAY": ":0", "PLACE_SEED": "1", "_JAVA_OPTIONS": "-X", "JDK_JAVA_OPTIONS": "-Y", "TZ": "UTC", "TMP": "/t", "TEMP": "/t", "TMPDIR": "/t", "APPDATA": "a", "USERPROFILE": "u", "CARGO_TARGET_DIR": "c", "RUSTUP_HOME": "r", "SECRET_TOKEN": "s", "HOME": "h", "USER": "me"},
+                                     "out": ["APPDATA", "CARGO_TARGET_DIR", "DISPLAY", "JDK_JAVA_OPTIONS", "LD_PRELOAD", "PLACE_SEED", "RUSTUP_HOME", "TEMP", "TMP", "TMPDIR", "TZ", "USERPROFILE", "_JAVA_OPTIONS"]},
+ "run_record_env of a sample": {"in": {"PCBR_SEED0": "1", "PCB_JAVA": "j", "XDG_CONFIG_HOME": "/x", "LC_ALL": "C", "LANG": "C", "PATH": "/bin", "FOO_NUM_THREADS": "1", "HOME": "/root", "USER": "u"},
+                                "out": ["FOO_NUM_THREADS", "LANG", "LC_ALL", "PATH", "PCBR_SEED0", "PCB_JAVA", "XDG_CONFIG_HOME"]}
+}

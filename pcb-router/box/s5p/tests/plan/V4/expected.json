@@ -1,0 +1,6 @@
+{
+ "line": "S5F_PLAN VOID PV1",
+ "exit": 1,
+ "parts_key": false,
+ "_why": "PV1: profiled B-I is not `same` as its stored reference."
+}

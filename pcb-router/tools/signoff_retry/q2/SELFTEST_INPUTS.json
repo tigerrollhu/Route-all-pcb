@@ -1,0 +1,617 @@
+{
+ "_about": "Q2 self-test inputs (2.7.1: the ten boards of 2.1.3 (a), segments S0 and sign-off; 2.0.3 stored routes). Box paths; sha256 from the PC's copies where they are the box's bytes, null where the PC has none (the coordinator checks them on the box). Sign-off inputs are router 9c73490's runs, the same for both arms (coordinator 11-16 22:21): H11, H14, H15, H27 from ht35_9c73490_RM (on the box only), the other six from ht35_9c73490_RI (the PC holds copies). The wd files go to the run's work dir, the jd files to its judge dir; bare.kicad_dru only where the set has one; the human reference (jd/ref/ref_stats.json) comes from the prime segment's first clean old run.",
+ "boards": {
+  "H04_antmicro-rdimm-ddr5-tester": {
+   "original": {
+    "data-center-rdimm-ddr5-tester.kicad_dru": {
+     "box": "/root/pcbr/data/boards/hardtier/04_antmicro-rdimm-ddr5-tester/data-center-rdimm-ddr5-tester.kicad_dru",
+     "sha256": "2ea75f1eda038707dbd8a5e91316a61ed7c9626283c5fd3f2d20943ae0eb9980",
+     "bytes": 2662
+    },
+    "data-center-rdimm-ddr5-tester.kicad_pcb": {
+     "box": "/root/pcbr/data/boards/hardtier/04_antmicro-rdimm-ddr5-tester/data-center-rdimm-ddr5-tester.kicad_pcb",
+     "sha256": "2d5e5a547689ca3fd14682c21f077e658007f5245c473c6598c4785c8adaa6dc",
+     "bytes": 76298529
+    },
+    "data-center-rdimm-ddr5-tester.kicad_pro": {
+     "box": "/root/pcbr/data/boards/hardtier/04_antmicro-rdimm-ddr5-tester/data-center-rdimm-ddr5-tester.kicad_pro",
+     "sha256": "bf66809ee42667212c29c0d4f2e704eaa3a93d0c2e9ac9584a86dddd1d173615",
+     "bytes": 39344
+    }
+   },
+   "signoff_set": "ht35_9c73490_RI",
+   "signoff": {
+    "wd/board.pcbr": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H04_antmicro-rdimm-ddr5-tester/board.pcbr",
+     "sha256": "095f4611548153f24803c558ab69ecf4f063d200a12f25c6bdbd7c4d0826396c",
+     "bytes": 1766911
+    },
+    "wd/opt.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H04_antmicro-rdimm-ddr5-tester/opt.routes",
+     "sha256": "eb830abb01c08b7b11ac78212e60e1fe224aa8f4b2a0a0f7339f7ed3bbebf670",
+     "bytes": 239697
+    },
+    "wd/bare.kicad_pcb": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H04_antmicro-rdimm-ddr5-tester/bare.kicad_pcb",
+     "sha256": "3df5c08ff12fb5e514ff0de34cec6dfde4177833f5fe24947f9c6fbb540fa2c6",
+     "bytes": 62319748
+    },
+    "wd/bare.kicad_pro": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H04_antmicro-rdimm-ddr5-tester/bare.kicad_pro",
+     "sha256": "b28f5a47e91924d8370fc4c3051d4d8d26c80c8b17fa4ea64500114d6da4e502",
+     "bytes": 35660
+    },
+    "wd/bare.kicad_prl": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H04_antmicro-rdimm-ddr5-tester/bare.kicad_prl",
+     "sha256": "0b1be072fba7bf2625e380e91cfaae69b88953e16703d2bc461667b26fb880c5",
+     "bytes": 2114
+    },
+    "wd/bare.kicad_dru": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H04_antmicro-rdimm-ddr5-tester/bare.kicad_dru",
+     "sha256": "2ea75f1eda038707dbd8a5e91316a61ed7c9626283c5fd3f2d20943ae0eb9980",
+     "bytes": 2662
+    },
+    "jd/human_trim.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H04_antmicro-rdimm-ddr5-tester/human_trim.routes",
+     "sha256": "f4edd4e0423cc82a9b340a7502fba84430dff899df814974295040e73e8d00f3",
+     "bytes": 9489341
+    },
+    "jd/human_stats.json": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H04_antmicro-rdimm-ddr5-tester/human_stats.json",
+     "sha256": "f8bc4e55a6c3cd7f57f6f394282c3119139e2abe9755e3086749cc28d4f27f15",
+     "bytes": 55196
+    }
+   }
+  },
+  "H07_antmicro-osm-l-bmc-som": {
+   "original": {
+    "bmc-reference-osm.kicad_dru": {
+     "box": "/root/pcbr/data/boards/hardtier/07_antmicro-osm-l-bmc-som/bmc-reference-osm.kicad_dru",
+     "sha256": "9363cedc60848010a738efbe20442aafdcf5c046de8d955525ea14df1d3ac1ce",
+     "bytes": 5242
+    },
+    "bmc-reference-osm.kicad_pcb": {
+     "box": "/root/pcbr/data/boards/hardtier/07_antmicro-osm-l-bmc-som/bmc-reference-osm.kicad_pcb",
+     "sha256": "bdbece08d61f9b8e6eab6daff48add8313549d097b110a235e1c86d5965b04bd",
+     "bytes": 34838312
+    },
+    "bmc-reference-osm.kicad_pro": {
+     "box": "/root/pcbr/data/boards/hardtier/07_antmicro-osm-l-bmc-som/bmc-reference-osm.kicad_pro",
+     "sha256": "55b2667db0ef3a154b61c66fac970f0e446b89f284df96f89986525f2f5636e7",
+     "bytes": 45293
+    }
+   },
+   "signoff_set": "ht35_9c73490_RI",
+   "signoff": {
+    "wd/board.pcbr": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H07_antmicro-osm-l-bmc-som/board.pcbr",
+     "sha256": "55a944b5f6f7276bf06a4f4e3780d38693d59a881947039f8a095a6e169e0f98",
+     "bytes": 1352992
+    },
+    "wd/opt.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H07_antmicro-osm-l-bmc-som/opt.routes",
+     "sha256": "68d68e41cc47a898e8f7e7d7f14eebc567113ddcae521a3b867e1b9e7b11b999",
+     "bytes": 171329
+    },
+    "wd/bare.kicad_pcb": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H07_antmicro-osm-l-bmc-som/bare.kicad_pcb",
+     "sha256": "73bf301ab0a42d1c6aea861e594ac387772936592a3b98a78a224a3a149fec27",
+     "bytes": 27449650
+    },
+    "wd/bare.kicad_pro": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H07_antmicro-osm-l-bmc-som/bare.kicad_pro",
+     "sha256": "bea70d56613dddeca78c640fe1bdbd0065dc1dc6e7e1658acd83ed4d159b55bd",
+     "bytes": 42101
+    },
+    "wd/bare.kicad_prl": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H07_antmicro-osm-l-bmc-som/bare.kicad_prl",
+     "sha256": "0b1be072fba7bf2625e380e91cfaae69b88953e16703d2bc461667b26fb880c5",
+     "bytes": 2114
+    },
+    "wd/bare.kicad_dru": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H07_antmicro-osm-l-bmc-som/bare.kicad_dru",
+     "sha256": "9363cedc60848010a738efbe20442aafdcf5c046de8d955525ea14df1d3ac1ce",
+     "bytes": 5242
+    },
+    "jd/human_trim.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H07_antmicro-osm-l-bmc-som/human_trim.routes",
+     "sha256": "63679b45a32296998be0a2f42ff78d31d0c550d78ba769ad0e3354d28ae83998",
+     "bytes": 1370471
+    },
+    "jd/human_stats.json": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H07_antmicro-osm-l-bmc-som/human_stats.json",
+     "sha256": "749ada8c66ee044ce346304c0ade5ea57eb4a793aaa34260370ad7a22557f822",
+     "bytes": 33898
+    }
+   }
+  },
+  "H11_antmicro-arv-som-starfive-jh7100": {
+   "original": {
+    "arvsom.kicad_pcb": {
+     "box": "/root/pcbr/data/boards/hardtier/11_antmicro-arv-som-starfive-jh7100/arvsom.kicad_pcb",
+     "sha256": "63d69e2f95cbb9d7d85c68110152a0119c81df298041aa5676f6986ba31302be",
+     "bytes": 6652866
+    },
+    "arvsom.kicad_pro": {
+     "box": "/root/pcbr/data/boards/hardtier/11_antmicro-arv-som-starfive-jh7100/arvsom.kicad_pro",
+     "sha256": "24365c1454af49cf6101330ac068d9bb0c6c4c5fa1ee052ede6f7b07cce28c0f",
+     "bytes": 7643
+    }
+   },
+   "signoff_set": "ht35_9c73490_RM",
+   "signoff": {
+    "wd/board.pcbr": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H11_antmicro-arv-som-starfive-jh7100/board.pcbr",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/opt.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H11_antmicro-arv-som-starfive-jh7100/opt.routes",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_pcb": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H11_antmicro-arv-som-starfive-jh7100/bare.kicad_pcb",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_pro": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H11_antmicro-arv-som-starfive-jh7100/bare.kicad_pro",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_prl": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H11_antmicro-arv-som-starfive-jh7100/bare.kicad_prl",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_dru": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H11_antmicro-arv-som-starfive-jh7100/bare.kicad_dru",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only; bare.kicad_dru may be absent"
+    },
+    "jd/human_trim.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/judge/H11_antmicro-arv-som-starfive-jh7100/human_trim.routes",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "jd/human_stats.json": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/judge/H11_antmicro-arv-som-starfive-jh7100/human_stats.json",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    }
+   }
+  },
+  "H12_antmicro-stm32h7-hdmi-board": {
+   "original": {
+    "stm32h7-hdmi-board.kicad_dru": {
+     "box": "/root/pcbr/data/boards/hardtier/12_antmicro-stm32h7-hdmi-board/stm32h7-hdmi-board.kicad_dru",
+     "sha256": "c8a1a992c14f356fcb5bcfbae2c7ab622a2d9b6a304d99bc582754cf11be8cc7",
+     "bytes": 1967
+    },
+    "stm32h7-hdmi-board.kicad_pcb": {
+     "box": "/root/pcbr/data/boards/hardtier/12_antmicro-stm32h7-hdmi-board/stm32h7-hdmi-board.kicad_pcb",
+     "sha256": "7aa09e99fc60ead01d1f4557b34d307385cfbb099cf0d21a027aa449fd15dfc3",
+     "bytes": 45603075
+    },
+    "stm32h7-hdmi-board.kicad_pro": {
+     "box": "/root/pcbr/data/boards/hardtier/12_antmicro-stm32h7-hdmi-board/stm32h7-hdmi-board.kicad_pro",
+     "sha256": "69ed9f726d429ba4eebefdb3daca995d3369ef7d767749252ce2b567d7df0b39",
+     "bytes": 35032
+    }
+   },
+   "signoff_set": "ht35_9c73490_RI",
+   "signoff": {
+    "wd/board.pcbr": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H12_antmicro-stm32h7-hdmi-board/board.pcbr",
+     "sha256": "04508df47f282627491a00a1b83a014e3ffcb4222fff1be913c75b05e16f87da",
+     "bytes": 1683119
+    },
+    "wd/opt.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H12_antmicro-stm32h7-hdmi-board/opt.routes",
+     "sha256": "c559be2f9b8dd73fa0d27bde83ee3dea9138a623dcffbdb9ac267c68338194e3",
+     "bytes": 89094
+    },
+    "wd/bare.kicad_pcb": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H12_antmicro-stm32h7-hdmi-board/bare.kicad_pcb",
+     "sha256": "5d66f0983138fe6f838438dbde51d18d13325611a83d36c41907100586716f55",
+     "bytes": 35520290
+    },
+    "wd/bare.kicad_pro": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H12_antmicro-stm32h7-hdmi-board/bare.kicad_pro",
+     "sha256": "026926507071cc212d5082db03e41c8400f8816fe36654460b54b0eebeffaf3c",
+     "bytes": 29756
+    },
+    "wd/bare.kicad_prl": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H12_antmicro-stm32h7-hdmi-board/bare.kicad_prl",
+     "sha256": "0b1be072fba7bf2625e380e91cfaae69b88953e16703d2bc461667b26fb880c5",
+     "bytes": 2114
+    },
+    "wd/bare.kicad_dru": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H12_antmicro-stm32h7-hdmi-board/bare.kicad_dru",
+     "sha256": "c8a1a992c14f356fcb5bcfbae2c7ab622a2d9b6a304d99bc582754cf11be8cc7",
+     "bytes": 1967
+    },
+    "jd/human_trim.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H12_antmicro-stm32h7-hdmi-board/human_trim.routes",
+     "sha256": "dec4f6ad154ccfae74d1771a53734514a11535f9ccb4ba65dd06362f7b9c7e6c",
+     "bytes": 6072000
+    },
+    "jd/human_stats.json": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H12_antmicro-stm32h7-hdmi-board/human_stats.json",
+     "sha256": "8ba4181a0f05043ae3f091a08d6332254c6157a5b9607b175a6ab90718957a6a",
+     "bytes": 40195
+    }
+   }
+  },
+  "H14_zynqpcb-dftboard-juliancoy": {
+   "original": {
+    "DFTBoard.kicad_pcb": {
+     "box": "/root/pcbr/data/boards/hardtier/14_zynqpcb-dftboard-juliancoy/DFTBoard.kicad_pcb",
+     "sha256": "47de818404869c9907b4abd017d671519739c747d1cd0543d7c4bc5f8279d892",
+     "bytes": 6712973
+    }
+   },
+   "signoff_set": "ht35_9c73490_RM",
+   "signoff": {
+    "wd/board.pcbr": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H14_zynqpcb-dftboard-juliancoy/board.pcbr",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/opt.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H14_zynqpcb-dftboard-juliancoy/opt.routes",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_pcb": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H14_zynqpcb-dftboard-juliancoy/bare.kicad_pcb",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_pro": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H14_zynqpcb-dftboard-juliancoy/bare.kicad_pro",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_prl": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H14_zynqpcb-dftboard-juliancoy/bare.kicad_prl",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_dru": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H14_zynqpcb-dftboard-juliancoy/bare.kicad_dru",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only; bare.kicad_dru may be absent"
+    },
+    "jd/human_trim.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/judge/H14_zynqpcb-dftboard-juliancoy/human_trim.routes",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "jd/human_stats.json": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/judge/H14_zynqpcb-dftboard-juliancoy/human_stats.json",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    }
+   }
+  },
+  "H15_olimex-imx8mp-som-rev-b": {
+   "original": {
+    "iMX8MPLUS-SOM_Rev_B.kicad_pcb": {
+     "box": "/root/pcbr/data/boards/hardtier/15_olimex-imx8mp-som-rev-b/iMX8MPLUS-SOM_Rev_B.kicad_pcb",
+     "sha256": "6bba54905cfd7ff004a2d9cfb05b0c1b9c0586745186f5ff6ce86ddf3a210bb3",
+     "bytes": 4495095
+    }
+   },
+   "signoff_set": "ht35_9c73490_RM",
+   "signoff": {
+    "wd/board.pcbr": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H15_olimex-imx8mp-som-rev-b/board.pcbr",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/opt.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H15_olimex-imx8mp-som-rev-b/opt.routes",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_pcb": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H15_olimex-imx8mp-som-rev-b/bare.kicad_pcb",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_pro": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H15_olimex-imx8mp-som-rev-b/bare.kicad_pro",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_prl": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H15_olimex-imx8mp-som-rev-b/bare.kicad_prl",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_dru": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H15_olimex-imx8mp-som-rev-b/bare.kicad_dru",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only; bare.kicad_dru may be absent"
+    },
+    "jd/human_trim.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/judge/H15_olimex-imx8mp-som-rev-b/human_trim.routes",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "jd/human_stats.json": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/judge/H15_olimex-imx8mp-som-rev-b/human_stats.json",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    }
+   }
+  },
+  "H27_antmicro-lpddr5-testbed": {
+   "original": {
+    "lpddr5-testbed.kicad_pcb": {
+     "box": "/root/pcbr/data/boards/hardtier/27_antmicro-lpddr5-testbed/lpddr5-testbed.kicad_pcb",
+     "sha256": "0599e2f4bd58646c383337e14e19ac4b8eecf3604baff3d492a6391f260c89e2",
+     "bytes": 10473995
+    },
+    "lpddr5-testbed.kicad_pro": {
+     "box": "/root/pcbr/data/boards/hardtier/27_antmicro-lpddr5-testbed/lpddr5-testbed.kicad_pro",
+     "sha256": "712c7713b582ddc1531a883a070d7560c8a89b3311e7aaa8bd6e1dcc17fdc80e",
+     "bytes": 19329
+    }
+   },
+   "signoff_set": "ht35_9c73490_RM",
+   "signoff": {
+    "wd/board.pcbr": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H27_antmicro-lpddr5-testbed/board.pcbr",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/opt.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H27_antmicro-lpddr5-testbed/opt.routes",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_pcb": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H27_antmicro-lpddr5-testbed/bare.kicad_pcb",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_pro": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H27_antmicro-lpddr5-testbed/bare.kicad_pro",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_prl": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H27_antmicro-lpddr5-testbed/bare.kicad_prl",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "wd/bare.kicad_dru": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/boards/H27_antmicro-lpddr5-testbed/bare.kicad_dru",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only; bare.kicad_dru may be absent"
+    },
+    "jd/human_trim.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/judge/H27_antmicro-lpddr5-testbed/human_trim.routes",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    },
+    "jd/human_stats.json": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RM/judge/H27_antmicro-lpddr5-testbed/human_stats.json",
+     "sha256": null,
+     "bytes": null,
+     "note": "on the box only"
+    }
+   }
+  },
+  "H37_thunderscope-rev-5-3": {
+   "original": {
+    "Thunderscope_Rev5.3.kicad_dru": {
+     "box": "/root/pcbr/data/boards/hardtier/37_thunderscope-rev-5-3/Thunderscope_Rev5.3.kicad_dru",
+     "sha256": "af638a32775e1719bdde39bc3fca8a4c0db12dac3c68a84dd067d571a12593cd",
+     "bytes": 5303
+    },
+    "Thunderscope_Rev5.3.kicad_pcb": {
+     "box": "/root/pcbr/data/boards/hardtier/37_thunderscope-rev-5-3/Thunderscope_Rev5.3.kicad_pcb",
+     "sha256": "85ee185d501c8cdf259ec8ca1a66cff1890dc803cb620bf9625499a1fea27b16",
+     "bytes": 22802316
+    },
+    "Thunderscope_Rev5.3.kicad_pro": {
+     "box": "/root/pcbr/data/boards/hardtier/37_thunderscope-rev-5-3/Thunderscope_Rev5.3.kicad_pro",
+     "sha256": "8f33b288ce550306ebcf7223bf74ecf5e1f6f0ed8b1dd0b7f749a99ef96d5610",
+     "bytes": 43958
+    }
+   },
+   "signoff_set": "ht35_9c73490_RI",
+   "signoff": {
+    "wd/board.pcbr": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H37_thunderscope-rev-5-3/board.pcbr",
+     "sha256": "ae3dc06e617991885dcc13de541cff5ae98ab482aeadecfe74df60c6417e9001",
+     "bytes": 2642466
+    },
+    "wd/opt.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H37_thunderscope-rev-5-3/opt.routes",
+     "sha256": "16ccd4e1e737141ef4f8bfaf9a4752b43eabae0277a900f1d861a7a25027ea68",
+     "bytes": 183353
+    },
+    "wd/bare.kicad_pcb": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H37_thunderscope-rev-5-3/bare.kicad_pcb",
+     "sha256": "2fe32e848d077d319025bcf5d8b9fbab44f572d150e81be047fc46b687e084b0",
+     "bytes": 11660631
+    },
+    "wd/bare.kicad_pro": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H37_thunderscope-rev-5-3/bare.kicad_pro",
+     "sha256": "fd90d8934d14b50433a6b7b2d87e161370be73b7ef5c5b74506bc369b737a493",
+     "bytes": 25784
+    },
+    "wd/bare.kicad_prl": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H37_thunderscope-rev-5-3/bare.kicad_prl",
+     "sha256": "0b1be072fba7bf2625e380e91cfaae69b88953e16703d2bc461667b26fb880c5",
+     "bytes": 2114
+    },
+    "wd/bare.kicad_dru": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H37_thunderscope-rev-5-3/bare.kicad_dru",
+     "sha256": "af638a32775e1719bdde39bc3fca8a4c0db12dac3c68a84dd067d571a12593cd",
+     "bytes": 5303
+    },
+    "jd/human_trim.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H37_thunderscope-rev-5-3/human_trim.routes",
+     "sha256": "b23fc66694d898f58b33c52ce3bb8101ec41568554f569291ace6404eeebb721",
+     "bytes": 2365625
+    },
+    "jd/human_stats.json": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H37_thunderscope-rev-5-3/human_stats.json",
+     "sha256": "651124be0ed328c53ff1392c3002625c9b187a9a4dca3b2edd782e773a6b6666",
+     "bytes": 29050
+    }
+   }
+  },
+  "H38_haasoscope-pro-adc-fpga-board": {
+   "original": {
+    "haasoscope_pro_adc_fpga_board.kicad_dru": {
+     "box": "/root/pcbr/data/boards/hardtier/38_haasoscope-pro-adc-fpga-board/haasoscope_pro_adc_fpga_board.kicad_dru",
+     "sha256": "36bca54506f57cda4c49ed6a5d37f13ab93c396ef8cb85288f6f21a45199a5ad",
+     "bytes": 2249
+    },
+    "haasoscope_pro_adc_fpga_board.kicad_pcb": {
+     "box": "/root/pcbr/data/boards/hardtier/38_haasoscope-pro-adc-fpga-board/haasoscope_pro_adc_fpga_board.kicad_pcb",
+     "sha256": "4c39148f3f3ec17b596ac9f31921ca384a54cf521185a8a84739c198dfb386f2",
+     "bytes": 15864213
+    },
+    "haasoscope_pro_adc_fpga_board.kicad_pro": {
+     "box": "/root/pcbr/data/boards/hardtier/38_haasoscope-pro-adc-fpga-board/haasoscope_pro_adc_fpga_board.kicad_pro",
+     "sha256": "bc78d57c229d29909319d422a1bc44ff8880e4d1115f19069e64eeae8adafe0f",
+     "bytes": 35048
+    }
+   },
+   "signoff_set": "ht35_9c73490_RI",
+   "signoff": {
+    "wd/board.pcbr": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H38_haasoscope-pro-adc-fpga-board/board.pcbr",
+     "sha256": "1268a9dae71d1217a24222caf8b8ed70d801e9dbd63a3a2e4ab904872d2448d6",
+     "bytes": 3445973
+    },
+    "wd/opt.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H38_haasoscope-pro-adc-fpga-board/opt.routes",
+     "sha256": "a2b261cd128ce813701d1618d1a09a723b6ad828d0bbed5ccd491f611d8b4ce7",
+     "bytes": 145249
+    },
+    "wd/bare.kicad_pcb": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H38_haasoscope-pro-adc-fpga-board/bare.kicad_pcb",
+     "sha256": "ae724f2810d16e73cbc6fc1f81d5de7c2c0f06fb34f4ce88db919167bfc7187e",
+     "bytes": 2292447
+    },
+    "wd/bare.kicad_pro": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H38_haasoscope-pro-adc-fpga-board/bare.kicad_pro",
+     "sha256": "bc78d57c229d29909319d422a1bc44ff8880e4d1115f19069e64eeae8adafe0f",
+     "bytes": 35048
+    },
+    "wd/bare.kicad_prl": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H38_haasoscope-pro-adc-fpga-board/bare.kicad_prl",
+     "sha256": "0b1be072fba7bf2625e380e91cfaae69b88953e16703d2bc461667b26fb880c5",
+     "bytes": 2114
+    },
+    "wd/bare.kicad_dru": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H38_haasoscope-pro-adc-fpga-board/bare.kicad_dru",
+     "sha256": "36bca54506f57cda4c49ed6a5d37f13ab93c396ef8cb85288f6f21a45199a5ad",
+     "bytes": 2249
+    },
+    "jd/human_trim.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H38_haasoscope-pro-adc-fpga-board/human_trim.routes",
+     "sha256": "3cc09149339b7fdb47ba11cdf5eaf2bc23eb861971e2171b41865354a5a00f23",
+     "bytes": 397227
+    },
+    "jd/human_stats.json": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H38_haasoscope-pro-adc-fpga-board/human_stats.json",
+     "sha256": "71d0dd71424cb69ee59ade038a092fb6320eac6cd3d3fb9bae20cee0e814c07a",
+     "bytes": 21105
+    }
+   }
+  },
+  "H41_antmicro-oculink-10gbe-adapter": {
+   "original": {
+    "oculink-to-10gbe-adapter.kicad_pcb": {
+     "box": "/root/pcbr/data/boards/hardtier/41_antmicro-oculink-10gbe-adapter/oculink-to-10gbe-adapter.kicad_pcb",
+     "sha256": "cb9b97d82e9e0762310ea7e739c54e7359f34361ea94f5a6713e537366e6ca0a",
+     "bytes": 37799176
+    },
+    "oculink-to-10gbe-adapter.kicad_pro": {
+     "box": "/root/pcbr/data/boards/hardtier/41_antmicro-oculink-10gbe-adapter/oculink-to-10gbe-adapter.kicad_pro",
+     "sha256": "e16f0c52b6402bd92f1d9703f57f0a6d7125559a3649cbe26852fedbf4323786",
+     "bytes": 40054
+    }
+   },
+   "signoff_set": "ht35_9c73490_RI",
+   "signoff": {
+    "wd/board.pcbr": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H41_antmicro-oculink-10gbe-adapter/board.pcbr",
+     "sha256": "357e19d39a2202d9ef728d44ace7fb3a6b3f1eee81f2a72864fdbbbb91458148",
+     "bytes": 1290779
+    },
+    "wd/opt.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H41_antmicro-oculink-10gbe-adapter/opt.routes",
+     "sha256": "7f775e8e9a30909a509c524a8ee84f07be07063511227ca9608c4044bffa82f8",
+     "bytes": 145673
+    },
+    "wd/bare.kicad_pcb": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H41_antmicro-oculink-10gbe-adapter/bare.kicad_pcb",
+     "sha256": "10bbe7b65d3a83c68974515b7a128dfe59afa4a9d0aa7ed1601c6a57c3e25bcc",
+     "bytes": 32336421
+    },
+    "wd/bare.kicad_pro": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H41_antmicro-oculink-10gbe-adapter/bare.kicad_pro",
+     "sha256": "38d8fbd1752b86fc49e2774bf81d1970c4f6f9542bc8523e10129f4f8703fcc6",
+     "bytes": 37321
+    },
+    "wd/bare.kicad_prl": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/boards/H41_antmicro-oculink-10gbe-adapter/bare.kicad_prl",
+     "sha256": "0b1be072fba7bf2625e380e91cfaae69b88953e16703d2bc461667b26fb880c5",
+     "bytes": 2114
+    },
+    "jd/human_trim.routes": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H41_antmicro-oculink-10gbe-adapter/human_trim.routes",
+     "sha256": "6671d11aef58d5f54f4819c877b3e64e12dfcd171f833f91258ad3287b49523a",
+     "bytes": 281339
+    },
+    "jd/human_stats.json": {
+     "box": "/root/pcbr/data/runs/box/ht35_9c73490_RI/judge/H41_antmicro-oculink-10gbe-adapter/human_stats.json",
+     "sha256": "fdd8860f633855f28babbeeebc4c531340586e9f5315a5869747438899a2f6ee",
+     "bytes": 17711
+    }
+   }
+  }
+ }
+}

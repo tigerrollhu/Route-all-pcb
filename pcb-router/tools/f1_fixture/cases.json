@@ -1,0 +1,1990 @@
+{
+ "label": "judge fixture; not a reading of any arm",
+ "source": "design\\FABFLOOR_LEAKWL_FABLE.md section 1 (judge d2b2515)",
+ "lines": "fab_floor_clearance 0 at 100 and 400 nm, 1 at 600 and 1000 nm, in every case of d75 and dunset; controls (0 nm) count 0. x100 is info only, outside the lines.",
+ "floor_nm": 88900,
+ "track_width_nm": 254000,
+ "made_by": "tools/f1_fixture/make_boards.py",
+ "cases": [
+  {
+   "case": "tt_d75_m0000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "control",
+   "group": "d75",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 0,
+   "intended_gap_nm": 75000,
+   "gap_exact_nm": "75000.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "6af6cd18-ebf1-5ecd-a00e-07af72b6acc9",
+    "746e5783-36df-51bb-9e80-150e74bc95e9"
+   ],
+   "items": {
+    "A": "6af6cd18-ebf1-5ecd-a00e-07af72b6acc9",
+    "B": "746e5783-36df-51bb-9e80-150e74bc95e9",
+    "B_conn1": "9edeab67-e2b4-5ed7-b0c5-7c1bf511d658",
+    "B_conn2": "5d48559a-63fc-517d-a2c9-53e581dab211",
+    "TP1": "28f94bfd-38e0-5cde-9f80-6b8894da2ff2",
+    "TP2": "5b8c9eaa-4929-532b-9427-a25aca81f7d1",
+    "TP3": "22cf6cef-14ad-58de-af0e-2d8d26abc010",
+    "TP4": "6d72f2cf-dcc6-525e-a7d7-94a912f7ad74"
+   },
+   "geometry": {
+    "centre_distance_nm": 329000
+   },
+   "pcb": "boards/tt_d75_m0000/tt_d75_m0000.kicad_pcb",
+   "pro": "boards/tt_d75_m0000/tt_d75_m0000.kicad_pro",
+   "pcb_sha256": "53c7fcd69fe8c9fc53441d4fe4c02919f5edbc4ab273cf7fc0fe29981102737f",
+   "pro_sha256": "6a1e41c467f205b0b5fe0a154f2d08280680f14771cbd77cce4a22ee2131f573"
+  },
+  {
+   "case": "tt_d75_m0100",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 100,
+   "intended_gap_nm": 74900,
+   "gap_exact_nm": "74900.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "376d5858-1f2a-5346-817c-9fbbfbe2c8e1",
+    "7c5d3122-74f2-5001-8cfe-40896f81208a"
+   ],
+   "items": {
+    "A": "376d5858-1f2a-5346-817c-9fbbfbe2c8e1",
+    "B": "7c5d3122-74f2-5001-8cfe-40896f81208a",
+    "B_conn1": "0663ef0f-0a69-5b5d-b9a1-4a35da8e1d6c",
+    "B_conn2": "3cc08968-75a4-5208-8af6-2d854f8899fe",
+    "TP1": "12c7d7c7-cfa0-5103-890e-17a81e75e2db",
+    "TP2": "2ba8b4c1-d486-5ce2-b380-ef68aa6248c0",
+    "TP3": "e9b11308-0270-5ed0-a347-4dac5098c1ef",
+    "TP4": "e57eaa6d-9b84-551d-823b-1840e3b1e792"
+   },
+   "geometry": {
+    "centre_distance_nm": 328900
+   },
+   "pcb": "boards/tt_d75_m0100/tt_d75_m0100.kicad_pcb",
+   "pro": "boards/tt_d75_m0100/tt_d75_m0100.kicad_pro",
+   "pcb_sha256": "9745a04faea75092f7ccc356d7ddc696902dfddf4c28f532aff00741611fd521",
+   "pro_sha256": "a74c1b5fc27b5e14dbc3158711dd614c75f0920d72fe8aebac0c70af1deb130c"
+  },
+  {
+   "case": "tt_d75_m0400",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 400,
+   "intended_gap_nm": 74600,
+   "gap_exact_nm": "74600.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "f0dcd28a-a2fd-540b-8560-fa60d520844b",
+    "97113856-325e-5657-9a1c-2cb952d92877"
+   ],
+   "items": {
+    "A": "f0dcd28a-a2fd-540b-8560-fa60d520844b",
+    "B": "97113856-325e-5657-9a1c-2cb952d92877",
+    "B_conn1": "a4738d6c-3e25-52b1-9773-419a3cde8373",
+    "B_conn2": "aa684411-6b54-5958-878d-927b5d978c9f",
+    "TP1": "1c255dc3-49a2-5102-8234-8d957e7944f8",
+    "TP2": "78bc2ce2-5bcf-5d1f-9a54-e1148e7ab4c5",
+    "TP3": "611a484f-c991-50d5-a173-5933614d9339",
+    "TP4": "9c3ba326-3918-5fd5-b7f9-b96e5c1fce35"
+   },
+   "geometry": {
+    "centre_distance_nm": 328600
+   },
+   "pcb": "boards/tt_d75_m0400/tt_d75_m0400.kicad_pcb",
+   "pro": "boards/tt_d75_m0400/tt_d75_m0400.kicad_pro",
+   "pcb_sha256": "e22567dab8981cb861cf74e083d0b4800d3e6c1cfe66a70391ad643e38fa0171",
+   "pro_sha256": "d9906637db275e9dd3e2c12be1b8ff2f4c81853edc1555ed62bb17e670f29baf"
+  },
+  {
+   "case": "tt_d75_m0600",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 600,
+   "intended_gap_nm": 74400,
+   "gap_exact_nm": "74400.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "e7ed4e68-9384-5616-ac31-26447969a63a",
+    "39f6babd-a89d-5154-b99b-02c920b1dfdc"
+   ],
+   "items": {
+    "A": "e7ed4e68-9384-5616-ac31-26447969a63a",
+    "B": "39f6babd-a89d-5154-b99b-02c920b1dfdc",
+    "B_conn1": "49b7b224-3566-5168-a2f2-17c99489530d",
+    "B_conn2": "df3ba50b-9a7b-5843-9bd8-6018f884711b",
+    "TP1": "bf169f49-2508-5aff-b87e-873e1d72126f",
+    "TP2": "422ced3c-1830-5a6c-b285-6948f8c7bddc",
+    "TP3": "bb2059c9-a7de-504c-9620-0dd8f6c4d4f1",
+    "TP4": "d015ec15-fde6-5b6c-8d91-d9964fbb19d7"
+   },
+   "geometry": {
+    "centre_distance_nm": 328400
+   },
+   "pcb": "boards/tt_d75_m0600/tt_d75_m0600.kicad_pcb",
+   "pro": "boards/tt_d75_m0600/tt_d75_m0600.kicad_pro",
+   "pcb_sha256": "25b58c7733bd5236d80dd93c3e5168095b5728f7d0eab05fe860c1593f0d329a",
+   "pro_sha256": "40ef7bf1a084656b2455f808a14d37eed5c5c3acdda73c8ac9a01ef91ba33dfe"
+  },
+  {
+   "case": "tt_d75_m1000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 1000,
+   "intended_gap_nm": 74000,
+   "gap_exact_nm": "74000.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "f2bf7b09-473b-5884-8d8b-f6fa3108f47c",
+    "faa47f22-f4f9-5b3f-9f66-14a67d441e32"
+   ],
+   "items": {
+    "A": "f2bf7b09-473b-5884-8d8b-f6fa3108f47c",
+    "B": "faa47f22-f4f9-5b3f-9f66-14a67d441e32",
+    "B_conn1": "e7d1125b-a6a4-5770-a1e7-bef438c8d3b1",
+    "B_conn2": "f59fb2a6-4682-549b-9611-302f6a4cea75",
+    "TP1": "ffe17844-6185-5b1b-9d26-74459a48a32c",
+    "TP2": "e0dee2bc-b96b-5d75-bf32-3d2bf901b5cf",
+    "TP3": "911a5911-113b-5d8c-97ce-ff3d5a63f84a",
+    "TP4": "0f8d5a1d-5136-5981-ba99-a63de2dd2ad5"
+   },
+   "geometry": {
+    "centre_distance_nm": 328000
+   },
+   "pcb": "boards/tt_d75_m1000/tt_d75_m1000.kicad_pcb",
+   "pro": "boards/tt_d75_m1000/tt_d75_m1000.kicad_pro",
+   "pcb_sha256": "ac2644a20101d6e885b44280afb1518832f239ec307d86d8652dd4f32bed310e",
+   "pro_sha256": "c7a9ab4637b2577fe80ea37bf6f3de3fd3409bc7e9ae77e284dc5b4327ce0b8b"
+  },
+  {
+   "case": "tv45_d75_m0000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "control",
+   "group": "d75",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 0,
+   "intended_gap_nm": 75000,
+   "gap_exact_nm": "75000.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "113d7eb1-ef7e-526b-81be-1fd83a4abdda",
+    "5910ac28-0aeb-5fd5-ba95-ae98bbe8384c"
+   ],
+   "items": {
+    "A": "113d7eb1-ef7e-526b-81be-1fd83a4abdda",
+    "B_conn": "30e75a62-3c03-5da0-a0c2-1aaca96d63f1",
+    "VIA": "5910ac28-0aeb-5fd5-ba95-ae98bbe8384c",
+    "TP1": "1ad3105a-0bb2-5f60-82f9-f5d303b3070e",
+    "TP2": "5555a3de-4d4f-5e7b-b89d-adc484efe849",
+    "TP3": "d0c82495-fb8c-5f11-8106-d7c1a297d0fd"
+   },
+   "geometry": {
+    "via_dia_nm": 1479328,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_d75_m0000/tv45_d75_m0000.kicad_pcb",
+   "pro": "boards/tv45_d75_m0000/tv45_d75_m0000.kicad_pro",
+   "pcb_sha256": "9fb64c1b515c04ed2395e58bd5b91cd3131f5095f63f7dc36fffc974a10a5226",
+   "pro_sha256": "dd3e26be76e52c5da46e349fedad00ee5c3b0cb7db8a86b50fb14ef37744b658"
+  },
+  {
+   "case": "tv45_d75_m0100",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 100,
+   "intended_gap_nm": 74900,
+   "gap_exact_nm": "74900.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "51394404-6fb9-5c78-a153-5260b084d236",
+    "ea592937-3ddd-5e45-bb01-19069883b6cd"
+   ],
+   "items": {
+    "A": "51394404-6fb9-5c78-a153-5260b084d236",
+    "B_conn": "7e0fa63a-4739-56f6-acc3-41d27beecc52",
+    "VIA": "ea592937-3ddd-5e45-bb01-19069883b6cd",
+    "TP1": "ae0d713b-1722-5bf7-96fd-12319ae44197",
+    "TP2": "050c3ed7-955e-59f0-afdd-d41eb7b7a0c4",
+    "TP3": "edb8bdaa-220d-532a-a741-6a65860c0f22"
+   },
+   "geometry": {
+    "via_dia_nm": 1479528,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_d75_m0100/tv45_d75_m0100.kicad_pcb",
+   "pro": "boards/tv45_d75_m0100/tv45_d75_m0100.kicad_pro",
+   "pcb_sha256": "ec2c6bc365c1a81c9e9d11bd6481b6dcd7e1b27101073baf03337515e7282dde",
+   "pro_sha256": "ea20e34076a67bf0e3721a34ae1bc55b8879dcc21008490e2a8da9509178600c"
+  },
+  {
+   "case": "tv45_d75_m0400",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 400,
+   "intended_gap_nm": 74600,
+   "gap_exact_nm": "74600.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "7c430140-bbca-5ace-88de-188fed24ae57",
+    "e25ed9af-4b86-5045-bb02-16aab745d93b"
+   ],
+   "items": {
+    "A": "7c430140-bbca-5ace-88de-188fed24ae57",
+    "B_conn": "2ecd79b7-d9d3-562c-8569-a67b017cdcac",
+    "VIA": "e25ed9af-4b86-5045-bb02-16aab745d93b",
+    "TP1": "b24f0bbe-4ef0-5134-a1a4-db9a0ae3f67a",
+    "TP2": "f7bc47d6-01c2-545f-b676-b0fd0d14fa92",
+    "TP3": "93cb77c9-9e93-5664-8c2a-3eecbda78cb4"
+   },
+   "geometry": {
+    "via_dia_nm": 1480128,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_d75_m0400/tv45_d75_m0400.kicad_pcb",
+   "pro": "boards/tv45_d75_m0400/tv45_d75_m0400.kicad_pro",
+   "pcb_sha256": "3e3b4f896688886b566e6a10fc6256a0e48e9ccee2b423ed740aae866e8848b0",
+   "pro_sha256": "c271ddad032901995bfaf9a04f2321182d6a6bec9f838a784e39b4c10563b7d1"
+  },
+  {
+   "case": "tv45_d75_m0600",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 600,
+   "intended_gap_nm": 74400,
+   "gap_exact_nm": "74400.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "57c5ec2f-885a-5e23-ba35-7a878b530702",
+    "02004f9e-7efd-5a5a-a60d-51d68a536403"
+   ],
+   "items": {
+    "A": "57c5ec2f-885a-5e23-ba35-7a878b530702",
+    "B_conn": "c0f3bb15-218a-5c1c-b4e8-a67e4fc3c2a6",
+    "VIA": "02004f9e-7efd-5a5a-a60d-51d68a536403",
+    "TP1": "e0088176-4342-524c-a58d-8f3da222ea10",
+    "TP2": "7f8f5da7-a125-5060-b4b6-eeff1fdc3b4c",
+    "TP3": "51b3f662-2753-57c1-98eb-fb02c027cf1f"
+   },
+   "geometry": {
+    "via_dia_nm": 1480528,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_d75_m0600/tv45_d75_m0600.kicad_pcb",
+   "pro": "boards/tv45_d75_m0600/tv45_d75_m0600.kicad_pro",
+   "pcb_sha256": "09a2e61d1fedb009d9725c187664f9b1b4cddf399d2e56b7b1ab7a6972b601b1",
+   "pro_sha256": "6e78c21b71ee385b010606e2924bf6af1a4351acae7573e01be6e69275b9dbc6"
+  },
+  {
+   "case": "tv45_d75_m1000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 1000,
+   "intended_gap_nm": 74000,
+   "gap_exact_nm": "74000.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "85f72609-bee1-5451-a197-793f12f73480",
+    "4954e934-d38e-5790-947a-b29b5f8991d7"
+   ],
+   "items": {
+    "A": "85f72609-bee1-5451-a197-793f12f73480",
+    "B_conn": "9409b018-0b7b-59f0-844a-237296678b90",
+    "VIA": "4954e934-d38e-5790-947a-b29b5f8991d7",
+    "TP1": "091b6b67-435f-5b99-9e92-976483c95efd",
+    "TP2": "6ddda283-d2a6-5aa5-9a30-2d67cbb2c479",
+    "TP3": "55251ce6-e52c-51d5-ace2-6cc067619dfa"
+   },
+   "geometry": {
+    "via_dia_nm": 1481328,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_d75_m1000/tv45_d75_m1000.kicad_pcb",
+   "pro": "boards/tv45_d75_m1000/tv45_d75_m1000.kicad_pro",
+   "pcb_sha256": "55d2628571cbd270ea96442782be22b70c7550a7c40de31624d1384b6a8439cd",
+   "pro_sha256": "573f5316b9fa0455d4d3a1bf0563b96fb7dc4a13bb6bef780e4b1631d8d705cc"
+  },
+  {
+   "case": "tp_d75_m0000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "control",
+   "group": "d75",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 0,
+   "intended_gap_nm": 75000,
+   "gap_exact_nm": "75000.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "c7d74170-5701-551d-b416-8fd0439fa885",
+    "9a8dca5a-efa2-522f-8208-d53a7e521107"
+   ],
+   "items": {
+    "A": "c7d74170-5701-551d-b416-8fd0439fa885",
+    "B_conn": "7bbd3722-6387-5ddf-8bd4-72a6a68a28c9",
+    "TP1": "8bfe0969-fc36-56ab-b1e5-af4c1fd0f289",
+    "TP2": "b05d2d3d-06f1-52a5-b4dd-e4fd352698c1",
+    "U1": "9a8dca5a-efa2-522f-8208-d53a7e521107",
+    "TP3": "9b72aca0-1965-553a-a1b7-047ef3f38a4a"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114198000,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_d75_m0000/tp_d75_m0000.kicad_pcb",
+   "pro": "boards/tp_d75_m0000/tp_d75_m0000.kicad_pro",
+   "pcb_sha256": "5f4c3b61c5ceab7c1f8f3781048168089e51e2923af2ec7ba2d675c52c92a550",
+   "pro_sha256": "765773415de702f47a53d51cee09473781793e5549393b7f6030df4e5a8b252a"
+  },
+  {
+   "case": "tp_d75_m0100",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 100,
+   "intended_gap_nm": 74900,
+   "gap_exact_nm": "74900.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "b5871bba-0835-5b71-a955-3666e14ea78c",
+    "da6acbc3-a728-55fa-85bc-0f0c2a884156"
+   ],
+   "items": {
+    "A": "b5871bba-0835-5b71-a955-3666e14ea78c",
+    "B_conn": "ee284d10-151e-5f00-ba77-40f1500cf240",
+    "TP1": "ff229ecc-b92c-54aa-8a70-6937b938903a",
+    "TP2": "852feaf1-66bc-50bd-ab8b-d9b4070e6696",
+    "U1": "da6acbc3-a728-55fa-85bc-0f0c2a884156",
+    "TP3": "530b68e5-c744-5c3c-9067-77b9d4c4357e"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114198100,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_d75_m0100/tp_d75_m0100.kicad_pcb",
+   "pro": "boards/tp_d75_m0100/tp_d75_m0100.kicad_pro",
+   "pcb_sha256": "e1fd7977b8b094d3c57ed032fc20acc38f2a00dce2c9479e86c683ebea0287e8",
+   "pro_sha256": "3af681332f0c11fd79ffa4fe69ba8a4e33f23dcc87cf03b4bf35057a5c3627e5"
+  },
+  {
+   "case": "tp_d75_m0400",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 400,
+   "intended_gap_nm": 74600,
+   "gap_exact_nm": "74600.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "4bf200d8-3e91-5824-a59e-88ca956b4474",
+    "bf0a5663-69a3-5b3b-b78c-754df9864e8b"
+   ],
+   "items": {
+    "A": "4bf200d8-3e91-5824-a59e-88ca956b4474",
+    "B_conn": "263c813f-7962-5570-9e1b-d3ca52d8bed3",
+    "TP1": "d875757f-6d9b-54f3-bfcf-6417a37b3a61",
+    "TP2": "3085d5c5-1a2a-5ce6-b448-187e3a1dd004",
+    "U1": "bf0a5663-69a3-5b3b-b78c-754df9864e8b",
+    "TP3": "03a398b3-09f7-5122-872a-47fe975f6459"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114198400,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_d75_m0400/tp_d75_m0400.kicad_pcb",
+   "pro": "boards/tp_d75_m0400/tp_d75_m0400.kicad_pro",
+   "pcb_sha256": "09940461ffe2f6807da32e7af09d4059f5acb5348b2137da60a183a0478f0760",
+   "pro_sha256": "cc93300e79819ba969bca4146b18972edd1eb123b9e2f7b9f4a6b78b616fd153"
+  },
+  {
+   "case": "tp_d75_m0600",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 600,
+   "intended_gap_nm": 74400,
+   "gap_exact_nm": "74400.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "2277d957-b127-5fc9-a4e0-4b98b4d351de",
+    "ac32f3a4-6154-5f44-bdc4-c917d9200f7e"
+   ],
+   "items": {
+    "A": "2277d957-b127-5fc9-a4e0-4b98b4d351de",
+    "B_conn": "ee007379-99e4-543d-961e-9eb5b41aa6f2",
+    "TP1": "d4ff2049-3a82-5ed1-840d-03a41b5bba30",
+    "TP2": "74119a93-fea5-55e7-bc8a-2f8911c049fb",
+    "U1": "ac32f3a4-6154-5f44-bdc4-c917d9200f7e",
+    "TP3": "db23cf69-3c29-52ac-a6fc-67daacf1f59b"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114198600,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_d75_m0600/tp_d75_m0600.kicad_pcb",
+   "pro": "boards/tp_d75_m0600/tp_d75_m0600.kicad_pro",
+   "pcb_sha256": "54f10d9f142af6adca95ee66a97ed5afd1c5898fe416ba51f5fb2cc46efb9c9f",
+   "pro_sha256": "27c978469a66df9a6c5a7e16c1151daa523494138f2ab0b4e9401aa3053d2011"
+  },
+  {
+   "case": "tp_d75_m1000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "d75",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 75000,
+   "class_clearance_mm": "0.075",
+   "bound_nm": 75000,
+   "deficit_nm": 1000,
+   "intended_gap_nm": 74000,
+   "gap_exact_nm": "74000.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "d79fc0ec-aec5-5714-9c7e-138c8889ebb3",
+    "69ab4411-eb16-5f6b-99a8-022d1a500c34"
+   ],
+   "items": {
+    "A": "d79fc0ec-aec5-5714-9c7e-138c8889ebb3",
+    "B_conn": "cd589632-bfec-5727-9cdf-18c8283f73c3",
+    "TP1": "74ba6756-16a1-55cb-a970-718d18fa4c7d",
+    "TP2": "b20cd39e-ebd7-5e71-b38a-a132066b0416",
+    "U1": "69ab4411-eb16-5f6b-99a8-022d1a500c34",
+    "TP3": "9328f2a1-7abf-5282-9937-3bc770f7f09c"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114199000,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_d75_m1000/tp_d75_m1000.kicad_pcb",
+   "pro": "boards/tp_d75_m1000/tp_d75_m1000.kicad_pro",
+   "pcb_sha256": "7b6890c7f564cf7ef7356080f6d346af00762fd802fee3357f3ad91b22eef270",
+   "pro_sha256": "2fc4ac735600009f34b2d31411d8946f51eb131caab0b9c0e12411f5e7eb235b"
+  },
+  {
+   "case": "tt_dunset_m0000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "control",
+   "group": "dunset",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 0,
+   "intended_gap_nm": 88900,
+   "gap_exact_nm": "88900.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "7d638cbe-f43d-596c-81a7-a847bd48d9fd",
+    "6dea099a-e5ea-5965-85b2-a49e2e5be5a0"
+   ],
+   "items": {
+    "A": "7d638cbe-f43d-596c-81a7-a847bd48d9fd",
+    "B": "6dea099a-e5ea-5965-85b2-a49e2e5be5a0",
+    "B_conn1": "89a73fa3-4ff4-52d8-a5ea-545c21837f2d",
+    "B_conn2": "6935c2ab-7085-5e38-8531-6f94555d3a4d",
+    "TP1": "a1990410-d1cf-5135-9d03-33b3c0fe8eec",
+    "TP2": "c9542407-826a-57d2-9eeb-110872c041b8",
+    "TP3": "b7f3b757-90dd-53e1-9e88-7ab3c8b6bd4a",
+    "TP4": "547a8aeb-0773-5707-a54f-a86d9a084c55"
+   },
+   "geometry": {
+    "centre_distance_nm": 342900
+   },
+   "pcb": "boards/tt_dunset_m0000/tt_dunset_m0000.kicad_pcb",
+   "pro": "boards/tt_dunset_m0000/tt_dunset_m0000.kicad_pro",
+   "pcb_sha256": "0e9a4e725b3ea648874974e44574ebafe8b03082d1ccf314faac8ae380987c97",
+   "pro_sha256": "e90daca542007e16769fb8e880c4a1fa1ba4c1b7f79831263ad1d249bd99fe0b"
+  },
+  {
+   "case": "tt_dunset_m0100",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 100,
+   "intended_gap_nm": 88800,
+   "gap_exact_nm": "88800.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "0c4424e9-f672-5168-8688-412d93e5cbe8",
+    "edfe7d52-07fb-5968-ab1e-52bd44cced53"
+   ],
+   "items": {
+    "A": "0c4424e9-f672-5168-8688-412d93e5cbe8",
+    "B": "edfe7d52-07fb-5968-ab1e-52bd44cced53",
+    "B_conn1": "673c90f5-6bf6-5323-8539-31466b99b267",
+    "B_conn2": "10842810-bf1c-52c3-a1ad-4978d729edba",
+    "TP1": "40021112-0b6a-5974-9388-766b2f9ff092",
+    "TP2": "3e45843b-2057-58ad-9528-f490e726213e",
+    "TP3": "1a2b580f-0706-596f-bcd8-ea71e7d17d9e",
+    "TP4": "017a6e8c-133e-57b8-a76c-a343711ade43"
+   },
+   "geometry": {
+    "centre_distance_nm": 342800
+   },
+   "pcb": "boards/tt_dunset_m0100/tt_dunset_m0100.kicad_pcb",
+   "pro": "boards/tt_dunset_m0100/tt_dunset_m0100.kicad_pro",
+   "pcb_sha256": "91df771218e6c96cc5b8b9414b4b3facc0a0398fd7c8f93259b7c20ae263c22d",
+   "pro_sha256": "9a21ba9d473cc8583e88d3a0c3d44949b6afcd8b9bcb9a6b295e38970e5206c4"
+  },
+  {
+   "case": "tt_dunset_m0400",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 400,
+   "intended_gap_nm": 88500,
+   "gap_exact_nm": "88500.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "8ae89626-d72c-59bc-8847-69c9c5bbd388",
+    "6315b905-5bea-527a-9c91-380244e7ceee"
+   ],
+   "items": {
+    "A": "8ae89626-d72c-59bc-8847-69c9c5bbd388",
+    "B": "6315b905-5bea-527a-9c91-380244e7ceee",
+    "B_conn1": "92a529d7-1942-5d80-aa4f-a96159b4420e",
+    "B_conn2": "cf53bd7b-f882-508a-ad96-f8cae05b811c",
+    "TP1": "1cb2597f-cbec-580a-9375-617f064acbb4",
+    "TP2": "78452fab-8e5d-5c46-9658-2609719332b6",
+    "TP3": "bdd7a8df-2fee-5773-8374-798f7cc8ee3a",
+    "TP4": "60eafe15-a5e7-5992-a41d-bdce4d1ec8f2"
+   },
+   "geometry": {
+    "centre_distance_nm": 342500
+   },
+   "pcb": "boards/tt_dunset_m0400/tt_dunset_m0400.kicad_pcb",
+   "pro": "boards/tt_dunset_m0400/tt_dunset_m0400.kicad_pro",
+   "pcb_sha256": "2bb1652ae3ba621dc54dbba0ffe2537ee1d04d78c6288747362402504f0e62d2",
+   "pro_sha256": "e3be0c0ff656035b6e6239f2f5be9c69f2079ae31a2f878f67c3c944156dd1b6"
+  },
+  {
+   "case": "tt_dunset_m0600",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 600,
+   "intended_gap_nm": 88300,
+   "gap_exact_nm": "88300.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "982c1a50-00aa-5529-ad88-a536a851c454",
+    "23b3cf58-3c4d-594d-b760-ca25fb4d99ae"
+   ],
+   "items": {
+    "A": "982c1a50-00aa-5529-ad88-a536a851c454",
+    "B": "23b3cf58-3c4d-594d-b760-ca25fb4d99ae",
+    "B_conn1": "a6f9b638-3266-5a77-9629-d49cfbedee9f",
+    "B_conn2": "18300f08-c8e4-55ad-9686-a7b2b60f5240",
+    "TP1": "5b6311eb-70b3-5659-b88f-18bfb4e43552",
+    "TP2": "05ec8250-f3d1-5e1a-9d6e-730c757dff64",
+    "TP3": "144c3661-476d-5865-a057-c4f56df524c4",
+    "TP4": "0d9a23dc-25fd-549e-9ab5-ef035b358399"
+   },
+   "geometry": {
+    "centre_distance_nm": 342300
+   },
+   "pcb": "boards/tt_dunset_m0600/tt_dunset_m0600.kicad_pcb",
+   "pro": "boards/tt_dunset_m0600/tt_dunset_m0600.kicad_pro",
+   "pcb_sha256": "b9cd5d4f8aa8c5598014252018a27f2dda123fc3dc161584816874bc6b1fbe95",
+   "pro_sha256": "8cfe3b157fa64e693b8aa631c98043b306f07a7bb860abc647f50c131449ca2d"
+  },
+  {
+   "case": "tt_dunset_m1000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 1000,
+   "intended_gap_nm": 87900,
+   "gap_exact_nm": "87900.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "a939a731-f3eb-5784-93d6-13f5a296ac9f",
+    "744c3a04-7c6f-5abd-9340-5f9a49c795ba"
+   ],
+   "items": {
+    "A": "a939a731-f3eb-5784-93d6-13f5a296ac9f",
+    "B": "744c3a04-7c6f-5abd-9340-5f9a49c795ba",
+    "B_conn1": "4a4781f8-6399-5157-8592-4187b8cd370c",
+    "B_conn2": "6f51566c-ea54-5334-b894-b470c5680eb8",
+    "TP1": "ba76a757-ae02-50c2-a7a4-1b4b4982bef9",
+    "TP2": "60959863-f667-585f-b61a-6c1eec832b70",
+    "TP3": "2ff40d7a-424d-5a8f-bade-4a9929ea349d",
+    "TP4": "98d602e8-456a-5071-9a3e-d18c1678d25f"
+   },
+   "geometry": {
+    "centre_distance_nm": 341900
+   },
+   "pcb": "boards/tt_dunset_m1000/tt_dunset_m1000.kicad_pcb",
+   "pro": "boards/tt_dunset_m1000/tt_dunset_m1000.kicad_pro",
+   "pcb_sha256": "6a899d68b2bd2bc411ced2154914157c0b40443b2cefc8c5c212afff11564b7e",
+   "pro_sha256": "be667e417034aeeef0946069161a53c4f22efc87838f5da9e402566663e951a4"
+  },
+  {
+   "case": "tv45_dunset_m0000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "control",
+   "group": "dunset",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 0,
+   "intended_gap_nm": 88900,
+   "gap_exact_nm": "88900.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "dc36ca71-0fad-5d1e-aa88-7c9b0f675aba",
+    "b89bd431-7c33-5166-bdfb-ebcedd7405da"
+   ],
+   "items": {
+    "A": "dc36ca71-0fad-5d1e-aa88-7c9b0f675aba",
+    "B_conn": "b683be33-5664-5d96-b88c-247a4162f028",
+    "VIA": "b89bd431-7c33-5166-bdfb-ebcedd7405da",
+    "TP1": "196233a0-0c02-576c-828a-a737b3bc28a2",
+    "TP2": "ec9191e7-bb78-5654-831c-5037d5efecf5",
+    "TP3": "c1c99f78-fdb3-5e96-8fa0-13f37fd587af"
+   },
+   "geometry": {
+    "via_dia_nm": 1451528,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_dunset_m0000/tv45_dunset_m0000.kicad_pcb",
+   "pro": "boards/tv45_dunset_m0000/tv45_dunset_m0000.kicad_pro",
+   "pcb_sha256": "26f7f6a16fc83482bc480bda325dcdbe76262ab2ac23d6d3555d8190571f2bb7",
+   "pro_sha256": "112bf5081995b4dc00eee6a6ee39f395b60e67fd29468b24f3f9a7207b17841d"
+  },
+  {
+   "case": "tv45_dunset_m0100",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 100,
+   "intended_gap_nm": 88800,
+   "gap_exact_nm": "88800.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "2dc3b632-30a1-5dcf-ae53-ca23a97daede",
+    "4f15fbbc-7b14-5383-86a7-7a5c725a851e"
+   ],
+   "items": {
+    "A": "2dc3b632-30a1-5dcf-ae53-ca23a97daede",
+    "B_conn": "85f0f4b1-07ae-5702-b369-d1a063a94c8b",
+    "VIA": "4f15fbbc-7b14-5383-86a7-7a5c725a851e",
+    "TP1": "7b802770-824e-5acc-9ba6-8f6da0ab6ab8",
+    "TP2": "15c791d7-dfd9-50bc-8cf2-fda5b6db09f8",
+    "TP3": "96c25cbd-3369-58b1-a0c2-02c4937ec326"
+   },
+   "geometry": {
+    "via_dia_nm": 1451728,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_dunset_m0100/tv45_dunset_m0100.kicad_pcb",
+   "pro": "boards/tv45_dunset_m0100/tv45_dunset_m0100.kicad_pro",
+   "pcb_sha256": "ace2e7477178aa8a21d7a8e6834bff3a0c5dceaf15583499b9b73767b4f61b39",
+   "pro_sha256": "0494dc6900db2260f02f67c8d4f61b6caa2a4136ab6c00fabbede952392f7c4f"
+  },
+  {
+   "case": "tv45_dunset_m0400",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 400,
+   "intended_gap_nm": 88500,
+   "gap_exact_nm": "88500.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "fbb99e43-d9bf-59d0-8978-f34621243569",
+    "a031d190-d1ba-5d5d-a414-cefa8ee237cd"
+   ],
+   "items": {
+    "A": "fbb99e43-d9bf-59d0-8978-f34621243569",
+    "B_conn": "11fbccc9-83f8-5575-9e82-b2c763ebd079",
+    "VIA": "a031d190-d1ba-5d5d-a414-cefa8ee237cd",
+    "TP1": "e9ae9452-2f5d-5eee-a65b-36d4cb8660c7",
+    "TP2": "712505e7-d73e-52d1-a052-17ac662d0afd",
+    "TP3": "ae9871da-c555-5da1-88fb-53c5c064f95f"
+   },
+   "geometry": {
+    "via_dia_nm": 1452328,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_dunset_m0400/tv45_dunset_m0400.kicad_pcb",
+   "pro": "boards/tv45_dunset_m0400/tv45_dunset_m0400.kicad_pro",
+   "pcb_sha256": "7ad8852562bf28d743d7cba8148a8400fc40899e489923be58f13db16df535e9",
+   "pro_sha256": "9bd361d80a31c1cd656fbfec91072b46b7ee3ad2bc6b033d91427f9e64420eb8"
+  },
+  {
+   "case": "tv45_dunset_m0600",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 600,
+   "intended_gap_nm": 88300,
+   "gap_exact_nm": "88300.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "4b5f9c56-af6c-5c33-97bd-579d88e31bb3",
+    "49dc1ae9-ea2b-50bf-ba0f-2ddfed410ba1"
+   ],
+   "items": {
+    "A": "4b5f9c56-af6c-5c33-97bd-579d88e31bb3",
+    "B_conn": "60467aae-1db2-5fe7-be29-9322a5b676b5",
+    "VIA": "49dc1ae9-ea2b-50bf-ba0f-2ddfed410ba1",
+    "TP1": "157c6e0f-f543-5f19-80b6-886fc4916c39",
+    "TP2": "bb9bf95f-bf38-53b2-af1e-3a87a12537b3",
+    "TP3": "fb4f6464-67f6-5fa1-889b-3b6e91b5e0b8"
+   },
+   "geometry": {
+    "via_dia_nm": 1452728,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_dunset_m0600/tv45_dunset_m0600.kicad_pcb",
+   "pro": "boards/tv45_dunset_m0600/tv45_dunset_m0600.kicad_pro",
+   "pcb_sha256": "a582ef7d2e003d2f1e03a9dc2b76ed7b213d78e40d24c0202ab45613d12bbd77",
+   "pro_sha256": "b6ccc209ac990a9ebdfc1f664f77a5454f47622f98ca4ebb47dce0125d5defc5"
+  },
+  {
+   "case": "tv45_dunset_m1000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 1000,
+   "intended_gap_nm": 87900,
+   "gap_exact_nm": "87900.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "0ee32bc0-4092-5b13-91e5-f4a52782f4e2",
+    "e3733974-ec87-5a98-83fd-847f78e7bfa4"
+   ],
+   "items": {
+    "A": "0ee32bc0-4092-5b13-91e5-f4a52782f4e2",
+    "B_conn": "7affe2e4-ee6f-5f64-9c25-91d54f20e41f",
+    "VIA": "e3733974-ec87-5a98-83fd-847f78e7bfa4",
+    "TP1": "637b1ad4-e7a3-5f07-8a5c-e7732fae2ef2",
+    "TP2": "939d4aba-83e2-5f01-acad-92a9ca2c4d1a",
+    "TP3": "933ad230-4aff-504d-b706-7f38c36faa46"
+   },
+   "geometry": {
+    "via_dia_nm": 1453528,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_dunset_m1000/tv45_dunset_m1000.kicad_pcb",
+   "pro": "boards/tv45_dunset_m1000/tv45_dunset_m1000.kicad_pro",
+   "pcb_sha256": "2636af67847a26d15a2db247d78d2f94dbe5775570b5463e338f66463038899e",
+   "pro_sha256": "e46cdb574d2b57b68bea234e19f49c3000096e4da31051500d4015259da4fc1d"
+  },
+  {
+   "case": "tp_dunset_m0000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "control",
+   "group": "dunset",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 0,
+   "intended_gap_nm": 88900,
+   "gap_exact_nm": "88900.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "f9646175-ac5c-5840-ad94-b9350986f4ec",
+    "eae8b997-becc-558d-882c-0c917c7d6c68"
+   ],
+   "items": {
+    "A": "f9646175-ac5c-5840-ad94-b9350986f4ec",
+    "B_conn": "88076fe5-7470-5f45-80df-713063f6258b",
+    "TP1": "11d9c278-97f3-5321-8a1a-0afc9499926e",
+    "TP2": "35bdc6dd-2fef-5b4f-9b78-5427b534b552",
+    "U1": "eae8b997-becc-558d-882c-0c917c7d6c68",
+    "TP3": "d3a3a81a-5f67-517d-930b-e66cd415a5ed"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114184100,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_dunset_m0000/tp_dunset_m0000.kicad_pcb",
+   "pro": "boards/tp_dunset_m0000/tp_dunset_m0000.kicad_pro",
+   "pcb_sha256": "4c2e75557f2db268b493f94491adcdb6b9ef41cad0cb7b88eb92127c54386392",
+   "pro_sha256": "e1f1be4f349082ae974b606256f89258051b8b7699c1e47979efafae583e7ee4"
+  },
+  {
+   "case": "tp_dunset_m0100",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 100,
+   "intended_gap_nm": 88800,
+   "gap_exact_nm": "88800.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "b82efdd7-3022-5329-b8bb-e7bf158debe9",
+    "959e4aad-8c53-5862-b6cd-8558516c927c"
+   ],
+   "items": {
+    "A": "b82efdd7-3022-5329-b8bb-e7bf158debe9",
+    "B_conn": "0f182787-8578-523d-a92e-754ad5e1a05b",
+    "TP1": "a3f901eb-0a12-512e-8534-8cfc7c73bd51",
+    "TP2": "1210a10a-c681-5c38-b91b-2d925904ef2d",
+    "U1": "959e4aad-8c53-5862-b6cd-8558516c927c",
+    "TP3": "f147162d-b660-5599-b075-298e2666f5b9"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114184200,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_dunset_m0100/tp_dunset_m0100.kicad_pcb",
+   "pro": "boards/tp_dunset_m0100/tp_dunset_m0100.kicad_pro",
+   "pcb_sha256": "3134591485a5a76ff871ae0984263bfb956a37e12561a10fb41cfcc9c4dd7f24",
+   "pro_sha256": "3c69dd8b59df97faf55fd47adc10021cffb71593f209d7768187d00140b04cb9"
+  },
+  {
+   "case": "tp_dunset_m0400",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 400,
+   "intended_gap_nm": 88500,
+   "gap_exact_nm": "88500.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 0,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "f24a9a36-0d91-585d-98ab-f526b83f78e3",
+    "801fd640-0ec7-5f75-bfab-c3b9e14382f6"
+   ],
+   "items": {
+    "A": "f24a9a36-0d91-585d-98ab-f526b83f78e3",
+    "B_conn": "abdc03eb-525f-5f9c-8a8c-95d670970ce7",
+    "TP1": "1d81f014-e626-5ec1-8579-94066e2335cf",
+    "TP2": "0d45eada-a83c-548f-b476-0e9c4be4eaef",
+    "U1": "801fd640-0ec7-5f75-bfab-c3b9e14382f6",
+    "TP3": "635ed099-c075-5a5e-a6e1-34a4f758f839"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114184500,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_dunset_m0400/tp_dunset_m0400.kicad_pcb",
+   "pro": "boards/tp_dunset_m0400/tp_dunset_m0400.kicad_pro",
+   "pcb_sha256": "6f426889fce2a64aa9182b431665a54db6af5c6541da3ad5d1c8451f5b5b80f2",
+   "pro_sha256": "6240d156e164a396249dbb392d7838065ed03682177b78a1b3a5ef09a92c316e"
+  },
+  {
+   "case": "tp_dunset_m0600",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 600,
+   "intended_gap_nm": 88300,
+   "gap_exact_nm": "88300.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "c633da6b-e1f9-5b16-9747-fb8869db588d",
+    "0327d801-7fcd-58a7-97e6-df4e75d821b2"
+   ],
+   "items": {
+    "A": "c633da6b-e1f9-5b16-9747-fb8869db588d",
+    "B_conn": "1ff98d0a-ac41-5f76-911a-88852851434f",
+    "TP1": "6cee7956-3c56-5f18-8060-56a401f3f475",
+    "TP2": "a4063a66-5b90-5e4b-a82c-9a9b65238eaa",
+    "U1": "0327d801-7fcd-58a7-97e6-df4e75d821b2",
+    "TP3": "527e02cb-faae-5724-a63f-13ff1c315dad"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114184700,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_dunset_m0600/tp_dunset_m0600.kicad_pcb",
+   "pro": "boards/tp_dunset_m0600/tp_dunset_m0600.kicad_pro",
+   "pcb_sha256": "c095a07551310b163a04d733943076f5ff73e105d2980226d36a36c7ad18ba16",
+   "pro_sha256": "a988f74d54bf2dedb5379dc3c3adb7886c16bcee7194d3d7c44824afe3b9fe6f"
+  },
+  {
+   "case": "tp_dunset_m1000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "section 1",
+   "group": "dunset",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 40000,
+   "class_clearance_mm": "0.04",
+   "bound_nm": 88900,
+   "deficit_nm": 1000,
+   "intended_gap_nm": 87900,
+   "gap_exact_nm": "87900.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": 1,
+   "code_reading_prediction": null,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "05eeb43a-3e0b-5741-a2d0-efb20445e437",
+    "0d3c0b84-d851-58fe-9ac2-99d0495ecffd"
+   ],
+   "items": {
+    "A": "05eeb43a-3e0b-5741-a2d0-efb20445e437",
+    "B_conn": "39ec2618-883d-5955-ac63-33a499c2911f",
+    "TP1": "c34a21f4-7b7b-55e3-8732-dff033a1c55b",
+    "TP2": "42f06aa9-0eb1-5476-b32a-37b22bf0a20c",
+    "U1": "0d3c0b84-d851-58fe-9ac2-99d0495ecffd",
+    "TP3": "4134204d-c498-5299-a4cd-f032cecf29f9"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114185100,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_dunset_m1000/tp_dunset_m1000.kicad_pcb",
+   "pro": "boards/tp_dunset_m1000/tp_dunset_m1000.kicad_pro",
+   "pcb_sha256": "9cd67a9b7764c55238db9771a15c2400746e35e53ebe0254479824a99cd1e325",
+   "pro_sha256": "997af38a9d00031cd44a2fa7fb714ceb93e8461ea7640f1200e0eb4fb8a7a449"
+  },
+  {
+   "case": "tt_x100_m0000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 0,
+   "intended_gap_nm": 88900,
+   "gap_exact_nm": "88900.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 0,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "627ec64b-ce30-5bde-b5f6-00da09c692ab",
+    "4ada842c-550f-5a87-b29a-343182cd4c43"
+   ],
+   "items": {
+    "A": "627ec64b-ce30-5bde-b5f6-00da09c692ab",
+    "B": "4ada842c-550f-5a87-b29a-343182cd4c43",
+    "B_conn1": "b5b229b5-149c-51c9-ace1-e19b101f6365",
+    "B_conn2": "54607b9e-0e5c-59b2-93c9-9e49c2664288",
+    "TP1": "edfda2fb-42f3-503b-9d80-7a060badad35",
+    "TP2": "0b946820-66c2-5595-bd57-d6ae22eec4f9",
+    "TP3": "439b10fd-0d2e-555a-bf10-edb480fad44a",
+    "TP4": "12a3bd69-c4a2-52c4-9b79-93fb39ea6876"
+   },
+   "geometry": {
+    "centre_distance_nm": 342900
+   },
+   "pcb": "boards/tt_x100_m0000/tt_x100_m0000.kicad_pcb",
+   "pro": "boards/tt_x100_m0000/tt_x100_m0000.kicad_pro",
+   "pcb_sha256": "ee51539ce41281fe54741a13c7fa39317f1531d67cbf0214add95b5947897efb",
+   "pro_sha256": "d523dc4807f34828aad47804815917d94b4be5f386d9c975585d16dc128637db"
+  },
+  {
+   "case": "tt_x100_m0100",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 100,
+   "intended_gap_nm": 88800,
+   "gap_exact_nm": "88800.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "147d8076-ed31-50d5-953a-7182687a1a91",
+    "e7bfd624-883f-5d97-9a02-4fb9f3544df7"
+   ],
+   "items": {
+    "A": "147d8076-ed31-50d5-953a-7182687a1a91",
+    "B": "e7bfd624-883f-5d97-9a02-4fb9f3544df7",
+    "B_conn1": "b6ba1b52-89cb-5841-92d6-fb3df7d85e80",
+    "B_conn2": "1d6374aa-bbc9-557c-a50d-8f53580299e0",
+    "TP1": "dd459ca1-4c7d-50bd-b324-a66637157984",
+    "TP2": "a1de0cca-71f2-57fb-bb55-d86449f9c62b",
+    "TP3": "4a3bcb21-dcec-5dc5-81e4-259abe0cd936",
+    "TP4": "4737795a-fa95-5d75-80b1-0c49ee57349a"
+   },
+   "geometry": {
+    "centre_distance_nm": 342800
+   },
+   "pcb": "boards/tt_x100_m0100/tt_x100_m0100.kicad_pcb",
+   "pro": "boards/tt_x100_m0100/tt_x100_m0100.kicad_pro",
+   "pcb_sha256": "03cc08d83be5aab36d0850764826d3fe8e455a81a5f7174a88e55789ccebd475",
+   "pro_sha256": "98fbc1319491c77c72d91032786e43472748cd22891dca38317bf67fafd9d5ac"
+  },
+  {
+   "case": "tt_x100_m0400",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 400,
+   "intended_gap_nm": 88500,
+   "gap_exact_nm": "88500.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "71a38ea5-dcf0-5f5e-9340-08df4ed2c188",
+    "c83e8fca-1b28-5015-b2b8-835f3d19b710"
+   ],
+   "items": {
+    "A": "71a38ea5-dcf0-5f5e-9340-08df4ed2c188",
+    "B": "c83e8fca-1b28-5015-b2b8-835f3d19b710",
+    "B_conn1": "c5a25223-59e4-5da1-85e7-58760f1a3d92",
+    "B_conn2": "ca92c0a8-020b-5e68-813e-d2dadfdabaf6",
+    "TP1": "ee49db8e-bbda-5eba-a364-71713f973939",
+    "TP2": "9fc8581e-79ff-5af9-89ff-a211133a3a00",
+    "TP3": "c2ee117d-0615-5019-ae11-40e8d7e6952b",
+    "TP4": "2c951bdc-086d-5f8e-b297-c20d63e6352f"
+   },
+   "geometry": {
+    "centre_distance_nm": 342500
+   },
+   "pcb": "boards/tt_x100_m0400/tt_x100_m0400.kicad_pcb",
+   "pro": "boards/tt_x100_m0400/tt_x100_m0400.kicad_pro",
+   "pcb_sha256": "4b11114468bfee0939641d4cb02885781f3634fb0826a75474052a015bd48f0e",
+   "pro_sha256": "30f25c153ae7c91641fbc4cc3cc61898a9326c549f74eb64618c71c9b84ae5fa"
+  },
+  {
+   "case": "tt_x100_m0600",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 600,
+   "intended_gap_nm": 88300,
+   "gap_exact_nm": "88300.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "dbf09600-9dab-58d2-84b7-f883b6063cd0",
+    "21926580-2c19-57f2-85d3-3f118f3b9e1d"
+   ],
+   "items": {
+    "A": "dbf09600-9dab-58d2-84b7-f883b6063cd0",
+    "B": "21926580-2c19-57f2-85d3-3f118f3b9e1d",
+    "B_conn1": "f106c5e8-8f07-5da2-8688-91372ae3bd99",
+    "B_conn2": "7e9e4834-2335-5b76-97c5-b7fa29912d13",
+    "TP1": "21088442-ea9f-53a3-bbbc-f3143b1d5e07",
+    "TP2": "c1a10ebd-68ed-57f4-84f0-24f58689dea9",
+    "TP3": "b4ecf58d-a858-58b8-aebb-ba4f82a591fc",
+    "TP4": "3a279110-963f-52f9-9624-3ad01c115440"
+   },
+   "geometry": {
+    "centre_distance_nm": 342300
+   },
+   "pcb": "boards/tt_x100_m0600/tt_x100_m0600.kicad_pcb",
+   "pro": "boards/tt_x100_m0600/tt_x100_m0600.kicad_pro",
+   "pcb_sha256": "e512769f68972fa6952ace77a6467d264c661c1f52650933671a87e935474413",
+   "pro_sha256": "9606db1e8eeb22a50f47286d93dd27e76cb2c77c85df4cb7cd5a33243aaa910a"
+  },
+  {
+   "case": "tt_x100_m1000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tt",
+   "kind_desc": "track-track",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 1000,
+   "intended_gap_nm": 87900,
+   "gap_exact_nm": "87900.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "B"
+   ],
+   "near_pair_uuids": [
+    "f3a4ef30-ccff-5c60-a44e-5c43a21bd650",
+    "3e74c3ca-f4d3-5c80-9dd3-d31a4fda0ac7"
+   ],
+   "items": {
+    "A": "f3a4ef30-ccff-5c60-a44e-5c43a21bd650",
+    "B": "3e74c3ca-f4d3-5c80-9dd3-d31a4fda0ac7",
+    "B_conn1": "5fce78d4-055a-5a25-a184-206cff53c666",
+    "B_conn2": "b49a8279-7929-5337-aff5-367a2482b9ab",
+    "TP1": "90d08364-ff1a-5fba-8036-cba233b338e3",
+    "TP2": "83459901-21e8-5a63-ba98-1ca493d96237",
+    "TP3": "2868bd4b-229f-5b91-904c-5b0bd4c271a8",
+    "TP4": "b2cc028d-49ae-5000-bc4e-56bc4b7eaa3c"
+   },
+   "geometry": {
+    "centre_distance_nm": 341900
+   },
+   "pcb": "boards/tt_x100_m1000/tt_x100_m1000.kicad_pcb",
+   "pro": "boards/tt_x100_m1000/tt_x100_m1000.kicad_pro",
+   "pcb_sha256": "0446cc6afb56000014428f0c0fd20628eca1c13c74736d8a3f32a4fc8b52dd16",
+   "pro_sha256": "945c7b7b9f8b327c66b8ae541d4fcb782067b610d14893689d9bb3355b06d0b6"
+  },
+  {
+   "case": "tv45_x100_m0000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 0,
+   "intended_gap_nm": 88900,
+   "gap_exact_nm": "88900.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 0,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "b1a7fbfe-a769-5316-a09f-50ec6069f7b2",
+    "a1fbd09c-b1e0-5921-8653-960a7024f6d2"
+   ],
+   "items": {
+    "A": "b1a7fbfe-a769-5316-a09f-50ec6069f7b2",
+    "B_conn": "a54d3164-83a0-55da-9259-006bc93dbe6c",
+    "VIA": "a1fbd09c-b1e0-5921-8653-960a7024f6d2",
+    "TP1": "deaa29b5-16f5-595c-8616-e981ac977d8e",
+    "TP2": "c0deda43-4260-527e-a6ac-73132f07577d",
+    "TP3": "a3de9d69-ad60-59a7-a13d-c4d0730699d2"
+   },
+   "geometry": {
+    "via_dia_nm": 1451528,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_x100_m0000/tv45_x100_m0000.kicad_pcb",
+   "pro": "boards/tv45_x100_m0000/tv45_x100_m0000.kicad_pro",
+   "pcb_sha256": "02a1e6f59e555cd5e0b9df1a65c005cbb33190f26a9eca73ccd477f51bdf9237",
+   "pro_sha256": "b50ae6950a27bbf48f719edc7b6aa743b9b838c37b33ea10936dfa5e9a1fa911"
+  },
+  {
+   "case": "tv45_x100_m0100",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 100,
+   "intended_gap_nm": 88800,
+   "gap_exact_nm": "88800.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "d677b782-377d-554d-813a-4b33c4a85f7c",
+    "d16f57a4-82e4-5cab-b457-994441dfe015"
+   ],
+   "items": {
+    "A": "d677b782-377d-554d-813a-4b33c4a85f7c",
+    "B_conn": "41c45749-0424-551d-b512-25597f78f9e2",
+    "VIA": "d16f57a4-82e4-5cab-b457-994441dfe015",
+    "TP1": "045dbe34-8471-5149-9274-f00c21d60dc8",
+    "TP2": "af4f85ef-2faf-5469-8941-aa1ca69f6e1c",
+    "TP3": "dc17bfb9-35e5-5a76-98d1-372d89ecfb39"
+   },
+   "geometry": {
+    "via_dia_nm": 1451728,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_x100_m0100/tv45_x100_m0100.kicad_pcb",
+   "pro": "boards/tv45_x100_m0100/tv45_x100_m0100.kicad_pro",
+   "pcb_sha256": "ab8fb6a86fed94baf63c790e51a82a8dafae36061714d36a1a10660fb27f13a3",
+   "pro_sha256": "f99177e436a044cae111c6fb632d77bfd4e8f90f081ed24e87c3afff34dcbf8c"
+  },
+  {
+   "case": "tv45_x100_m0400",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 400,
+   "intended_gap_nm": 88500,
+   "gap_exact_nm": "88500.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "6386eede-d2fd-5e99-adcd-b03ed0edba5c",
+    "3938b3c1-2b3f-51d0-b5c6-026584475b48"
+   ],
+   "items": {
+    "A": "6386eede-d2fd-5e99-adcd-b03ed0edba5c",
+    "B_conn": "d15c8e95-81c8-5472-ba8a-29780aa7bf2b",
+    "VIA": "3938b3c1-2b3f-51d0-b5c6-026584475b48",
+    "TP1": "3ecbeea6-939b-523d-8422-29ec614b2a58",
+    "TP2": "522ba33a-0571-5538-b107-6705b8817a5d",
+    "TP3": "ef61317d-ccbe-5406-a6be-266816423fda"
+   },
+   "geometry": {
+    "via_dia_nm": 1452328,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_x100_m0400/tv45_x100_m0400.kicad_pcb",
+   "pro": "boards/tv45_x100_m0400/tv45_x100_m0400.kicad_pro",
+   "pcb_sha256": "4ea8a744c6213bb484ac171987d571aab16e5a7563383dfa4715f8f37910a203",
+   "pro_sha256": "9348e721e8518b30415d5e1fec2aae21bc9b0c30a91392437f2d9a56d0dc7935"
+  },
+  {
+   "case": "tv45_x100_m0600",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 600,
+   "intended_gap_nm": 88300,
+   "gap_exact_nm": "88300.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "b76478db-d6fc-5a18-b0aa-6e37466b2d84",
+    "5c063e1b-4f2b-5b7c-abf3-44ee8030f3c5"
+   ],
+   "items": {
+    "A": "b76478db-d6fc-5a18-b0aa-6e37466b2d84",
+    "B_conn": "c1e8bd25-0688-5703-a734-53ce5ec92bf3",
+    "VIA": "5c063e1b-4f2b-5b7c-abf3-44ee8030f3c5",
+    "TP1": "f47b0df2-a800-56c5-b576-9636efc4335f",
+    "TP2": "6c293405-207a-57d2-bb59-8ee093b190c8",
+    "TP3": "837b626a-2dc8-55ae-95d9-422939f1c06c"
+   },
+   "geometry": {
+    "via_dia_nm": 1452728,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_x100_m0600/tv45_x100_m0600.kicad_pcb",
+   "pro": "boards/tv45_x100_m0600/tv45_x100_m0600.kicad_pro",
+   "pcb_sha256": "c9ea4eed1333bdb6209a222b90606600d9e0847bfb435bd3bebb74c816579cfa",
+   "pro_sha256": "c579918855d933de885018eae909f94eb3054c77a460cfeecd41b372fc9cd232"
+  },
+  {
+   "case": "tv45_x100_m1000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tv45",
+   "kind_desc": "track-via (45 degree track)",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 1000,
+   "intended_gap_nm": 87900,
+   "gap_exact_nm": "87900.000001061950",
+   "gap_residual_nm": "0.000001061950",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "VIA"
+   ],
+   "near_pair_uuids": [
+    "56889b88-5911-5925-8d8c-874e011decb5",
+    "a55e2fdf-8c44-56f3-814d-bedc387bbdba"
+   ],
+   "items": {
+    "A": "56889b88-5911-5925-8d8c-874e011decb5",
+    "B_conn": "95343855-7187-5e53-ab39-ecc95ea00264",
+    "VIA": "a55e2fdf-8c44-56f3-814d-bedc387bbdba",
+    "TP1": "d65c693e-c97a-5962-a34e-d87e67e65f10",
+    "TP2": "7ba87570-ca0a-5150-97f8-a420674ecefe",
+    "TP3": "53646454-0366-5029-b4f0-81926dc4ef11"
+   },
+   "geometry": {
+    "via_dia_nm": 1453528,
+    "via_drill_nm": 600000,
+    "centre_distance_sq_nm2": 886731088898,
+    "centre_distance_nm": "941664.000001061950"
+   },
+   "pcb": "boards/tv45_x100_m1000/tv45_x100_m1000.kicad_pcb",
+   "pro": "boards/tv45_x100_m1000/tv45_x100_m1000.kicad_pro",
+   "pcb_sha256": "ad1f0672465939881566c170c0bc4a1afae8dffe998553bc4164611444f537f6",
+   "pro_sha256": "62b44c3ab537c9a2a2e50eb4feefc414d61c3cdc64153c9ce9c9a28d09efe62f"
+  },
+  {
+   "case": "tp_x100_m0000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 0,
+   "intended_gap_nm": 88900,
+   "gap_exact_nm": "88900.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 0,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "4f1ab23b-c139-57a7-ab63-dcdaf33328c7",
+    "a73a57a2-3993-535c-b11a-d7791ae32d87"
+   ],
+   "items": {
+    "A": "4f1ab23b-c139-57a7-ab63-dcdaf33328c7",
+    "B_conn": "9567529f-fbd9-5654-b4c1-0b190a57f053",
+    "TP1": "cf1f0c99-a319-5962-9ded-79bc70ebc1b8",
+    "TP2": "ffee2f64-ad2f-5c83-afe5-5763fff9f334",
+    "U1": "a73a57a2-3993-535c-b11a-d7791ae32d87",
+    "TP3": "e48c0880-ca6f-5d88-a878-c0c1d4527eb7"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114184100,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_x100_m0000/tp_x100_m0000.kicad_pcb",
+   "pro": "boards/tp_x100_m0000/tp_x100_m0000.kicad_pro",
+   "pcb_sha256": "273fddcdad4fa3c3840b7069b2c081fa0e0fe4fd7c201c2ae8b2c226f55a7800",
+   "pro_sha256": "c8f6a8013c58e6e1a997cdf25c3a6c9f8e63e4fd3af055329a36a03b9f5931aa"
+  },
+  {
+   "case": "tp_x100_m0100",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 100,
+   "intended_gap_nm": 88800,
+   "gap_exact_nm": "88800.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "1a3c09e1-9568-57b1-a84a-70f44e429a82",
+    "6e73fa52-efd1-514e-8c60-bce269fccede"
+   ],
+   "items": {
+    "A": "1a3c09e1-9568-57b1-a84a-70f44e429a82",
+    "B_conn": "85c5387f-7188-5ce0-bd72-23ee18109b3f",
+    "TP1": "1e56dfe7-9d21-5a37-8b10-29dc74976c41",
+    "TP2": "155c7ae1-879e-534f-a8fe-2d3109b05324",
+    "U1": "6e73fa52-efd1-514e-8c60-bce269fccede",
+    "TP3": "2eadfe71-a7bc-5b20-90e4-e41c85bc3a6e"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114184200,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_x100_m0100/tp_x100_m0100.kicad_pcb",
+   "pro": "boards/tp_x100_m0100/tp_x100_m0100.kicad_pro",
+   "pcb_sha256": "afd733f0bd9a358abdbe3bd9c67331e8bb000732babbed5e0ab3c3704bc6b95b",
+   "pro_sha256": "862c969a40d7e71ddfb3b357b30d124facec3b1092d4d32911d4653c785cdcdc"
+  },
+  {
+   "case": "tp_x100_m0400",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 400,
+   "intended_gap_nm": 88500,
+   "gap_exact_nm": "88500.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "9f539db5-a47f-53de-b65f-3d06d02ab288",
+    "c50bc96d-9cfd-5267-ade8-dc2db3eb896e"
+   ],
+   "items": {
+    "A": "9f539db5-a47f-53de-b65f-3d06d02ab288",
+    "B_conn": "e4ab3e98-06da-559d-8501-8853c874df7d",
+    "TP1": "09ba2b0c-5f29-5ab0-9e07-4f11f99aa3e8",
+    "TP2": "c758c86d-33f3-5688-8353-c25fd712c0c2",
+    "U1": "c50bc96d-9cfd-5267-ade8-dc2db3eb896e",
+    "TP3": "4195ccfa-7b8c-5561-bad3-3d019799df1c"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114184500,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_x100_m0400/tp_x100_m0400.kicad_pcb",
+   "pro": "boards/tp_x100_m0400/tp_x100_m0400.kicad_pro",
+   "pcb_sha256": "c1ff12b2862b54d6db096448a0ae02d80d90fe2a1a5598fbf23d2dd2c0b3c983",
+   "pro_sha256": "a7874a4ff5367c7e9cdc4d9561591a2a12bf6a0f70d28b9036c6a923200c86f3"
+  },
+  {
+   "case": "tp_x100_m0600",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 600,
+   "intended_gap_nm": 88300,
+   "gap_exact_nm": "88300.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "18fb5a4f-f058-563c-a763-f5c2fe818753",
+    "df8fb6d5-5d51-545b-9633-20b1edfd5323"
+   ],
+   "items": {
+    "A": "18fb5a4f-f058-563c-a763-f5c2fe818753",
+    "B_conn": "ca6d0b45-c2d7-5688-8b4b-592164bc9882",
+    "TP1": "c9d13a82-565e-55d6-bf4f-1a3993b156a5",
+    "TP2": "1cc20fbe-03fe-5ee5-a195-f4752669c289",
+    "U1": "df8fb6d5-5d51-545b-9633-20b1edfd5323",
+    "TP3": "ea17ebc1-f9b2-5d8c-82bf-8fa27447a71d"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114184700,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_x100_m0600/tp_x100_m0600.kicad_pcb",
+   "pro": "boards/tp_x100_m0600/tp_x100_m0600.kicad_pro",
+   "pcb_sha256": "45c75a7aabbf2e2762ecb50630040bcd965ef3c06648ca422c73f5391339c863",
+   "pro_sha256": "38607503778666c3eddd6e8a10411e5da388e036fb38a4cb157fb2f6e3452e61"
+  },
+  {
+   "case": "tp_x100_m1000",
+   "label": "judge fixture; not a reading of any arm",
+   "line": "info",
+   "group": "x100",
+   "kind": "tp",
+   "kind_desc": "track-pad (SMD)",
+   "class_clearance_nm": 100000,
+   "class_clearance_mm": "0.1",
+   "bound_nm": 88900,
+   "deficit_nm": 1000,
+   "intended_gap_nm": 87900,
+   "gap_exact_nm": "87900.000000000000",
+   "gap_residual_nm": "0.000000000000",
+   "expected_fab_floor_clearance": null,
+   "code_reading_prediction": 1,
+   "near_pair": [
+    "A",
+    "U1"
+   ],
+   "near_pair_uuids": [
+    "b3c96613-d9de-5ca3-afca-d78a14144174",
+    "70729412-9ed6-5fcd-8924-0b027246df67"
+   ],
+   "items": {
+    "A": "b3c96613-d9de-5ca3-afca-d78a14144174",
+    "B_conn": "ebaf275e-8de2-52a0-8be5-0523060b4178",
+    "TP1": "1e0aad39-01fa-5f45-9458-51315cfc7a32",
+    "TP2": "8b2bfee7-b51a-525f-81c8-a4a66cf7b68e",
+    "U1": "70729412-9ed6-5fcd-8924-0b027246df67",
+    "TP3": "234dd1a4-6753-5e70-8e93-abcb94d37021"
+   },
+   "geometry": {
+    "pad_size_nm": [
+     1200000,
+     800000
+    ],
+    "pad_centre_nm": [
+     114185100,
+     110000000
+    ]
+   },
+   "pcb": "boards/tp_x100_m1000/tp_x100_m1000.kicad_pcb",
+   "pro": "boards/tp_x100_m1000/tp_x100_m1000.kicad_pro",
+   "pcb_sha256": "3b923846283efdae7c89a7ee385479b1587fe6b7576da8d56946196928e7efd1",
+   "pro_sha256": "8b7581e3830d2f56d11106430373eda76801eada45ffe615f3c5e90ff665e786"
+  }
+ ]
+}

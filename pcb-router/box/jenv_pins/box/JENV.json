@@ -1,0 +1,35 @@
+{
+ "env": {
+  "LANG": "C.UTF-8",
+  "LC_ALL": "C.UTF-8",
+  "LD_LIBRARY_PATH": "/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+  "PCB_KICAD_LANG": "zh_CN.UTF-8"
+ },
+ "kicad": {
+  "cli_sha256": "517d693f5daad765586a2a48d5424887ae9e9b820cc52f6c0fa7164088ef456f",
+  "cli_version": "9.0.8",
+  "kicad_cli": "/usr/local/bin/kicad-cli",
+  "kicad_py": "/usr/bin/python3",
+  "pcbnew_version": "9.0.8"
+ },
+ "kicad_config_template": {
+  "files": 2,
+  "listing_sha256": "9ca2a6d0314ddac816d5355b18cb239cf470a8e331c27167998ee6ca0a165db1",
+  "path": "/root/pcbr/outbox/jw4_1117/tree/box/kcfg_templates/box_first_908"
+ },
+ "language": {
+  "LANG": "zh_CN.UTF-8",
+  "LC_ALL": "zh_CN.UTF-8",
+  "PCB_KICAD_LANG": "zh_CN.UTF-8"
+ },
+ "online_cpus": 96,
+ "platform": "box",
+ "preload": {
+  "LD_PRELOAD": [],
+  "ld.so.preload": []
+ },
+ "python": {
+  "kicad": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "venv": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+ }
+}

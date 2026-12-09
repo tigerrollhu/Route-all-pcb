@@ -1,0 +1,212 @@
+[
+ {
+  "id": "H24_tinyfpga-ex",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\24_tinyfpga-ex\\TinyFPGA-EX.kicad_pcb",
+  "board": "TinyFPGA EX",
+  "n": 24
+ },
+ {
+  "id": "H22_orangecrab-r0-2-1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\22_orangecrab-r0-2-1\\OrangeCrab.kicad_pcb",
+  "board": "OrangeCrab r0.2.1",
+  "n": 22
+ },
+ {
+  "id": "H21_usb-armory-mk-ii-lan",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\21_usb-armory-mk-ii-lan\\armory.kicad_pcb",
+  "board": "USB armory Mk II LAN",
+  "n": 21
+ },
+ {
+  "id": "H20_ulx4m-ld-ecp5-ddr3-module",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\20_ulx4m-ld-ecp5-ddr3-module\\ulx4m-ld.kicad_pcb",
+  "board": "ULX4M-LD (ECP5 + DDR3 module)",
+  "n": 20
+ },
+ {
+  "id": "H18_logicbone-ecp5",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\18_logicbone-ecp5\\logicbone.kicad_pcb",
+  "board": "Logicbone ECP5",
+  "n": 18
+ },
+ {
+  "id": "H13_zynq-7020-som-pinguz97",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\13_zynq-7020-som-pinguz97\\Zynq_SoM.kicad_pcb",
+  "board": "Zynq-7020 SoM (pinguz97)",
+  "n": 13
+ },
+ {
+  "id": "H15_olimex-imx8mp-som-rev-b",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\15_olimex-imx8mp-som-rev-b\\iMX8MPLUS-SOM_Rev_B.kicad_pcb",
+  "board": "Olimex iMX8MP-SOM rev B",
+  "n": 15
+ },
+ {
+  "id": "H07_antmicro-osm-l-bmc-som",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\07_antmicro-osm-l-bmc-som\\bmc-reference-osm.kicad_pcb",
+  "board": "Antmicro OSM-L BMC SoM",
+  "n": 7
+ },
+ {
+  "id": "H02_antmicro-kintex-7-410t-devboard",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\02_antmicro-kintex-7-410t-devboard\\k410t-devboard.kicad_pcb",
+  "board": "Antmicro Kintex-7 410T devboard",
+  "n": 2
+ },
+ {
+  "id": "H01_cern-vme-wren",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\demos\\vme-wren\\vme-wren.kicad_pcb",
+  "board": "CERN VME WREN (KiCad 9 demo)",
+  "n": 1
+ },
+ {
+  "id": "H03_antmicro-rdimm-ddr4-tester",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\03_antmicro-rdimm-ddr4-tester\\data-center-rdimm-ddr4-tester.kicad_pcb",
+  "board": "Antmicro RDIMM DDR4 tester",
+  "n": 3
+ },
+ {
+  "id": "H04_antmicro-rdimm-ddr5-tester",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\04_antmicro-rdimm-ddr5-tester\\data-center-rdimm-ddr5-tester.kicad_pcb",
+  "board": "Antmicro RDIMM DDR5 tester",
+  "n": 4
+ },
+ {
+  "id": "H05_antmicro-so-dimm-ddr5-tester",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\05_antmicro-so-dimm-ddr5-tester\\sodimm-ddr5-tester.kicad_pcb",
+  "board": "Antmicro SO-DIMM DDR5 tester",
+  "n": 5
+ },
+ {
+  "id": "H06_antmicro-polarfire-soc-som",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\06_antmicro-polarfire-soc-som\\polarfire-som.kicad_pcb",
+  "board": "Antmicro PolarFire SoC SoM",
+  "n": 6
+ },
+ {
+  "id": "H08_antmicro-ecp5-dc-scm",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\08_antmicro-ecp5-dc-scm\\ecp5-dc-scm.kicad_pcb",
+  "board": "Antmicro ECP5 DC-SCM",
+  "n": 8
+ },
+ {
+  "id": "H09_antmicro-artix-7-dc-scm",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\09_antmicro-artix-7-dc-scm\\artix-dc-scm.kicad_pcb",
+  "board": "Antmicro Artix-7 DC-SCM",
+  "n": 9
+ },
+ {
+  "id": "H10_antmicro-lpddr4-test-board",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\10_antmicro-lpddr4-test-board\\lpddr4-test-board.kicad_pcb",
+  "board": "Antmicro LPDDR4 test board",
+  "n": 10
+ },
+ {
+  "id": "H11_antmicro-arv-som-starfive-jh7100",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\11_antmicro-arv-som-starfive-jh7100\\arvsom.kicad_pcb",
+  "board": "Antmicro ARV SoM (StarFive JH7100)",
+  "n": 11
+ },
+ {
+  "id": "H12_antmicro-stm32h7-hdmi-board",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\12_antmicro-stm32h7-hdmi-board\\stm32h7-hdmi-board.kicad_pcb",
+  "board": "Antmicro STM32H7 HDMI board",
+  "n": 12
+ },
+ {
+  "id": "H14_zynqpcb-dftboard-juliancoy",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\14_zynqpcb-dftboard-juliancoy\\DFTBoard.kicad_pcb",
+  "board": "zynqPCB \"DFTBoard\" (juliancoy)",
+  "n": 14
+ },
+ {
+  "id": "H16_olimex-stmp157-olinuxino-lime2-rev-b1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\16_olimex-stmp157-olinuxino-lime2-rev-b1\\STMP157-OLinuXino-LIME2_Rev_B1.kicad_pcb",
+  "board": "Olimex STMP157-OLinuXino-LIME2 rev B1",
+  "n": 16
+ },
+ {
+  "id": "H17_olimex-a64-olinuxino-rev-h",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\17_olimex-a64-olinuxino-rev-h\\A64-OlinuXino_Rev_H.kicad_pcb",
+  "board": "Olimex A64-OLinuXino rev H",
+  "n": 17
+ },
+ {
+  "id": "H19_butterstick-r1-0",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\19_butterstick-r1-0\\ButterStick.kicad_pcb",
+  "board": "ButterStick r1.0",
+  "n": 19
+ },
+ {
+  "id": "H37_thunderscope-rev-5-3",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\37_thunderscope-rev-5-3\\Thunderscope_Rev5.3.kicad_pcb",
+  "board": "ThunderScope rev 5.3",
+  "n": 37
+ },
+ {
+  "id": "H38_haasoscope-pro-adc-fpga-board",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\38_haasoscope-pro-adc-fpga-board\\haasoscope_pro_adc_fpga_board.kicad_pcb",
+  "board": "Haasoscope Pro ADC/FPGA board",
+  "n": 38
+ },
+ {
+  "id": "H39_antmicro-com-express-7-baseboard",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\39_antmicro-com-express-7-baseboard\\com-express-7-baseboard.kicad_pcb",
+  "board": "Antmicro COM Express 7 baseboard",
+  "n": 39
+ },
+ {
+  "id": "H27_antmicro-lpddr5-testbed",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\27_antmicro-lpddr5-testbed\\lpddr5-testbed.kicad_pcb",
+  "board": "Antmicro LPDDR5 testbed",
+  "n": 27
+ },
+ {
+  "id": "H25_cynthion-gsg",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\25_cynthion-gsg\\cynthion.kicad_pcb",
+  "board": "Cynthion (GSG)",
+  "n": 25
+ },
+ {
+  "id": "H40_antmicro-jetson-orin-baseboard",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\40_antmicro-jetson-orin-baseboard\\jetson-orin-baseboard.kicad_pcb",
+  "board": "Antmicro Jetson Orin baseboard",
+  "n": 40
+ },
+ {
+  "id": "H41_antmicro-oculink-10gbe-adapter",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\41_antmicro-oculink-10gbe-adapter\\oculink-to-10gbe-adapter.kicad_pcb",
+  "board": "Antmicro OCuLink 10GbE adapter",
+  "n": 41
+ },
+ {
+  "id": "H42_antmicro-thunderbolt-10gbe-adapter",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\42_antmicro-thunderbolt-10gbe-adapter\\thunderbolt-to-10gbe-adapter.kicad_pcb",
+  "board": "Antmicro Thunderbolt 10GbE adapter",
+  "n": 42
+ },
+ {
+  "id": "H23_ulx4m-ecp5-sdram-module",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\23_ulx4m-ecp5-sdram-module\\ulx4m.kicad_pcb",
+  "board": "ULX4M (ECP5 + SDRAM module)",
+  "n": 23
+ },
+ {
+  "id": "H31_icepi-sbc-allwinner-h3",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\31_icepi-sbc-allwinner-h3\\cm0.kicad_pcb",
+  "board": "Icepi SBC (Allwinner H3)",
+  "n": 31
+ },
+ {
+  "id": "H32_allwinner-h616-devboard-ddr3-kononenko-k",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\32_allwinner-h616-devboard-ddr3-kononenko-k\\H616_devboard.kicad_pcb",
+  "board": "Allwinner H616 devboard, DDR3 (Kononenko-K)",
+  "n": 32
+ },
+ {
+  "id": "H43_antmicro-kria-k26-devboard",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\43_antmicro-kria-k26-devboard\\kria-k26-devboard.kicad_pcb",
+  "board": "Antmicro Kria K26 devboard",
+  "n": 43
+ }
+]

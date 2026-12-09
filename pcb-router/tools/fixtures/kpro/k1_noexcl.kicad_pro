@@ -1,0 +1,44 @@
+{
+  "board": {
+    "3dviewports": [],
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.05,
+        "copper_line_width": 0.2
+      },
+      "diff_pair_dimensions": [],      "meta": {
+        "version": 2
+      },
+      "rule_severities": {
+        "annular_width": "error",
+        "clearance": "error",
+        "copper_edge_clearance": "ignore",
+        "drill_out_of_range": "ignore",
+        "hole_clearance": "ignore",
+        "solder_mask_bridge": "ignore"
+      },
+      "rules": {
+        "min_clearance": 0.0
+      }
+    },
+    "ipc2581": {
+      "dist": ""
+    }
+  },
+  "meta": {
+    "filename": "k.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "clearance": 0.2,
+        "name": "Default",
+        "track_width": 0.25
+      }
+    ]
+  },
+  "text_variables": {
+    "note": "Größe µm"
+  }
+}

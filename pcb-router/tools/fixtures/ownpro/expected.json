@@ -1,0 +1,49 @@
+{
+ "note": "FX-OWNPRO, link 2 form (AUDIT_MERGED M69 cut; the director's ruling of 11-16, coordinator's message 21: reading (a)): the board's own project file of a board with no .kicad_pro (RULES_GAPS.md 11-16 16:5x, reading (iii)), copied byte for byte with no function, accepted only for the seven boards H14, H15, H16, H17, H18, H22, H24, and only when its drc_exclusions is an empty list; otherwise a named error before any KiCad start. Link 2 (MERGED.md Q1) routes the file through harness/kpro.py with link 1's checks still in force (kpro.own_project is ownpro's); on the seven boards the function's file equals the bytes (FX-SEVEN). Written by hand before link 2's Q1 code. run_fx.py (light: no KiCad, no pcbr): harness/ownpro.py and harness/kpro.py from this repo, the router's signoff.py / bench.py / ingest.py read from --router (default D:\\fuether\\pcb-route\\router_link2\\py; evaluate stubbed), box/pinseed.py. pins/pin_tool.py's cases are elsewhere: build and confirm FX-PINAUDIT's since 11-18 (Line 44), PackSteps.function and F17 FX-CAPL's (Line 46; this set runs in the pack, and pins/ is in no pack). The fixture's own fake boards join ownpro.SEVEN in this process only. run_kicad.py (heavy: KiCad 9.0.8, one process at a time): H14 in a combo tree (--code, tools/combo_tree.py).",
+ "seven": {
+  "H14": "47de818404869c9907b4abd017d671519739c747d1cd0543d7c4bc5f8279d892",
+  "H15": "6bba54905cfd7ff004a2d9cfb05b0c1b9c0586745186f5ff6ce86ddf3a210bb3",
+  "H16": "260a8c8429a14645014ab20f9ba4e3f04dadf3433453895dd43919bb65b0f79e",
+  "H17": "3acf7af7d39d54ba87343845d78851b0245a6290841cb463c42c7e41696404f4",
+  "H18": "725a0f9ba0fd7ee6e6a93aefc9e3d765ce8a7748824d07a63f2c6772d6ec63c5",
+  "H22": "4597f3ac08e21c09253b27ca1b9e26aaf3c3d3e2147b6c0d79c0dc6aa555e201",
+  "H24": "a656f5d0816d94eea083a59781ff1c8bb870b84cfe0ba2c7c4214152e9a2df39"
+ },
+ "light": {
+  "ownpro is this repo's": true,
+  "ownpro.SEVEN: the seven boards by the sha256 of each one's original .kicad_pcb (expected.json seven, measured 11-16 18:15 PT on the PC's boards\\hardtier files)": true,
+  "ownpro.own_project: a board with its own .kicad_pro -> that file, even when the judge dir holds own.kicad_pro": true,
+  "ownpro.own_project: one of the seven without -> <judge dir>/own.kicad_pro": true,
+  "ownpro.own_project: a board with no .kicad_pro that is not one of the seven -> NotSevenBoard, even with a good own.kicad_pro in its judge dir": true,
+  "ownpro.own_project: one of the seven with no own.kicad_pro in its judge dir, or no judge dir -> NoOwnProject": true,
+  "ownpro.own_project: own.kicad_pro with exclusions, or with no drc_exclusions list -> OwnProjectExclusions": true,
+  "the three refusals are OwnProjectRefused, a RuntimeError": true,
+  "ownpro.copy_own: the destination holds own.kicad_pro's bytes, no function (a list that the function would empty is never reached: refused first); a stale destination file is replaced": true,
+  "kpro.own_project and kpro.NoOwnProject are harness/ownpro.py's (link 1's checks run in link 2)": true,
+  "kpro.write_board_files, board with its own .kicad_pro: a byte copy, the same bytes with or without a judge dir, exclusions_emptied 0": true,
+  "kpro.write_board_files, one of the seven without: the function's file of own.kicad_pro, equal to its bytes (an empty list), exclusions_emptied 0": true,
+  "kpro.write_board_files, one of the seven whose own.kicad_pro has exclusions, or not one of the seven: the named error (OwnProjectExclusions, NotSevenBoard), and no .kicad_pro left at the destination": true,
+  "kpro.write_board_files, one of the seven without and no own.kicad_pro: NoOwnProject, and no .kicad_pro left at the destination": true,
+  "kpro.write_board_files keeps Q1 1.5's rule file: none -> a stale one removed": true,
+  "signoff.copy_project: a base work dir (S0's bare.kicad_pro there) and a candidate dir (none) get the same bare.kicad_pro bytes, those of own.kicad_pro; _signoff passes its judge dir to both of its copy_project calls (source)": true,
+  "signoff.copy_project: out.kicad_pro = own.kicad_pro's bytes; a board with its own .kicad_pro: a byte copy of it, as before": true,
+  "signoff.copy_project: a board with no .kicad_pro that is not one of the seven -> NotSevenBoard and no .kicad_pro written; own.kicad_pro with exclusions -> OwnProjectExclusions and no .kicad_pro written": true,
+  "signoff.ref_stats (evaluate stubbed): beside the human board copy, when its stats and DRC run, ref.kicad_pro = own.kicad_pro's bytes": true,
+  "signoff.ref_stats with exclusions in own.kicad_pro: OwnProjectExclusions, and neither stats nor DRC ran": true,
+  "no KiCad start before the check (source): _signoff's bare copy_project before its first kicad_step.run; ref_stats' copy_project before board_stats; bench.fab_floor's own_project before fab_floor_check; ingest.run_one's own_project before pcbnew.LoadBoard": true,
+  "bench.fab_floor (evaluate stubbed): a board without .kicad_pro passes a project stem whose .kicad_pro = own.kicad_pro's bytes and which has no .kicad_dru; a board with one passes its own stem": true,
+  "ingest.run_one (source): judge mode takes the project file from kpro.own_project(pcb, outdir), router S0 mode keeps <stem>.kicad_pro, and no other .kicad_pro path is read in run_one": true,
+  "pinseed.PIN_FILES holds own.kicad_pro; seed copies and seals it when the manifest lists it": true,
+  "kpro.kicad_write_own (`python kpro.py own`) is harness/ownpro.py's: link 2's own wrapper runs AUDIT_MERGED 5.4's recipe too": true,
+  "ownpro.kicad_write_own, AUDIT_MERGED 5.4's recipe (stand-in pcbnew; coordinator 22:52): the original copied into the fresh folder as ref.kicad_pcb, pcbnew.LoadBoard on it, pcbnew.SaveBoard to the same path; the file is the ref.kicad_pro that this save writes (ref_kicad_pro in the result, KiCad's version line beside it); the code writes nothing else there": true,
+  "ownpro.kicad_write_own: a folder that does not exist yet is made and used; a folder that holds anything is refused before any load (a fresh folder)": [true, true]
+ },
+ "kicad": {
+  "kpro.py own in two fresh folders (AUDIT_MERGED 5.4's recipe): both write ref.kicad_pro, byte-equal after the function (5.4 (1), link 2); KiCad's version line recorded": true,
+  "5.4 (3), link 2: the generated ref.kicad_pro through the function is byte-equal to hardtier_k9\\<board folder>\\ref.kicad_pro through the function": true,
+  "the generated file's net classes equal the original's net_class blocks: names, clearance, track width, and each class's nets": true,
+  "KiCad's python, loading a KiCad 9 copy of H14 (no net class inside) beside the project file signoff.copy_project writes from own.kicad_pro: 7 classes, every clearance 0.102 mm, every net of the original's class lists in its class": true,
+  "kicad-cli DRC: every clearance violation of that copy (beside the pinned file) and of the original KiCad 5 file requires 0.102 mm, the class clearance, with at least one on each; the copy with no project file requires 0.2 mm on every one (coordinator 23:03; replaces the equal-multiset case after its first run)": [[0.102], [0.102], [0.2]],
+  "the same KiCad 9 copy with no project file (the committed code's reading (i)): its multiset differs from the original's": true
+ }
+}

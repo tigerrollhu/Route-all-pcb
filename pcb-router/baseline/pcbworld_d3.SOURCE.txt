@@ -1,0 +1,4 @@
+pcbworld_d3.json: byte copy of PCBWorld's configs/datasets/d3.json (the paper's D3 split: easy / medium / hard train and test).
+source: C:\Users\notin\pcb-route-data\src\pcbworld\PCBWorld-main\configs\datasets\d3.json
+sha256: 44554be865fe291c7c07094fc47677b61d10eb86cf4bfc252732c3f58b4bb953
+copied 2026-11-15 by G for tools/l0_table.py --d3 (table at 77c35f0). Benchmark data already on the PC; not a new download.

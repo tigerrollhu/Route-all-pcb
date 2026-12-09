@@ -1,0 +1,2 @@
+# signoff_retry: byte-exact files (run_signoff_retry.sh runs on Linux; signoff_new.py is checked by sha256). No EOL conversion.
+* -text

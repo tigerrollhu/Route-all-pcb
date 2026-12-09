@@ -1,0 +1,27 @@
+{
+ "_about": "FX-M48J (K, 11-17): the judge side of AUDIT_MERGED M48 / M53 as JUDGE_FIX_BUILD_LOG.md 'M48/M53 interface for K' (master d1abaf1) gives it; final JUDGE_MERGED 1.4, 1.5, 1.8, 1.11, 2.4. Written before the code.",
+ "seal_keys": ["board", "files", "judged", "manifest_sha256", "marks", "pin_confirm_seq", "pin_id", "ref2", "register_sets"],
+ "seed": {
+  "stable board, register at seq 3: judged is the manifest's, no ref2, no marks, the register's other set": {"ok": true, "judged": "S1", "ref2": {}, "marks": [], "register_sets": ["S5"], "pin_confirm_seq": 3},
+  "stable board, register at seq 1: entry 3 not yet in the state": {"ok": true, "judged": "S1", "ref2": {}, "marks": [], "register_sets": [], "pin_confirm_seq": 1},
+  "unstable board, register at seq 3: ref2 = the checker's 9 values; register sets other than the two builds', unconfirmed entry 2 adds nothing": {"ok": true, "judged": "S1", "ref2": "ref2(S2)", "marks": ["reference unstable"], "register_sets": ["S3"], "pin_confirm_seq": 3},
+  "one-build board: no ref2 (the mark is not 'reference unstable')": {"ok": true, "judged": "S2", "ref2": {}, "marks": ["reference unstable, one build"], "register_sets": [], "pin_confirm_seq": 3},
+  "no register (seq 0): no register sets": {"ok": true, "judged": "S1", "ref2": {}, "marks": [], "register_sets": [], "pin_confirm_seq": 0}
+ },
+ "seed_build2_file": {
+  "unstable board: ingest_report.build2.json copied and sealed with its sha256": true
+ },
+ "seal_files_unchanged": {
+  "the seal's files map lists only the copied files and via_in_pad_decl.json (signoff.pin_check reads only files)": true
+ },
+ "fab_floor_check_step": {
+  "default step name": "fab_floor",
+  "step fab_floor.build2 passed through to the KiCad step": "fab_floor.build2"
+ },
+ "run_set": {
+  "pin_register, no register file": {"sha256": null, "confirm_seq": 0, "name": "REF_PIN_PX.confirm.json"},
+  "pin_register, a register of 3 entries": {"sha256": "file", "confirm_seq": 3, "name": "REF_PIN_PX.confirm.json"},
+  "scored_setup records the register state (pin_register)": true,
+  "start_job hands seed the register and the seq": true
+ }
+}

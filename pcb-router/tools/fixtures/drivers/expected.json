@@ -1,0 +1,14 @@
+{
+ "note": "FX-DRIVERS (JUDGE_MERGED 3.2's code line for box/run_judge.py, m5c_judge.py, m5c_s0j.py, abj_humans.py; 3.4): written by hand before the code. The shared helper box/judge_job.env_job is run on a temp template and JENV.json; the four drivers are read as source (they import the router's plat from a judge pack at their top, so they cannot start in the judge repo alone).",
+ "env_job": {
+  "two jobs get two fresh dirs, each copy with the template's listing hash": true,
+  "the job's variables: PCB_JENV, the config copy, PCBR_KICAD_JOBDIR = the judge side's own folder <job>/judge": true,
+  "a template whose hash is not JENV.json's is refused": true
+ },
+ "drivers": {
+  "box/run_judge.py": {"reads the user's live KiCad config": false, "takes --jenv": true, "uses judge_job.env_job per job": true},
+  "box/m5c_judge.py": {"reads the user's live KiCad config": false, "takes --jenv": true, "uses judge_job.env_job per job": true},
+  "box/m5c_s0j.py": {"reads the user's live KiCad config": false, "takes --jenv": true, "uses judge_job.env_job per job": true},
+  "box/abj_humans.py": {"reads the user's live KiCad config": false, "takes --jenv": true, "uses judge_job.env_job per job": true}
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "s5p_reduced/1",
+ "_fixture": "S5_ROUTE_A_FABLE.md 8.2 G, L comes with M. Made-up numbers; PV facts valid.",
+ "pv": {
+  "PV1": {"BI_plain": {"same": true, "backstop": "0"}, "BI_prof": {"same": true, "backstop": "0"},
+          "H17_prof": {"same": true, "backstop": "0"}, "H37_prof": {"same": true, "backstop": "0"},
+          "H06_prof": {"same": true, "backstop": "0"}, "H13_prof": {"same": true, "backstop": "0"}},
+  "PV2": {"BI": {"phase_ratio": 1.0, "mean_ratio": 1.02}, "BX": {"phase_ratio": 1.0, "mean_ratio": 0.98},
+          "BM": {"phase_ratio": 1.0, "mean_ratio": 1.01}},
+  "PV3": {"BI_wall_ratio": 1.06, "BX_work_ratio": 0.94, "BM_work_ratio": 0.95},
+  "PV4": {"seg": 5535165922, "via": 4744388296},
+  "PV5": {"BX_plain_backstop": "1", "BM_plain_backstop": "1"}
+ },
+ "rule_cells": {
+  "BX": {"w": 0.45, "shares": {"far": 0.50, "rep": 0.04, "loc": 0.40}},
+  "BM": {"w": 0.675, "shares": {"far": 0.50, "rep": 0.04, "loc": 0.40}}
+ }
+}

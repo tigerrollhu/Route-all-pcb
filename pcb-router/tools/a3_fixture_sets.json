@@ -1,0 +1,884 @@
+{
+ "about": [
+  "A3 fixture-set catalog of the judge repo (coordinator's rulings 11-17 17:1x, item 3). It moves with the pack. pins/pin_tool.py has no catalog of its own; it reads the catalog file of the tree it checks.",
+  "JM:970: every fixture set of the judge repo at the first pin's judge commit, each file listed with its sha256. A fixture may be added; none is removed for a later pack. A later pack's catalog must hold every set and runner of the first pin's list, with the same entries; one removed or changed fails the (list) row. Add a set here with its command line; no tool change is needed.",
+  "sets: {set: {runners: {path: entry}, tree, optional, modules}}. tree: pack (default; read and run in the pack) or judge (read and run in the judge repo: pins/ is in no pack). optional: link2's sets, listed when the tree holds them. modules: files named like a runner that are not one.",
+  "entry: argv (tokens {python} {runner} {work} {pack} {router} {set} {judge} {git} {bash} {pcbr}, and one per input), platform (pc, box or both), cases (regex of a case line when not PASS/FAIL/ok), inputs, note.",
+  "inputs (ruling 2): board {path}: a file in the pack; the list records its sha256, and a path given with --fx-value must have that sha256. router_git {commit}: the router commit fflog reads, and the repo whose git objects give crashretry's test_signoff_kicad 83cada5's sources (--old-git; RULES_GAPS 11-18 09:27; one repo serves both); the repo given with --fx-value must have that HEAD.",
+  "A runner may be a PowerShell script (coordinator 11-17, L's tools/fixtures/quietps, PC only): its argv is powershell -NoProfile -ExecutionPolicy Bypass -File {runner} -Work {work}. A file named run_fx*.ps1 or test_*.ps1 is a fixture root as a .py one is.",
+  "{bash} is the bash the pre-flight is given (--bash; on the PC PortableGit's bash.exe), never a path written into a fixture (J's Line 41: cleanup runs box/cleanup.sh through it on both platforms)."
+ ],
+ "format": 1,
+ "sets": {
+  "box/s5p": {
+   "runners": {
+    "box/s5p/run_tests.py": {
+     "argv": [
+      "{python}",
+      "-I",
+      "{runner}"
+     ],
+     "cases": "\\S+\\s+\\S+\\s+(PASS|FAIL)\\b",
+     "platform": "both"
+    }
+   }
+  },
+  "box/test_plat.py": {
+   "runners": {
+    "box/test_plat.py": {
+     "argv": [
+      "{python}",
+      "-I",
+      "{runner}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "pins/fixtures/audit": {
+   "runners": {
+    "pins/fixtures/audit/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   },
+   "tree": "judge"
+  },
+  "pins/fixtures/pin": {
+   "runners": {
+    "pins/fixtures/pin/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   },
+   "tree": "judge"
+  },
+  "router/py/test_fixtures/crashretry": {
+   "runners": {
+    "router/py/test_kicad_step.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}"
+     ],
+     "cases": null,
+     "platform": "pc"
+    },
+    "router/py/test_signoff_kicad.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--old-git",
+      "{router_git}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "inputs": {
+      "router_git": {
+       "commit": "eda19e2c958dca91576740ca5347a405d6121c22"
+      }
+     },
+     "platform": "pc"
+    }
+   }
+  },
+  "tools/f1_fixture": {
+   "runners": {
+    "tools/f1_fixture/f1_run.py": {
+     "argv": [
+      "{python}",
+      "-I",
+      "{runner}",
+      "--code",
+      "{pack}",
+      "--out",
+      "{work}",
+      "--fixture",
+      "{set}"
+     ],
+     "cases": "\\S+\\s+\\d+/\\d+\\s",
+     "platform": "box"
+    },
+    "tools/f1_fixture/test_f1_fab_floor.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/callid": {
+   "runners": {
+    "tools/fixtures/callid/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--router",
+      "{router}",
+      "--wc",
+      "{pack}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/callid_e2e": {
+   "runners": {
+    "tools/fixtures/callid_e2e/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--combo",
+      "{pack}",
+      "--pcbr",
+      "{pcbr}",
+      "--board",
+      "{board}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "inputs": {
+      "board": {
+       "path": "tools/f1_fixture/boards/tp_d75_m0400/tp_d75_m0400.kicad_pcb"
+      }
+     },
+     "platform": "pc"
+    }
+   }
+  },
+  "tools/fixtures/capl": {
+   "runners": {
+    "tools/fixtures/capl/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}",
+      "--git",
+      "{git}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   },
+   "tree": "judge"
+  },
+  "tools/fixtures/cleanup": {
+   "runners": {
+    "tools/fixtures/cleanup/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}",
+      "--bash",
+      "{bash}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/drivers": {
+   "runners": {
+    "tools/fixtures/drivers/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    },
+    "tools/fixtures/drivers/run_fx_runjudge.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/env": {
+   "runners": {
+    "tools/fixtures/env/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/eval": {
+   "runners": {
+    "tools/fixtures/eval/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--main",
+      "{pack}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/fflog": {
+   "runners": {
+    "tools/fixtures/fflog/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--router-git",
+      "{router_git}"
+     ],
+     "cases": null,
+     "inputs": {
+      "router_git": {
+       "commit": "eda19e2c958dca91576740ca5347a405d6121c22"
+      }
+     },
+     "platform": "pc"
+    }
+   },
+   "tree": "judge"
+  },
+  "tools/fixtures/firstrow": {
+   "runners": {
+    "tools/fixtures/firstrow/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/installgate": {
+   "runners": {
+    "tools/fixtures/installgate/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}",
+      "--bash",
+      "{bash}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/keep": {
+   "runners": {
+    "tools/fixtures/keep/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/kguard": {
+   "runners": {
+    "tools/fixtures/kguard/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--combo",
+      "{pack}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/kind8": {
+   "runners": {
+    "tools/fixtures/kind8/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--main",
+      "{pack}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/kpro": {
+   "optional": true,
+   "runners": {
+    "tools/fixtures/kpro/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/kstart": {
+   "runners": {
+    "tools/fixtures/kstart/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/ktpl": {
+   "runners": {
+    "tools/fixtures/ktpl/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--root",
+      "{judge}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/l0": {
+   "runners": {
+    "tools/fixtures/l0/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}"
+     ],
+     "cases": null,
+     "platform": "both"
+    },
+    "tools/fixtures/l0/run_fx_audit.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/m48j": {
+   "runners": {
+    "tools/fixtures/m48j/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--main",
+      "{pack}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/newpin": {
+   "runners": {
+    "tools/fixtures/newpin/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--main",
+      "{pack}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/ownpro": {
+   "runners": {
+    "tools/fixtures/ownpro/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}",
+      "--router",
+      "{router}"
+     ],
+     "cases": null,
+     "platform": "both"
+    },
+    "tools/fixtures/ownpro/run_kicad.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--code",
+      "{pack}",
+      "--work",
+      "{work}",
+      "--board",
+      "{h14}",
+      "--k9",
+      "{k9}"
+     ],
+     "cases": null,
+     "inputs": {
+      "h14": {
+       "absent": [
+        "DFTBoard.kicad_dru",
+        "DFTBoard.kicad_pro"
+       ],
+       "file": "C:/Users/notin/pcb-route-data/boards/hardtier/14_zynqpcb-dftboard-juliancoy/DFTBoard.kicad_pcb",
+       "sha256": "47de818404869c9907b4abd017d671519739c747d1cd0543d7c4bc5f8279d892"
+      },
+      "k9": {
+       "dir": "C:/Users/notin/pcb-route-data/boards/hardtier_k9",
+       "files": {
+        "14_zynqpcb-dftboard-juliancoy/ref.kicad_pro": "848d2d0d2ed6968bc6df080de2572e3fd6e4ea9df944ffddf4d8b1cb4c47f6ec"
+       }
+      }
+     },
+     "platform": "pc"
+    }
+   }
+  },
+  "tools/fixtures/pack": {
+   "runners": {
+    "tools/fixtures/pack/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}",
+      "--git",
+      "{git}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/pccfg": {
+   "runners": {
+    "tools/fixtures/pccfg/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/pool": {
+   "runners": {
+    "tools/fixtures/pool/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}",
+      "--router",
+      "{router}"
+     ],
+     "cases": null,
+     "platform": "both"
+    },
+    "tools/fixtures/pool/run_fx_resume.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}",
+      "--router",
+      "{router}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/quietproc": {
+   "runners": {
+    "tools/fixtures/quietproc/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/quietps": {
+   "runners": {
+    "tools/fixtures/quietps/run_fx.ps1": {
+     "argv": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "{runner}",
+      "-Work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "pc"
+    }
+   }
+  },
+  "tools/fixtures/readout": {
+   "runners": {
+    "tools/fixtures/readout/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}"
+     ],
+     "cases": null,
+     "platform": "both"
+    },
+    "tools/fixtures/readout/run_fx_cmd.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/rejudge": {
+   "runners": {
+    "tools/fixtures/rejudge/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/remeasure_box": {
+   "runners": {
+    "tools/fixtures/remeasure_box/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--judge",
+      "{judge}",
+      "--pack",
+      "{pack}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/runset": {
+   "modules": [
+    "tools/fixtures/runset/run_fx_l.py"
+   ],
+   "runners": {
+    "tools/fixtures/runset/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--main",
+      "{pack}",
+      "--work",
+      "{work}",
+      "--git",
+      "{git}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/seven": {
+   "optional": true,
+   "runners": {
+    "tools/fixtures/seven/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/valid": {
+   "runners": {
+    "tools/fixtures/valid/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/vipdecl": {
+   "runners": {
+    "tools/fixtures/vipdecl/run_fx.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--router",
+      "{router}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  },
+  "tools/fixtures/watchdog": {
+   "runners": {
+    "tools/fixtures/watchdog/run_fx.ps1": {
+     "argv": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "{runner}",
+      "-Work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "pc"
+    }
+   }
+  },
+  "tools/signoff_retry/q2": {
+   "runners": {
+    "tools/signoff_retry/q2/test_q2cmp.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}"
+     ],
+     "cases": null,
+     "platform": "both"
+    },
+    "tools/signoff_retry/q2/test_q2drive.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}",
+      "--git",
+      "{git}"
+     ],
+     "cases": null,
+     "platform": "both"
+    },
+    "tools/signoff_retry/q2/test_q2guard.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}",
+      "--git",
+      "{git}",
+      "--judge",
+      "{pack}",
+      "--q2",
+      "{set}"
+     ],
+     "cases": null,
+     "platform": "pc"
+    },
+    "tools/signoff_retry/q2/test_q2read.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}",
+      "--git",
+      "{git}",
+      "--judge",
+      "{pack}"
+     ],
+     "cases": null,
+     "platform": "both"
+    },
+    "tools/signoff_retry/q2/test_q2switch.py": {
+     "argv": [
+      "{python}",
+      "-B",
+      "-I",
+      "{runner}",
+      "--work",
+      "{work}",
+      "--git",
+      "{git}",
+      "--judge",
+      "{pack}"
+     ],
+     "cases": null,
+     "platform": "both"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "note": "FX-POOL resume (L, 11-17; v2 F9 / final JM 5.3 'An interrupted run' JM:329-330 read as the coordinator ruled 13:1x: B with the finished arm's partner rerun in its own files; JM:332's precedent; 5.6 'How the arms run' JM:349; RULES_GAPS line by the coordinator). Written by hand before `pool.py resume`. A board with a job cut (in flight, or its first job done and its second not started) runs again, both arms back to back on one worker in the board's arm order: an arm with no finished job from fresh in the set (its partial boards/ and judge/ dirs moved to partial/<id>.r<k>/ and listed); an arm whose job finished (a row, or an abort: no row) as a partner rerun under <set>/resume/<id>.r<k>/ whose row, box_meta line and ledger line go to rows_resume.jsonl, box_meta_resume.jsonl and resume_done.jsonl, never rows.jsonl or box_done_*: its first row, its files and its own failure stand. The resume names its cause (--resume-cause) and the stop's marker; the code, pack, pin and environment must be the run's, else VOID (counts as a look).",
+ "common": {
+  "stopped": true,
+  "resume event: cause, stop marker (DIED or STOPPED), roots both sets": true,
+  "two run events (resume false, true), one code_id": [2, [false, true], 1],
+  "both sets DONE after the resume": true
+ },
+ "R1": {
+  "a resume without --resume-cause: refused, the ledger unchanged, no VOID.json": [true, true, false],
+  "starts after the resume (arm, id, attempt, kind)": [["on", "b2", 1, "fresh"], ["off", "b2", 0, "fresh"], ["off", "b3", 0, "fresh"], ["on", "b3", 0, "fresh"], ["on", "b4", 0, "fresh"], ["off", "b4", 0, "fresh"]],
+  "partials (arm, id, kept)": [["on", "b2", true]],
+  "rows.jsonl ids in order per arm": {"off": ["b1", "b2", "b3", "b4"], "on": ["b1", "b2", "b3", "b4"]},
+  "valid 5.6f, 5.6q, 5.3b, 5.3d find nothing": {"5.6f": [], "5.6q": [], "5.3d": [], "5.3b": []}
+ },
+ "R2": {
+  "starts after the resume (arm, id, attempt, kind)": [["on", "b2", 1, "partner"], ["off", "b2", 1, "fresh"], ["off", "b3", 0, "fresh"], ["on", "b3", 0, "fresh"], ["on", "b4", 0, "fresh"], ["off", "b4", 0, "fresh"]],
+  "partials (arm, id, kept)": [["off", "b2", true]],
+  "the resume event's pair for b2: [arm, kind] in order": [["on", "partner"], ["off", "fresh"]],
+  "on's rows_resume.jsonl [id, kinds], then resume_done and box_meta_resume line counts, then off has a rows_resume.jsonl": [["b2", []], 1, 1, false],
+  "rows.jsonl ids in order per arm": {"off": ["b1", "b2", "b3", "b4"], "on": ["b1", "b2", "b3", "b4"]},
+  "partner events (event, arm, id, root is the resume dir)": [["start", "on", "b2", true], ["end", "on", "b2", true]],
+  "valid 5.6f, 5.6q, 5.3b, 5.3d find nothing": {"5.6f": [], "5.6q": [], "5.3d": [], "5.3b": []}
+ },
+ "R3": {
+  "starts after the resume (arm, id, attempt, kind)": [["on", "b2", 1, "partner"], ["off", "b2", 0, "fresh"], ["off", "b3", 0, "fresh"], ["on", "b3", 0, "fresh"], ["on", "b4", 0, "fresh"], ["off", "b4", 0, "fresh"]],
+  "partials": [],
+  "rows.jsonl ids in order per arm": {"off": ["b1", "b2", "b3", "b4"], "on": ["b1", "b2", "b3", "b4"]},
+  "valid 5.6f, 5.6q, 5.3b, 5.3d find nothing": {"5.6f": [], "5.6q": [], "5.3d": [], "5.3b": []}
+ },
+ "R4": {
+  "starts after the resume (arm, id, attempt, kind)": [["on", "b4", 1, "partner"], ["off", "b4", 1, "fresh"]],
+  "b4's rows per arm (kinds)": {"off": [["missing board"]], "on": [["missing board"]]},
+  "on's rows_resume.jsonl lines, the partner events": [0, ["start", "abort"]],
+  "valid 5.6f, 5.6q, 5.3b, 5.3d find nothing": {"5.6f": [], "5.6q": [], "5.3d": [], "5.3b": []}
+ },
+ "R5": {
+  "on's rows_resume.jsonl [id, kinds]": [["b2", ["error"]]],
+  "valid 5.6f, 5.6q, 5.3b, 5.3d find nothing": {"5.6f": [], "5.6q": [], "5.3d": [], "5.3b": []}
+ },
+ "R6": {
+  "rc != 0; VOID.json diff per arm; counts_as_a_look; one void event; the events after it": [true, {"off": ["pcbr_sha256"], "on": ["pcbr_sha256"]}, {"off": true, "on": true}, 1, []]
+ }
+}

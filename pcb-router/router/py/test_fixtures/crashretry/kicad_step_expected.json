@@ -1,0 +1,3394 @@
+{
+ "_about": "Expected outputs of py/test_kicad_step.py, v2: the record format of pcb-family/judge_freeze/JUDGE_MERGED.md section 2 (frozen, sha256 56aa5e09...; it wins over design/CRASH_RETRY_FABLE.md 1.9 where they differ). Attempt record {try, rc, timeout, s, report, cause} plus, on a failed attempt, err (last 300 characters of stderr) and after (the checks of design 1.6 c); step record {step, where, ok, tries, failed_s}; KicadStepError carries .record and .fail {process, where, step, rcs, cause, tries} (cause: the first failed attempt's). v1 (c31fab0) is in git history. Platform: the Windows PC: a stand-in 'signal' is the access violation 0xC0000005 = 3221225477; a timed-out attempt has rc null. Placeholders: see fxcmp.py. Every case: a work dir wd (bare.kicad_pcb, bare.kicad_pro, apply.json; reports out.kicad_pcb, out_stats.json; wd is the watch folder), context where 'S6' with the log wd/kicad_steps.jsonl and an entries list (pipeline.json's log), kicad_step.FAILED reset to 0 with its path wd/kicad_failed.json.",
+
+ "pass": {
+  "_case": "nothing fails: one attempt, status 0, report true, failed_s 0; the process got exactly the command line and environment given; one log entry in _run's form with the step name; no evidence folder, no kicad_failed.json, no stderr line",
+  "steps": [{"step": "apply", "where": "S6", "ok": true,
+             "tries": [{"try": 1, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}], "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"}],
+  "returned": ["FAKE try 1\n", "fake stderr 1\n"],
+  "error": null, "error_is_step_record": null, "error_fail": null,
+  "entries": [{"cmd": "<any>", "rc": 0, "s": "<num>", "result": "", "stderr": "fake stderr 1\n", "step": "apply"}],
+  "wd": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "kicad_steps.jsonl", "out.kicad_pcb", "out_stats.json"],
+  "evidence": {},
+  "jsonl": [{"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 1},
+            {"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 1, "rc": 0, "cause": null, "s": "<num>"}],
+  "markers": [],
+  "failed_total": 0, "failed_matches": true, "kicad_failed_json": "absent",
+  "stderr_lines": [],
+  "extra": {"child_argv_equal": true, "child_env_equal": true, "child_mark_is_call_id": true, "runs": 1, "entry_cmd_tail_equal": true}
+ },
+
+ "plan_exit_1": {
+  "_case": "PCBR_TEST_KICAD_PLAN=apply:exit:1 with PCBR_KICAD_JOBDIR set: attempt 1 is the stand-in (partial reports, exit 1), attempt 2 the real program; the partial reports moved to the evidence folder; inputs, config and cache the same; a 10 s wait; failed_s >= 10 and FAILED grows by it; kicad_failed.json written; two log entries",
+  "steps": [{"step": "apply", "where": "S6", "ok": true,
+             "tries": [{"try": 1, "rc": 1, "timeout": false, "s": "<num>", "report": false, "cause": "exit", "err": "",
+                        "after": {"moved": ["out.kicad_pcb", "out_stats.json"], "inputs": "same", "config": "same",
+                                  "cache": "same", "wait_s": 10}},
+                       {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+             "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"}],
+  "returned": ["FAKE try 1\n", "fake stderr 1\n"],
+  "error": null, "error_is_step_record": null, "error_fail": null,
+  "entries": [{"cmd": "<any>", "rc": 1, "s": "<num>", "result": "", "stderr": "", "step": "apply"},
+              {"cmd": "<any>", "rc": 0, "s": "<num>", "result": "", "stderr": "fake stderr 1\n", "step": "apply"}],
+  "wd": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "kicad_fail", "kicad_failed.json", "kicad_steps.jsonl",
+         "out.kicad_pcb", "out_stats.json"],
+  "evidence": {"apply_try1": ["out.kicad_pcb", "out_stats.json", "stderr.txt", "stdout.txt"]},
+  "jsonl": [{"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 1},
+            {"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 1, "rc": 1, "cause": "exit", "s": "<num>"},
+            {"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 2},
+            {"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 2, "rc": 0, "cause": null, "s": "<num>"}],
+  "markers": ["apply.try1"],
+  "failed_total": "<ge:10>", "failed_matches": true, "kicad_failed_json": "matches",
+  "stderr_lines": ["<re:kicad_step: S6 apply try 1 of at most 3 failed \\(exit, rc=1\\) after \\d+\\.\\d\\d s; running it again in 10 s\\. stderr tail:.*>"],
+  "extra": {"evidence_text": {"out.kicad_pcb": "partial", "out_stats.json": "partial"}, "job_unchanged": true,
+            "reports_now": ["(kicad_pcb ok 1)\n", {"ok": 1}], "runs": 1,
+            "marker_json": {"step": "apply", "try": 1, "cause": "exit", "where": "S6", "pid": "<num>", "t": "<num>"}}
+ },
+
+ "plan_signal_1": {
+  "_case": "PCBR_TEST_KICAD_PLAN=apply:signal:1, no PCBR_KICAD_JOBDIR: the stand-in dies by an access violation (Windows 0xC0000005, kept unsigned); config and cache not checked",
+  "steps": [{"step": "apply", "where": "S6", "ok": true,
+             "tries": [{"try": 1, "rc": 3221225477, "timeout": false, "s": "<num>", "report": false, "cause": "signal", "err": "",
+                        "after": {"moved": ["out.kicad_pcb", "out_stats.json"], "inputs": "same", "config": "not checked",
+                                  "cache": "not checked", "wait_s": 10}},
+                       {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+             "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"}],
+  "returned": ["FAKE try 1\n", "fake stderr 1\n"],
+  "error": null, "error_is_step_record": null, "error_fail": null, "entries": "<any>",
+  "wd": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "kicad_fail", "kicad_failed.json", "kicad_steps.jsonl",
+         "out.kicad_pcb", "out_stats.json"],
+  "evidence": {"apply_try1": ["out.kicad_pcb", "out_stats.json", "stderr.txt", "stdout.txt"]},
+  "jsonl": [{"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 1},
+            {"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 1, "rc": 3221225477, "cause": "signal", "s": "<num>"},
+            {"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 2},
+            {"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 2, "rc": 0, "cause": null, "s": "<num>"}],
+  "markers": ["apply.try1"],
+  "failed_total": "<ge:10>", "failed_matches": true, "kicad_failed_json": "matches",
+  "stderr_lines": ["<re:kicad_step: S6 apply try 1 of at most 3 failed \\(signal, rc=3221225477\\) after \\d+\\.\\d\\d s; running it again in 10 s\\. stderr tail:.*>"],
+  "extra": {"runs": 1}
+ },
+
+ "plan_no_report_1": {
+  "_case": "PCBR_TEST_KICAD_PLAN=apply:no_report:1: status 0 and no report: report false, cause no_report; nothing to move but stdout / stderr",
+  "steps": [{"step": "apply", "where": "S6", "ok": true,
+             "tries": [{"try": 1, "rc": 0, "timeout": false, "s": "<num>", "report": false, "cause": "no_report", "err": "",
+                        "after": {"moved": [], "inputs": "same", "config": "not checked", "cache": "not checked",
+                                  "wait_s": 10}},
+                       {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+             "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"}],
+  "returned": ["FAKE try 1\n", "fake stderr 1\n"],
+  "error": null, "error_is_step_record": null, "error_fail": null, "entries": "<any>",
+  "wd": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "kicad_fail", "kicad_failed.json", "kicad_steps.jsonl",
+         "out.kicad_pcb", "out_stats.json"],
+  "evidence": {"apply_try1": ["stderr.txt", "stdout.txt"]},
+  "jsonl": "<any>",
+  "markers": ["apply.try1"],
+  "failed_total": "<ge:10>", "failed_matches": true, "kicad_failed_json": "matches",
+  "stderr_lines": ["<re:kicad_step: S6 apply try 1 of at most 3 failed \\(no_report, rc=0\\) after \\d+\\.\\d\\d s; running it again in 10 s\\. stderr tail:.*>"],
+  "extra": {"runs": 1}
+ },
+
+ "bad_json_report": {
+  "_case": "the program itself ends 0 with an unreadable .json report (\"partial\"): report false, no_report, err = its stderr; both reports moved; the rerun's reports are kept",
+  "steps": [{"step": "apply", "where": "S6", "ok": true,
+             "tries": [{"try": 1, "rc": 0, "timeout": false, "s": "<num>", "report": false, "cause": "no_report",
+                        "err": "fake stderr 1\n",
+                        "after": {"moved": ["out.kicad_pcb", "out_stats.json"], "inputs": "same", "config": "not checked",
+                                  "cache": "not checked", "wait_s": 10}},
+                       {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+             "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"}],
+  "returned": ["FAKE try 2\n", "fake stderr 2\n"],
+  "error": null, "error_is_step_record": null, "error_fail": null, "entries": "<any>",
+  "wd": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "kicad_fail", "kicad_failed.json", "kicad_steps.jsonl",
+         "out.kicad_pcb", "out_stats.json"],
+  "evidence": {"apply_try1": ["out.kicad_pcb", "out_stats.json", "stderr.txt", "stdout.txt"]},
+  "jsonl": "<any>",
+  "markers": [],
+  "failed_total": "<ge:10>", "failed_matches": true, "kicad_failed_json": "matches",
+  "stderr_lines": ["<re:kicad_step: S6 apply try 1 of at most 3 failed \\(no_report, rc=0\\) after \\d+\\.\\d\\d s; running it again in 10 s\\. stderr tail: fake stderr 1>"],
+  "extra": {"evidence_text": {"out.kicad_pcb": "partial", "out_stats.json": "partial", "stdout.txt": "FAKE try 1\n",
+                              "stderr.txt": "fake stderr 1\n"},
+            "reports_now": ["(kicad_pcb ok 2)\n", {"ok": 2}], "runs": 2}
+ },
+
+ "timeout_3": {
+  "_case": "the program and a child it started sleep past a 3 s limit on every attempt: timeout three times (rc null, timeout true), the whole process tree killed each time (plat.kill_tree), two 10 s waits, KicadStepError with the text of design 1.7, the record and fail (cause timeout)",
+  "steps": [
+   {
+    "step": "apply",
+    "where": "S6",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": null,
+      "timeout": true,
+      "s": "<ge:2.9>",
+      "report": false,
+      "cause": "timeout",
+      "err": "fake stderr 1\n",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": null,
+      "timeout": true,
+      "s": "<ge:2.9>",
+      "report": false,
+      "cause": "timeout",
+      "err": "fake stderr 2\n",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 3,
+      "rc": null,
+      "timeout": true,
+      "s": "<ge:2.9>",
+      "report": false,
+      "cause": "timeout",
+      "err": "fake stderr 3\n",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "tries_used"
+     }
+    ],
+    "failed_s": "<ge:28.7>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "returned": null,
+  "error": "<re:KiCad step apply \\(S6\\) failed after 3 attempt\\(s\\): rcs \\[None, None, None\\], causes \\['timeout', 'timeout', 'timeout'\\]: FAKE try 3\n fake stderr 3\n>",
+  "error_is_step_record": true,
+  "error_fail": {
+   "process": "kicad-python",
+   "where": "S6",
+   "step": "apply",
+   "rcs": [
+    null,
+    null,
+    null
+   ],
+   "cause": "timeout",
+   "tries": 3
+  },
+  "entries": [
+   {
+    "cmd": "<any>",
+    "rc": null,
+    "s": "<num>",
+    "result": "",
+    "stderr": "fake stderr 1\n",
+    "step": "apply"
+   },
+   {
+    "cmd": "<any>",
+    "rc": null,
+    "s": "<num>",
+    "result": "",
+    "stderr": "fake stderr 2\n",
+    "step": "apply"
+   },
+   {
+    "cmd": "<any>",
+    "rc": null,
+    "s": "<num>",
+    "result": "",
+    "stderr": "fake stderr 3\n",
+    "step": "apply"
+   }
+  ],
+  "wd": [
+   "apply.json",
+   "bare.kicad_pcb",
+   "bare.kicad_pro",
+   "kicad_fail",
+   "kicad_failed.json",
+   "kicad_steps.jsonl"
+  ],
+  "evidence": {
+   "apply_try1": [
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_try2": [
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_try3": [
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_replay.json": []
+  },
+  "jsonl": [
+   {
+    "step": "apply",
+    "where": "S6", "call_id": "<re:[0-9a-f]{32}>",
+    "try": 1
+   },
+   {
+    "step": "apply",
+    "where": "S6", "call_id": "<re:[0-9a-f]{32}>",
+    "try": 1,
+    "rc": null,
+    "cause": "timeout",
+    "s": "<num>"
+   },
+   {
+    "step": "apply",
+    "where": "S6", "call_id": "<re:[0-9a-f]{32}>",
+    "try": 2
+   },
+   {
+    "step": "apply",
+    "where": "S6", "call_id": "<re:[0-9a-f]{32}>",
+    "try": 2,
+    "rc": null,
+    "cause": "timeout",
+    "s": "<num>"
+   },
+   {
+    "step": "apply",
+    "where": "S6", "call_id": "<re:[0-9a-f]{32}>",
+    "try": 3
+   },
+   {
+    "step": "apply",
+    "where": "S6", "call_id": "<re:[0-9a-f]{32}>",
+    "try": 3,
+    "rc": null,
+    "cause": "timeout",
+    "s": "<num>"
+   }
+  ],
+  "markers": [],
+  "failed_total": "<ge:28.7>",
+  "failed_matches": true,
+  "kicad_failed_json": "matches",
+  "stderr_lines": [
+   "<re:kicad_step: S6 apply try 1 of at most 3 failed \\(timeout, rc=None\\) after \\d+\\.\\d\\d s; running it again in 10 s\\. stderr tail: fake stderr 1>",
+   "<re:kicad_step: S6 apply try 2 of at most 3 failed \\(timeout, rc=None\\) after \\d+\\.\\d\\d s; running it again in 10 s\\. stderr tail: fake stderr 2>",
+   "<re:kicad_step: S6 apply try 3 of at most 3 failed \\(timeout, rc=None\\) after \\d+\\.\\d\\d s; no further attempt: 3 attempts run\\. stderr tail: fake stderr 3>"
+  ],
+  "extra": {
+   "children_alive": [
+    false,
+    false,
+    false
+   ],
+   "evidence_text": {
+    "stdout.txt": "FAKE try 1\n"
+   },
+   "runs": 3
+  }
+ },
+
+ "plan_exit_3": {
+  "_case": "PCBR_TEST_KICAD_PLAN=apply:exit:3: three failed attempts, then KicadStepError; no report left in the work dir; three evidence folders; kicad_failed.json and kicad_steps.jsonl stay in the work dir (never moved); fail cause exit",
+  "steps": [
+   {
+    "step": "apply",
+    "where": "S6",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "",
+      "after": {
+       "moved": [
+        "out.kicad_pcb",
+        "out_stats.json"
+       ],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "",
+      "after": {
+       "moved": [
+        "out.kicad_pcb",
+        "out_stats.json"
+       ],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 3,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "",
+      "after": {
+       "moved": [
+        "out.kicad_pcb",
+        "out_stats.json"
+       ],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "tries_used"
+     }
+    ],
+    "failed_s": "<ge:20>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "returned": null,
+  "error": "<re:KiCad step apply \\(S6\\) failed after 3 attempt\\(s\\): rcs \\[1, 1, 1\\], causes \\['exit', 'exit', 'exit'\\]:.*>",
+  "error_is_step_record": true,
+  "error_fail": {
+   "process": "kicad-python",
+   "where": "S6",
+   "step": "apply",
+   "rcs": [
+    1,
+    1,
+    1
+   ],
+   "cause": "exit",
+   "tries": 3
+  },
+  "entries": "<any>",
+  "wd": [
+   "apply.json",
+   "bare.kicad_pcb",
+   "bare.kicad_pro",
+   "kicad_fail",
+   "kicad_failed.json",
+   "kicad_steps.jsonl"
+  ],
+  "evidence": {
+   "apply_try1": [
+    "out.kicad_pcb",
+    "out_stats.json",
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_try2": [
+    "out.kicad_pcb",
+    "out_stats.json",
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_try3": [
+    "out.kicad_pcb",
+    "out_stats.json",
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_replay.json": []
+  },
+  "jsonl": "<any>",
+  "markers": [
+   "apply.try1",
+   "apply.try2",
+   "apply.try3"
+  ],
+  "failed_total": "<ge:20>",
+  "failed_matches": true,
+  "kicad_failed_json": "matches",
+  "stderr_lines": [
+   "<re:kicad_step: S6 apply try 1 of at most 3 failed \\(exit, rc=1\\) after .*running it again in 10 s\\..*>",
+   "<re:kicad_step: S6 apply try 2 of at most 3 failed \\(exit, rc=1\\) after .*running it again in 10 s\\..*>",
+   "<re:kicad_step: S6 apply try 3 of at most 3 failed \\(exit, rc=1\\) after .*no further attempt: 3 attempts run\\..*>"
+  ],
+  "extra": {
+   "runs": 0
+  }
+ },
+
+ "mixed_kind": {
+  "_case": "PCBR_TEST_KICAD_PLAN=apply:signal:1,apply:exit:3: signal, then exit twice; fail's cause is the FIRST failed attempt's (ruling 2, JUDGE_MERGED 2.4): signal",
+  "steps": [
+   {
+    "step": "apply",
+    "where": "S6",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 3221225477,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "signal",
+      "err": "",
+      "after": {
+       "moved": [
+        "out.kicad_pcb",
+        "out_stats.json"
+       ],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "",
+      "after": {
+       "moved": [
+        "out.kicad_pcb",
+        "out_stats.json"
+       ],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 3,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "",
+      "after": {
+       "moved": [
+        "out.kicad_pcb",
+        "out_stats.json"
+       ],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "tries_used"
+     }
+    ],
+    "failed_s": "<ge:20>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "returned": null,
+  "error": "<re:KiCad step apply \\(S6\\) failed after 3 attempt\\(s\\): rcs \\[3221225477, 1, 1\\], causes \\['signal', 'exit', 'exit'\\]:.*>",
+  "error_is_step_record": true,
+  "error_fail": {
+   "process": "kicad-python",
+   "where": "S6",
+   "step": "apply",
+   "rcs": [
+    3221225477,
+    1,
+    1
+   ],
+   "cause": "signal",
+   "tries": 3
+  },
+  "entries": "<any>",
+  "wd": [
+   "apply.json",
+   "bare.kicad_pcb",
+   "bare.kicad_pro",
+   "kicad_fail",
+   "kicad_failed.json",
+   "kicad_steps.jsonl"
+  ],
+  "evidence": {
+   "apply_try1": [
+    "out.kicad_pcb",
+    "out_stats.json",
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_try2": [
+    "out.kicad_pcb",
+    "out_stats.json",
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_try3": [
+    "out.kicad_pcb",
+    "out_stats.json",
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_replay.json": []
+  },
+  "jsonl": "<any>",
+  "markers": [
+   "apply.try1",
+   "apply.try2",
+   "apply.try3"
+  ],
+  "failed_total": "<ge:20>",
+  "failed_matches": true,
+  "kicad_failed_json": "matches",
+  "stderr_lines": "<any>",
+  "extra": {
+   "runs": 0
+  }
+ },
+
+ "no_rerun": {
+  "_case": "no_rerun=(3, 76) and the program ends 76 (fab_floor's 'inner step failed', design 1.8): one attempt only, no wait, KicadStepError",
+  "steps": [
+   {
+    "step": "apply",
+    "where": "S6",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 76,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "fake stderr 1\n",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "no_rerun"
+     }
+    ],
+    "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "returned": null,
+  "error": "KiCad step apply (S6) failed after 1 attempt(s): rcs [76], causes ['exit']: FAKE try 1\n fake stderr 1\n",
+  "error_is_step_record": true,
+  "error_fail": {
+   "process": "kicad-python",
+   "where": "S6",
+   "step": "apply",
+   "rcs": [
+    76
+   ],
+   "cause": "exit",
+   "tries": 1
+  },
+  "entries": "<any>",
+  "wd": [
+   "apply.json",
+   "bare.kicad_pcb",
+   "bare.kicad_pro",
+   "kicad_fail",
+   "kicad_failed.json",
+   "kicad_steps.jsonl"
+  ],
+  "evidence": {
+   "apply_try1": [
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_replay.json": []
+  },
+  "jsonl": [
+   {
+    "step": "apply",
+    "where": "S6", "call_id": "<re:[0-9a-f]{32}>",
+    "try": 1
+   },
+   {
+    "step": "apply",
+    "where": "S6", "call_id": "<re:[0-9a-f]{32}>",
+    "try": 1,
+    "rc": 76,
+    "cause": "exit",
+    "s": "<num>"
+   }
+  ],
+  "markers": [],
+  "failed_total": "<num>",
+  "failed_matches": true,
+  "kicad_failed_json": "matches",
+  "stderr_lines": [
+   "<re:kicad_step: S6 apply try 1 of at most 3 failed \\(exit, rc=76\\) after \\d+\\.\\d\\d s; no further attempt: rc 76 is not rerun\\. stderr tail: fake stderr 1>"
+  ],
+  "extra": {
+   "runs": 1
+  }
+ },
+
+ "inner_record_kept": {
+  "_case": "design 1.8 with 1.6 c1: a step's failure record that a program leaves for its caller (a name ending in .kicad_fail.json, as fab_floor.py writes <out>.kicad_fail.json before it exits 76) is a new name in the watch folder that is never moved to the evidence folder, so the caller can read it; added after v2 (27659ca), before the code",
+  "steps": [
+   {
+    "step": "apply",
+    "where": "S6",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 76,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "fake stderr 1\n",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "no_rerun"
+     }
+    ],
+    "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "returned": null,
+  "error": "<re:KiCad step apply \\(S6\\) failed after 1 attempt\\(s\\): rcs \\[76\\].*>",
+  "error_is_step_record": true,
+  "error_fail": {
+   "process": "kicad-python",
+   "where": "S6",
+   "step": "apply",
+   "rcs": [
+    76
+   ],
+   "cause": "exit",
+   "tries": 1
+  },
+  "entries": "<any>",
+  "wd": [
+   "apply.json",
+   "bare.kicad_pcb",
+   "bare.kicad_pro",
+   "kicad_fail",
+   "kicad_failed.json",
+   "kicad_steps.jsonl",
+   "out_stats.json.kicad_fail.json"
+  ],
+  "evidence": {
+   "apply_try1": [
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_replay.json": []
+  },
+  "jsonl": "<any>",
+  "markers": [],
+  "failed_total": "<num>",
+  "failed_matches": true,
+  "kicad_failed_json": "matches",
+  "stderr_lines": "<any>",
+  "extra": {
+   "record_text": "{\"step\": \"fab_drc\"}",
+   "runs": 1
+  }
+ },
+
+ "input_changed": {
+  "_case": "the failed attempt changed a command-line input (apply.json): it cannot be put back, so the step fails at once; the attempt's after.inputs says so; no wait",
+  "steps": [
+   {
+    "step": "apply",
+    "where": "S6",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "fake stderr 1\n",
+      "after": {
+       "moved": [],
+       "inputs": "changed: apply.json",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "input_changed"
+     }
+    ],
+    "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "returned": null,
+  "error": "KiCad step apply (S6) failed after 1 attempt(s): rcs [1], causes ['exit']: FAKE try 1\n fake stderr 1\n",
+  "error_is_step_record": true,
+  "error_fail": {
+   "process": "kicad-python",
+   "where": "S6",
+   "step": "apply",
+   "rcs": [
+    1
+   ],
+   "cause": "exit",
+   "tries": 1
+  },
+  "entries": "<any>",
+  "wd": [
+   "apply.json",
+   "bare.kicad_pcb",
+   "bare.kicad_pro",
+   "kicad_fail",
+   "kicad_failed.json",
+   "kicad_steps.jsonl"
+  ],
+  "evidence": {
+   "apply_try1": [
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_replay.json": []
+  },
+  "jsonl": "<any>",
+  "markers": [],
+  "failed_total": "<num>",
+  "failed_matches": true,
+  "kicad_failed_json": "matches",
+  "stderr_lines": [
+   "<re:kicad_step: S6 apply try 1 of at most 3 failed \\(exit, rc=1\\) after \\d+\\.\\d\\d s; no further attempt: input changed \\(apply\\.json\\)\\. stderr tail: fake stderr 1>"
+  ],
+  "extra": {
+   "runs": 1
+  }
+ },
+
+ "project_files": {
+  "_case": "the failed attempt changed bare.kicad_pro, removed bare.kicad_dru, made bare.kicad_prl and a lock file in the watch folder, and changed ref.kicad_pro next to a second board outside the watch folders: the two watched project files are written back (the changed one kept under restored/), the new names moved, the unwatched one only recorded; the rerun reads the original bytes",
+  "steps": [{"step": "apply", "where": "S6", "ok": true,
+             "tries": [{"try": 1, "rc": 1, "timeout": false, "s": "<num>", "report": false, "cause": "exit", "err": "fake stderr 1\n",
+                        "after": {"moved": ["bare.kicad_prl", "~bare.kicad_pcb.lck"],
+                                  "inputs": "changed: ref.kicad_pro; restored: bare.kicad_dru, bare.kicad_pro",
+                                  "config": "not checked", "cache": "not checked", "wait_s": 10}},
+                       {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+             "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"}],
+  "returned": ["FAKE try 2\n", "fake stderr 2\n"],
+  "error": null, "error_is_step_record": null, "error_fail": null, "entries": "<any>",
+  "wd": ["apply.json", "bare.kicad_dru", "bare.kicad_pcb", "bare.kicad_pro", "kicad_fail", "kicad_failed.json",
+         "kicad_steps.jsonl", "out.kicad_pcb", "out_stats.json"],
+  "evidence": {"apply_try1": ["bare.kicad_prl", "restored", "stderr.txt", "stdout.txt", "~bare.kicad_pcb.lck"]},
+  "jsonl": "<any>",
+  "markers": [],
+  "failed_total": "<ge:10>", "failed_matches": true, "kicad_failed_json": "matches",
+  "stderr_lines": ["<re:kicad_step: S6 apply try 1 of at most 3 failed \\(exit, rc=1\\) after .*running it again in 10 s\\..*>"],
+  "extra": {"read_by_rerun": {"bare.kicad_pro": "PRO-ORIG", "bare.kicad_dru": "DRU-ORIG", "ref.kicad_pro": "REFPRO-CHANGED"},
+            "restored_dir": ["bare.kicad_pro"], "restored_text": "PRO-CHANGED",
+            "wd2": ["ref.kicad_pcb", "ref.kicad_pro"], "runs": 2}
+ },
+
+ "env_refusal": {
+  "_case": "KicadEnvRefused (director 18:3x; JM 3.6-3.8, A8; v2 F9): kicad_env()'s refusal -> KicadRunStop('env_refused'), a BaseException, before any attempt, no record; another error of kicad_env() unchanged; the stop record round-trips (STOP_FILE kicad_run_stop.json, STOP_RC 79); KicadJobDirError is a KicadRunStop. Before: the refusal left run() as the harness's RuntimeError and the pipeline wrote it as a failure row (process pipeline)",
+  "named": {
+   "type": "KicadRunStop",
+   "cause": "env_refused",
+   "text": "<re:^KicadEnvRefused: kicad_env refused: the private KiCad config .*>",
+   "step": "apply",
+   "where": "S6",
+   "base_only": true,
+   "records": [],
+   "runs": 0
+  },
+  "language": {
+   "type": "KicadRunStop",
+   "cause": "env_refused",
+   "text": "<re:^RuntimeError: kicad_env refused: the language in force 'en' is not JENV.json's 'zh'.*>",
+   "step": "apply",
+   "where": "S6",
+   "base_only": true,
+   "records": [],
+   "runs": 0
+  },
+  "other": {
+   "type": "RuntimeError",
+   "cause": null,
+   "text": "boom",
+   "step": null,
+   "where": null,
+   "base_only": false,
+   "records": [],
+   "runs": 0
+  },
+  "roundtrip": {
+   "stop": "env_refused",
+   "step": "apply",
+   "where": "S6",
+   "text": "x"
+  },
+  "file": [
+   "kicad_run_stop.json"
+  ],
+  "stale_ignored": true,
+  "none_without_file": true,
+  "stop_rc": 79,
+  "jobdir_error_is_stop": true
+ },
+
+ "user_config": {
+  "_case": "The user's own KiCad config (JUDGE_MERGED 3.4; director 11-16 17:2x; coordinator 17:58): on Windows run() compares harness kicad_env.user_config_state() before and after each attempt and, since the fixture of 11-17 00:0x, the state after it with the first state the process took (variant between: a change made between two calls is seen at the next attempt; the director's clearing resets both) (judgefix 6b90f29's functions on a fake folder). A change: no further attempt, the attempt's 2.2 record keeps its cause and gets user_config (the files), the step record is not ok, KicadRunStop('user_config_changed') with .step_record; later run() calls of the process are refused before any attempt. No change, not Windows, or a harness without the functions (one stderr note): as before. Before: no check (a change went unseen)",
+  "pass_changed": {
+   "calls": [
+    {
+     "type": "KicadRunStop",
+     "cause": "user_config_changed",
+     "step": "apply",
+     "where": "S6",
+     "text": "<re:.*the user's own KiCad config changed during S6 apply try \\d: pcbnew\\.json .*JUDGE_MERGED 3\\.4.*>",
+     "step_record": "this step"
+    },
+    {
+     "type": "KicadRunStop",
+     "cause": "user_config_changed",
+     "step": "apply",
+     "where": "S6",
+     "text": "<re:^no KiCad start: the user's own KiCad config changed during S6 apply try 1: pcbnew\\.json .*JUDGE_MERGED 3\\.4.*>",
+     "step_record": null
+    }
+   ],
+   "records": [
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null,
+       "user_config": [
+        "pcbnew.json"
+       ],
+       "stop_cause": "user_config_changed"
+      }
+     ],
+     "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "runs": 1,
+   "stopped": true,
+   "stderr_lines": [
+    "<re:^kicad_step: S6 apply try 1 passed, but the user's own KiCad config changed \\(pcbnew\\.json\\); no further attempt, no further KiCad start in this process \\(JUDGE_MERGED 3\\.4\\)$>"
+   ]
+  },
+  "fail_added": {
+   "calls": [
+    {
+     "type": "KicadRunStop",
+     "cause": "user_config_changed",
+     "step": "apply",
+     "where": "S6",
+     "text": "<re:.*the user's own KiCad config changed during S6 apply try \\d: new\\.json .*JUDGE_MERGED 3\\.4.*>",
+     "step_record": "this step"
+    }
+   ],
+   "records": [
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 1,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": "exit",
+       "err": "<any>",
+       "after": {
+        "moved": "<any>",
+        "inputs": "same",
+        "config": "not checked",
+        "cache": "not checked",
+        "wait_s": 0
+       },
+       "user_config": [
+        "new.json"
+       ],
+       "stop_cause": "user_config_changed"
+      }
+     ],
+     "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "runs": 1,
+   "stopped": true,
+   "stderr_lines": [
+    "<re:^kicad_step: S6 apply try 1 of at most 3 failed \\(exit, rc=1\\) after \\d+\\.\\d\\d s; no further attempt: the user's own KiCad config changed \\(new\\.json\\)\\. stderr tail:.*>"
+   ]
+  },
+  "second_try": {
+   "calls": [
+    {
+     "type": "KicadRunStop",
+     "cause": "user_config_changed",
+     "step": "apply",
+     "where": "S6",
+     "text": "<re:.*the user's own KiCad config changed during S6 apply try \\d: kicad_common\\.json .*JUDGE_MERGED 3\\.4.*>",
+     "step_record": "this step"
+    }
+   ],
+   "records": [
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 1,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": "exit",
+       "err": "<any>",
+       "after": {
+        "moved": "<any>",
+        "inputs": "same",
+        "config": "not checked",
+        "cache": "not checked",
+        "wait_s": 10
+       }
+      },
+      {
+       "try": 2,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null,
+       "user_config": [
+        "kicad_common.json"
+       ],
+       "stop_cause": "user_config_changed"
+      }
+     ],
+     "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "runs": 2,
+   "stopped": true,
+   "stderr_lines": [
+    "<re:^kicad_step: S6 apply try 1 of at most 3 failed \\(exit, rc=1\\) after .*; running it again in 10 s\\..*>",
+    "<re:^kicad_step: S6 apply try 2 passed, but the user's own KiCad config changed \\(kicad_common\\.json\\); no further attempt, no further KiCad start in this process \\(JUDGE_MERGED 3\\.4\\)$>"
+   ]
+  },
+  "unchanged": {
+   "calls": [
+    {
+     "type": null
+    }
+   ],
+   "records": [
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": true,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null
+      }
+     ],
+     "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "runs": 1,
+   "stopped": false,
+   "stderr_lines": []
+  },
+  "not_windows": {
+   "calls": [
+    {
+     "type": null
+    }
+   ],
+   "records": [
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": true,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null
+      }
+     ],
+     "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "runs": 1,
+   "stopped": false,
+   "stderr_lines": []
+  },
+  "between": {
+   "calls": [
+    {
+     "type": null
+    },
+    {
+     "type": "KicadRunStop",
+     "cause": "user_config_changed",
+     "step": "apply",
+     "where": "S6",
+     "text": "<re:.*the user's own KiCad config changed during S6 apply try 1: between\\.json .*JUDGE_MERGED 3\\.4.*>",
+     "step_record": "this step"
+    }
+   ],
+   "records": [
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": true,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null
+      }
+     ],
+     "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+    },
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null,
+       "user_config": [
+        "between.json"
+       ],
+       "stop_cause": "user_config_changed"
+      }
+     ],
+     "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "runs": 2,
+   "stopped": true,
+   "stderr_lines": [
+    "<re:^kicad_step: S6 apply try 1 passed, but the user's own KiCad config changed \\(between\\.json\\); no further attempt, no further KiCad start in this process \\(JUDGE_MERGED 3\\.4\\)$>"
+   ]
+  },
+  "no_functions": {
+   "calls": [
+    {
+     "type": null
+    },
+    {
+     "type": null
+    }
+   ],
+   "records": [
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": true,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null
+      }
+     ],
+     "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+    },
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": true,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null
+      }
+     ],
+     "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "runs": 2,
+   "stopped": false,
+   "stderr_lines": [
+    "kicad_step: the check of the user's own KiCad config is not available: harness kicad_env has no user_config_state / user_config_changes (JUDGE_MERGED 3.4)"
+   ]
+  }
+ },
+
+ "stop_cause": {
+  "_case": "J2's R2-14 (coordinator 11-17 00:1x): stop_cause on the attempt after which a step that did not pass ran no further attempt; a changed project file outside every watch folder is listed in after.inputs but does not stop the step: no_rerun stays no_rerun; rerun status: runs again, passes, no stop_cause; a changed command-line file: input_changed. Before: no stop_cause (the read-out had to guess from after.inputs)",
+  "proj_no_rerun": {
+   "ok": false,
+   "stop_cause": [
+    "no_rerun"
+   ],
+   "inputs": [
+    "changed: bare.kicad_pro"
+   ],
+   "runs": 1
+  },
+  "proj_rerun": {
+   "ok": true,
+   "stop_cause": [
+    null,
+    null
+   ],
+   "inputs": [
+    "changed: bare.kicad_pro",
+    null
+   ],
+   "runs": 2
+  },
+  "input": {
+   "ok": false,
+   "stop_cause": [
+    "input_changed"
+   ],
+   "inputs": [
+    "changed: apply.json"
+   ],
+   "runs": 1
+  }
+ },
+
+ "jobdir_missing": {
+  "_case": "JOBDIR layout (coordinator 18:34, director 18:3x; fixture first): PCBR_KICAD_JOBDIR set and its config or cache folder missing (also JOBDIR = a kcfg job's root, whose copies are in board\\ and judge\\): run() and job_snapshot() raise KicadJobDirError naming the folder, before any attempt (the fake KiCad never runs, no step record, nothing written); never \"same\"",
+  "no_cache": {
+   "run": [
+    "KicadJobDirError",
+    "<re:kicad_step refused: PCBR_KICAD_JOBDIR=JOB has no folder cache \\(JUDGE_MERGED 3\\.4.*>"
+   ],
+   "snapshot": [
+    "KicadJobDirError",
+    "<re:kicad_step refused: PCBR_KICAD_JOBDIR=JOB has no folder cache \\(JUDGE_MERGED 3\\.4.*>"
+   ],
+   "steps": [],
+   "runs": 0,
+   "job_unchanged": true,
+   "wd": [
+    "apply.json",
+    "bare.kicad_pcb",
+    "bare.kicad_pro"
+   ],
+   "run_stop": [
+    true,
+    "jobdir_missing"
+   ],
+   "snapshot_stop": true
+  },
+  "no_config": {
+   "run": [
+    "KicadJobDirError",
+    "<re:kicad_step refused: PCBR_KICAD_JOBDIR=JOB has no folder config \\(JUDGE_MERGED 3\\.4.*>"
+   ],
+   "snapshot": [
+    "KicadJobDirError",
+    "<re:kicad_step refused: PCBR_KICAD_JOBDIR=JOB has no folder config \\(JUDGE_MERGED 3\\.4.*>"
+   ],
+   "steps": [],
+   "runs": 0,
+   "job_unchanged": true,
+   "wd": [
+    "apply.json",
+    "bare.kicad_pcb",
+    "bare.kicad_pro"
+   ],
+   "run_stop": [
+    true,
+    "jobdir_missing"
+   ],
+   "snapshot_stop": true
+  },
+  "kcfg_job_root": {
+   "run": [
+    "KicadJobDirError",
+    "<re:kicad_step refused: PCBR_KICAD_JOBDIR=JOB has no folder config, cache \\(JUDGE_MERGED 3\\.4.*>"
+   ],
+   "snapshot": [
+    "KicadJobDirError",
+    "<re:kicad_step refused: PCBR_KICAD_JOBDIR=JOB has no folder config, cache \\(JUDGE_MERGED 3\\.4.*>"
+   ],
+   "steps": [],
+   "runs": 0,
+   "job_unchanged": true,
+   "wd": [
+    "apply.json",
+    "bare.kicad_pcb",
+    "bare.kicad_pro"
+   ],
+   "run_stop": [
+    true,
+    "jobdir_missing"
+   ],
+   "snapshot_stop": true
+  },
+  "_stop": "KicadEnvRefused fixes (director 18:3x): KicadJobDirError is a KicadRunStop (cause jobdir_missing), a BaseException: the run stops, no arm's failure row"
+ },
+
+ "jobdir_kcfg_layout": {
+  "_case": "JOBDIR layout (director 18:3x, the planted failure), on kcfg's own layout as J's half writes it (judge link1 a482d94 / b5ccdac; coordinator 22:23): <job>\\board|judge\\config\\kicad\\9.0\\kicad_common.json (the bytes of judge 74707e9's dev template, language named) and an empty cache; env as env_for gives it on the PC (KICAD_CONFIG_HOME = <side>\\config\\kicad, KICAD_CACHE_HOME = <side>\\cache\\kicad, PCBR_KICAD_JOBDIR = <job>\\board). The failed attempt changes the language in board\\config\\kicad\\9.0\\kicad_common.json: it is put back (config 'restored', the bytes and the listing hash the note's, never 'same'), the rerun reads the template's bytes, judge\\ is untouched; S0's job_snapshot / job_restore put a change back the same way",
+  "steps": [
+   {
+    "step": "apply",
+    "where": "S6",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "fake stderr 1\n",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "restored: kicad/9.0/kicad_common.json",
+       "cache": "same",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "returned": [
+   "FAKE try 2\n",
+   "fake stderr 2\n"
+  ],
+  "error": null,
+  "error_is_step_record": null,
+  "error_fail": null,
+  "entries": "<any>",
+  "wd": [
+   "apply.json",
+   "bare.kicad_pcb",
+   "bare.kicad_pro",
+   "kicad_fail",
+   "kicad_failed.json",
+   "kicad_steps.jsonl",
+   "out.kicad_pcb",
+   "out_stats.json"
+  ],
+  "evidence": {
+   "apply_try1": [
+    "jobdir_config",
+    "stderr.txt",
+    "stdout.txt"
+   ]
+  },
+  "jsonl": "<any>",
+  "markers": [],
+  "failed_total": "<ge:10>",
+  "failed_matches": true,
+  "kicad_failed_json": "matches",
+  "stderr_lines": "<any>",
+  "extra": {
+   "read_by_rerun": {
+    "kicad_common.json": "<any>",
+    "cache": []
+   },
+   "rerun_read_template": true,
+   "board_back": true,
+   "config_bytes_back": true,
+   "config_hash_equal": true,
+   "judge_untouched": true,
+   "runs": 2
+  },
+  "s0_restore": [
+   {
+    "config": "restored: kicad/9.0/kicad_common.json",
+    "cache": "same"
+   },
+   true
+  ],
+  "s0_hash_equal": true,
+  "s0_judge_untouched": true,
+  "s0_bytes_back": true
+ },
+
+ "jobdir": {
+  "_case": "PCBR_KICAD_JOBDIR: the failed attempt changed config/kicad_common.json, removed config/9.0/pcbnew.json, added config/9.0/new.json and cache/x/c.bin: both folders are put back to the noted bytes (the attempt's files kept in the evidence folder); the rerun sees the noted state",
+  "steps": [{"step": "apply", "where": "S6", "ok": true,
+             "tries": [{"try": 1, "rc": 1, "timeout": false, "s": "<num>", "report": false, "cause": "exit", "err": "fake stderr 1\n",
+                        "after": {"moved": [], "inputs": "same",
+                                  "config": "restored: 9.0/new.json, 9.0/pcbnew.json, kicad_common.json",
+                                  "cache": "restored: x/c.bin", "wait_s": 10}},
+                       {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+             "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"}],
+  "returned": ["FAKE try 2\n", "fake stderr 2\n"],
+  "error": null, "error_is_step_record": null, "error_fail": null, "entries": "<any>",
+  "wd": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "kicad_fail", "kicad_failed.json", "kicad_steps.jsonl",
+         "out.kicad_pcb", "out_stats.json"],
+  "evidence": {"apply_try1": ["jobdir_cache", "jobdir_config", "stderr.txt", "stdout.txt"]},
+  "jsonl": "<any>",
+  "markers": [],
+  "failed_total": "<ge:10>", "failed_matches": true, "kicad_failed_json": "matches",
+  "stderr_lines": "<any>",
+  "extra": {"read_by_rerun": {"kicad_common.json": "CFG-ORIG", "pcbnew.json": "PCB-ORIG", "cache": []},
+            "job_after": {"config": {"9.0/pcbnew.json": "PCB-ORIG", "kicad_common.json": "CFG-ORIG"}, "config_dirs": ["9.0"],
+                          "cache": {}, "cache_dirs": []},
+            "evidence_job": {"jobdir_config": {"9.0/new.json": "NEW", "kicad_common.json": "CFG-CHANGED"},
+                             "jobdir_cache": {"x/c.bin": "C"}},
+            "runs": 2}
+ },
+
+ "evidence_name_taken": {
+  "_case": "two steps in the same folder each fail their attempt 1 (a repair-loop sign-off after the first sign-off): the second evidence folder is apply_try1_2",
+  "steps": "<any>",
+  "returned": ["FAKE try 2\n", "fake stderr 2\n"],
+  "error": null, "error_is_step_record": null, "error_fail": null, "entries": "<any>",
+  "wd": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "kicad_fail", "kicad_failed.json", "kicad_steps.jsonl",
+         "out.kicad_pcb", "out_stats.json"],
+  "evidence": {"apply_try1": ["out.kicad_pcb", "out_stats.json", "stderr.txt", "stdout.txt"],
+               "apply_try1_2": ["out.kicad_pcb", "out_stats.json", "stderr.txt", "stdout.txt"]},
+  "jsonl": "<any>",
+  "markers": "<any>",
+  "failed_total": "<ge:20>", "failed_matches": true, "kicad_failed_json": "matches",
+  "stderr_lines": "<any>",
+  "extra": {"n_steps": 2, "tries": [[1, 2], [1, 2]], "runs": 2}
+ },
+
+ "ok_rcs": {
+  "_case": "ok_rcs=(0, 5) (ruling 4 / JUDGE_MERGED 2.3, used by the judge patch for kicad-cli's 'violations found' status): status 5 with a readable report passes at once",
+  "steps": [{"step": "apply", "where": "S6", "ok": true,
+             "tries": [{"try": 1, "rc": 5, "timeout": false, "s": "<num>", "report": true, "cause": null}], "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"}],
+  "returned": ["FAKE try 1\n", "fake stderr 1\n"],
+  "error": null, "error_is_step_record": null, "error_fail": null, "entries": "<any>",
+  "wd": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "kicad_steps.jsonl", "out.kicad_pcb", "out_stats.json"],
+  "evidence": {},
+  "jsonl": "<any>",
+  "markers": [],
+  "failed_total": 0, "failed_matches": true, "kicad_failed_json": "absent",
+  "stderr_lines": [],
+  "extra": {"runs": 1}
+ },
+
+ "rc5_default": {
+  "_case": "the same status 5 under the default pass rule (status 0 only): report true but cause exit, rerun",
+  "steps": [{"step": "apply", "where": "S6", "ok": true,
+             "tries": [{"try": 1, "rc": 5, "timeout": false, "s": "<num>", "report": true, "cause": "exit", "err": "fake stderr 1\n",
+                        "after": {"moved": ["out.kicad_pcb", "out_stats.json"], "inputs": "same", "config": "not checked",
+                                  "cache": "not checked", "wait_s": 10}},
+                       {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+             "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"}],
+  "returned": ["FAKE try 2\n", "fake stderr 2\n"],
+  "error": null, "error_is_step_record": null, "error_fail": null, "entries": "<any>",
+  "wd": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "kicad_fail", "kicad_failed.json", "kicad_steps.jsonl",
+         "out.kicad_pcb", "out_stats.json"],
+  "evidence": {"apply_try1": ["out.kicad_pcb", "out_stats.json", "stderr.txt", "stdout.txt"]},
+  "jsonl": "<any>",
+  "markers": [],
+  "failed_total": "<ge:10>", "failed_matches": true, "kicad_failed_json": "matches",
+  "stderr_lines": "<any>",
+  "extra": {"runs": 2}
+ },
+
+ "hooks_inert": {
+  "_case": "the helper's test hook acts only with both variables set and the step named: PCBR_TEST_KICAD_FAIL alone, a plan for another step, and a plan without the folder variable each leave the real run alone and write no marker",
+  "steps": "<any>",
+  "returned": "<any>",
+  "error": null, "error_is_step_record": null, "error_fail": null, "entries": "<any>",
+  "wd": "<any>", "evidence": {}, "jsonl": "<any>",
+  "markers": [],
+  "failed_total": 0, "failed_matches": true, "kicad_failed_json": "absent",
+  "stderr_lines": [],
+  "extra": {"tries": [[[1, 0, null]], [[1, 0, null]], [[1, 0, null]]], "runs": 3}
+ },
+
+ "threads": {
+  "_case": "two threads, each in its own context (where A / B, its own log): each context collects only its own thread's step; the process list STEPS gets both",
+  "steps": "<any>", "returned": "<any>", "error": null, "error_is_step_record": null, "error_fail": null, "entries": "<any>",
+  "wd": "<any>", "evidence": {}, "jsonl": "<any>", "markers": [],
+  "failed_total": 0, "failed_matches": true, "kicad_failed_json": "absent", "stderr_lines": [],
+  "extra": {"A": [["apply", "A", 1]], "B": [["apply", "B", 1]], "steps_added": 2,
+            "jsonl_A": [{"step": "apply", "where": "A", "call_id": "<re:[0-9a-f]{32}>", "try": 1}, {"step": "apply", "where": "A", "call_id": "<re:[0-9a-f]{32}>", "try": 1, "rc": 0, "cause": null, "s": "<num>"}],
+            "jsonl_B": [{"step": "apply", "where": "B", "call_id": "<re:[0-9a-f]{32}>", "try": 1}, {"step": "apply", "where": "B", "call_id": "<re:[0-9a-f]{32}>", "try": 1, "rc": 0, "cause": null, "s": "<num>"}]}
+ },
+
+ "no_context": {
+  "_case": "no context: where null, the log next to the first report (wd/kicad_steps.jsonl)",
+  "steps": [],
+  "returned": ["FAKE try 1\n", "fake stderr 1\n"],
+  "error": null, "error_is_step_record": null, "error_fail": null, "entries": [],
+  "wd": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "kicad_steps.jsonl", "out.kicad_pcb", "out_stats.json"],
+  "evidence": {},
+  "jsonl": [{"step": "apply", "where": null, "call_id": "<re:[0-9a-f]{32}>", "try": 1},
+            {"step": "apply", "where": null, "call_id": "<re:[0-9a-f]{32}>", "try": 1, "rc": 0, "cause": null, "s": "<num>"}],
+  "markers": [],
+  "failed_total": 0, "failed_matches": true, "kicad_failed_json": "absent",
+  "stderr_lines": [],
+  "extra": {"last_record": {"step": "apply", "where": null, "ok": true,
+                            "tries": [{"try": 1, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+                            "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"},
+            "runs": 1}
+ },
+
+ "rerun_wait": {
+  "_case": "kicad_step.rerun_wait() (S0's two retries, ruling 6): sleeps RETRY_WAIT_S = 10 s and returns the seconds (S0's step record then carries them in failed_s, which goes to FAILED); add_failed() adds and writes kicad_failed.json",
+  "steps": [], "returned": null, "error": null, "error_is_step_record": null, "error_fail": null, "entries": [],
+  "wd": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "kicad_failed.json"],
+  "evidence": {}, "jsonl": [], "markers": [],
+  "failed_total": 2.5, "failed_matches": false, "kicad_failed_json": "matches", "stderr_lines": [],
+  "extra": {"waited": "<ge:10>", "waited_lt": true, "constants": [3, 10]}
+ },
+
+ "attempt_record": {
+  "_case": "kicad_step.attempt_record (S0 / S0j's records from their own runs) and fail_record. Inputs, in order: (1) rc 0, a fresh readable report; (2) rc 0, one of two reports older than the attempt's start; (3) our timeout (the caller's rc -9), stderr of 400 x; (4) rc -11, no report; (5) rc 75, a fresh readable report, stderr 'x'; (6) rc 0 and a step with no report. report = every report written by this attempt (mtime not before the attempt's start, 1 s slack) and readable; a timed-out attempt has rc null; err = the last 300 characters of stderr, on a failed attempt only. fail_record of the step record {S0 pass1: (4), then (2) as try 2}: cause = the first failed attempt's",
+  "records": [{"try": 1, "rc": 0, "timeout": false, "s": 1.23, "report": true, "cause": null},
+              {"try": 2, "rc": 0, "timeout": false, "s": 1.0, "report": false, "cause": "no_report", "err": "E"},
+              {"try": 3, "rc": null, "timeout": true, "s": 5.0, "report": false, "cause": "timeout", "err": "<re:x{300}>"},
+              {"try": 1, "rc": -11, "timeout": false, "s": 0.5, "report": false, "cause": "signal", "err": ""},
+              {"try": 1, "rc": 75, "timeout": false, "s": 0.5, "report": true, "cause": "exit", "err": "x"},
+              {"try": 1, "rc": 0, "timeout": false, "s": 0.5, "report": true, "cause": null}],
+  "fail": {"process": "kicad-python", "where": "S0", "step": "pass1", "rcs": [-11, 0], "cause": "signal", "tries": 2},
+  "process_names": ["kicad-python", "kicad-cli", "kicad-cli"]
+ },
+
+ "_v3": "Fixtures v3, before the fixes of the independent check (results/CRASHRETRY_A_CHECK/CHECK.md, 11-16): inner steps (乙-3, 乙-4; JUDGE_MERGED 2.4: at most 3 starts per step per row, counted over every place that retries; 2.2 / 2.5: one record per run, every record in the row), start order (丙-12), the process's records file read for the bench's crash and timeout rows (乙-1), the combined failure record of an inner step (乙-2), and the config / cache put back and checked before S0's reruns (乙-5, director's ruling 11-16: JUDGE_MERGED 3.4 applies to them). The inner cases run fakeouter.py (a fake fab_floor: it runs the inner step fab_drc through kicad_step.run, exit 76 with <out>.kicad_fail.json when that step raises) as step fab_floor with inner=True, no_rerun (3, 76), watch = its work folder, in a context 'bench'.",
+
+ "inner_pass": {
+  "_case": "an inner step that passes: the caller's records are the outer step's, then the inner one's (start order), labelled with the caller's where; the inner records come back through <first report>.kicad_records.jsonl (made empty before attempt 1, named to the child in PCBR_KICAD_RECORDS, never moved out of the watch folder); the inner step's own child gets no PCBR_KICAD_RECORDS",
+  "first_cause": null, "inner_fail": null,
+  "steps": [{"step": "fab_floor", "where": "bench", "ok": true,
+             "tries": [{"try": 1, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}], "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"},
+            {"step": "fab_drc", "where": "bench", "ok": true,
+             "tries": [{"try": 1, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}], "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"}],
+  "process_tail": [["fab_floor", "bench"], ["fab_drc", "bench"]],
+  "error": null, "error_record_is_outer": null, "error_inner": null, "error_inner_kept": null, "fail_records": null,
+  "share_lines": [["outer", "fab_floor", 1], ["start", "fab_drc", 1], ["end", "fab_drc", 1, null], ["record", "fab_drc", 1]],
+  "wd": ["fab_floor.json", "fab_floor.json.kicad_records.jsonl", "kicad_steps.jsonl"],
+  "evidence": {}, "outer_runs": 1, "inner_starts": [1], "outer_env_share": [true], "inner_env_share": [false],
+  "kicad_fail_json": null, "stderr_lines": []
+ },
+
+ "inner_outer_rerun": {
+  "_case": "乙-4: the outer step fails once (exit 1) after its inner step passed, and passes on its rerun: both runs' inner records reach the caller (one record per run of the inner step, JUDGE_MERGED 2.2), after the outer one",
+  "first_cause": null, "inner_fail": null,
+  "steps": [{"step": "fab_floor", "where": "bench", "ok": true,
+             "tries": [{"try": 1, "rc": 1, "timeout": false, "s": "<num>", "report": false, "cause": "exit", "err": "<any>",
+                        "after": {"moved": [], "inputs": "same", "config": "not checked", "cache": "not checked", "wait_s": 10}},
+                       {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}], "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"},
+            {"step": "fab_drc", "where": "bench", "ok": true,
+             "tries": [{"try": 1, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}], "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"},
+            {"step": "fab_drc", "where": "bench", "ok": true,
+             "tries": [{"try": 1, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}], "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"}],
+  "process_tail": [["fab_floor", "bench"], ["fab_drc", "bench"], ["fab_drc", "bench"]],
+  "error": null, "error_record_is_outer": null, "error_inner": null, "error_inner_kept": null, "fail_records": null,
+  "share_lines": [["outer", "fab_floor", 1], ["start", "fab_drc", 1], ["end", "fab_drc", 1, null], ["record", "fab_drc", 1],
+                  ["outer", "fab_floor", 2], ["start", "fab_drc", 1], ["end", "fab_drc", 1, null], ["record", "fab_drc", 1]],
+  "wd": ["fab_floor.json", "fab_floor.json.kicad_records.jsonl", "kicad_fail", "kicad_steps.jsonl"],
+  "evidence": {"fab_floor_try1": ["stderr.txt", "stdout.txt"]},
+  "outer_runs": 2, "inner_starts": [1, 1], "outer_env_share": [true, true], "inner_env_share": [false, false],
+  "kicad_fail_json": null,
+  "stderr_lines": ["<re:kicad_step: bench fab_floor try 1 of at most 3 failed \\(exit, rc=1\\) after [0-9.]+ s; running it again in 10 s\\. stderr tail:.*>"]
+ },
+
+ "inner_budget": {
+  "_case": "乙-3: the inner step used 3 starts (exit, exit, pass) in the outer step's first run, which then failed (exit 1); in its rerun the inner step is not started again (at most 3 starts per step per row), raises with no attempt, and the outer program ends 76, which is not rerun. The caller gets every inner record; fail_records over the inner step's records names it with its first failed attempt's cause (乙-2; ruling 2)",
+  "first_cause": "exit",
+  "inner_fail": {
+   "process": "kicad-cli",
+   "where": "bench",
+   "step": "fab_drc",
+   "rcs": [
+    1,
+    1,
+    0
+   ],
+   "cause": "exit",
+   "tries": 3
+  },
+  "steps": [
+   {
+    "step": "fab_floor",
+    "where": "bench",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 76,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<re:.*fab_drc not started: 3 starts of fab_drc in this row.*>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "no_rerun"
+     }
+    ],
+    "failed_s": "<ge:30>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 3,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": "<ge:20>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": false,
+    "tries": [],
+    "failed_s": "<lt:1>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "process_tail": [
+   [
+    "fab_floor",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ]
+  ],
+  "error": "<re:KiCad step fab_floor \\(bench\\) failed after 2 attempt\\(s\\): rcs \\[1, 76\\], causes \\['exit', 'exit'\\]:.*>",
+  "error_record_is_outer": true,
+  "error_inner": [
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 3,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": "<ge:20>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": false,
+    "tries": [],
+    "failed_s": "<lt:1>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "error_inner_kept": true,
+  "fail_records": {
+   "process": "kicad-cli",
+   "where": "bench",
+   "step": "fab_drc",
+   "rcs": [
+    1,
+    1,
+    0
+   ],
+   "cause": "exit",
+   "tries": 3
+  },
+  "share_lines": [
+   [
+    "outer",
+    "fab_floor",
+    1
+   ],
+   [
+    "start",
+    "fab_drc",
+    1
+   ],
+   [
+    "end",
+    "fab_drc",
+    1,
+    "exit"
+   ],
+   [
+    "start",
+    "fab_drc",
+    2
+   ],
+   [
+    "end",
+    "fab_drc",
+    2,
+    "exit"
+   ],
+   [
+    "start",
+    "fab_drc",
+    3
+   ],
+   [
+    "end",
+    "fab_drc",
+    3,
+    null
+   ],
+   [
+    "record",
+    "fab_drc",
+    3
+   ],
+   [
+    "outer",
+    "fab_floor",
+    2
+   ],
+   [
+    "record",
+    "fab_drc",
+    0
+   ]
+  ],
+  "wd": [
+   "fab_floor.json.kicad_fail.json",
+   "fab_floor.json.kicad_records.jsonl",
+   "kicad_fail",
+   "kicad_steps.jsonl"
+  ],
+  "evidence": {
+   "fab_floor_try1": [
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "fab_floor_try2": [
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "fab_floor_replay.json": []
+  },
+  "outer_runs": 2,
+  "inner_starts": [
+   3,
+   0
+  ],
+  "outer_env_share": [
+   true,
+   true
+  ],
+  "inner_env_share": [
+   false,
+   false,
+   false
+  ],
+  "kicad_fail_json": {
+   "step": "fab_drc",
+   "where": null,
+   "ok": false,
+   "tries": [],
+   "failed_s": "<lt:1>", "call_id": "<re:[0-9a-f]{32}>"
+  },
+  "stderr_lines": [
+   "<re:kicad_step: bench fab_floor try 1 of at most 3 failed \\(exit, rc=1\\) after [0-9.]+ s; running it again in 10 s\\. stderr tail:.*>",
+   "<re:kicad_step: bench fab_floor try 2 of at most 3 failed \\(exit, rc=76\\) after [0-9.]+ s; no further attempt: rc 76 is not rerun\\. stderr tail:.*>"
+  ]
+ },
+
+ "inner_budget_mid": {
+  "_case": "乙-3, the bound reached after a failed attempt: 2 inner starts (exit, pass) in the outer step's first run, which fails; in its rerun the inner step's first attempt fails, is the third start, and gets no further attempt (wait 0); the outer program ends 76",
+  "first_cause": "exit",
+  "inner_fail": {
+   "process": "kicad-cli",
+   "where": "bench",
+   "step": "fab_drc",
+   "rcs": [
+    1,
+    0,
+    1
+   ],
+   "cause": "exit",
+   "tries": 3
+  },
+  "steps": [
+   {
+    "step": "fab_floor",
+    "where": "bench",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 76,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<re:.*no further attempt: 3 starts of fab_drc in this row.*>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "no_rerun"
+     }
+    ],
+    "failed_s": "<ge:20>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "row_starts_used"
+     }
+    ],
+    "failed_s": "<lt:1>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "process_tail": [
+   [
+    "fab_floor",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ]
+  ],
+  "error": "<re:KiCad step fab_floor \\(bench\\) failed after 2 attempt\\(s\\): rcs \\[1, 76\\], causes \\['exit', 'exit'\\]:.*>",
+  "error_record_is_outer": true,
+  "error_inner": [
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "row_starts_used"
+     }
+    ],
+    "failed_s": "<lt:1>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "error_inner_kept": true,
+  "fail_records": {
+   "process": "kicad-cli",
+   "where": "bench",
+   "step": "fab_drc",
+   "rcs": [
+    1,
+    0,
+    1
+   ],
+   "cause": "exit",
+   "tries": 3
+  },
+  "share_lines": [
+   [
+    "outer",
+    "fab_floor",
+    1
+   ],
+   [
+    "start",
+    "fab_drc",
+    1
+   ],
+   [
+    "end",
+    "fab_drc",
+    1,
+    "exit"
+   ],
+   [
+    "start",
+    "fab_drc",
+    2
+   ],
+   [
+    "end",
+    "fab_drc",
+    2,
+    null
+   ],
+   [
+    "record",
+    "fab_drc",
+    2
+   ],
+   [
+    "outer",
+    "fab_floor",
+    2
+   ],
+   [
+    "start",
+    "fab_drc",
+    1
+   ],
+   [
+    "end",
+    "fab_drc",
+    1,
+    "exit"
+   ],
+   [
+    "record",
+    "fab_drc",
+    1
+   ]
+  ],
+  "wd": [
+   "fab_floor.json.kicad_fail.json",
+   "fab_floor.json.kicad_records.jsonl",
+   "kicad_fail",
+   "kicad_steps.jsonl"
+  ],
+  "evidence": {
+   "fab_floor_try1": [
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "fab_floor_try2": [
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "fab_floor_replay.json": []
+  },
+  "outer_runs": 2,
+  "inner_starts": [
+   2,
+   1
+  ],
+  "outer_env_share": [
+   true,
+   true
+  ],
+  "inner_env_share": [
+   false,
+   false,
+   false
+  ],
+  "kicad_fail_json": {
+   "step": "fab_drc",
+   "where": null,
+   "ok": false,
+   "tries": [
+    {
+     "try": 1,
+     "rc": 1,
+     "timeout": false,
+     "s": "<num>",
+     "report": false,
+     "cause": "exit",
+     "err": "<any>",
+     "after": {
+      "moved": [],
+      "inputs": "same",
+      "config": "not checked",
+      "cache": "not checked",
+      "wait_s": 0
+     },
+     "stop_cause": "row_starts_used"
+    }
+   ],
+   "failed_s": "<lt:1>", "call_id": "<re:[0-9a-f]{32}>"
+  },
+  "stderr_lines": [
+   "<re:kicad_step: bench fab_floor try 1 of at most 3 failed \\(exit, rc=1\\) after [0-9.]+ s; running it again in 10 s\\. stderr tail:.*>",
+   "<re:kicad_step: bench fab_floor try 2 of at most 3 failed \\(exit, rc=76\\) after [0-9.]+ s; no further attempt: rc 76 is not rerun\\. stderr tail:.*>"
+  ]
+ },
+
+ "_n2": "check B 乙 N2 (fixture first, 11-16 18:1x; the four inner cases above gain the outer lines in share_lines): the outer step writes {outer, try, t} to the inner records file before each of its attempts; an inner step cut off when an outer attempt is timed out or crashes has its record too, made from its start / end lines: its ended attempts as recorded, then the cut attempt with what is known: rc null, timeout = the outer attempt's, s from its start to the outer attempt's end, report false, cause = the outer attempt's, err ''; ok false; failed_s from its first start (JUDGE_MERGED 2.2 / 2.5). It reaches the caller with the other inner records, in their order",
+ "inner_cut_timeout": {
+  "_case": "乙 N2: the outer attempt 1 is timed out (5 s) while the inner step's attempt 1 runs; the outer attempt 2 and its inner step pass",
+  "first_cause": null,
+  "inner_fail": null,
+  "steps": [
+   {
+    "step": "fab_floor",
+    "where": "bench",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": null,
+      "timeout": true,
+      "s": "<ge:4.9>",
+      "report": false,
+      "cause": "timeout",
+      "err": "<any>",
+      "after": "<any>"
+     },
+     {
+      "try": 2,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": "<ge:14.9>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": null,
+      "timeout": true,
+      "s": "<ge:3>",
+      "report": false,
+      "cause": "timeout",
+      "err": "",
+      "stop_cause": "process_ended"
+     }
+    ],
+    "failed_s": "<ge:3>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "process_tail": [
+   [
+    "fab_floor",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ]
+  ],
+  "error": null,
+  "error_record_is_outer": null,
+  "error_inner": null,
+  "error_inner_kept": null,
+  "fail_records": null,
+  "share_lines": [
+   [
+    "outer",
+    "fab_floor",
+    1
+   ],
+   [
+    "start",
+    "fab_drc",
+    1
+   ],
+   [
+    "outer",
+    "fab_floor",
+    2
+   ],
+   [
+    "start",
+    "fab_drc",
+    1
+   ],
+   [
+    "end",
+    "fab_drc",
+    1,
+    null
+   ],
+   [
+    "record",
+    "fab_drc",
+    1
+   ]
+  ],
+  "wd": "<any>",
+  "evidence": "<any>",
+  "outer_runs": 2,
+  "inner_starts": [
+   1,
+   1
+  ],
+  "outer_env_share": [
+   true,
+   true
+  ],
+  "inner_env_share": "<any>",
+  "kicad_fail_json": null,
+  "stderr_lines": "<any>"
+ },
+ "inner_cut_after_fail": {
+  "_case": "乙 N2: the inner step's attempt 1 fails (exit), its attempt 2 runs when the outer attempt 1 is timed out (14 s); the outer attempt 2 and its inner step pass (the third start of fab_drc in the row)",
+  "first_cause": null,
+  "inner_fail": null,
+  "steps": [
+   {
+    "step": "fab_floor",
+    "where": "bench",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": null,
+      "timeout": true,
+      "s": "<ge:13.9>",
+      "report": false,
+      "cause": "timeout",
+      "err": "<any>",
+      "after": "<any>"
+     },
+     {
+      "try": 2,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": "<ge:23.9>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": null,
+      "timeout": true,
+      "s": "<ge:1>",
+      "report": false,
+      "cause": "timeout",
+      "err": "",
+      "stop_cause": "process_ended"
+     }
+    ],
+    "failed_s": "<ge:12>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "process_tail": [
+   [
+    "fab_floor",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ]
+  ],
+  "error": null,
+  "error_record_is_outer": null,
+  "error_inner": null,
+  "error_inner_kept": null,
+  "fail_records": null,
+  "share_lines": [
+   [
+    "outer",
+    "fab_floor",
+    1
+   ],
+   [
+    "start",
+    "fab_drc",
+    1
+   ],
+   [
+    "end",
+    "fab_drc",
+    1,
+    "exit"
+   ],
+   [
+    "start",
+    "fab_drc",
+    2
+   ],
+   [
+    "outer",
+    "fab_floor",
+    2
+   ],
+   [
+    "start",
+    "fab_drc",
+    1
+   ],
+   [
+    "end",
+    "fab_drc",
+    1,
+    null
+   ],
+   [
+    "record",
+    "fab_drc",
+    1
+   ]
+  ],
+  "wd": "<any>",
+  "evidence": "<any>",
+  "outer_runs": 2,
+  "inner_starts": [
+   2,
+   1
+  ],
+  "outer_env_share": [
+   true,
+   true
+  ],
+  "inner_env_share": "<any>",
+  "kicad_fail_json": null,
+  "stderr_lines": "<any>"
+ },
+ "inner_cut_crash": {
+  "_case": "乙 N2: the outer attempt 1 ends with the Windows fault 0xC0000005 while the inner step's attempt 1 runs; the outer attempt 2 and its inner step pass",
+  "first_cause": null,
+  "inner_fail": null,
+  "steps": [
+   {
+    "step": "fab_floor",
+    "where": "bench",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 3221225477,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "signal",
+      "err": "<any>",
+      "after": "<any>"
+     },
+     {
+      "try": 2,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": null,
+      "timeout": false,
+      "s": "<ge:1>",
+      "report": false,
+      "cause": "signal",
+      "err": "",
+      "stop_cause": "process_ended"
+     }
+    ],
+    "failed_s": "<ge:1>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "process_tail": [
+   [
+    "fab_floor",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ]
+  ],
+  "error": null,
+  "error_record_is_outer": null,
+  "error_inner": null,
+  "error_inner_kept": null,
+  "fail_records": null,
+  "share_lines": [
+   [
+    "outer",
+    "fab_floor",
+    1
+   ],
+   [
+    "start",
+    "fab_drc",
+    1
+   ],
+   [
+    "outer",
+    "fab_floor",
+    2
+   ],
+   [
+    "start",
+    "fab_drc",
+    1
+   ],
+   [
+    "end",
+    "fab_drc",
+    1,
+    null
+   ],
+   [
+    "record",
+    "fab_drc",
+    1
+   ]
+  ],
+  "wd": "<any>",
+  "evidence": "<any>",
+  "outer_runs": 2,
+  "inner_starts": [
+   1,
+   1
+  ],
+  "outer_env_share": [
+   true,
+   true
+  ],
+  "inner_env_share": "<any>",
+  "kicad_fail_json": null,
+  "stderr_lines": "<any>"
+ },
+
+ "inner_first_cause": {
+  "_case": "check B 丙 N4 (fixture first, 11-16 18:4x): fab_floor's attempt 1 fails (exit 1) after its fab_drc passed; in attempt 2 fab_drc fails twice (no report; the 2nd and 3rd start of fab_drc in the row), has no start left, and fab_floor ends 76, not rerun. JUDGE_MERGED 2.4: the row's cause is the first failed attempt's, here fab_floor's exit, though fail names fab_drc (ruling 5) and fab_drc's own first failure is no_report. err.first_cause = exit; inner_fail (what patch 01 raises after 76) = fail_records over fab_drc with that cause; fail_records alone keeps fab_drc's own",
+  "first_cause": "exit",
+  "inner_fail": {
+   "process": "kicad-cli",
+   "where": "bench",
+   "step": "fab_drc",
+   "rcs": [
+    0,
+    0,
+    0
+   ],
+   "cause": "exit",
+   "tries": 3
+  },
+  "steps": [
+   {
+    "step": "fab_floor",
+    "where": "bench",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 76,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "no_rerun"
+     }
+    ],
+    "failed_s": "<ge:20>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+   },
+   {
+    "step": "fab_drc",
+    "where": "bench",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "no_report",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "no_report",
+      "err": "<any>",
+      "after": {
+       "moved": [],
+       "inputs": "same",
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 0
+      },
+      "stop_cause": "row_starts_used"
+     }
+    ],
+    "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "process_tail": [
+   [
+    "fab_floor",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ],
+   [
+    "fab_drc",
+    "bench"
+   ]
+  ],
+  "error": "<re:KiCad step fab_floor \\(bench\\) failed after 2 attempt\\(s\\): rcs \\[1, 76\\], causes \\['exit', 'exit'\\]:.*>",
+  "error_record_is_outer": true,
+  "error_inner": "<any>",
+  "error_inner_kept": true,
+  "fail_records": {
+   "process": "kicad-cli",
+   "where": "bench",
+   "step": "fab_drc",
+   "rcs": [
+    0,
+    0,
+    0
+   ],
+   "cause": "no_report",
+   "tries": 3
+  },
+  "share_lines": [
+   [
+    "outer",
+    "fab_floor",
+    1
+   ],
+   [
+    "start",
+    "fab_drc",
+    1
+   ],
+   [
+    "end",
+    "fab_drc",
+    1,
+    null
+   ],
+   [
+    "record",
+    "fab_drc",
+    1
+   ],
+   [
+    "outer",
+    "fab_floor",
+    2
+   ],
+   [
+    "start",
+    "fab_drc",
+    1
+   ],
+   [
+    "end",
+    "fab_drc",
+    1,
+    "no_report"
+   ],
+   [
+    "start",
+    "fab_drc",
+    2
+   ],
+   [
+    "end",
+    "fab_drc",
+    2,
+    "no_report"
+   ],
+   [
+    "record",
+    "fab_drc",
+    2
+   ]
+  ],
+  "wd": "<any>",
+  "evidence": "<any>",
+  "outer_runs": 2,
+  "inner_starts": [
+   1,
+   2
+  ],
+  "outer_env_share": [
+   true,
+   true
+  ],
+  "inner_env_share": "<any>",
+  "kicad_fail_json": "<any>",
+  "stderr_lines": "<any>"
+ },
+
+ "records_file": {
+  "_case": "乙-1: with kicad_step.RECORDS['path'] set (run_board sets <wd>\\kicad_records.jsonl), every attempt's start is a line {start, where, try} and every step record a line {record} when the step ends (helper steps, keep() of S0's own records, started() of S0's own attempts); read_records -> the records in order and the attempt running at the end ({step, where, try}, or null); unset: nothing is written",
+  "_n1": "check B 乙 N1 (fixture first, 11-16 17:5x): every start line also holds its time t; every attempt's end is a line {end, where, try, attempt: its attempt record, as the step record has it} (written once the attempt's checks are done, before any wait)",
+  "lines": [["start", "apply", "S6", 1], ["end", "apply", "S6", 1, null], ["record", "apply", "S6", 1],
+            ["start", "apply", "S6", 1], ["end", "apply", "S6", 1, "exit"], ["start", "apply", "S6", 2], ["end", "apply", "S6", 2, null],
+            ["record", "apply", "S6", 2], ["record", "pass1", "S0", 1], ["start", "ref", "S0j", 1]],
+  "records_equal": true, "kept_in_context": true, "running": {"step": "ref", "where": "S0j", "try": 1},
+  "unset_writes_nothing": true, "start_times": true, "end_attempts_equal": true
+ },
+
+ "fail_records": {
+  "_case": "乙-2: fail_records(records of one step, process): {process, where, step, rcs: every attempt's status over the records in order, cause: the first failed attempt's (ruling 2), tries: their number}; of one record it is fail_record's",
+  "two": {"process": "kicad-cli", "where": "bench", "step": "fab_drc", "rcs": [1, 0, -11], "cause": "exit", "tries": 3},
+  "none": {"process": "kicad-cli", "where": null, "step": null, "rcs": [], "cause": null, "tries": 0},
+  "one_is_fail_record": true
+ },
+
+ "judge_side_hard": {
+  "_case": "JUDGE_MERGED 2.7 (coordinator 18:05): the hard-tier judge's records (where 'hard' = judge_hard.KICAD_STEP_NAMES['where'], RULES_GAPS 17:10) are judge side, outside t_kicad_failed_s, told by where (their names overlap the sign-off's own drc); M3's own steps count. 10 + 2 + 7 + 4 = 23 (before: 62, every hard record counted)",
+  "t_kicad_failed_s": 23.0,
+  "judge_side": [
+   "ref@S0j",
+   "ref_drc@S6",
+   "ref_side@hard",
+   "drc@hard",
+   "side@hard",
+   "side_ref@hard"
+  ],
+  "wheres": [
+   "hard"
+  ],
+  "hard_where_is_judges": true
+ },
+
+ "dead_row": {
+  "_n1": "check B 乙 N1 (fixture first, 11-16 17:5x; changes the expected outputs of this case): the step that was running when the board's process ended has a record too, made from its start and end lines in the records file: its ended attempts as they were recorded, then, if an attempt had started and not ended, that attempt with rc null (no status is known), timeout = the bench's time limit ended the run, s from its start, report false, cause = the row's cause (timeout, signal, exit, no_report), err ''; ok false; failed_s from the step's first start. It joins kicad_steps (so t_kicad_failed_s counts it), and fail is that step's failure record (2.4: cause = its first failed attempt's; rcs = every attempt's status; tries = their number). kicad_running_at_end says plainly which KiCad step was running when the process ended ({step, where, try, attempt_cut: an attempt had started and not ended, bench_timed_out}) or null (final audit M60: a KiCad step running at the bench's time limit is read as kind 3; the read-out is another builder's). fail.process stays 'pipeline' here (丙 N3 is its own item)",
+  "_n3": "check B 丙 N3 (fixture first, 11-16 18:3x; changes the expected outputs of timeout and running_retried, adds timeout_between): fail.process is the process that ended the run (JUDGE_MERGED 2.5): bench when the bench's time limit ended it, else pipeline (the board's process died). where bench and step null: no KiCad step was running when the process ended; the stage it was in is not known",
+  "_case": "乙-1: dead_row(row, wd, t0, rc, timed_out) on a row the board's process did not write (bench.run_one / pipeline.run_one_lockfair): kicad_steps = the records in <wd>\\kicad_records.jsonl when it was written since t0 (1 s slack), kicad_retried, t_kicad_failed_s (every step but S0j's and the reference's), t_signoff_failed_s null, and fail (JUDGE_MERGED 2.5): process pipeline; where / step = the KiCad attempt running at the end, else where bench and step null; rcs [rc] (null when the bench's time limit ended it); cause timeout, signal (rc < 0 or a Windows fault), exit, or no_report (status 0 without a fresh row); tries 1. A stale or missing file: no records",
+  "crash": {
+   "error": "crash rc=3 (no fresh row.json)",
+   "tail": "",
+   "crash": true,
+   "kicad_steps": [
+    {
+     "step": "strip",
+     "where": "S0",
+     "ok": true,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": 0.2,
+       "report": true,
+       "cause": null
+      }
+     ],
+     "failed_s": 0
+    },
+    {
+     "step": "pass1",
+     "where": "S0",
+     "ok": true,
+     "tries": [
+      {
+       "try": 1,
+       "rc": -11,
+       "timeout": false,
+       "s": 0.4,
+       "report": false,
+       "cause": "signal",
+       "err": "E"
+      },
+      {
+       "try": 2,
+       "rc": 0,
+       "timeout": false,
+       "s": 0.5,
+       "report": true,
+       "cause": null
+      }
+     ],
+     "failed_s": 10.5
+    },
+    {
+     "step": "ref",
+     "where": "S0j",
+     "ok": true,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 75,
+       "timeout": false,
+       "s": 1.0,
+       "report": false,
+       "cause": "exit",
+       "err": ""
+      },
+      {
+       "try": 2,
+       "rc": 0,
+       "timeout": false,
+       "s": 1.0,
+       "report": true,
+       "cause": null
+      }
+     ],
+     "failed_s": 12.0
+    },
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": null,
+       "timeout": false,
+       "s": "<ge:19.9>",
+       "report": false,
+       "cause": "exit",
+       "err": "",
+       "stop_cause": "process_ended"
+      }
+     ],
+     "failed_s": "<ge:19.9>", "call_id": null
+    }
+   ],
+   "kicad_retried": true,
+   "t_kicad_failed_s": "<ge:30.4>",
+   "t_signoff_failed_s": null,
+   "fail": {
+    "process": "pipeline",
+    "where": "S6",
+    "step": "apply",
+    "rcs": [
+     null
+    ],
+    "cause": "exit",
+    "tries": 1
+   },
+   "kicad_running_at_end": {
+    "step": "apply",
+    "where": "S6",
+    "try": 1,
+    "attempt_cut": true,
+    "bench_timed_out": false
+   }
+  },
+  "keys": [
+   "error",
+   "tail",
+   "crash",
+   "kicad_steps",
+   "kicad_retried",
+   "t_kicad_failed_s",
+   "t_signoff_failed_s",
+   "fail",
+   "kicad_running_at_end"
+  ],
+  "timeout": {
+   "error": "timeout",
+   "tail": "",
+   "crash": true,
+   "kicad_steps": [
+    "<any>",
+    "<any>",
+    "<any>",
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": null,
+       "timeout": true,
+       "s": "<ge:19.9>",
+       "report": false,
+       "cause": "timeout",
+       "err": "",
+       "stop_cause": "process_ended"
+      }
+     ],
+     "failed_s": "<ge:19.9>", "call_id": null
+    }
+   ],
+   "kicad_retried": true,
+   "t_kicad_failed_s": "<ge:30.4>",
+   "t_signoff_failed_s": null,
+   "fail": {
+    "process": "bench",
+    "where": "S6",
+    "step": "apply",
+    "rcs": [
+     null
+    ],
+    "cause": "timeout",
+    "tries": 1
+   },
+   "kicad_running_at_end": {
+    "step": "apply",
+    "where": "S6",
+    "try": 1,
+    "attempt_cut": true,
+    "bench_timed_out": true
+   }
+  },
+  "fault": {
+   "error": "crash rc=3221225477 (no fresh row.json)",
+   "tail": "",
+   "crash": true,
+   "kicad_steps": [
+    "<any>",
+    "<any>",
+    "<any>",
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": null,
+       "timeout": false,
+       "s": "<ge:19.9>",
+       "report": false,
+       "cause": "signal",
+       "err": "",
+       "stop_cause": "process_ended"
+      }
+     ],
+     "failed_s": "<ge:19.9>", "call_id": null
+    }
+   ],
+   "kicad_retried": true,
+   "t_kicad_failed_s": "<ge:30.4>",
+   "t_signoff_failed_s": null,
+   "fail": {
+    "process": "pipeline",
+    "where": "S6",
+    "step": "apply",
+    "rcs": [
+     null
+    ],
+    "cause": "signal",
+    "tries": 1
+   },
+   "kicad_running_at_end": {
+    "step": "apply",
+    "where": "S6",
+    "try": 1,
+    "attempt_cut": true,
+    "bench_timed_out": false
+   }
+  },
+  "posix_signal": {
+   "error": "crash rc=-11 (no fresh row.json)",
+   "tail": "",
+   "crash": true,
+   "kicad_steps": "<any>",
+   "kicad_retried": true,
+   "t_kicad_failed_s": "<ge:30.4>",
+   "t_signoff_failed_s": null,
+   "fail": {
+    "process": "pipeline",
+    "where": "S6",
+    "step": "apply",
+    "rcs": [
+     null
+    ],
+    "cause": "signal",
+    "tries": 1
+   },
+   "kicad_running_at_end": {
+    "step": "apply",
+    "where": "S6",
+    "try": 1,
+    "attempt_cut": true,
+    "bench_timed_out": false
+   }
+  },
+  "exit0": {
+   "error": "crash rc=0 (no fresh row.json)",
+   "tail": "",
+   "crash": true,
+   "kicad_steps": "<any>",
+   "kicad_retried": true,
+   "t_kicad_failed_s": "<ge:30.4>",
+   "t_signoff_failed_s": null,
+   "fail": {
+    "process": "pipeline",
+    "where": "S6",
+    "step": "apply",
+    "rcs": [
+     null
+    ],
+    "cause": "no_report",
+    "tries": 1
+   },
+   "kicad_running_at_end": {
+    "step": "apply",
+    "where": "S6",
+    "try": 1,
+    "attempt_cut": true,
+    "bench_timed_out": false
+   }
+  },
+  "running_retried": {
+   "error": "timeout",
+   "tail": "",
+   "crash": true,
+   "kicad_steps": [
+    "<any>",
+    "<any>",
+    "<any>",
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 3221225477,
+       "timeout": false,
+       "s": 0.3,
+       "report": false,
+       "cause": "signal",
+       "err": "",
+       "after": {
+        "moved": [],
+        "inputs": "same",
+        "config": "not checked",
+        "cache": "not checked",
+        "wait_s": 10
+       }
+      },
+      {
+       "try": 2,
+       "rc": null,
+       "timeout": true,
+       "s": "<ge:4.9>",
+       "report": false,
+       "cause": "timeout",
+       "err": "",
+       "stop_cause": "process_ended"
+      }
+     ],
+     "failed_s": "<ge:19.9>", "call_id": null
+    }
+   ],
+   "kicad_retried": true,
+   "t_kicad_failed_s": "<ge:30.4>",
+   "t_signoff_failed_s": null,
+   "fail": {
+    "process": "bench",
+    "where": "S6",
+    "step": "apply",
+    "rcs": [
+     3221225477,
+     null
+    ],
+    "cause": "signal",
+    "tries": 2
+   },
+   "kicad_running_at_end": {
+    "step": "apply",
+    "where": "S6",
+    "try": 2,
+    "attempt_cut": true,
+    "bench_timed_out": true
+   }
+  },
+  "in_wait": {
+   "error": "crash rc=3 (no fresh row.json)",
+   "tail": "",
+   "crash": true,
+   "kicad_steps": [
+    "<any>",
+    "<any>",
+    "<any>",
+    {
+     "step": "apply",
+     "where": "S6",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 1,
+       "timeout": false,
+       "s": 0.3,
+       "report": false,
+       "cause": "exit",
+       "err": "E",
+       "after": {
+        "moved": [],
+        "inputs": "same",
+        "config": "not checked",
+        "cache": "not checked",
+        "wait_s": 10
+       },
+       "stop_cause": "process_ended"
+      }
+     ],
+     "failed_s": "<ge:19.9>", "call_id": null
+    }
+   ],
+   "kicad_retried": true,
+   "t_kicad_failed_s": "<ge:30.4>",
+   "t_signoff_failed_s": null,
+   "fail": {
+    "process": "pipeline",
+    "where": "S6",
+    "step": "apply",
+    "rcs": [
+     1
+    ],
+    "cause": "exit",
+    "tries": 1
+   },
+   "kicad_running_at_end": {
+    "step": "apply",
+    "where": "S6",
+    "try": 1,
+    "attempt_cut": false,
+    "bench_timed_out": false
+   }
+  },
+  "timeout_between": {
+   "error": "timeout",
+   "tail": "",
+   "crash": true,
+   "kicad_steps": "<any>",
+   "kicad_retried": true,
+   "t_kicad_failed_s": 10.5,
+   "t_signoff_failed_s": null,
+   "fail": {
+    "process": "bench",
+    "where": "bench",
+    "step": null,
+    "rcs": [
+     null
+    ],
+    "cause": "timeout",
+    "tries": 1
+   },
+   "kicad_running_at_end": null
+  },
+  "between_steps": {
+   "error": "crash rc=3 (no fresh row.json)",
+   "tail": "",
+   "crash": true,
+   "kicad_steps": "<any>",
+   "kicad_retried": true,
+   "t_kicad_failed_s": 10.5,
+   "t_signoff_failed_s": null,
+   "fail": {
+    "process": "pipeline",
+    "where": "bench",
+    "step": null,
+    "rcs": [
+     3
+    ],
+    "cause": "exit",
+    "tries": 1
+   },
+   "kicad_running_at_end": null
+  },
+  "stale": {
+   "error": "crash rc=3 (no fresh row.json)",
+   "tail": "",
+   "crash": true,
+   "kicad_steps": [],
+   "kicad_retried": false,
+   "t_kicad_failed_s": 0,
+   "t_signoff_failed_s": null,
+   "fail": {
+    "process": "pipeline",
+    "where": "bench",
+    "step": null,
+    "rcs": [
+     3
+    ],
+    "cause": "exit",
+    "tries": 1
+   },
+   "kicad_running_at_end": null
+  },
+  "no_file": {
+   "error": "crash rc=3 (no fresh row.json)",
+   "tail": "",
+   "crash": true,
+   "kicad_steps": [],
+   "kicad_retried": false,
+   "t_kicad_failed_s": 0,
+   "t_signoff_failed_s": null,
+   "fail": {
+    "process": "pipeline",
+    "where": "bench",
+    "step": null,
+    "rcs": [
+     3
+    ],
+    "cause": "exit",
+    "tries": 1
+   },
+   "kicad_running_at_end": null
+  }
+ },
+
+ "job_restore": {
+  "_case": "乙-5 (director 11-16: JUDGE_MERGED 3.4 applies to S0 / S0j's reruns): job_snapshot() notes <JOBDIR>\\config and \\cache (null without PCBR_KICAD_JOBDIR); job_restore(snap, <kicad_fail dir>, <name>) puts both back (the attempt's differing or added files moved to <kicad_fail dir>\\<name>\\jobdir_config / jobdir_cache, made only when something moves), then checks each folder's listing hash (JUDGE_MERGED 3.2: sha256 over the sorted lines 'relative path, sha256') against the note -> ({config, cache}, the rerun may start). A put-back that does not take fails the check",
+  "unset": [null, [{"config": "not checked", "cache": "not checked"}, true]],
+  "changed": [{"config": "restored: 9.0/pcbnew.json, kicad_common.json, new.json", "cache": "restored: c.bin"}, true],
+  "changed_back": true,
+  "changed_evidence": {"jobdir_config": {"kicad_common.json": "CHANGED", "new.json": "N"}, "jobdir_cache": {"c.bin": "C"}},
+  "same": [{"config": "same", "cache": "same"}, true],
+  "fails_dir": ["pass1_try1"],
+  "check_fails": [{"config": "listing hash differs after the restore", "cache": "same"}, false],
+  "listing_hash_form": true
+ },
+ "user_config_linux": {
+  "_case": "JM 3.4 bullet 5 on the box (coordinator 11-17 01:58, J's line 23; fixture first): kicad_step's check of the user's own KiCad config runs on Linux too, over HOME's ~/.config/kicad, ~/.cache/kicad, ~/.local/share/kicad (the judge's user_config_state, Linux half, judge link 1 852641e). Simulated in a child python with os.name = 'posix' set before kicad_step is imported and a fake HOME. Before: USER_CFG_WIN = os.name == 'nt', so check_on false and nothing else observed",
+  "check_on": true,
+  "scope": {
+   ".cache/kicad/": "absent",
+   ".config/kicad/": "folder",
+   ".local/share/kicad/": "folder"
+  },
+  "changed_1": [
+   ".local/share/kicad/9.0/new.json"
+  ],
+  "attempt_user_config_1": [
+   ".local/share/kicad/9.0/new.json"
+  ],
+  "refused_1": "user_config_changed",
+  "changed_2": [
+   ".cache/kicad/"
+  ],
+  "refused_2": "user_config_changed",
+  "child_rc": 0
+ },
+ "call_id": {
+  "_case": "coordinator 11-17 02:2x (JUDGE_MERGED 2.4 'per step per row', 2.5, 5.9; J2's 1befb2b: two calls that write the same (step, where) in one row, the bench's strict_drc on our board and on the human's, the hard tier's two (drc, hard), could not be told apart): every kicad_step.run call has a call_id (a string, here 32 hex digits, not repeated in any process of a row) on its step record and on the records file's start and end lines; the attempts of one call share it, the next call has another. An inner step (fab_drc in fab_floor's 3 attempts) carries the call_id of the outer call: in its records, in its lines in the inner records file, and the outer program gets it in PCBR_KICAD_CALL_ID (the inner program's own children do not). S0 / S0j's own runs pass theirs to started / ended; a cut record keeps its start lines' call_id. Before: no call_id anywhere (started / ended take no call_id). Line 32, ruled 11-17 11:10: every kicad_steps.jsonl line carries its call's call_id too (bench: two calls, two ids; inner: the outer call's log lines and the inner program's own log lines carry the outer call's); before that code, the log lines had none",
+  "bench": {
+   "records": [["strict_drc", "bench", 2], ["strict_drc", "bench", 1]],
+   "ids_form": [true, true],
+   "distinct": true,
+   "lines": [["start", "strict_drc", 1, 0], ["end", "strict_drc", 1, 0], ["start", "strict_drc", 2, 0], ["end", "strict_drc", 2, 0],
+             ["record", "strict_drc", 2, 0],
+             ["start", "strict_drc", 1, 1], ["end", "strict_drc", 1, 1], ["record", "strict_drc", 1, 1]],
+   "jsonl": [["start", "strict_drc", 1, 0], ["end", "strict_drc", 1, 0], ["start", "strict_drc", 2, 0], ["end", "strict_drc", 2, 0],
+             ["start", "strict_drc", 1, 1], ["end", "strict_drc", 1, 1]]
+  },
+  "inner": {
+   "records": [["fab_floor", "bench", 3], ["fab_drc", "bench", 1], ["fab_drc", "bench", 1], ["fab_drc", "bench", 1]],
+   "outer_id_form": true,
+   "inner_ids_are_outer": [true, true, true],
+   "share_lines_id_is_outer": [["start", true], ["end", true], ["record", true], ["start", true], ["end", true], ["record", true],
+                               ["start", true], ["end", true], ["record", true]],
+   "outer_program_env": [true, true, true],
+   "inner_child_env_has_it": [false, false, false],
+   "inner_starts": [1, 1, 1],
+   "kicad_fail_json": null,
+   "outer_jsonl_id_is_outer": [["start", true], ["end", true], ["start", true], ["end", true], ["start", true], ["end", true]],
+   "inner_jsonl_id_is_outer": [["start", true], ["end", true], ["start", true], ["end", true], ["start", true], ["end", true]]
+  },
+  "s0": {
+   "api": "ok",
+   "lines": [["pass1", "0123456789abcdef0123456789abcdef"], ["pass1", "0123456789abcdef0123456789abcdef"],
+             ["pass1", "0123456789abcdef0123456789abcdef"]],
+   "cut_record_call_id": ["0123456789abcdef0123456789abcdef"]
+  }
+ }
+}

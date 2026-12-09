@@ -1,0 +1,99 @@
+[
+ {
+  "id": "0003_kitspace_grove_adaptor",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_grove_adaptor\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "easy",
+  "split": "test",
+  "layers": 2
+ },
+ {
+  "id": "0018_Hardware_Playground_hy_adapter",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\Hardware_Playground_hy_adapter\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "easy",
+  "split": "test",
+  "layers": 2
+ },
+ {
+  "id": "0022_OpenVNAVI_motor unit",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\OpenVNAVI_motor unit\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "easy",
+  "split": "test",
+  "layers": 2
+ },
+ {
+  "id": "0024_memsarray_mems_modules",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\memsarray_mems_modules\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "easy",
+  "split": "test",
+  "layers": 2
+ },
+ {
+  "id": "0046_mearm-base-pcb_ServoPCB",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\mearm-base-pcb_ServoPCB\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "easy",
+  "split": "test",
+  "layers": 2
+ },
+ {
+  "id": "0091_rufs_dra818v_breakout_board",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\rufs_dra818v_breakout_board\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "easy",
+  "split": "test",
+  "layers": 2
+ },
+ {
+  "id": "0344_mavbridge_mavbridge",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\mavbridge_mavbridge\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "test",
+  "layers": 2
+ },
+ {
+  "id": "0448_uedaino_uedaino",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\uedaino_uedaino\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "test",
+  "layers": 2
+ },
+ {
+  "id": "0571_Brushless_ESC_Brushless_ESC",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\Brushless_ESC_Brushless_ESC\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "test",
+  "layers": 2
+ },
+ {
+  "id": "0599_RGBMatrixPanelCPLD-PhotonBackpack_RGBMatrixPanel_CPLD",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\RGBMatrixPanelCPLD-PhotonBackpack_RGBMatrixPanel_CPLD\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "test",
+  "layers": 2
+ },
+ {
+  "id": "0511_boatcontrol_CommonCathode60A",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\boatcontrol_CommonCathode60A\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0532_rxadc_14_rxadc_14",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\rxadc_14_rxadc_14\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0673_kitspace_40-channel-hv-switching-board",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_40-channel-hv-switching-board\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "H32_allwinner-h616-devboard-ddr3-kononenko-k",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier\\32_allwinner-h616-devboard-ddr3-kononenko-k\\H616_devboard.kicad_pcb",
+  "board": "Allwinner H616 devboard, DDR3 (Kononenko-K)",
+  "n": 32
+ }
+]

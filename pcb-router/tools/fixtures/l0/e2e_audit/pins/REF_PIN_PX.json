@@ -1,0 +1,16 @@
+{
+ "pin_id": "PX",
+ "format": 2,
+ "set": "q5",
+ "header": {"boards": 4, "unstable": 1, "unstable_ids": ["b2"], "dropped": ["b4"], "no_like_for_like_length": ["b3"],
+            "unstable_one_build": ["b1"], "dropped_count": 1, "n": 3, "drop_cap": 2,
+            "drops": {"b4": "tool failure: a KiCad step failed on all 3 attempts in each of 3 jobs (last: drc)"}},
+ "boards": {
+  "b1": {"set": "q5", "judged": {"vias_ref": 6, "wl_ref_trim_mm": 11.0, "wl_ref_trim_src": "pcbr-opt-human"}, "marks": ["reference unstable, one build"], "pinned_build": "builder"},
+  "b2": {"set": "q5", "judged": {"vias_ref": 6, "wl_ref_trim_mm": 11.0, "wl_ref_trim_src": "pcbr-opt-human"}, "marks": ["reference unstable"],
+         "checker": {"judged": {"vias_ref": 6, "wl_ref_trim_mm": 10.5, "wl_ref_trim_src": "pcbr-opt-human"}, "report_blocks": null, "marks": []}},
+  "b3": {"set": "q5", "judged": {"vias_ref": 6, "wl_ref_trim_mm": null, "wl_ref_trim_src": null}, "marks": ["no like-for-like length"]},
+  "b4": {"set": "q5", "judged": null, "marks": ["tool failure"],
+         "drop": {"reason": "tool failure: a KiCad step failed on all 3 attempts in each of 3 jobs (last: drc)", "jobs": 3}}
+ }
+}

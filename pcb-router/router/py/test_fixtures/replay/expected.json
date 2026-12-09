@@ -1,0 +1,85 @@
+{
+ "_about": "Expected outputs of py/test_replay.py (K, 11-17; AUDIT_MERGED M26 U, final v2 F10 (b): 'the failed step is run again alone on that board, on arm B's same input with the same settings ... at most 2 times'; coordinator 11-17 after M47, items 2, 4, 6). Written before the code. A KiCad step that ends without a passing attempt (kicad_step.run, and S0's own retry in pipeline) writes its replay record <dir of its first report>\\kicad_fail\\<step>_replay.json: the call (argv, reports, watch, time limit, no_rerun, ok_rcs, inner), its environment by the run-record prefixes (RUN_RECORDS rule 3 as box\\jenv.py RUN_RECORD_PREFIXES has it; never the whole environment), the sha256 of every file it loads taken before its first attempt (outside the step's seconds, kept in memory) and again after its last [K-L20 as changed, coordinator 11-17, format 2: the stat {size, mtime_ns, ctime_ns, ino, dev} of every file it loads before its first attempt and after its last, no content read; the content is the job's KEEP.json's], and with PCBR_KICAD_JOBDIR the job's config and cache as they were before its first attempt. A step that passes writes nothing. kicad_step.replay_attempt runs one attempt of the record's call (never run()'s or S0's retry loop): same time limit and pass test, paths moved by a remap, the job's settings put into a fresh folder.",
+ "K1 a step that fails on all its attempts writes one replay record beside its evidence": {
+  "kicad_fail": ["apply_replay.json", "apply_try1", "apply_try2", "apply_try3"],
+  "record": {"format": 2, "step": "apply", "where": "S6", "call_id_is_the_step's": true, "process": "kicad-python",
+             "argv_is_the_call's": true, "reports_are_the_call's": true, "watch_is_the_call's": true, "timeout": 120,
+             "no_rerun": [], "ok_rcs": [0], "inner": false, "tries": 3,
+             "inputs_before": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "fakekicad.py"], "inputs_before_are_the_files'_stat": true,
+             "inputs_after_equal_before": true, "inputs_same": true, "job": null,
+             "env_keys_all_by_prefix": true, "env_PATH": true, "env_K_SECRET_TOKEN": false, "env_FAKEKICAD_STATE": false,
+             "env_PCBR_K_PLANTED": "1", "t": "<num>"}
+ },
+ "K2 a step that passes on a rerun writes no replay record": {"kicad_fail": ["apply_try1"]},
+ "K3 a step that passes at once writes nothing": {"kicad_fail": []},
+ "K4 an attempt that changed one of the step's inputs: inputs_same false, the file's sha256 before and after differ": {
+  "stop_cause": "input_changed", "inputs_same": false, "differ": ["apply.json"], "before_is_the_first_stat": true
+ },
+ "K5 with PCBR_KICAD_JOBDIR: the record holds the job's config and cache as they were before the first attempt": {
+  "job_root_is_the_jobdir": true, "config": {"kicad_common.json": "CFG", "9.0/pcbnew.json": "PCB"}, "cache": {},
+  "the_job_folder_put_back": true
+ },
+ "K6 a folder named on the command line: the files in it count as inputs, its reports and the step records aside": {
+  "inputs_before": ["apply.json", "bare.kicad_pcb", "bare.kicad_pro", "fakekicad.py"]
+ },
+ "K7 replay_attempt on a copy: one run of the call, in the copy; the original folder untouched": {
+  "attempt": {"try": 1, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null},
+  "runs_added": 1, "argv_in_the_copy": true, "original_unchanged": true, "reports_in_the_copy": true,
+  "evidence": ["stderr.txt", "stdout.txt"]
+ },
+ "K8 replay_attempt that fails: one run, its cause, no rerun": {
+  "attempt": {"try": 2, "rc": 1, "timeout": false, "s": "<num>", "report": true, "cause": "exit", "err": "<any>"},
+  "runs_added": 1
+ },
+ "K9 replay_attempt with the job's settings: a fresh folder holds the config and cache as before the first attempt, and the child's variables name it": {
+  "attempt_cause": null, "child_PCBR_KICAD_JOBDIR_is_the_new_folder": true, "child_KICAD_CONFIG_HOME_in_the_new_folder": true,
+  "child_read_config": {"config": ["9.0", "9.0/pcbnew.json", "kicad_common.json"]}, "new_config_text": "CFG",
+  "the_run's_job_folder_unchanged": true
+ },
+ "K10 replay_attempt keeps the record's time limit": {"cause": "timeout", "timeout": true, "rc": null, "s": "<lt:30>"},
+ "K11 S0's own retry (pipeline._run_once) writes the replay record of a step that failed on all its attempts": {
+  "kicad_fail": "<any>", "replay_file": true,
+  "record": {"step": "strip", "where": "S0", "process": "kicad-python", "tries": 3, "inputs_before": ["fakekicad.py", "in.kicad_pcb"],
+             "inputs_same": true, "timeout": 60, "ok_rcs": [0], "call_id_is_the_step's": true}
+ },
+ "K13 every regular file in the folder of a .kicad_pcb is an input (fp-lib-table, sym-lib-table: opened by convention); our own records and logs and reports are not (coordinator 11-17, K-L19 made stricter; its sub-folders are inputs since K16)": {
+  "inputs_before": ["a.kicad_mod", "apply.json", "bare.kicad_pcb", "bare.kicad_pro", "fakekicad.py", "fp-lib-table", "notes.txt", "sym-lib-table"],
+  "a_changed_library_table_is_seen": true
+ },
+ "K14 a replay of S0's record (pipeline._s0_replay records the env without the mark; _s0_try marks its program): the program replay_attempt starts gets this helper's mark PCBR_KICAD_STEP_CHILD = the record's call_id, as S0's own attempts did, whatever mark the driver's own env carries (coordinator 11-17, J: the launch guard, JM 2.1)": {
+  "attempt_cause": null, "runs_added": 1, "call_id_is_the_step's": true, "S0's_own_attempts_marked_with_the_call_id": true,
+  "replay_child_mark_is_the_record's_call_id": true
+ },
+ "K15 K-L20 as changed (coordinator 11-17): run() takes no sha256 of any input, on a step that passes or one that fails; the record (format 2) keeps each input's stat {size, mtime_ns, ctime_ns, ino, dev} before the first attempt and after the last; the content is proven by the sha256 in the job's KEEP.json": {
+  "sha256_in_a_passing_step": 0, "sha256_in_a_failing_step": 0, "record_written": true, "inputs_are_stat": true, "inputs_after_are_stat": true
+ },
+ "K16 the sub-folders of a .kicad_pcb's folder are inputs, recursively, except our own output folders (kicad_fail, drc, cand, ref, refdrc, fab_floor, fab_floor_build2, s6_best, judge_x) in a work folder of ours (it holds bench.log); input/ is an input: S0's strip writes it, pass 1 reads it, KiCad opens its project files without argv (coordinator 11-17, the rest of K-L19; coordinator 11-17 question 3)": {
+  "inputs": ["wd/apply.json", "wd/bare.kicad_pcb", "wd/bare.kicad_pro", "wd/input/input.kicad_dru", "wd/input/input.kicad_pcb",
+             "wd/input/input.kicad_pro", "wd/lib.pretty/a.kicad_mod", "wd/models/sub/b.step"],
+  "unresolved": []
+ },
+ "K19 a board folder that is not ours (no record of our run in it or in its three nearest parents: a source project): every sub-folder is an input, those named like our output folders too (coordinator 11-17 question 3: only our own output folders are left out)": {
+  "inputs": ["src/board.kicad_pcb", "src/board.kicad_pro", "src/cand/c.kicad_mod", "src/drc/rules.txt", "src/fab_floor/f.txt",
+             "src/input/i.kicad_mod", "src/judge_x/j.txt", "src/kicad_fail/k.txt", "src/ref/ref.kicad_sch", "src/refdrc/r.txt",
+             "src/s6_best/s.kicad_mod"],
+  "unresolved": []
+ },
+ "K20 the judge folder of a work folder of ours (<root>/judge/<id> for <root>/boards/<id> holding bench.log), and a folder inside it: our output folders there (ref, fab_floor, fab_floor_build2, judge_x, ref/refdrc) are left out, any other sub-folder is an input": {
+  "inputs": ["judge/b1/lib.pretty/w.kicad_mod", "judge/b1/ref.kicad_pcb", "judge/b1/ref.kicad_pro", "judge/b1/ref/ref.kicad_pcb",
+             "judge/b1/ref/ref.kicad_pro"],
+  "unresolved": []
+ },
+ "K17 every library a board folder's fp-lib-table or sym-lib-table names is an input: ${KIPRJMOD} resolved to the board's folder, a .pretty folder recursively, a library outside the board's folder too; a library no table names is not": {
+  "inputs": ["libs/out.pretty/c.kicad_mod", "libs/out.pretty/deep/d.kicad_mod", "libs/sym.kicad_sym", "wd/apply.json", "wd/bare.kicad_pcb",
+             "wd/bare.kicad_pro", "wd/fp-lib-table", "wd/sym-lib-table"],
+  "unresolved": []
+ },
+ "K18 a library a table names that cannot be resolved (a variable not set, a path that does not exist, a relative path) is listed in the record's inputs_unresolved, its uri as written (kind8: ok false)": {
+  "unresolved": ["${KIPRJMOD}/missing.pretty", "${K_REPLAY_UNSET_LIB}/a.pretty", "rel/c.pretty"], "record_written": true
+ },
+ "K12 two calls of one step that fail in one folder: two records, the second under a free name": {
+  "kicad_fail": ["apply_replay.json", "apply_replay_2.json", "apply_try1", "apply_try1_2", "apply_try2", "apply_try2_2",
+                 "apply_try3", "apply_try3_2"],
+  "call_ids_differ": true
+ }
+}

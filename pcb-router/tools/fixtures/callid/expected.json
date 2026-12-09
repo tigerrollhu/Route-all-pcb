@@ -1,0 +1,23 @@
+{
+ "_about": "FX-CALLID (coordinator 11-17 02:2x; JUDGE_MERGED 2.4 'per step per row', 2.5, 5.9; J2's 1befb2b). Every kicad_step.run call of the judge has a call_id: 32 hex digits, a new one per call, so the two strict_drc of a bench row and the two (drc, hard) of a hard-tier judge are told apart; an inner=True step's program (fab_floor.py) gets its call's call_id in PCBR_KICAD_CALL_ID for the fab_drc it runs. Before (router kicad_step without call_id): no call_id on any record, none in the program's environment.",
+ "bench: judge_extras, strict_drc on our board and on the human's, then place": {
+  "steps": [["strict_drc", "bench"], ["strict_drc", "bench"], ["place", "bench"]],
+  "ids_form": [true, true, true],
+  "distinct": true
+ },
+ "hard: drc_side twice, (drc, hard) both": {
+  "steps": [["drc", "hard"], ["drc", "hard"]],
+  "ids_form": [true, true],
+  "distinct": true
+ },
+ "fab_floor: fab_floor_check, its program gets the call_id": {
+  "steps": [["fab_floor", "bench"]],
+  "ids_form": [true],
+  "distinct": true,
+  "program_env_call_id_is_the_record's": [true]
+ },
+ "one row: no call_id repeated over the three": {
+  "records": 6,
+  "distinct": true
+ }
+}

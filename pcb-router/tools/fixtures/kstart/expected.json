@@ -1,0 +1,37 @@
+{
+ "note": "FX-KSTART (coordinator 11-17 01:58 on J's line 25; JUDGE_MERGED:246, JM 3.4 bullet 5: 'every KiCad process we start, scored or not, has KICAD_CONFIG_HOME and KICAD_CACHE_HOME set to a private copy of the pinned template'). Every place under box/ (.sh and .py) that starts KiCad goes through the helper: harness/kicad_env.py's kicad_env() (or a job's kcfg pair, or private_config) in Python, and `kicad_env.py run --` (directly or through a shell function kpriv that runs it) in shell. kstart.py is the static scan; its own cases come first, so a scan that sees nothing cannot pass. Written by hand before the code, 11-17 02:2x. Light: no KiCad.",
+ "scanner": {
+  "sh: kicad-cli version with no helper: a start, not routed": [[1, false]],
+  "sh: kpriv kicad-cli version, kpriv defined with kicad_env.py run --: routed": [[5, true]],
+  "sh: kpriv used but not defined in the file: not routed": [[1, false]],
+  "sh: python3 -c 'import pcbnew' inside $(...) with no helper: not routed": [[1, false]],
+  "sh: kpriv timeout 60 /usr/bin/python3 -c 'import pcbnew': routed": [[5, true]],
+  "sh: a python heredoc that imports pcbnew, no helper: not routed": [[1, false]],
+  "sh: kpriv python3 - <<'EOF' heredoc that imports pcbnew: routed": [[5, true]],
+  "sh: a loop over kicad-cli paths running $c version: not routed": [[1, false]],
+  "sh: a file written by cat > f <<EOF importing pcbnew, then python3 f: not routed": [[4, false]],
+  "sh: command -v kicad-cli, ls of kicad-cli, pgrep kicad-cli, a comment: no start": [],
+  "sh: the helper inline (python3 \"$c/harness/kicad_env.py\" run -- kicad-cli version): routed": [[1, true]],
+  "py: subprocess.run([KICAD_PY, ...], env=kicad_env()): routed": [[3, true]],
+  "py: subprocess.run([KICAD_CLI, 'version']) with no env: not routed": [[3, false]],
+  "py: subprocess.run(cmd, env=env) with cmd = [KPY, ...] and env = dict(os.environ): not routed": [[5, false]],
+  "py: subprocess.run(cmd, env=job['judge_env']) with cmd naming kicad-cli: routed": [[4, true]],
+  "py: a run(argv, env) helper whose callers pass [KPY, ...] and an env made by hand: not routed": [[3, false]],
+  "py: subprocess.Popen([sys.executable, KENV, 'run', '--'] + argv): routed (the helper itself)": [[3, true]],
+  "py: subprocess.run(['git', 'status']): no start": []
+ },
+ "box tree": {
+  "every KiCad start under box/ goes through the helper (the unrouted list)": [],
+  "the scan finds starts in box.sh, install.sh and the .py drivers (at least 20)": true
+ },
+ "helper CLI": {
+  "kicad_env.py run -- <python printing its KICAD_CONFIG_HOME>, PC, PCB_KICAD_TEMPLATE = the pinned PC template's bytes: rc 0, a private copy under PCB_KICAD_CFG_ROOT": true,
+  "kicad_env.py run -- <command>, PC, no pair and no template: rc 78, stderr starts 'kicad_env refused', the command not run": true,
+  "kicad_env.py with no 'run --': rc 2, the command not run": true
+ },
+ "helper CLI (Linux)": {
+  "kicad_env.py run -- <python printing its KICAD_CONFIG_HOME>, Linux, PCB_KICAD_TEMPLATE = the pinned box template's bytes: rc 0, a private copy under PCB_KICAD_CFG_ROOT": true,
+  "kicad_env.py run -- <command>, Linux, PCB_KICAD_TEMPLATE = a template that is not the pinned box template (the PC's): rc 78, stderr starts 'kicad_env refused', the command not run": true,
+  "kicad_env.py with no 'run --': rc 2, the command not run": true
+ }
+}

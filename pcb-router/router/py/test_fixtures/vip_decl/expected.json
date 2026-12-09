@@ -1,0 +1,10 @@
+{
+ "note": "M44 (AUDIT_MERGED M44 D part; coordinator 18:24 item 3 and 18:36): the board file's own via-in-pad declaration (fp_field, board_setup) as two callable ingest functions, so the pin job can compute it from the board file with the same code that writes the router report's via_in_pad block. Written by hand before the code. No KiCad: footprints are stand-ins with GetReference / GetFields, the board setup is a text.",
+ "fp_field_vip: indexes, one per declaring field (U1 VIA_IN_PAD=yes, U3 Via-In-Pad=' TRUE ', U4 both VIP=1 and VIA_IN_PAD=allowed; U2 VIP=0, U5 no field, U6 a field named vip_note)": [0, 2, 3, 3],
+ "fp_field_vip stops at a footprint whose fields cannot be read, with one warning": {"ids": [0], "warnings": 1, "warning_prefix": "footprint fields unreadable for vip: "},
+ "via_in_pad_declaration": {"fp_field": ["U1", "U3", "U4"], "board_setup": {"filling": true, "capping": true, "filled_capped": true}},
+ "a board whose setup declares filling only": {"filling": true, "capping": false, "filled_capped": false},
+ "two declaring footprints with one ref are both listed": ["REF**", "REF**"],
+ "run_one calls fp_field_vip": true,
+ "run_one has no vip field rule of its own (the field names are only in fp_field_vip)": true
+}

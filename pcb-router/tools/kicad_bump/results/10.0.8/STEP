@@ -1,0 +1,44 @@
+2026-12-08T19:03:58Z unpack 6e6bdb7kv-202612081849
+2026-12-08T19:03:58Z DONE rc=10 untar
+2026-12-08T19:04:27Z unpack 6e6bdb7kv-202612081849
+2026-12-08T19:04:27Z install.sh (judge KiCad 9.0.8, Rust, venv)
+2026-12-08T19:28:43Z cargo build
+2026-12-08T19:29:08Z KiCad 10.0.8 into /opt/kicad/10.0.8
+2026-12-08T19:29:27Z DONE rc=13 build 10.0.8
+2026-12-09T00:20:40Z unpack 6e6bdb7kv-202612081849
+2026-12-09T00:20:40Z install.sh already ok
+2026-12-09T00:20:40Z pcbr already built
+2026-12-09T00:20:40Z KiCad 10.0.8 into /opt/kicad/10.0.8
+2026-12-09T00:20:42Z DONE rc=13 build 10.0.8
+2026-12-09T00:21:26Z unpack 6e6bdb7kv-202612081849
+2026-12-09T00:21:27Z install.sh already ok
+2026-12-09T00:21:27Z pcbr already built
+2026-12-09T00:21:27Z KiCad 10.0.8 into /opt/kicad/10.0.8
+2026-12-09T00:35:41Z boards
+2026-12-09T00:35:42Z demos: 11 (complex_hierarchy ecc83-pp ecc83-pp_v2 interf_u kit-dev-coldfire-xilinx_5213 microwave multichannel_mixer-unrouted multichannel_mixer pic_programmer RoyalBlue54L-NFC-Antenna StickHub)
+2026-12-09T00:35:42Z bump 10.0.8
+2026-12-09T01:15:59Z DONE rc=1 bump
+2026-12-09T01:22:26Z unpack 6e6bdb7kv-202612081849
+2026-12-09T01:22:26Z install.sh already ok
+2026-12-09T01:22:26Z pcbr already built
+2026-12-09T01:22:26Z KiCad 10.0.8 into /opt/kicad/10.0.8
+2026-12-09T01:22:26Z boards
+2026-12-09T01:22:27Z demos: 11 (complex_hierarchy ecc83-pp ecc83-pp_v2 interf_u kit-dev-coldfire-xilinx_5213 microwave multichannel_mixer-unrouted multichannel_mixer pic_programmer RoyalBlue54L-NFC-Antenna StickHub)
+2026-12-09T01:22:27Z bump 10.0.8
+2026-12-09T01:39:26Z DONE rc=1 bump
+2026-12-09T01:44:54Z unpack 6e6bdb7kv-202612081849
+2026-12-09T01:44:54Z install.sh already ok
+2026-12-09T01:44:54Z pcbr already built
+2026-12-09T01:44:54Z KiCad 10.0.8 into /opt/kicad/10.0.8
+2026-12-09T01:44:54Z boards
+2026-12-09T01:44:54Z demos: 11 (complex_hierarchy ecc83-pp ecc83-pp_v2 interf_u kit-dev-coldfire-xilinx_5213 microwave multichannel_mixer-unrouted multichannel_mixer pic_programmer RoyalBlue54L-NFC-Antenna StickHub)
+2026-12-09T01:44:54Z bump 10.0.8
+2026-12-09T02:02:04Z DONE rc=1 bump
+2026-12-09T02:56:59Z unpack 6e6bdb7kv-202612081849
+2026-12-09T02:56:59Z install.sh already ok
+2026-12-09T02:56:59Z pcbr already built
+2026-12-09T02:56:59Z KiCad 10.0.8 into /opt/kicad/10.0.8
+2026-12-09T02:56:59Z boards
+2026-12-09T02:56:59Z demos: 10 (complex_hierarchy ecc83-pp ecc83-pp_v2 interf_u kit-dev-coldfire-xilinx_5213 microwave multichannel_mixer pic_programmer RoyalBlue54L-NFC-Antenna StickHub)
+2026-12-09T02:56:59Z bump 10.0.8
+2026-12-09T03:19:48Z DONE rc=0 bump

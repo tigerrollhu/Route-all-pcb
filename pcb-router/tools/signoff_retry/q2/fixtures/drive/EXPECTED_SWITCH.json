@@ -1,0 +1,146 @@
+{
+ "_why": "The driver's switches for parallel runs (the director 11-18 01:5x; L; written before the switch code). Each is OFF unless a plan names, in driver.switches, a ruling q2drive.SWITCH_RULINGS lists for it: since the user's yes (11-18 09:21) it lists RULES_GAPS 11-18 09:23 for each, and a plan turns one ON by naming it, with no other change. With any switch ON, N <= 8 and W <= 2, and n_across_boards only together with post_off_inline. The coordinator 11-18 12:0x: with n_across_boards ON every segment at N > 1 has its own busy cores (busy_per_segment ON), W >= 1, driver.parallel.n_by_segment may give a segment its own N (1 to 8; read only then), and every run has its own KiCad lock (PCBR_KICAD_LOCK = <its run dir>/.kicad_lock). n_across_boards: N > 1 across boards in every segment, the time_limited ones too, under parallel_gate's bounds; post_off_inline: a time_limited segment's post jobs go to the W workers; busy_per_segment: each segment's own measured busy cores in the CPU bound. BOX_QUIET_START_TIME is True; off the PC N > 1 only with a switch ON. OFF must be today's behaviour, byte for byte; ON must never let two runs of one board overlap (2.0.4 :230). Off the PC (q2drive.PLATFORM box) a want's box form replaces it or is laid over it (as test_q2drive.on_box).",
+ "sw_refused": {
+  "_why": "One board, one segment sn without KiCad. Refused before any run: a switch named with a ruling no switch lists (RG-11-18-none), an unknown switch, busy_by_segment with busy_per_segment OFF; with the listed ruling (RULES_GAPS 11-18 09:23) N 9 (above 8), W 3 (above 2), and n_across_boards without post_off_inline. The coordinator 11-18 12:0x: with n_across_boards ON, sn at N 2 without busy cores of its own (busy_per_segment OFF; the checker's 乙5) and W 0 (乙2) are refused; driver.parallel.n_by_segment with n_across_boards OFF, or naming N 9, is refused. Accepted: every switch with the listed ruling at the caps, N 8 and W 2, sn's own busy cores named: it runs, sn at N 8, and GATE.json records the switches.",
+  "ruling": {"exit": 2, "stop_has": "driver.switches.n_across_boards", "no_runs": true},
+  "post": {"exit": 2, "stop_has": "driver.switches.post_off_inline", "no_runs": true},
+  "busy": {"exit": 2, "stop_has": "driver.switches.busy_per_segment", "no_runs": true},
+  "unknown": {"exit": 2, "stop_has": "driver.switches", "no_runs": true},
+  "busy_key": {"exit": 2, "stop_has": "driver.parallel.busy_by_segment", "no_runs": true},
+  "n9": {"exit": 2, "stop_has": "driver.parallel.n 9 is above 8", "no_runs": true},
+  "w3": {"exit": 2, "stop_has": "driver.workers 3 is above 2", "no_runs": true},
+  "a_only": {"exit": 2, "stop_has": "n_across_boards is ON only with post_off_inline ON", "no_runs": true},
+  "a_no_own": {"exit": 2, "stop_has": "its own measured busy cores (busy_per_segment ON, an entry of its own; the coordinator 11-18 12:0x): sn has none", "no_runs": true},
+  "a_w0": {"exit": 2, "stop_has": "driver.workers 0: with n_across_boards ON W is at least 1", "no_runs": true},
+  "nbs_off": {"exit": 2, "stop_has": "driver.parallel.n_by_segment is read only with the switch n_across_boards ON", "no_runs": true},
+  "nbs_9": {"exit": 2, "stop_has": "driver.parallel.n_by_segment: {segment of the plan: N, a whole number from 1 to 8}", "no_runs": true},
+  "listed": {"exit": 1,
+             "gate_parallel": {"by_segment.sn": 8, "switches.n_across_boards": "RULES_GAPS 11-18 09:23",
+                               "switches.busy_per_segment": "RULES_GAPS 11-18 09:23",
+                               "busy_by_segment.sn.busy_cores_per_run": 1},
+             "gate_workers": {"n": 2, "post_between_runs": [], "switches.post_off_inline": "RULES_GAPS 11-18 09:23"},
+             "switches": {"parallel": {"n_across_boards": "RULES_GAPS 11-18 09:23", "busy_per_segment": "RULES_GAPS 11-18 09:23"},
+                          "workers": {"post_off_inline": "RULES_GAPS 11-18 09:23"}}}
+ },
+ "sw_d_on": {
+  "_why": "busy_per_segment (the director, the coordinator 11-18 01:3x) with the listed ruling: two boards, sa and sb untimed at n 2, the single busy value 1 and sb's own 1: runs of two boards at once, never two runs of one board; GATE.json parallel.busy_by_segment names sb's own measurement and the switch. The same off the PC (BOX_QUIET_START_TIME True, a switch ON).",
+  "runs": {
+   "on": {"exit": 1, "verdict": "VOID", "boards": {"B1": "PASS", "B2": "PASS"}, "overlap": true,
+          "gate_parallel": {"by_segment.sa": 2, "by_segment.sb": 2, "busy_by_segment.sb.busy_cores_per_run": 1,
+                            "busy_by_segment.sb.max_ceil": 1, "switches.busy_per_segment": "RULES_GAPS 11-18 09:23"},
+          "switches": {"parallel": {"busy_per_segment": "RULES_GAPS 11-18 09:23"}, "workers": null}}
+  }
+ },
+ "sw_gate_d": {
+  "_why": "busy_per_segment in parallel_gate, a fixture plan, 64 cores, W 1, n 2, sa untimed, pr time_limited unless named, the driver's own PLATFORM and BOX_QUIET_START_TIME: one value 76 refuses N 2 as today; with the switch, one value 8 and pr's own 76 with pr at N 1 is accepted (pr's 76 recorded); pr untimed at N 2 with its own 76 is refused naming pr; pr's own 4 below its measured 76 is refused; the switch without busy_by_segment is today's single value.",
+  "subs": {
+   "off_single76": {"stop_has": "76 busy cores per run"},
+   "on_split": {"by_segment": {"sa": 2, "pr": 1}, "busy_by_segment": {"pr": 76}, "switches": {"busy_per_segment": "RULES_GAPS 11-18 09:23"}},
+   "on_pr_n2": {"stop_has": ["segment pr", "76 busy cores"]},
+   "on_low": {"stop_has": ["pr", "below the largest peak 76"]},
+   "on_no_own": {"by_segment": {"sa": 2, "pr": 1}, "busy_by_segment": null, "switches": {"busy_per_segment": "RULES_GAPS 11-18 09:23"}}
+  }
+ },
+ "sw_a_on": {
+  "_why": "n_across_boards (with post_off_inline, and busy_per_segment with sg's own busy cores: the coordinator 11-18 12:0x) on test_q2drive's parallel_same world with the segment time_limited and n 3: off runs the segment at N 1 (B4), never two boards at once; on, the listed ruling named, at N 3, runs of two boards at once, never two runs of one board (G22), GATE.json records the switches, READING.json N 3; DECISION.json the same as off's, byte for byte.",
+  "runs": {
+   "off": {"exit": 1, "verdict": "VOID", "parallel": {"n": 3}, "overlap": false, "boards": {"B1": "PASS", "B2": "PASS", "B3": "PASS"},
+           "gate_parallel": {"by_segment.sg": 1}, "reading_parallel": {"sg": 1}, "switches": {"parallel": null, "workers": null}},
+   "on": {"exit": 1, "verdict": "VOID", "parallel": {"n": 3}, "overlap": true, "boards": {"B1": "PASS", "B2": "PASS", "B3": "PASS"},
+          "gate_parallel": {"by_segment.sg": 3, "switches.n_across_boards": "RULES_GAPS 11-18 09:23"}, "reading_parallel": {"sg": 3},
+          "switches": {"parallel": {"n_across_boards": "RULES_GAPS 11-18 09:23", "busy_per_segment": "RULES_GAPS 11-18 09:23"},
+                       "workers": {"post_off_inline": "RULES_GAPS 11-18 09:23"}}}
+  }
+ },
+ "sw_b_on": {
+  "_why": "post_off_inline on test_q2drive's tl_post_between plan: off is W1 as today (tl kept by the driver between runs); on, the listed ruling named, tl's post jobs go to the worker as ut's, a run starts while the last is kept, GATE.json workers names no segment kept between runs and records the switch.",
+  "runs": {
+   "off": {"exit": 1, "verdict": "VOID", "boards": {"B1": "PASS"}, "post_between": {"tl": true, "ut": false},
+           "kept_by": {"tl": "driver", "ut": "worker"}, "gate_workers": {"n": 1, "post_between_runs": ["tl"]},
+           "switches": {"parallel": null, "workers": null}},
+   "on": {"exit": 1, "verdict": "VOID", "boards": {"B1": "PASS"}, "post_between": {"tl": false, "ut": false},
+          "kept_by": {"tl": "worker", "ut": "worker"},
+          "gate_workers": {"n": 1, "post_between_runs": [], "switches.post_off_inline": "RULES_GAPS 11-18 09:23"},
+          "switches": {"parallel": null, "workers": {"post_off_inline": "RULES_GAPS 11-18 09:23"}}}
+  }
+ },
+ "sw_ab_on": {
+  "_why": "Both switches with the listed ruling (and busy_per_segment, sg's and ut's own busy cores: the coordinator 11-18 12:0x): two boards, sg (KiCad, time_limited) at n 2 then ut, driver.workers 1, keepings 1.5 s longer: runs of the two boards at once in sg, every post job in the worker, never two runs of one board at once.",
+  "runs": {
+   "on": {"exit": 1, "verdict": "VOID", "boards": {"B1": "PASS", "B2": "PASS"}, "overlap": true,
+          "gate_parallel": {"by_segment.sg": 2, "by_segment.ut": 2, "switches.n_across_boards": "RULES_GAPS 11-18 09:23"},
+          "post_between": {"sg": false, "ut": false}, "kept_by": {"sg": "worker", "ut": "worker"},
+          "gate_workers": {"n": 1, "post_between_runs": [], "switches.post_off_inline": "RULES_GAPS 11-18 09:23"},
+          "switches": {"parallel": {"n_across_boards": "RULES_GAPS 11-18 09:23", "busy_per_segment": "RULES_GAPS 11-18 09:23"},
+                       "workers": {"post_off_inline": "RULES_GAPS 11-18 09:23"}}}
+  }
+ },
+ "sw_lock": {
+  "_why": "甲1 (the coordinator 11-18 12:0x; RULES_GAPS 11-17 21:46 row 3 (2)): with n_across_boards ON the driver gives every run its own KiCad lock, PCBR_KICAD_LOCK = <the run's dir>/.kicad_lock, so runs of other boards in flight at once never wait on one lock (the driver's wall limit would count the wait; lock_wait_s would differ). Two boards, sg (KiCad, time_limited), n 2, W 1, the program fakeseg.py behind fakelock.py (the router's lock: PCBR_KICAD_LOCK, else one shared file). off (no switch): N 1, no run's env names PCBR_KICAD_LOCK, the shared file used, every lock_wait_s 0. on (the three switches, sg's own busy cores): two boards in flight at once, every run's PCBR_KICAD_LOCK its own run path's .kicad_lock, the boards' different, the shared file never made, every lock_wait_s 0.",
+  "runs": {
+   "off": {"exit": 1, "verdict": "VOID", "boards": {"B1": "PASS", "B2": "PASS"}, "overlap": false, "wd_extra": ["lock_wait.json"],
+           "gate_parallel": {"by_segment.sg": 1}, "switches": {"parallel": null, "workers": null}},
+   "on": {"exit": 1, "verdict": "VOID", "boards": {"B1": "PASS", "B2": "PASS"}, "overlap": true, "wd_extra": ["lock_wait.json"],
+          "gate_parallel": {"by_segment.sg": 2, "switches.n_across_boards": "RULES_GAPS 11-18 09:23"},
+          "switches": {"parallel": {"n_across_boards": "RULES_GAPS 11-18 09:23", "busy_per_segment": "RULES_GAPS 11-18 09:23"},
+                       "workers": {"post_off_inline": "RULES_GAPS 11-18 09:23"}}}
+  },
+  "lock": {
+   "off": {"env_named": [], "one_per_board": true, "shared_made": true, "boards_at_once_min": 1},
+   "on": {"env_named": ["B1", "B2"], "one_per_board": true, "boards_differ": true, "shared_made": false, "boards_at_once_min": 2}
+  }
+ },
+ "sw_gate": {
+  "_why": "The driver's constants as RULES_GAPS 11-18 09:23 sets them (the ruling listed for every switch, the caps, BOX_QUIET_START_TIME True); then parallel_gate in-process, 64 cores, sg time_limited and su untimed at N 2 with a busy measurement, PLATFORM and BOX_QUIET_START_TIME set per sub, the plan naming n_across_boards and post_off_inline with the listed ruling or no switch: the PC's fixture at N 1 in sg without the switch and N 2 with it; a test on the PC's real path still refused (PC_HEAVY_SLOT); on a stand-in box N > 1 refused without a switch (the fixture in the words of before the ruling, a test as 22:0x), accepted with them, refused while BOX_QUIET_START_TIME is False; a test on the stand-in box with the switches accepted.",
+  "constants": {"SWITCH_RULINGS": {"busy_per_segment": ["RULES_GAPS 11-18 09:23"], "n_across_boards": ["RULES_GAPS 11-18 09:23"],
+                                   "post_off_inline": ["RULES_GAPS 11-18 09:23"]},
+                "SWITCH_CAPS": {"n": 8, "workers": 2}, "BOX_QUIET_START_TIME": true},
+  "subs": {
+   "fixture_off": {"by_segment": {"sg": 1, "su": 2}, "switches": null},
+   "fixture_on": {"by_segment": {"sg": 2, "su": 2}, "switches": {"n_across_boards": "RULES_GAPS 11-18 09:23", "busy_per_segment": "RULES_GAPS 11-18 09:23"}},
+   "test_pc_on": {"stop_has": "PC_HEAVY_SLOT"},
+   "box_off": {"stop_has": ["off the PC N is 1 until", "start time"]},
+   "test_box_off": {"stop_has": "a test runs at N = 1 in every segment"},
+   "box_on": {"by_segment": {"sg": 2, "su": 2}, "switches": {"n_across_boards": "RULES_GAPS 11-18 09:23", "busy_per_segment": "RULES_GAPS 11-18 09:23"}},
+   "box_on_unquiet": {"stop_has": ["off the PC N is 1", "start time"]},
+   "test_box_on": {"by_segment": {"sg": 2, "su": 2}, "switches": {"n_across_boards": "RULES_GAPS 11-18 09:23", "busy_per_segment": "RULES_GAPS 11-18 09:23"}}
+  }
+ },
+ "sw_gate_st": {
+  "_why": "The coordinator 11-18 09:3x: a segment the 2.7.1 self-test does not run (RULES_GAPS 11-17 21:46; in 1.11 S0href, reference and routing) runs at N = 1 with n_across_boards OFF, as today; with it ON it takes the plan's N under the caps (N <= 8), and the segments the self-test runs still equal its N. parallel_gate in-process, 64 cores, W 1, s0, signoff and routing time_limited, prime untimed, the self-test naming s0, prime and signoff: a test on a stand-in box at n 2 with the switches is accepted, routing at N 2 from the plan (GATE.json parallel.n_from); at n 9 refused naming routing; the same test with no switch refused as today; a fixture on the PC with no switch accepted, routing at N 1, no n_from.",
+  "subs": {
+   "on_n2": {"by_segment": {"s0": 2, "prime": 2, "signoff": 2, "routing": 2},
+             "n_from": {"s0": "self-test", "prime": "self-test", "signoff": "self-test", "routing": "plan"},
+             "switches": {"n_across_boards": "RULES_GAPS 11-18 09:23", "busy_per_segment": "RULES_GAPS 11-18 09:23"}},
+   "on_n9": {"stop_has": ["segment routing: N 9 is above 8"]},
+   "off_n2": {"stop_has": ["a test runs at N = 1 in every segment"]},
+   "off_fixture": {"by_segment": {"s0": 1, "prime": 2, "signoff": 1, "routing": 1}, "n_from": null, "switches": null}
+  }
+ },
+ "sw_gate_nbs": {
+  "_why": "The coordinator 11-18 12:0x (the checker's 乙4, 乙5): driver.parallel.n_by_segment {segment: N}, read only with n_across_boards ON, each 1 to 8, a segment not named at driver.parallel.n; the self-test's segments still equal its N; with n_across_boards ON every segment at N > 1 has its own busy cores and its own CPU bound. parallel_gate in-process, a test on a stand-in box, 64 cores, W 1, Q's 1.11 shape (S0, S0href, reference, signoff, routing time_limited; prime untimed), the self-test S0 8, prime 1, signoff 8; n 8 with n_by_segment S0href 6, reference 2, prime 1, routing 2, each N > 1 segment's own busy 4, the three switches ON: accepted at those N, GATE.json n_from naming self-test or n_by_segment; routing not named: at 8, n_from plan; signoff named 6: refused (its self-test ran 8); routing without its own busy: refused; routing's own 76 at N 2: refused by its CPU bound; routing named 9: refused (cap 8).",
+  "subs": {
+   "q111": {"by_segment": {"S0": 8, "S0href": 6, "reference": 2, "prime": 1, "signoff": 8, "routing": 2},
+            "n_from": {"S0": "self-test", "S0href": "n_by_segment", "reference": "n_by_segment", "prime": "self-test", "signoff": "self-test", "routing": "n_by_segment"},
+            "busy_by_segment": {"S0": 4, "S0href": 4, "reference": 4, "signoff": 4, "routing": 4}},
+   "plan_n": {"by_segment": {"S0": 8, "S0href": 6, "reference": 2, "prime": 1, "signoff": 8, "routing": 8},
+              "n_from": {"S0": "self-test", "S0href": "n_by_segment", "reference": "n_by_segment", "prime": "self-test", "signoff": "self-test", "routing": "plan"}},
+   "st_differs": {"stop_has": ["segment signoff runs at N 6, its self-test's segment signoff ran at 8"]},
+   "no_own": {"stop_has": ["segment routing runs at N 2", "no measured busy cores of its own"]},
+   "own_cpu": {"stop_has": ["segment routing: N 2 x 76 busy cores per run"]},
+   "nbs9": {"stop_has": ["segment routing: N 9 is above 8"]}
+  }
+ },
+ "sw_c_quiet": {
+  "_why": "BOX_QUIET_START_TIME, the box/quiet.py half (J's 0944aab / 889735c, L's b35f5bc), on a stand-in Linux /proc: our tree is the driver 501, its run 601 and 601's child 701; 801 (names 601 as parent, started before it: a reused pid), 803 (no start time) and 805 (a pid reused inside the window) are foreign and counted.",
+  "own": [501, 601, 701], "sample_own": 3, "top_over_half": [801, 803, 805], "ok": false
+ },
+ "sw_c_driver": {
+  "_why": "BOX_QUIET_START_TIME, the driver's half (Part 10 B2): posix_left drops a process of the run's session older than the run's main process (702, a pid given again); posix_kill_same and kill_run's loop send SIGKILL only to a pid whose start time is still the one listed (701 reused before the signal: left alone); kill_run kills the listed tree and the Popen.",
+  "posix_left": [[601, 1100], [701, 1200]], "kill_same": [false, true], "kills_after_reuse": [[601, 9]],
+  "kill_run": [[701, 9], [601, 9]], "popen_kill": [601]
+ },
+ "sw_off": {
+  "_why": "OFF = today: the existing cases (OFF_CASES) on the base driver twice and on this one once; every compared file the same outside the base's own run-to-run noise, timings (elapsed seconds) and the driver files' sha256; the run order exactly (each board's own order; the order across boards where the out dir ran at N 1: with N > 1 it follows which run ends first, on the base too); DECISION.json exactly but for a run's own ids (40 or 64 hex digits that differ between the base's two runs too: the case repo's commit, plan_sha256_serial)."
+ }
+}

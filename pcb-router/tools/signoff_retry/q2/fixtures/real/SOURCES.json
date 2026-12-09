@@ -1,0 +1,69 @@
+{
+ "from": "rt5c_1118 diag_x (R5's DIAG pull, extracted from the store by its KEEP.json)",
+ "h11_records": 1267,
+ "h11_records_kept": 47,
+ "sources_sha256": {
+  "reference/H11_antmicro-arv-som-starfive-jh7100/new_1/judge/H11_antmicro-arv-som-starfive-jh7100/bare.kicad_pcb": "87c9dc8e64da124edaf469c1393e5baeb932aaacc44e87e8ec1c667a58f6c9e4",
+  "reference/H11_antmicro-arv-som-starfive-jh7100/new_2/judge/H11_antmicro-arv-som-starfive-jh7100/bare.kicad_pcb": "fbcf90591be301b7be1366e97f338d1f366442a99ef5fe715a31f9ce3b56e1e1",
+  "reference/H11_antmicro-arv-som-starfive-jh7100/old_1/judge/H11_antmicro-arv-som-starfive-jh7100/bare.kicad_pcb": "76b558c123f21a802a2b732e433ffb79e91c1bf2ce5b4934a60c83296213e064",
+  "reference/H11_antmicro-arv-som-starfive-jh7100/old_2/judge/H11_antmicro-arv-som-starfive-jh7100/bare.kicad_pcb": "7faca2a3a943e610d74dbe82ba78b0252817687991aac4f2af45fc9491758a24",
+  "reference/H41_antmicro-oculink-10gbe-adapter/new_1/judge/H41_antmicro-oculink-10gbe-adapter/ref/ref.kicad_pro": "38d8fbd1752b86fc49e2774bf81d1970c4f6f9542bc8523e10129f4f8703fcc6",
+  "reference/H41_antmicro-oculink-10gbe-adapter/new_1/judge/H41_antmicro-oculink-10gbe-adapter/ref/refdrc/drc.json": "c7856bdb034adcf94c9cdfc97234ffecd5ab085a2b4481944b86527b7da4f42c",
+  "reference/H41_antmicro-oculink-10gbe-adapter/new_2/judge/H41_antmicro-oculink-10gbe-adapter/ref/refdrc/drc.json": "251d436f6245c44e7ce2c7d46888cc0a66c414a729deb7c1533dc4285b0e9e9d",
+  "reference/H41_antmicro-oculink-10gbe-adapter/old_1/judge/H41_antmicro-oculink-10gbe-adapter/ref/ref.kicad_pro": "e16f0c52b6402bd92f1d9703f57f0a6d7125559a3649cbe26852fedbf4323786",
+  "reference/H41_antmicro-oculink-10gbe-adapter/old_1/judge/H41_antmicro-oculink-10gbe-adapter/ref/refdrc/drc.json": "a246ab3289a04f4d3b8470691b6a11e3293ec042d525f54891196b493a9bc15d",
+  "reference/H41_antmicro-oculink-10gbe-adapter/old_2/judge/H41_antmicro-oculink-10gbe-adapter/ref/refdrc/drc.json": "e2ea7d5484ef3176dfbb37ecce52323ac363687b54ab5aaccd83d6dba1eab0fc"
+ },
+ "written": {
+  "h11_ref_bare_new_1.kicad_pcb.gz": {
+   "bytes": 20607,
+   "sha256": "bbbdca816cc9668622d6440ca93cd6f2287b423db51245416b3c22168458afbd",
+   "sha256_gz": "e096b64c501b9363be15759eb45b45dedcdf7f8d7f2afe93209c075e2345455a"
+  },
+  "h11_ref_bare_new_2.kicad_pcb.gz": {
+   "bytes": 20607,
+   "sha256": "f245568040d302dcdcf03c8188c2a1363f3303a1ba2f9a24cc703491cf37aea8",
+   "sha256_gz": "24aaee37166763e2a0a950d83b4ad51ef784f8c72ba73de08ff2e2887f7d7eda"
+  },
+  "h11_ref_bare_old_1.kicad_pcb.gz": {
+   "bytes": 20607,
+   "sha256": "b5e1125b60d8b7366057943c73efc1f9bfdcee5b5a4f42b1b48ebe212cb224de",
+   "sha256_gz": "c7719fba82416e1994daca628700a677f2033e4a9887bdbc81dd1a120894586e"
+  },
+  "h11_ref_bare_old_2.kicad_pcb.gz": {
+   "bytes": 20607,
+   "sha256": "8661c9a0bba932805f016794b43dfe88b42aa3798f9ad91138601589b3a45b14",
+   "sha256_gz": "3cccef96d5033434a19c506fdf3baaa290d1868d884aa5a157696afaff56b6a6"
+  },
+  "h41_ref_refdrc_new_1.json.gz": {
+   "bytes": 109718,
+   "sha256": "c7856bdb034adcf94c9cdfc97234ffecd5ab085a2b4481944b86527b7da4f42c",
+   "sha256_gz": "7b474c9804f528ef52ee13d8fed333c0814ed212c7485c7f9f6277ee376ad2b1"
+  },
+  "h41_ref_refdrc_new_2.json.gz": {
+   "bytes": 109718,
+   "sha256": "251d436f6245c44e7ce2c7d46888cc0a66c414a729deb7c1533dc4285b0e9e9d",
+   "sha256_gz": "b047276b875715cfb3a2e663d9064293b844aec238433a06eee3d83c915d4509"
+  },
+  "h41_ref_refdrc_old_1.json.gz": {
+   "bytes": 110459,
+   "sha256": "a246ab3289a04f4d3b8470691b6a11e3293ec042d525f54891196b493a9bc15d",
+   "sha256_gz": "4fe7adb7eab4ffd43997e3513c04eb1719eda8ba14d04a2a022509128a517755"
+  },
+  "h41_ref_refdrc_old_2.json.gz": {
+   "bytes": 110459,
+   "sha256": "e2ea7d5484ef3176dfbb37ecce52323ac363687b54ab5aaccd83d6dba1eab0fc",
+   "sha256_gz": "33aecf5bec4135fcfb4ab8fb75853efa717dbb9e39fb5cf2c5baf45023bcb5e0"
+  },
+  "h41_ref_refpro_new_1.kicad_pro.gz": {
+   "bytes": 37321,
+   "sha256": "38d8fbd1752b86fc49e2774bf81d1970c4f6f9542bc8523e10129f4f8703fcc6",
+   "sha256_gz": "1356acbebf15d3952f4c5702fcf57d8e98030f7c0255fad7ebe9c03a26ce4a53"
+  },
+  "h41_ref_refpro_old_1.kicad_pro.gz": {
+   "bytes": 40054,
+   "sha256": "e16f0c52b6402bd92f1d9703f57f0a6d7125559a3649cbe26852fedbf4323786",
+   "sha256_gz": "6bcff5ef0d5b03d01c3682b404178eecebd27df1cfcddb10a0a386e707a5fade"
+  }
+ }
+}

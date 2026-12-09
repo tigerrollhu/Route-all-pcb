@@ -1,0 +1,48 @@
+F1 judge fixture: intended edge-to-edge gap of each case's pair, from make_boards.py's geometry (judge fixture; not a reading of any arm).
+tt / tp: exact integers. tv45: exact = intended + 1.062e-6 nm (squared centre distance 941664^2 + 2, an integer).
+
+tt_d75_m0000       control   tt        d 0.075  mm  bound  75000  deficit    0  intended gap  75000 nm  exact 75000.000000000000 nm
+tt_d75_m0100       section 1 tt        d 0.075  mm  bound  75000  deficit  100  intended gap  74900 nm  exact 74900.000000000000 nm
+tt_d75_m0400       section 1 tt        d 0.075  mm  bound  75000  deficit  400  intended gap  74600 nm  exact 74600.000000000000 nm
+tt_d75_m0600       section 1 tt        d 0.075  mm  bound  75000  deficit  600  intended gap  74400 nm  exact 74400.000000000000 nm
+tt_d75_m1000       section 1 tt        d 0.075  mm  bound  75000  deficit 1000  intended gap  74000 nm  exact 74000.000000000000 nm
+tv45_d75_m0000     control   tv45      d 0.075  mm  bound  75000  deficit    0  intended gap  75000 nm  exact 75000.000001061950 nm
+tv45_d75_m0100     section 1 tv45      d 0.075  mm  bound  75000  deficit  100  intended gap  74900 nm  exact 74900.000001061950 nm
+tv45_d75_m0400     section 1 tv45      d 0.075  mm  bound  75000  deficit  400  intended gap  74600 nm  exact 74600.000001061950 nm
+tv45_d75_m0600     section 1 tv45      d 0.075  mm  bound  75000  deficit  600  intended gap  74400 nm  exact 74400.000001061950 nm
+tv45_d75_m1000     section 1 tv45      d 0.075  mm  bound  75000  deficit 1000  intended gap  74000 nm  exact 74000.000001061950 nm
+tp_d75_m0000       control   tp        d 0.075  mm  bound  75000  deficit    0  intended gap  75000 nm  exact 75000.000000000000 nm
+tp_d75_m0100       section 1 tp        d 0.075  mm  bound  75000  deficit  100  intended gap  74900 nm  exact 74900.000000000000 nm
+tp_d75_m0400       section 1 tp        d 0.075  mm  bound  75000  deficit  400  intended gap  74600 nm  exact 74600.000000000000 nm
+tp_d75_m0600       section 1 tp        d 0.075  mm  bound  75000  deficit  600  intended gap  74400 nm  exact 74400.000000000000 nm
+tp_d75_m1000       section 1 tp        d 0.075  mm  bound  75000  deficit 1000  intended gap  74000 nm  exact 74000.000000000000 nm
+tt_dunset_m0000    control   tt        d 0.04   mm  bound  88900  deficit    0  intended gap  88900 nm  exact 88900.000000000000 nm
+tt_dunset_m0100    section 1 tt        d 0.04   mm  bound  88900  deficit  100  intended gap  88800 nm  exact 88800.000000000000 nm
+tt_dunset_m0400    section 1 tt        d 0.04   mm  bound  88900  deficit  400  intended gap  88500 nm  exact 88500.000000000000 nm
+tt_dunset_m0600    section 1 tt        d 0.04   mm  bound  88900  deficit  600  intended gap  88300 nm  exact 88300.000000000000 nm
+tt_dunset_m1000    section 1 tt        d 0.04   mm  bound  88900  deficit 1000  intended gap  87900 nm  exact 87900.000000000000 nm
+tv45_dunset_m0000  control   tv45      d 0.04   mm  bound  88900  deficit    0  intended gap  88900 nm  exact 88900.000001061950 nm
+tv45_dunset_m0100  section 1 tv45      d 0.04   mm  bound  88900  deficit  100  intended gap  88800 nm  exact 88800.000001061950 nm
+tv45_dunset_m0400  section 1 tv45      d 0.04   mm  bound  88900  deficit  400  intended gap  88500 nm  exact 88500.000001061950 nm
+tv45_dunset_m0600  section 1 tv45      d 0.04   mm  bound  88900  deficit  600  intended gap  88300 nm  exact 88300.000001061950 nm
+tv45_dunset_m1000  section 1 tv45      d 0.04   mm  bound  88900  deficit 1000  intended gap  87900 nm  exact 87900.000001061950 nm
+tp_dunset_m0000    control   tp        d 0.04   mm  bound  88900  deficit    0  intended gap  88900 nm  exact 88900.000000000000 nm
+tp_dunset_m0100    section 1 tp        d 0.04   mm  bound  88900  deficit  100  intended gap  88800 nm  exact 88800.000000000000 nm
+tp_dunset_m0400    section 1 tp        d 0.04   mm  bound  88900  deficit  400  intended gap  88500 nm  exact 88500.000000000000 nm
+tp_dunset_m0600    section 1 tp        d 0.04   mm  bound  88900  deficit  600  intended gap  88300 nm  exact 88300.000000000000 nm
+tp_dunset_m1000    section 1 tp        d 0.04   mm  bound  88900  deficit 1000  intended gap  87900 nm  exact 87900.000000000000 nm
+tt_x100_m0000      info      tt        d 0.1    mm  bound  88900  deficit    0  intended gap  88900 nm  exact 88900.000000000000 nm
+tt_x100_m0100      info      tt        d 0.1    mm  bound  88900  deficit  100  intended gap  88800 nm  exact 88800.000000000000 nm
+tt_x100_m0400      info      tt        d 0.1    mm  bound  88900  deficit  400  intended gap  88500 nm  exact 88500.000000000000 nm
+tt_x100_m0600      info      tt        d 0.1    mm  bound  88900  deficit  600  intended gap  88300 nm  exact 88300.000000000000 nm
+tt_x100_m1000      info      tt        d 0.1    mm  bound  88900  deficit 1000  intended gap  87900 nm  exact 87900.000000000000 nm
+tv45_x100_m0000    info      tv45      d 0.1    mm  bound  88900  deficit    0  intended gap  88900 nm  exact 88900.000001061950 nm
+tv45_x100_m0100    info      tv45      d 0.1    mm  bound  88900  deficit  100  intended gap  88800 nm  exact 88800.000001061950 nm
+tv45_x100_m0400    info      tv45      d 0.1    mm  bound  88900  deficit  400  intended gap  88500 nm  exact 88500.000001061950 nm
+tv45_x100_m0600    info      tv45      d 0.1    mm  bound  88900  deficit  600  intended gap  88300 nm  exact 88300.000001061950 nm
+tv45_x100_m1000    info      tv45      d 0.1    mm  bound  88900  deficit 1000  intended gap  87900 nm  exact 87900.000001061950 nm
+tp_x100_m0000      info      tp        d 0.1    mm  bound  88900  deficit    0  intended gap  88900 nm  exact 88900.000000000000 nm
+tp_x100_m0100      info      tp        d 0.1    mm  bound  88900  deficit  100  intended gap  88800 nm  exact 88800.000000000000 nm
+tp_x100_m0400      info      tp        d 0.1    mm  bound  88900  deficit  400  intended gap  88500 nm  exact 88500.000000000000 nm
+tp_x100_m0600      info      tp        d 0.1    mm  bound  88900  deficit  600  intended gap  88300 nm  exact 88300.000000000000 nm
+tp_x100_m1000      info      tp        d 0.1    mm  bound  88900  deficit 1000  intended gap  87900 nm  exact 87900.000000000000 nm

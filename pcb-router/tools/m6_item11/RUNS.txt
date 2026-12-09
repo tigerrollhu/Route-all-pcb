@@ -1,0 +1,63 @@
+M6 item 11 (design\ITEM11_DECISION.md): where every input, output and command line sits. Data root R =
+C:\Users\notin\pcb-route-data\runs\m6. Python = C:\Users\notin\pcb-route-data\venv\Scripts\python.exe.
+Label of every run: "module test: members only, own copper; pairs absent; interim layer roles; S0 762180c".
+
+INPUTS
+- S0 rows and boards: C:\Users\notin\pcb-route-data\runs\e1_m6_762180c\e1_m6_762180c\m6 (router_dirs\<H>*, rows\<H>\escape.routes).
+- Exes: R\exe\pcbr_4cebf9f.exe (step 0, 1 off arm), R\exe\pcbr_4cebf9f_lanes.exe (4cebf9f + router aef878b rs/src/tune.rs;
+  source tree R\src_4cebf9f_lanes, built by m6_build3.ps1 -Src R\src_4cebf9f_lanes\rs -Out pcbr_4cebf9f_lanes.exe, job R\queue\0109_build_lanes.done; steps 1, 2),
+  R\exe\pcbr_835c240_lencap.exe (C, step 5). Step 4's exe and source tree are listed under STEP 4 when built.
+- Frozen driver code (exported, so later edits of the repos do not reach the runs):
+  R\s0\code = router e8afcb3 py (groups_first.py blob = fcf0919) + judge 98990e1 tools, harness, constraints;
+  R\s1\code = router 948d867 py + the same judge tools; R\s2\code = router 0f9ad41 py + the same judge tools.
+
+COMMAND LINES
+- Every job is a file R\queue\<NNNN>_<name>.done (or .job while waiting) holding the one PowerShell command it ran;
+  R\queue\queue.log has start time, command and exit code of each. Jobs before 11-15 ~10:00 call the drivers in the
+  session scratch dir C:\Users\notin\AppData\Local\Temp\claude\58ce25655389f195\b18a01c6-f490-47d9-9e67-56e35fc84c3c\scratchpad;
+  those files are byte-identical to this folder at judge c7e4fc0 (read <scratch>\m6_X.ps1 as tools\m6_item11\m6_X.ps1).
+  From the commit after c7e4fc0 on, the drivers find m6_waitfree.ps1 beside themselves ($PSScriptRoot).
+- m6_queue.ps1 runs the jobs one at a time; heavy jobs (H07) wait inside for a quiet PC (m6_waitfree.ps1).
+- Step 0 and step 2 run dirs also hold seed_arm.json (seed, arm switches, exe, code tree, label); a step 1 run's arm is
+  its job line (-Trim 0|1) and groups_first.json. Every run dir holds groups_first.log / .err and t_m6_1.out / .err.
+
+OUTPUTS AND READ-OUTS (judge repo tools\)
+- Step 0: R\s0\<H>_s<k> (k = 0..3), R\s0\H07_s0_t480 (diagnostic: above the pipeline limit). Read-out m6_seed_band.py
+  (967921e) -> R\s0\seed_band.json.
+- Step 1: R\s1\<H>_s<k>_trim (on R\s0\<H>_s<k>'s stored S3 routes, --trim-from). Read-out m6_trim_pair.py -> R\s1\trim_pair.json.
+- Step 2: R\s2\<H>_s<k>_lanes. Read-out m6_lanes_band.py (1742373) -> R\s2\lanes_band.json.
+- Shortfall per run for the three arms: tools\m6_item11\m6_short_sum.py.
+- Off identity: m6_identity.py (53b004d); R\s2\ident_pw (+ ident_pw.log), R\s2\replay\<H>_s<k>, R\s2\offcheck\H21_s0.
+- Development runs, not results: R\s1dev, R\s2dev, R\s4dev.
+
+STEP 4 (room by group; router 06c9de8; on step 1's trim-on routes, coordinator 11-15)
+- Exe R\exe\pcbr_4cebf9f_s4.exe: source R\src_4cebf9f_s4 (4cebf9f tree + router 06c9de8 rs/src/tune.rs), job
+  R\queue\1400_build_s4.done, log R\build_s4.log. Frozen code R\s4\code (see its FROZEN.txt).
+- Driver m6_s4job.ps1: groups_first.py --s4-from R\s1\<H>_s<k>_trim R\s4\<H>_s<k>_<arm> --rounds 3, PCBR_GROUPS_TRIM=1,
+  then the judge on round 0 (own_row_r0.json) and on the best round (own_row_best.json). Arms: off (drop, deficit),
+  group (--open-policy complete + PCBR_RESERVE_ORDER=group), claim (group + PCBR_TUNE_CLAIM=1). H07 jobs -Heavy.
+- Off identity: R\s4\ident_pw (+ .log; S3 on PW01-PW11 + H24, pcbr_4cebf9f.exe against pcbr_4cebf9f_s4.exe),
+  R\s4\ident\<H>_s<k> (--s4-from, switches off, no rounds, against R\s1\<H>_s<k>_trim), R\s4\ctrl\H21_s0_old
+  (m6_s4ctrl.ps1: the pre-step-4 code's --rounds-from on a copy of R\s1\H21_s0_trim, against R\s4\H21_s0_off's rounds).
+- Read-out m6_room_band.py -> R\s4\room_band.json (go / kill lines as its doc states them, fixed before the runs).
+- Read closed 11-15 15:55 on H20 / H21 / H22 (coordinator): R\s4\room_band_h20_h22.txt / .json. H07 not in the read
+  (PC not quiet from 14:27 to ~15:40; its 12 jobs R\queue\19NN_s4_H07_*.job run when it is) -> addendum R\s4\room_band.json.
+- H07 on the PC only. Held by the coordinator 17:41: the waiting jobs are R\queue\19NN_s4_H07_*.hold (release = rename
+  to .job). Wall-limit check m6_h07_limits.py (a limit hit = an S3 call at >= 0.95 x its --time-limit work seconds, the
+  last S3 deadline, or an S4 call at >= 0.95 x its limit, or backstop / time_cut != 0).
+- Rerun rule (coordinator 11-15): an H07 run that overlapped another process and had a limit hit reruns alone into
+  <run>_r2, queued after 1947 (1948 H07_s1_off_r2, 1949 H07_s1_group_r2), with -Watch: <run>_r2\overlap.txt
+  (m6_overlapwatch.ps1) samples other heavy processes every 30 s and ends ALONE or OVERLAP. The original stays; if
+  they differ, the r2 copy counts.
+- C's step 5: R\s5\<H>_s<k>_lencap, driver D:\fuether\pcb-route\results\M2\scripts\c_s5job.ps1 (C's file).
+
+Item 11 revision 3, step 1 ALONE (design\ITEM11_NEXT_FABLE.md, a87e0e7; spec results\M6\ITEM11_STEP1_SPEC.md)
+- Switch 1 PCBR_GROUPS_ONLY: router e486311 py/groups_first.py. Switch 2 PCBR_LONGPORT: longport_4cebf9f.patch on
+  R\src_4cebf9f_alone\rs (git archive 4cebf9f rs + one line). Exe R\exe\pcbr_4cebf9f_alone.exe (+ .sha256.txt), job
+  R\queue\18000_a1_build. Frozen code R\alone\code (FROZEN.txt).
+- Jobs (m6_alone_jobs.py, plan R\alone\jobs.json): 18001 PW identity (R\alone\ident_pw), 18002-18005 replays
+  (R\alone\replay\<H>_s0; m6_identity.py --tvo against R\s0\<H>_s0), 18100-18219 the 120 runs
+  (R\alone\<H>_s<k>_<group>_<S|F>, driver m6_alonejob.ps1). Read-out m6_alone_band.py -> R\alone\alone_band.json.
+- Step 2 SOLO probe (a probe, never a row): jobs 18300-18305 (m6_alone_jobs.py --solo, plan R\solo\jobs.json), after
+  the 120 runs and before every H07 job; m6_solojob.ps1 -> R\solo\<H>_n<unset|1|2> (C's step-5 S3 call on seed 0 with
+  pcbr_835c240_lencap.exe and R\s5\lencap\<H>.lencap.txt, PCBR_NECK_FIXED per level); read m6_solo_read.py.

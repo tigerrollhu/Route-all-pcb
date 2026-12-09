@@ -1,0 +1,129 @@
+{
+ "note": "FX-READOUT command (J2, 11-16 23:4x PT), written before the code: `readout.py look` reads the pin (manifest and header: the look's board ids, the marks, the dropped and the held boards) and calls the look functions (coordinator 23:3x item 2). Basis: PIN_SCHEMA_AUDIT.md 2.1, 3.3, 3.5 (held boards: in no table, given to the director whole, leaves and net_classes, no leaf picked out; RULES_GAPS 11-16 22:53), AUDIT_MERGED M46 U (dropped: not in N, not in the drop count, listed by name), M12 U (no length: tie on the measures reading wl_ref_trim_mm, in the drop cap), M46 one build (a W of arm B on a measure reading the reference is a tie), M26 D / U (kind 8 attempts; random kind 8 of arm B from the set's kind8_reruns.jsonl), M08 (drop cap), M24 (validity FAIL: no verdict, the reading under 'invalid, for the director'), RULES_GAPS 22:45 with the coordinator's 23:3x answer (fail_hard only in the board's judge.json: the read-out reads it for a hard-tier row at <set>\\judge\\<id>\\judge.json; a hard-tier row with a result whose judge.json is missing or unreadable is held and listed). Tree (built by run_fx_cmd.py under --work): pin PY, set ht, boards h01-h08; h07 dropped (tool failure), h08 held (own project check failed, condition 2 leaf), h05 no like-for-like length, h06 one build, h04 reference unstable. Measure a. h01: A fails (a), B passes: W. h02: A is a hard-tier row with a result and no judge.json: held. h03: B is a hard-tier row whose judge.json has fail_hard (side_ref, 3 attempts): kind 8 of B, L; B's solo rerun of h03 passed (kind8_reruns.jsonl). h04: both pass: T; A's row has old records (no call_id) of strict_drc on ours and on the human's, both at bench: listed 'old record: instances not separable', the outcome kept (R2-21 follow-up, coordinator 02:3x). h05: no length: T, in the drop cap. h06: A fails, B passes, one build: T.",
+ "cmd": {
+  "rc": 0,
+  "want": {
+   "ids": ["h01", "h02", "h03", "h04", "h05", "h06"],
+   "pin_dropped": ["h07"],
+   "held_for_director": ["h08"],
+   "no_length": ["h05"],
+   "one_build": ["h06"],
+   "unstable": ["h04"],
+   "boards": {"h01": "W", "h02": "hold", "h03": "L", "h04": "T", "h05": "T", "h06": "T"},
+   "W": 1, "L": 1, "T": 3, "n": 2, "d": 0,
+   "kind8": {"A": [], "B": ["h03"]},
+   "attempts_h03_B": [{"step": "side_ref", "where": "hard", "tries": [[1, "exit"], [1, "exit"], [1, "exit"]]}],
+   "random_kind8_b": ["h03"],
+   "one_build_ties": ["h06"],
+   "drop_cap": {"N": 6, "cap": 1, "drops": 1, "over": false},
+   "hard_judge_unreadable": ["A h02"],
+   "form1": "Between",
+   "verdict": "Between",
+   "not_separable": ["A h04: strict_drc at bench"]
+  },
+  "md_contains": [
+   "Validity: tools/valid.py PASS, file ",
+   "Verdict (v2 2.1 Form 1 look 1, measure a): Between",
+   "W 1, L 1, T 3 (n 2, d 0)",
+   "Random kind 8 of arm B (M26 U, its solo rerun passed): h03",
+   "Pin PY: this look's boards 6 (set ht); dropped in the pin job, not in N and not in the drop count (v2 3.5, M46 U): h07; no like-for-like length (M12 U): h05; reference unstable, one build (M46): h06; reference unstable: h04.",
+   "Reference unstable by the confirmation register (JUDGE_MERGED 1.5, AUDIT_MERGED M45; rows that carry ref_register_sets, every value set read by evaluate_row; K, coordinator 12:2x): A: h02; B: h02.",
+   "Held for the director (RULES_GAPS 11-16 22:53), in no table and no count, given whole (PIN_SCHEMA_AUDIT 3.5):",
+   "- h08: held for the director (RULES_GAPS 11-16 22:53): in no table until the director rules; stop null",
+   "  - condition 2, leaf [\"GND\", \"clearance_nm\", 200000, 150000]",
+   "  - condition 2, leaf [\"VCC\", \"track_width_nm\", 250000, 200000]",
+   "  - condition 2, net_classes {\"GND\": {\"alone\": \"Default\", \"beside\": \"Power\"}}",
+   "Hard-tier judge record missing or unreadable, board held (RULES_GAPS 22:45; coordinator 23:3x): A h02",
+   "Drop cap (v2 3.5 with AUDIT_MERGED M08): N 6, cap 1, drops 1: h05; not over.",
+   "The pin header's drop_cap is 2",
+   "old record: instances not separable (R2-21 follow-up, coordinator 02:3x: records without call_id, a step key known to collide held by two or more of them; listed apart, not in the table): A h04: strict_drc at bench"
+  ]
+ },
+ "cmd_norerun": {
+  "rc": 0,
+  "want": {"random_kind8_b": [], "form1": "Kill", "verdict": "Kill"}
+ },
+ "cmd_invalid": {
+  "rc": 1,
+  "json": false,
+  "md_contains": ["## invalid, for the director", "The reading on the rows as they stand: Between"],
+  "md_lacks": ["Verdict (v2 2.1"]
+ },
+ "cmd_bad_pin": {
+  "raises": "SystemExit"
+ },
+ "L_note": "L (11-17 PT), written before the code. Basis: final JUDGE_MERGED 5.3 'An interrupted run' JM:329-330 as the coordinator ruled 11-17 13:1x (B: where an id has more than one row the first is the row, later rows listed, a read-out that reads a later row FAILs; a cut pair runs again, the finished arm's partner rerun in its own files after JM:332, both listed; the board listed 'resumed pair, JM:329'), and final RUN_RECORDS rule 6 line 4 ('The read-out lists the marked rows per arm', coordinator 12:5x, L5). Tree (build_l): set ht's boards h01-h06 in arms A, B run by the shared pool (set.json pool.ledger). A's h02 and B's h04 have a later row that fails (a); the first rows pass. The pool ledger's resume names h03 (A's partner rerun, end; B from fresh) and h06 (B first in the order: B's partner rerun, abort; A from fresh). Run records: A h01, B h05 foreign_load true; A h02 without foreign_load; B h06 none. L_cmd_later_read: the same look with l0_table.rows replaced by the last-row reader (the reading before the F7 fix): a FAIL, no verdict. L_cmd_no_ledger: set.json names a pool ledger that does not exist: listed, nothing resumed listed.",
+ "L_cmd_resumed": {
+  "rc": 0,
+  "want": {
+   "boards": {"h01": "W", "h02": "T", "h03": "T", "h04": "T", "h05": "T", "h06": "T"},
+   "W": 1, "L": 0, "T": 5,
+   "later_rows": [["A", "h02", 2], ["B", "h04", 2]],
+   "resumed_pairs": {"h03": [["A", "old"], ["B", "new"]], "h06": [["B", "old"], ["A", "new"]]},
+   "partner_reruns": [["A", "h03", 2, "end", null], ["B", "h06", 2, "abort", "fixture: the partner rerun failed"]],
+   "foreign_load": {"A": ["h01"], "B": ["h05"]},
+   "foreign_load_unread": {"A": ["h02"], "B": ["h06"]},
+   "pool_ledger_unread_n": 0
+  },
+  "md_contains": [
+   "Later rows, not read (JUDGE_MERGED 5.3, JM:330: where an id has more than one row, the first is the row): A h02 row 2; B h04 row 2.",
+   "- h03: resumed pair, JM:329: A the row before the stop, B the row run from fresh after the resume",
+   "- h06: resumed pair, JM:329: B the row before the stop, A the row run from fresh after the resume",
+   "Partner reruns (v2 F9, B: their rows in rows_resume.jsonl, never read): A h03 attempt 2 end; B h06 attempt 2 abort (fixture: the partner rerun failed).",
+   "Rows marked foreign_load in their run record (RUN_RECORDS rule 6 line 4), read as they are: A h01; B h05.",
+   "Run record missing or without foreign_load: A h02; B h06."
+  ]
+ },
+ "L_cmd_later_read": {
+  "rc": 1,
+  "json": false,
+  "md_contains": ["READ-OUT FAIL: a later row read as the result (JUDGE_MERGED 5.3, JM:330): A h02; B h04"],
+  "md_lacks": ["Verdict (v2 2.1"]
+ },
+ "L_cmd_no_ledger": {
+  "note": "changed 11-17 by the coordinator's ruling on L11 (not approved: a named ledger that does not read cannot be shown closed, JM:329), not after a failure; was rc 0 with the ledger listed",
+  "rc": 1,
+  "json": false,
+  "md_contains": ["READ-OUT FAIL (JUDGE_MERGED 5.3, JM:329: the read-out and valid.py refuse a set whose ledger is not closed); no verdict is printed:",
+                  "not readable: the ledger cannot be shown closed"],
+  "md_lacks": ["Verdict (v2 2.1"]
+ },
+ "L11_note": "L11 (coordinator 11-17, after 13:5x): JM:329 'Rows already finished are kept and nobody opens them: the read-out and valid.py refuse a set whose ledger is not closed'. Closed: CLOSED.json with a close (run_set.close_set; valid 5.3d), no VOID.json, no RUN_STOP.json; a pool ledger named by set.json reads, has no void event, no run_stop after its last resume, and every job started after the last resume (all, when none) has its end or abort. Refused before any row is read: only LOOK.md, no verdict, rc 1. Variants of build_l (same rows, their own ledger): nc, ncl, void, stop, lstop, lfly, lvoid. Each run is given a PASS validity file, so only the ledger refuses.",
+ "L_cmd_not_closed_nc": {"rc": 1, "json": false,
+  "md_contains": ["READ-OUT FAIL (JUDGE_MERGED 5.3, JM:329: the read-out and valid.py refuse a set whose ledger is not closed); no verdict is printed:",
+                  "- A: no CLOSED.json (the close step has not run)"], "md_lacks": ["Verdict (v2 2.1", "- B: "]},
+ "L_cmd_not_closed_ncl": {"rc": 1, "json": false,
+  "md_contains": ["READ-OUT FAIL (JUDGE_MERGED 5.3, JM:329: the read-out and valid.py refuse a set whose ledger is not closed); no verdict is printed:",
+                  "- B: CLOSED.json records no close"], "md_lacks": ["Verdict (v2 2.1", "- A: "]},
+ "L_cmd_not_closed_void": {"rc": 1, "json": false,
+  "md_contains": ["READ-OUT FAIL (JUDGE_MERGED 5.3, JM:329: the read-out and valid.py refuse a set whose ledger is not closed); no verdict is printed:",
+                  "- A: VOID.json (the run is VOID, v2 F9)"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L_cmd_not_closed_stop": {"rc": 1, "json": false,
+  "md_contains": ["READ-OUT FAIL (JUDGE_MERGED 5.3, JM:329: the read-out and valid.py refuse a set whose ledger is not closed); no verdict is printed:",
+                  "- B: RUN_STOP.json (stopped for its environment; it is resumed, v2 F9)"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L_cmd_not_closed_lstop": {"rc": 1, "json": false,
+  "md_contains": ["READ-OUT FAIL (JUDGE_MERGED 5.3, JM:329: the read-out and valid.py refuse a set whose ledger is not closed); no verdict is printed:",
+                  ": a run_stop with no resume after it"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L_cmd_not_closed_lfly": {"rc": 1, "json": false,
+  "md_contains": ["READ-OUT FAIL (JUDGE_MERGED 5.3, JM:329: the read-out and valid.py refuse a set whose ledger is not closed); no verdict is printed:",
+                  ": jobs started after the last resume with no end: h06 (off, attempt 2)"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L_cmd_not_closed_lvoid": {"rc": 1, "json": false,
+  "md_contains": ["READ-OUT FAIL (JUDGE_MERGED 5.3, JM:329: the read-out and valid.py refuse a set whose ledger is not closed); no verdict is printed:",
+                  ": a void event (the run is VOID, v2 F9)"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L12_note": "L12 (coordinator 11-17: a verdict needs tools/valid.py PASS; JM 5.1 'It runs before the read-out ... The read-out checks that file against its own inputs, and prints no verdict line when it says FAIL', 'A file the read-out reads and the checker does not cover makes the result FAIL'). On the closed build_l tree: no --valid; a --valid file that does not exist; one that is not JSON; one that is a JSON list; a FAIL file; a PASS file whose inputs are the two rows files only (the read-out also reads set.json, CLOSED.json, the pool ledger and the run records). None prints a verdict line or LOOK.json; rc 1. The cmd and cmd_norerun runs now get a PASS file covering their sets (their wants unchanged; cmd's validity line now 'Validity: tools/valid.py PASS, file ').",
+ "L_cmd_valid_none": {"rc": 1, "json": false,
+  "md_contains": ["NO VERDICT: no tools/valid.py file given (JUDGE_MERGED 5.1: the checker runs before the read-out; a verdict needs its PASS)."],
+  "md_lacks": ["Verdict (v2 2.1"]},
+ "L_cmd_valid_missing": {"rc": 1, "json": false, "md_contains": ["VALIDITY FAIL", "unreadable"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L_cmd_valid_unreadable": {"rc": 1, "json": false, "md_contains": ["VALIDITY FAIL", "unreadable"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L_cmd_valid_list": {"rc": 1, "json": false, "md_contains": ["VALIDITY FAIL", "is not a JSON object"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L_cmd_valid_fail": {"rc": 1, "json": false, "md_contains": ["VALIDITY FAIL", "the checker's verdict is 'FAIL'"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L_cmd_valid_rows_only": {"rc": 1, "json": false, "md_contains": ["VALIDITY FAIL", "was not covered by the checker"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L17_note": "L17 (coordinator 11-17 after L's report; JM:319, JM 5.1 'A file the read-out reads and the checker does not cover makes the result FAIL'): valid.py records the hard-tier judge.json files and each arm's kind8_reruns.jsonl among its inputs (sha256; a kind8_reruns.jsonl that does not exist as \"absent\"), and readout_check needs every file the read-out read among them. Order: set closed -> kind8 reruns -> valid.py -> read-out; a kind8_reruns.jsonl written after valid.py FAILs. On build()'s tree: a PASS file without B's judge.json h03; one without B's kind8_reruns.jsonl; B2 (no kind8_reruns.jsonl) with a PASS file that does not record it absent; B3 (B2's copy) whose kind8_reruns.jsonl is written after the check; B4 (B's copy) whose judge.json h03 changes after the check: no verdict, rc 1. B2 with a PASS file recording it absent: the verdict, its validity line naming the files. The helper valid_file now records a missing kind8_reruns.jsonl as \"absent\" (valid.py's form after L17); rows_only keeps the rows files only.",
+ "L17_cmd_judge_uncovered": {"rc": 1, "json": false, "md_contains": ["VALIDITY FAIL", "judge.json was not covered by the checker"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L17_cmd_kind8_uncovered": {"rc": 1, "json": false, "md_contains": ["VALIDITY FAIL", "kind8_reruns.jsonl was not covered by the checker"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L17_cmd_kind8_absent_unrecorded": {"rc": 1, "json": false, "md_contains": ["VALIDITY FAIL", "kind8_reruns.jsonl was not covered by the checker"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L17_cmd_kind8_absent_recorded": {"rc": 0, "md_contains": ["Verdict (v2 2.1", "hard-tier judge.json files and arm B's kind8_reruns.jsonl (present, or recorded absent)"], "md_lacks": ["VALIDITY FAIL", "NO VERDICT"]},
+ "L17_cmd_kind8_after_check": {"rc": 1, "json": false, "md_contains": ["VALIDITY FAIL", "kind8_reruns.jsonl was absent when the checker ran and exists now (written after the check)"], "md_lacks": ["Verdict (v2 2.1"]},
+ "L17_cmd_judge_changed": {"rc": 1, "json": false, "md_contains": ["VALIDITY FAIL", "judge.json changed after the check"], "md_lacks": ["Verdict (v2 2.1"]}
+}

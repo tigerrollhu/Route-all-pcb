@@ -1,0 +1,75 @@
+{
+ "note": "FX-PCCFG (coordinator's message 16 item 1; the director's 17:2x PC rule: no KiCad process on the PC may use or write the user's %APPDATA%\\kicad config; JUDGE_MERGED 3.4): harness/kicad_env.py on Windows gives every KiCad process a private KICAD_CONFIG_HOME / KICAD_CACHE_HOME or refuses it, and can tell whether the user's own config folder changed. Written by hand before the code. Light: no KiCad; the user's folder is a fake one under the work dir (is_win and the folders are arguments).",
+ "refusals": {
+  "Windows, no config variable and no template: refused": true,
+  "Windows, KICAD_CONFIG_HOME inside the user's %APPDATA%\\kicad: refused": true,
+  "Windows, KICAD_CACHE_HOME inside the user's %LOCALAPPDATA%\\kicad: refused": true,
+  "Windows under PCB_JENV with no config variable: refused, no copy is made (the job's own copy is required)": true,
+  "kicad_env() itself on Windows with neither variable nor template: refused": true
+ },
+ "copies": {
+  "Windows, no config variable, PCB_KICAD_TEMPLATE set: KICAD_CONFIG_HOME = <new dir>\\config\\kicad and KICAD_CACHE_HOME = <new dir>\\cache\\kicad, the copy's listing hash = the template's, the cache empty": true,
+  "two calls make two different copies": true,
+  "the copy's dir is recorded in PCB_KICAD_CFG_COPY": true
+ },
+ "pass_through": {
+  "Windows, private KICAD_CONFIG_HOME and KICAD_CACHE_HOME set: both unchanged, no copy made": true
+ },
+ "pc pinned template": {
+  "_note": "Added 11-17 02:02 before the code (coordinator 01:58 on line 24: JUDGE_MERGED:246 'a private copy of the pinned template'; a v2 F7 fix). Old version (up to 5ef2cf9): on Windows private_config copied any PCB_KICAD_TEMPLATE that names a language and has no library outside it. New: the template's listing hash must also be the pinned PC template's (kicad_env.PC_TEMPLATE, box/kcfg_templates/pc_first_908, JUDGE_PACKS.md's listing de5f9fa0...a93a), at any path; otherwise refused, no copy. The language and M54 refusals come first, so their cases still name their own cause; the other cases above that copy a scratch template pin that template's own hash through the pc_template argument (passed only when the code has it).",
+  "kicad_env.PC_TEMPLATE is box/kcfg_templates/pc_first_908 with listing hash de5f9fa030d21d8d93635dac94b22dcd66cbd03736922dc7277de3aff5d2a93a, and the folder's listing hash is that": true,
+  "Windows, PCB_KICAD_TEMPLATE = the pinned PC template's bytes at another path: copied": true,
+  "Windows, PCB_KICAD_TEMPLATE naming a language but not the pinned one: refused, no copy made": true
+ },
+ "linux scored or not": {
+  "_note": "Added 11-17 01:47 before the code (coordinator 01:4x item 2: JM 3.4 bullet 5, JUDGE_MERGED:246, 'every KiCad process we start, scored or not, has KICAD_CONFIG_HOME and KICAD_CACHE_HOME set to a private copy of the pinned template'; a v2 F7 fix). It replaces pass_through's 'Linux: no refusal and no copy (the box's per-job XDG_* are box/kcfg.py's)', the old version: on Linux private_config passed every env through, so an unscored box process ran on env.sh's shared /root/pcbr/xdg/config. Now on Linux as on the PC: a private KICAD_* pair outside the user's own folders passes through; a pair inside them is refused; no pair under PCB_JENV is refused; no pair otherwise gets a fresh copy of PCB_KICAD_TEMPLATE when its listing hash is the pinned one (refused otherwise), else of the pinned box template box/kcfg_templates/box_first_908 checked against its listing hash (JUDGE_PACKS.md), with both pairs naming the copy. The user's own folders are user_config_dirs'. No language check on Linux (the 'language' section's Linux case stays).",
+  "Linux, no KICAD_* pair (env.sh's shared XDG_CONFIG_HOME): a fresh copy of the pinned box template; XDG_CONFIG_HOME = <new dir>/config, XDG_CACHE_HOME = <new dir>/cache, KICAD_CONFIG_HOME = <new dir>/config/kicad, KICAD_CACHE_HOME = <new dir>/cache/kicad; the copy's listing hash = box_first_908's; the cache empty; PCB_KICAD_CFG_COPY = <new dir>": true,
+  "Linux, PCB_KICAD_TEMPLATE set to a template with the pinned listing hash (another path): a copy of it": true,
+  "Linux, PCB_KICAD_TEMPLATE set to a template that is not the pinned one: refused, no copy made (\"a private copy of the pinned template\"; added 11-17 01:50 after the code commit 40ddef8 copied any PCB_KICAD_TEMPLATE)": true,
+  "Linux, a private KICAD_* pair set (a job's): passed through, no copy made": true,
+  "Linux, KICAD_CONFIG_HOME inside ~/.config/kicad: refused": true,
+  "Linux, KICAD_CACHE_HOME inside ~/.cache/kicad: refused": true,
+  "Linux under PCB_JENV with no KICAD_* pair: refused, no copy made": true,
+  "Linux, a job's PCBR_KICAD_JOBDIR set with no KICAD_* pair (a job env made by a kcfg.py before 36f14e6, XDG_* only): refused, no copy made (added 11-17 01:53, after 640287f: a fresh copy would silently replace the job's own)": true,
+  "Linux, the pinned box template's listing hash is not the pinned one: refused, no copy made": true
+ },
+ "language": {
+  "_note": "RULES_GAPS 11-16 18:18 (v2 F4, strict; director approved 18:1x): on the PC every KiCad process starts from a pinned config template that names its language (system.language); one that does not is refused and KiCad is not started; the run records the language. 18:23: \"Default\" names no language. Checked on the template before a copy is made and on a private config passed through (its 9.0/kicad_common.json); recorded in PCB_KICAD_CFG_LANGUAGE (a PCB_KICAD key: run records keep it, jenv.RUN_RECORD_PREFIXES). The templates above (tpl, mine) name KiCad 9's label for Simplified Chinese.",
+  "template naming a language: the copy is made and PCB_KICAD_CFG_LANGUAGE records it": "简体中文",
+  "private config naming a language: passed through, PCB_KICAD_CFG_LANGUAGE records it": "简体中文",
+  "templates naming no language": {
+   "Default": "{\"system\": {\"language\": \"Default\"}}\n",
+   "empty": "{\"system\": {\"language\": \"\"}}\n",
+   "no key": "{\"system\": {}}\n",
+   "no kicad_common": null
+  },
+  "Linux: no language check": true
+ },
+ "user_folder": {
+  "unchanged folder: no change listed": [],
+  "a file rewritten with other bytes and a file added: both listed": ["kicad_common.json", "new.json"]
+ },
+ "user_folder full scope": {
+  "_note": "Added 11-17 01:4x before the code (coordinator 01:12 item 2: JM 3.4 'on every platform', 'the user's own KiCad folders'; CR14(f)'s narrower reading void). user_config_state() with no folder covers the user's own KiCad folders: Windows %APPDATA%\\kicad (every version), %LOCALAPPDATA%\\kicad, %USERPROFILE%\\Documents\\KiCad; Linux ~/.config/kicad, ~/.cache/kicad, ~/.local/share/kicad (HOME). Every file with its sha256 (and size, mtime); every folder; a folder that is not there is 'absent', and one that appears later is a change. user_config_state(d) of one folder is kept as it was (the cases above). Fake folders under the work dir; is_win and env are arguments.",
+  "user_config_dirs, Windows: %APPDATA%\\kicad, %LOCALAPPDATA%\\kicad, %USERPROFILE%\\Documents\\KiCad": true,
+  "user_config_dirs, Linux (HOME): ~/.config/kicad, ~/.cache/kicad, ~/.local/share/kicad": true,
+  "Windows state: every file of every version under %APPDATA%\\kicad and of the cache, each with its sha256; Documents\\KiCad absent": true,
+  "unchanged: no change listed": true,
+  "a file of another version (%APPDATA%\\kicad\\8.0) changed: listed": true,
+  "a file added to the cache folder: listed": true,
+  "a new empty subfolder in a present folder: listed": true,
+  "an absent folder that appears, empty: listed": true,
+  "Linux state over HOME's three folders, one absent; a file under ~/.local/share/kicad changed: listed": true
+ },
+ "M54 library tables": {
+  "_note": "AUDIT_MERGED M54 (D), JM 3.2 addition (J-A-26): 'A template with a footprint or symbol library table that names a path outside the template is refused.' kicad_env.private_config's template branch (Windows) checks kcfg.libs_outside before the copy.",
+  "Windows: a template whose fp-lib-table names ${KICAD9_FOOTPRINT_DIR}/... is refused, no copy is made": true,
+  "Windows: a template whose fp-lib-table and sym-lib-table list no library is copied as before": true
+ },
+ "check_jenv refusals": {
+  "_note": "coordinator 11-16 23:49 item 3: check_jenv's two refusals (JUDGE_MERGED 3.4 no job copy under PCB_JENV; 3.6 another language in force) are the named KicadEnvRefused (a RuntimeError), so the crash retry's kicad_step.env_or_stop knows them by class and not by the words 'kicad_env refused'. [class name, a RuntimeError, text starts 'kicad_env refused']; null = no refusal",
+  "PCB_JENV set and no KICAD_CONFIG_HOME": ["KicadEnvRefused", true, true],
+  "another language in force than JENV.json's": ["KicadEnvRefused", true, true],
+  "JENV.json's language in force": null
+ }
+}

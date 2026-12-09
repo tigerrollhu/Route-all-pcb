@@ -1,0 +1,6 @@
+{
+ "line": "S5F_PLAN STOP parts=R gain_BX=0.640 need_BX=0.700 gain_BM=0.640 need_BM=0.500",
+ "exit": 0,
+ "parts_key": true,
+ "_why": "Gains: R 0.64, G 0.024, K 0.024, M 0.027 (L 0: the memo is M alone). After R, B-X is short by 0.06; the best gain left is under 0.03 (M 0.027; G and K are within 0.01 of it, so the order picks G at 0.024): STOP."
+}

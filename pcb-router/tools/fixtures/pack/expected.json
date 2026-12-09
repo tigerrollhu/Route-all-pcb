@@ -1,0 +1,22 @@
+{
+ "note": "FX-PACK (JUDGE_MERGED X10.1, 3.7, 1.1 / 1.5's code line for box/pack.py): written by hand before the code. run_fx.py builds a temp tree in the pack layout (a judge git repo with harness/, tools/, box/ holding this repo's box/pack.py, and a router git repo with a stub py/plat.py), a data root with two boards, and a pin; then runs pack.py code and data there. No KiCad; the git calls are local to the temp tree.",
+ "code": {
+  "a clean judge tree packs; PACKAGE.json has no dirty file and names box/pack.py as its packer": true,
+  "a dirty tools/ file is refused (no archive)": true,
+  "a dirty box/ file is refused (no archive)": true,
+  "with --not-for-scored-run a dirty tree packs; PACKAGE.json marks it and lists the dirty files": true
+ },
+ "code R66": {
+  "_note": "Added 11-17 01:4x before the code (Q's R66, coordinator 01:2x item 3; final JM X10.1: 'It may be cited by one judge commit only when every packed file under harness\\, tools\\ and box\\ has that commit's blob', 'pack.py refuses when judge_dirty_files is not empty, unless a flag marks the pack'). Every file pack.py would pack under harness/, tools/, box/ counts: a file HEAD lacks (untracked or ignored) and a file of HEAD missing from the working tree are dirty, like a changed tracked file. A clean package's judge part is HEAD's own bytes, bound to it in PACKAGE.json (judge_git, judge_trees_equal_commit true). Each case runs in its own new judge repo.",
+  "an untracked file under harness/ is refused (no archive)": true,
+  "with --not-for-scored-run it packs, and PACKAGE.json lists the untracked file in judge_dirty_files and judge_trees_equal_commit false": true,
+  "an ignored file under box/ that pack.py would pack is refused (no archive)": true,
+  "a file of HEAD missing from the working tree is refused (no archive)": true,
+  "a clean tree checked out with CRLF (core.autocrlf true) packs; PACKAGE.json: judge_git = HEAD, judge_dirty_files [], judge_trees_equal_commit true, and every harness/ tools/ box/ member is HEAD's blob, byte for byte, none missing": true
+ },
+ "data": {
+  "--refs is refused (the fr_pcbworld caches are not shipped, 1.1)": true,
+  "--pin ships the pin: the manifest and every pinned file of the queue boards, under judge_pins/<pin id>/": true,
+  "a pinned file whose sha256 is not the manifest's is refused (no archive)": true
+ }
+}

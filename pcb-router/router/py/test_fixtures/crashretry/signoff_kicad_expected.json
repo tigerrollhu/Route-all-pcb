@@ -1,0 +1,2090 @@
+{
+ "_about": "Expected outputs of py/test_signoff_kicad.py, v2 (v1: c31fab0): the record format of pcb-family/judge_freeze/JUDGE_MERGED.md section 2 (frozen, sha256 56aa5e09...), which wins over design/CRASH_RETRY_FABLE.md 1 / 7 where they differ; MERGED.md Q2 2.5.5 for the test hooks. signoff() with its apply through kicad_step (the real signoff.py --kicad-apply child, run by the venv python with fake KiCad modules, fake_kicad_modules/sitecustomize.py), and run_board with a stubbed sign-off (the row's records: S0, S0j and every sign-off, kept or not, failed or not; `fail` on every failure row; the repair loop's failure row, ruling 5; S0's wait, ruling 6; the time rule, ruling 1: nothing new taken out of time_s, the lock-wait deduction as master has it). Written and committed before the code. Platform: the Windows PC: there the in-process hook PCBR_TEST_APPLY_SEGV (os.kill SIGSEGV) ends the apply with status 11, cause exit (on Linux: -11, signal); the plan stand-in's signal is 0xC0000005 = 3221225477. Strings '$NAME' stand for records[NAME], '$*NAME' inside a list for the items of the list records[NAME]. Placeholders: fxcmp.py.",
+
+ "records": {
+  "S0_STRIP": {
+   "step": "strip",
+   "where": "S0",
+   "ok": true,
+   "tries": [
+    {
+     "try": 1,
+     "rc": 0,
+     "timeout": false,
+     "s": "<num>",
+     "report": true,
+     "cause": null
+    }
+   ],
+   "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+  },
+  "S0_PASS1": {
+   "step": "pass1",
+   "where": "S0",
+   "ok": true,
+   "tries": [
+    {
+     "try": 1,
+     "rc": 0,
+     "timeout": false,
+     "s": "<num>",
+     "report": true,
+     "cause": null
+    }
+   ],
+   "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+  },
+  "S0J_REF": {
+   "step": "ref",
+   "where": "S0j",
+   "ok": true,
+   "tries": [
+    {
+     "try": 1,
+     "rc": 0,
+     "timeout": false,
+     "s": "<num>",
+     "report": true,
+     "cause": null
+    }
+   ],
+   "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+  },
+  "S0_OK": [
+   "$S0_STRIP",
+   "$S0_PASS1",
+   "$S0J_REF"
+  ],
+  "S0_PASS1_ALONE": {
+   "step": "pass1",
+   "where": "S0",
+   "ok": true,
+   "tries": [
+    {
+     "try": 1,
+     "rc": 0,
+     "timeout": false,
+     "s": "<num>",
+     "report": true,
+     "cause": null
+    }
+   ],
+   "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+  },
+  "S0_FILL_ALONE": {
+   "step": "fill",
+   "where": "S0",
+   "ok": true,
+   "tries": [
+    {
+     "try": 1,
+     "rc": 0,
+     "timeout": false,
+     "s": "<num>",
+     "report": true,
+     "cause": null
+    }
+   ],
+   "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+  },
+  "OK_S6": {
+   "step": "apply",
+   "where": "S6",
+   "ok": true,
+   "tries": [
+    {
+     "try": 1,
+     "rc": 0,
+     "timeout": false,
+     "s": 0.5,
+     "report": true,
+     "cause": null
+    }
+   ],
+   "failed_s": 0
+  },
+  "FAIL_S6": {
+   "step": "apply",
+   "where": "S6",
+   "ok": false,
+   "tries": [
+    {
+     "try": 1,
+     "rc": -11,
+     "timeout": false,
+     "s": 0.5,
+     "report": false,
+     "cause": "signal",
+     "err": "",
+     "after": {
+      "moved": [],
+      "inputs": "same",
+      "config": "not checked",
+      "cache": "not checked",
+      "wait_s": 10
+     }
+    },
+    {
+     "try": 2,
+     "rc": -11,
+     "timeout": false,
+     "s": 0.5,
+     "report": false,
+     "cause": "signal",
+     "err": "",
+     "after": {
+      "moved": [],
+      "inputs": "same",
+      "config": "not checked",
+      "cache": "not checked",
+      "wait_s": 10
+     }
+    },
+    {
+     "try": 3,
+     "rc": -11,
+     "timeout": false,
+     "s": 0.5,
+     "report": false,
+     "cause": "signal",
+     "err": "",
+     "after": {
+      "moved": [],
+      "inputs": "same",
+      "config": "not checked",
+      "cache": "not checked",
+      "wait_s": 0
+     },
+     "stop_cause": "tries_used"
+    }
+   ],
+   "failed_s": 21.5
+  },
+  "FAIL_R1": {
+   "step": "apply",
+   "where": "S6 repair 1",
+   "ok": false,
+   "tries": [
+    {
+     "try": 1,
+     "rc": -11,
+     "timeout": false,
+     "s": 0.5,
+     "report": false,
+     "cause": "signal",
+     "err": "",
+     "after": {
+      "moved": [],
+      "inputs": "same",
+      "config": "not checked",
+      "cache": "not checked",
+      "wait_s": 10
+     }
+    },
+    {
+     "try": 2,
+     "rc": -11,
+     "timeout": false,
+     "s": 0.5,
+     "report": false,
+     "cause": "signal",
+     "err": "",
+     "after": {
+      "moved": [],
+      "inputs": "same",
+      "config": "not checked",
+      "cache": "not checked",
+      "wait_s": 10
+     }
+    },
+    {
+     "try": 3,
+     "rc": -11,
+     "timeout": false,
+     "s": 0.5,
+     "report": false,
+     "cause": "signal",
+     "err": "",
+     "after": {
+      "moved": [],
+      "inputs": "same",
+      "config": "not checked",
+      "cache": "not checked",
+      "wait_s": 0
+     },
+     "stop_cause": "tries_used"
+    }
+   ],
+   "failed_s": 21.5
+  },
+  "RETRIED_R1": {
+   "step": "apply",
+   "where": "S6 repair 1",
+   "ok": true,
+   "tries": [
+    {
+     "try": 1,
+     "rc": -11,
+     "timeout": false,
+     "s": 0.5,
+     "report": false,
+     "cause": "signal",
+     "err": "",
+     "after": {
+      "moved": [],
+      "inputs": "same",
+      "config": "not checked",
+      "cache": "not checked",
+      "wait_s": 10
+     }
+    },
+    {
+     "try": 2,
+     "rc": 0,
+     "timeout": false,
+     "s": 0.5,
+     "report": true,
+     "cause": null
+    }
+   ],
+   "failed_s": 10.5
+  },
+  "DEAD_STRIP": {
+   "step": "strip",
+   "where": "S0",
+   "ok": true,
+   "tries": [
+    {
+     "try": 1,
+     "rc": 0,
+     "timeout": false,
+     "s": 0.2,
+     "report": true,
+     "cause": null
+    }
+   ],
+   "failed_s": 0
+  },
+  "DEAD_PASS1": {
+   "step": "pass1",
+   "where": "S0",
+   "ok": true,
+   "tries": [
+    {
+     "try": 1,
+     "rc": -11,
+     "timeout": false,
+     "s": 0.4,
+     "report": false,
+     "cause": "signal",
+     "err": "E"
+    },
+    {
+     "try": 2,
+     "rc": 0,
+     "timeout": false,
+     "s": 0.5,
+     "report": true,
+     "cause": null
+    }
+   ],
+   "failed_s": 10.5
+  },
+  "DEAD_APPLY_CUT_EXIT": {
+   "step": "apply",
+   "where": "S6",
+   "ok": false,
+   "tries": [
+    {
+     "try": 1,
+     "rc": null,
+     "timeout": false,
+     "s": "<ge:19.9>",
+     "report": false,
+     "cause": "exit",
+     "err": "",
+     "stop_cause": "process_ended"
+    }
+   ],
+   "failed_s": "<ge:19.9>", "call_id": null
+  },
+  "DEAD_APPLY_CUT_TIMEOUT": {
+   "step": "apply",
+   "where": "S6",
+   "ok": false,
+   "tries": [
+    {
+     "try": 1,
+     "rc": null,
+     "timeout": true,
+     "s": "<ge:19.9>",
+     "report": false,
+     "cause": "timeout",
+     "err": "",
+     "stop_cause": "process_ended"
+    }
+   ],
+   "failed_s": "<ge:19.9>", "call_id": null
+  },
+  "FAIL_S6_FAIL": {
+   "process": "kicad-python",
+   "where": "S6",
+   "step": "apply",
+   "rcs": [
+    -11,
+    -11,
+    -11
+   ],
+   "cause": "signal",
+   "tries": 3
+  },
+  "FAIL_R1_FAIL": {
+   "process": "kicad-python",
+   "where": "S6 repair 1",
+   "step": "apply",
+   "rcs": [
+    -11,
+    -11,
+    -11
+   ],
+   "cause": "signal",
+   "tries": 3
+  }
+ },
+
+ "signoff_env_selftest": {
+  "_case": "check B 丙 N8 (11-16 22:5x): signoff_pass's env compare (child_env_diff: every key kept, none upper-cased, the runs' paths named by tags, longest first) on made-up envs: equal when only the runs' own folders differ; a content difference under the same tag, another value, a key whose case differs and a key only one side has are reported",
+  "same": {
+   "added": [],
+   "gone": [],
+   "changed": []
+  },
+  "dump_content": {
+   "added": [],
+   "gone": [],
+   "changed": [
+    "FAKE_KICAD_DUMP"
+   ]
+  },
+  "wd_content": {
+   "added": [],
+   "gone": [],
+   "changed": [
+    "BOARD"
+   ]
+  },
+  "other_key": {
+   "added": [],
+   "gone": [],
+   "changed": [
+    "PCBR_X"
+   ]
+  },
+  "key_case": {
+   "added": [
+    "Path"
+   ],
+   "gone": [
+    "PATH"
+   ],
+   "changed": []
+  },
+  "key_only_new": {
+   "added": [
+    "PCBR_Y"
+   ],
+   "gone": [],
+   "changed": []
+  }
+ },
+
+ "signoff_failed_s_hard": {
+  "_case": "JUDGE_MERGED 2.7 (coordinator 18:05): the sign-off's failed seconds without the reference's steps and the hard-tier judge's records (where 'hard'): 2 + 7 = 9 (before: the hard records counted, 20)",
+  "t_signoff_failed_s": 9.0
+ },
+
+ "m3_context": {
+  "_case": "coordinator 17:48 item 2 (RULES_GAPS 17:10): power_signoff inside kicad_step.context(judge_hard.KICAD_STEP_NAMES['m3']): apply_nofill and zone_export where 'M3', the judge's step 'hard'; without the constant (a judge_hard without patch 05) power_signoff stops before any KiCad step (KeyError / AttributeError on the lookup). Before: apply_nofill / zone_export where null, and the run went on without the constant",
+  "names": {
+   "calls": [
+    [
+     "apply_nofill",
+     "M3"
+    ],
+    [
+     "side",
+     "hard"
+    ],
+    [
+     "zone_export",
+     "M3"
+    ]
+   ],
+   "raised": null,
+   "where_after": null
+  },
+  "no_names": {
+   "calls": [],
+   "raised": "AttributeError",
+   "where_after": null
+  }
+ },
+
+ "board_env_refused": {
+  "_case": "KicadEnvRefused (director 18:3x; JM 3.6-3.8, A8; v2 F9): kicad_env refusing S6's or S0's KiCad step stops the run, no row (before: S6's refusal a failure row with fail.process pipeline; S0's a RuntimeError)",
+  "s6": {
+   "raised": "KicadRunStop",
+   "cause": "env_refused",
+   "row": false,
+   "row_json": false,
+   "fail": null,
+   "where": "S6"
+  },
+  "s0": {
+   "raised": "KicadRunStop",
+   "cause": "env_refused",
+   "row": false,
+   "row_json": false,
+   "fail": null,
+   "where": null
+  }
+ },
+
+ "bench_stop": {
+  "_case": "KicadEnvRefused: a board process ending STOP_RC 79 with its stop record: the bench raises KicadRunStop, no row; 79 without the record: a crash row as before",
+  "stop_run_one": {
+   "raised": "KicadRunStop",
+   "cause": "env_refused",
+   "step": "apply",
+   "where": "S6",
+   "row": null
+  },
+  "stop_lockfair": {
+   "raised": "KicadRunStop",
+   "cause": "env_refused",
+   "step": "apply",
+   "where": "S6",
+   "row": null
+  },
+  "rc79_no_file_run_one": {
+   "raised": null,
+   "cause": null,
+   "step": null,
+   "where": null,
+   "row": {
+    "error": "crash rc=79 (no fresh row.json)",
+    "bench_rc": 79,
+    "fail_process": "pipeline"
+   }
+  },
+  "rc79_no_file_lockfair": {
+   "raised": null,
+   "cause": null,
+   "step": null,
+   "where": null,
+   "row": {
+    "error": "crash rc=79 (no fresh row.json)",
+    "bench_rc": 79,
+    "fail_process": "pipeline"
+   }
+  }
+ },
+
+ "batch_run_stop": {
+  "_case": "coordinator 23:49 item 2 (KicadEnvRefused code, router 235a4b4): batch_main with two jobs; b2's process stops (KicadRunStop user_config_changed) while b1 runs: b3 never starts, b1's later row is held out of rows.jsonl, no tables, RUN_STOP.json {stop: the record with its board and time, rows_not_written: [b1]}, return 79, a run_stop line on stdout; without a stop every row and the tables, 0",
+  "stop": {
+   "rv": 79,
+   "run_stop": {
+    "stop": {
+     "stop": "user_config_changed",
+     "step": "pass1",
+     "where": "S0",
+     "text": "the user's own KiCad config changed during S0 pass1 try 1: pcbnew.json (test)",
+     "board": "b2",
+     "t": "<num>"
+    },
+    "rows_not_written": [
+     "b1"
+    ]
+   },
+   "rows": [],
+   "calls": [
+    "b1",
+    "b2"
+   ],
+   "tables": 0,
+   "stdout_run_stop": true
+  },
+  "no_stop": {
+   "rows": [
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "calls": [
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "tables": 1,
+   "stdout_run_stop": false,
+   "rv": 0,
+   "run_stop": null
+  }
+ },
+
+ "bench_run_stop": {
+  "_case": "coordinator 23:49 item 2 (KicadEnvRefused code, router 235a4b4): bench.py run, boards one after another; b2's process stops (KicadRunStop env_refused): b1's row stays in rows.jsonl, b3 never starts, no tables, RUN_STOP.json {stop: the record with its time, rows_not_written: []}, return 79, a run_stop line on stdout; without a stop every row and the tables, 0",
+  "stop": {
+   "rv": 79,
+   "run_stop": {
+    "stop": {
+     "stop": "env_refused",
+     "step": "apply",
+     "where": "S6",
+     "text": "RuntimeError: kicad_env refused: test",
+     "t": "<num>"
+    },
+    "rows_not_written": []
+   },
+   "rows": [
+    "b1"
+   ],
+   "calls": [
+    "b1",
+    "b2"
+   ],
+   "tables": 0,
+   "stdout_run_stop": true
+  },
+  "no_stop": {
+   "rows": [
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "calls": [
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "tables": 1,
+   "stdout_run_stop": false,
+   "rv": 0,
+   "run_stop": null
+  }
+ },
+
+ "main_stop": {
+  "_case": "KicadEnvRefused: pipeline.main on a KicadRunStop writes <workdir>\\kicad_run_stop.json and exits 79, no row.json",
+  "exit": 79,
+  "raised": null,
+  "row_json": false,
+  "stop_file": {
+   "stop": "env_refused",
+   "step": "apply",
+   "where": "S6",
+   "text": "RuntimeError: kicad_env refused: test"
+  }
+ },
+
+ "s0_user_config": {
+  "_case": "coordinator 23:49 item 1 (JUDGE_MERGED 3.4; director 11-16 17:2x): S0 / S0j's own KiCad runs (_run_pass1, _run_fill, strip's _run_once) take kicad_step.run's user-config check, attempt by attempt: a change ends the step with KicadRunStop('user_config_changed') (the kept record as .step_record, the attempt's user_config list, no further attempt, one stderr line); the next S0 run is refused before any start. Before: S0 / S0j never looked at the user's folder",
+  "pass1_ok": {
+   "raised": "KicadRunStop",
+   "cause": "user_config_changed",
+   "step": "pass1",
+   "where": "S0",
+   "text": "<re:^the user's own KiCad config changed during S0 pass1 try 1: pcbnew\\.json \\(JUDGE_MERGED 3\\.4: no further KiCad start until the director clears it\\)$>",
+   "step_record": "kept",
+   "records": [
+    {
+     "step": "pass1",
+     "where": "S0",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null,
+       "user_config": [
+        "pcbnew.json"
+       ],
+       "stop_cause": "user_config_changed"
+      }
+     ],
+     "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "fake_calls": [
+    "one"
+   ],
+   "attempts": [
+    0
+   ],
+   "dt_lt_1": true,
+   "stderr_lines": [
+    "pipeline: S0 pass1 try 1: the user's own KiCad config changed (pcbnew.json); no further attempt, no further KiCad start in this process (JUDGE_MERGED 3.4)"
+   ]
+  },
+  "pass1_signal": {
+   "raised": "KicadRunStop",
+   "cause": "user_config_changed",
+   "step": "pass1",
+   "where": "S0",
+   "text": "<re:^the user's own KiCad config changed during S0 pass1 try 1: p1\\.json \\(JUDGE_MERGED 3\\.4: no further KiCad start until the director clears it\\)$>",
+   "step_record": "kept",
+   "records": [
+    {
+     "step": "pass1",
+     "where": "S0",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": -11,
+       "timeout": false,
+       "s": "<num>",
+       "report": false,
+       "cause": "signal",
+       "err": "ERR--11",
+       "user_config": [
+        "p1.json"
+       ],
+       "stop_cause": "user_config_changed"
+      }
+     ],
+     "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "fake_calls": [
+    "one"
+   ],
+   "attempts": [
+    -11
+   ],
+   "dt_lt_1": true,
+   "stderr_lines": [
+    "pipeline: S0 pass1 try 1: the user's own KiCad config changed (p1.json); no further attempt, no further KiCad start in this process (JUDGE_MERGED 3.4)"
+   ]
+  },
+  "pass1_second_try": {
+   "raised": "KicadRunStop",
+   "cause": "user_config_changed",
+   "step": "pass1",
+   "where": "S0",
+   "text": "<re:^the user's own KiCad config changed during S0 pass1 try 2: kicad_common\\.json \\(JUDGE_MERGED 3\\.4: no further KiCad start until the director clears it\\)$>",
+   "step_record": "kept",
+   "records": [
+    {
+     "step": "pass1",
+     "where": "S0",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": -11,
+       "timeout": false,
+       "s": "<num>",
+       "report": false,
+       "cause": "signal",
+       "err": "ERR--11",
+       "after": {
+        "config": "not checked",
+        "cache": "not checked",
+        "wait_s": 10
+       }
+      },
+      {
+       "try": 2,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null,
+       "user_config": [
+        "kicad_common.json"
+       ],
+       "stop_cause": "user_config_changed"
+      }
+     ],
+     "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "fake_calls": [
+    "one",
+    "one"
+   ],
+   "attempts": [
+    -11,
+    0
+   ],
+   "dt_lt_1": false,
+   "stderr_lines": [
+    "pipeline: S0 pass1 try 2: the user's own KiCad config changed (kicad_common.json); no further attempt, no further KiCad start in this process (JUDGE_MERGED 3.4)"
+   ]
+  },
+  "fill": {
+   "raised": "KicadRunStop",
+   "cause": "user_config_changed",
+   "step": "fill",
+   "where": "S0",
+   "text": "<re:^the user's own KiCad config changed during S0 fill try 1: fill\\.json \\(JUDGE_MERGED 3\\.4: no further KiCad start until the director clears it\\)$>",
+   "step_record": "kept",
+   "records": [
+    {
+     "step": "fill",
+     "where": "S0",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null,
+       "user_config": [
+        "fill.json"
+       ],
+       "stop_cause": "user_config_changed"
+      }
+     ],
+     "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "fake_calls": [
+    "fill"
+   ],
+   "attempts": [
+    0
+   ],
+   "dt_lt_1": true,
+   "stderr_lines": [
+    "pipeline: S0 fill try 1: the user's own KiCad config changed (fill.json); no further attempt, no further KiCad start in this process (JUDGE_MERGED 3.4)"
+   ]
+  },
+  "strip": {
+   "raised": "KicadRunStop",
+   "cause": "user_config_changed",
+   "step": "strip",
+   "where": "S0",
+   "text": "<re:^the user's own KiCad config changed during S0 strip try 1: strip\\.json \\(JUDGE_MERGED 3\\.4: no further KiCad start until the director clears it\\)$>",
+   "step_record": "kept",
+   "records": [
+    {
+     "step": "strip",
+     "where": "S0",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null,
+       "user_config": [
+        "strip.json"
+       ],
+       "stop_cause": "user_config_changed"
+      }
+     ],
+     "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "fake_calls": [
+    "strip"
+   ],
+   "attempts": [],
+   "dt_lt_1": true,
+   "stderr_lines": [
+    "pipeline: S0 strip try 1: the user's own KiCad config changed (strip.json); no further attempt, no further KiCad start in this process (JUDGE_MERGED 3.4)"
+   ]
+  },
+  "ref": {
+   "raised": "KicadRunStop",
+   "cause": "user_config_changed",
+   "step": "ref",
+   "where": "S0j",
+   "text": "<re:^the user's own KiCad config changed during S0j ref try 1: ref\\.json \\(JUDGE_MERGED 3\\.4: no further KiCad start until the director clears it\\)$>",
+   "step_record": "kept",
+   "records": [
+    {
+     "step": "ref",
+     "where": "S0j",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null,
+       "user_config": [
+        "ref.json"
+       ],
+       "stop_cause": "user_config_changed"
+      }
+     ],
+     "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "fake_calls": [
+    "ref"
+   ],
+   "attempts": [
+    0
+   ],
+   "dt_lt_1": true,
+   "stderr_lines": [
+    "pipeline: S0j ref try 1: the user's own KiCad config changed (ref.json); no further attempt, no further KiCad start in this process (JUDGE_MERGED 3.4)"
+   ]
+  },
+  "ref_fill": {
+   "raised": "KicadRunStop",
+   "cause": "user_config_changed",
+   "step": "ref_fill",
+   "where": "S0j",
+   "text": "<re:^the user's own KiCad config changed during S0j ref_fill try 1: ref_fill\\.json \\(JUDGE_MERGED 3\\.4: no further KiCad start until the director clears it\\)$>",
+   "step_record": "kept",
+   "records": [
+    {
+     "step": "ref_fill",
+     "where": "S0j",
+     "ok": false,
+     "tries": [
+      {
+       "try": 1,
+       "rc": 0,
+       "timeout": false,
+       "s": "<num>",
+       "report": true,
+       "cause": null,
+       "user_config": [
+        "ref_fill.json"
+       ],
+       "stop_cause": "user_config_changed"
+      }
+     ],
+     "failed_s": "<num>", "call_id": "<re:[0-9a-f]{32}>"
+    }
+   ],
+   "fake_calls": [
+    "fill"
+   ],
+   "attempts": [
+    0
+   ],
+   "dt_lt_1": true,
+   "stderr_lines": [
+    "pipeline: S0j ref_fill try 1: the user's own KiCad config changed (ref_fill.json); no further attempt, no further KiCad start in this process (JUDGE_MERGED 3.4)"
+   ]
+  },
+  "latched": {
+   "raised": "KicadRunStop",
+   "cause": "user_config_changed",
+   "step": "pass1",
+   "where": "S0",
+   "text": "<re:^no KiCad start: the user's own KiCad config changed during S0j ref_fill try 1: ref_fill\\.json .*>",
+   "step_record": null,
+   "records": [],
+   "fake_calls": [],
+   "attempts": [],
+   "dt_lt_1": true,
+   "stderr_lines": []
+  }
+ },
+
+ "signoff_pass": {
+  "_case": "design 4.4 case 1 / 4.5, the sign-off's part on the PC: nothing fails. Against 83cada5's signoff.py with the same fakes: the row loses apply_tries / apply_rcs and gains exactly kicad_steps, kicad_retried, t_signoff_failed_s, all else equal and in the same order; the work dir gains only kicad_steps.jsonl; the KiCad call is 83cada5's (same command line and environment), with its 600 s limit",
+  "kicad_steps": [{"step": "apply", "where": "S6", "ok": true,
+                   "tries": [{"try": 1, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}], "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"}],
+  "kicad_retried": false, "t_signoff_failed_s": 0,
+  "_judgefix": "router judgefix, each change by its frozen item (judge JUDGE_MERGED.md / MERGED.md): new_keys gain all4_pipeline, c2_drc_clean_pipeline (X15.2), ref_pin (1.1 / 1.8), signoff_routes_sha256, signoff_board_pcbr_sha256 (5.7), excess_not_comparable, excess_split_missing, ref_drc_capped_types (X1), drc_exclusions_emptied (MERGED.md Q1 1.8); gone_keys gain all4, c2_drc_clean (X15.2); jf_changed: wl_ref_trim_mm / wl_ref_trim_src / c3_wl / c3_vias_wl, [83cada5's, this branch's], with no human_trim.routes (X2.1, X2.3, X2.4: no fallback source, C3 not checked); rest_equal and key_order_equal leave these keys out (test_signoff_kicad.py JF_NEW, JF_GONE, JF_CHANGED). The fake board has its own orig.kicad_pro (RULES_GAPS 11-16 16:5x reading (iii); MERGED.md Q1 1.4)",
+  "new_keys": ["all4_pipeline", "c2_drc_clean_pipeline", "drc_exclusions_emptied", "excess_not_comparable", "excess_split_missing",
+               "kicad_retried", "kicad_steps", "ref_drc_capped_types", "ref_pin", "signoff_board_pcbr_sha256",
+               "signoff_routes_sha256", "t_signoff_failed_s"],
+  "gone_keys": ["all4", "apply_rcs", "apply_tries", "c2_drc_clean"],
+  "rest_equal": true, "key_order_equal": true,
+  "jf_changed": {"wl_ref_trim_mm": [120.0, null], "wl_ref_trim_src": ["untrimmed", null], "c3_wl": [true, null],
+                 "c3_vias_wl": [true, false]},
+  "wd_new": ["kicad_steps.jsonl"], "wd_gone": [],
+  "files_equal": {"apply.json": true, "out.kicad_pcb": true, "out_stats.json": true},
+  "child_argv_same": true, "child_env_same": true, "child_env_diff": {"added": [], "gone": [], "changed": []}, "child_mark": [false, true],
+  "run_kwargs": {"step": "apply", "argv": ["KPY", "SIGNOFF", "--kicad-apply", "WD/bare.kicad_pcb", "WD/apply.json",
+                                           "WD/out.kicad_pcb", "WD/out_stats.json"],
+                 "reports": ["WD/out.kicad_pcb", "WD/out_stats.json"], "watch": ["WD"], "timeout": 600, "other": []},
+  "jsonl": [{"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 1},
+            {"step": "apply", "where": "S6", "call_id": "<re:[0-9a-f]{32}>", "try": 1, "rc": 0, "cause": null, "s": "<num>"}]
+ },
+
+ "signoff_apply_segv_hook": {
+  "_case": "design 4.4 case 2 on the PC: PCBR_TEST_APPLY_SEGV (marker outside the work dir), PCBR_KICAD_JOBDIR set: attempts [exit 11, pass]; inputs, config and cache the same; ruling 1: t_apply_s and t_signoff_s hold the failed attempt and the wait, time_s = time_s in + t_signoff_s; t_signoff_failed_s = the step's failed_s >= 10; the rest of the row as without the crash",
+  "kicad_steps": [{"step": "apply", "where": "S6", "ok": true,
+                   "tries": [{"try": 1, "rc": 11, "timeout": false, "s": "<num>", "report": false, "cause": "exit", "err": "<any>",
+                              "after": {"moved": [], "inputs": "same", "config": "same", "cache": "same", "wait_s": 10}},
+                             {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+                   "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"}],
+  "kicad_retried": true, "t_signoff_failed_s": "<ge:10>",
+  "time_rule": {"t_signoff_holds_failed": true, "t_apply_holds_failed": true, "time_s_is_in_plus_signoff": true,
+                "failed_equals_step": true},
+  "marker": true,
+  "evidence": {"apply_try1": ["stderr.txt", "stdout.txt"]},
+  "rest_equal_to_pass": true, "job_unchanged": true
+ },
+
+ "signoff_plan_exit_1": {
+  "_case": "design 4.4 case 3 (apply:exit:1) through the sign-off: [exit, pass], the stand-in's partial reports moved, the row used as it is (v2 3.4) and marked kicad_retried; the marker names the planted attempt (Q2 2.5.5)",
+  "kicad_steps": [{"step": "apply", "where": "S6", "ok": true,
+                   "tries": [{"try": 1, "rc": 1, "timeout": false, "s": "<num>", "report": false, "cause": "exit", "err": "",
+                              "after": {"moved": ["out.kicad_pcb", "out_stats.json"], "inputs": "same",
+                                        "config": "not checked", "cache": "not checked", "wait_s": 10}},
+                             {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+                   "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"}],
+  "kicad_retried": true, "t_signoff_failed_s": "<ge:10>",
+  "evidence": {"apply_try1": ["out.kicad_pcb", "out_stats.json", "stderr.txt", "stdout.txt"]},
+  "rest_equal_to_pass": true,
+  "markers": ["apply.try1"],
+  "marker_json": {"step": "apply", "try": 1, "cause": "exit", "where": "S6", "pid": "<num>", "t": "<num>"}
+ },
+
+ "signoff_plan_signal_3": {
+  "_m26u": "M26 U (K, router k1 9e69ae4, link 1 90b734a; final v2 F10 (b)): a KiCad step that ends without a passing attempt writes its replay record kicad_fail\\apply_replay.json. J, 11-17 15:5x, a test changed after it failed on the merged link 1 (7b62d15 + badfcb0): only this evidence entry added, nothing else changed",
+  "_case": "design 4.4 case 4 (apply:signal:3): KicadStepError with design 1.7's text, the record and fail (cause signal); the exception carries the sign-off's records and where; no out.kicad_pcb / out_stats.json left in the work dir; three evidence folders; no row.json",
+  "error_type": "KicadStepError",
+  "error": "<re:KiCad step apply \\(S6\\) failed after 3 attempt\\(s\\): rcs \\[3221225477, 3221225477, 3221225477\\], causes \\['signal', 'signal', 'signal'\\]:.*>",
+  "steps_is_record": true,
+  "signoff_where": "S6",
+  "record": {
+   "step": "apply",
+   "where": "S6",
+   "ok": false,
+   "tries": [
+    {
+     "try": 1,
+     "rc": 3221225477,
+     "timeout": false,
+     "s": "<num>",
+     "report": false,
+     "cause": "signal",
+     "err": "",
+     "after": {
+      "moved": [
+       "out.kicad_pcb",
+       "out_stats.json"
+      ],
+      "inputs": "same",
+      "config": "not checked",
+      "cache": "not checked",
+      "wait_s": 10
+     }
+    },
+    {
+     "try": 2,
+     "rc": 3221225477,
+     "timeout": false,
+     "s": "<num>",
+     "report": false,
+     "cause": "signal",
+     "err": "",
+     "after": {
+      "moved": [
+       "out.kicad_pcb",
+       "out_stats.json"
+      ],
+      "inputs": "same",
+      "config": "not checked",
+      "cache": "not checked",
+      "wait_s": 10
+     }
+    },
+    {
+     "try": 3,
+     "rc": 3221225477,
+     "timeout": false,
+     "s": "<num>",
+     "report": false,
+     "cause": "signal",
+     "err": "",
+     "after": {
+      "moved": [
+       "out.kicad_pcb",
+       "out_stats.json"
+      ],
+      "inputs": "same",
+      "config": "not checked",
+      "cache": "not checked",
+      "wait_s": 0
+     },
+     "stop_cause": "tries_used"
+    }
+   ],
+   "failed_s": "<ge:20>", "call_id": "<re:[0-9a-f]{32}>"
+  },
+  "fail": {
+   "process": "kicad-python",
+   "where": "S6",
+   "step": "apply",
+   "rcs": [
+    3221225477,
+    3221225477,
+    3221225477
+   ],
+   "cause": "signal",
+   "tries": 3
+  },
+  "wd_has_outputs": false,
+  "evidence": {
+   "apply_try1": [
+    "out.kicad_pcb",
+    "out_stats.json",
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_try2": [
+    "out.kicad_pcb",
+    "out_stats.json",
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_try3": [
+    "out.kicad_pcb",
+    "out_stats.json",
+    "stderr.txt",
+    "stdout.txt"
+   ],
+   "apply_replay.json": []
+  },
+  "row_json": false
+ },
+
+ "signoff_where": {
+  "_case": "signoff(where=...) labels its records and log lines (pipeline.py passes S6, S6 repair <k>, cand <generator>, cand <generator> repair <k>)",
+  "wheres": ["S6 repair 2"], "jsonl_wheres": ["S6 repair 2", "S6 repair 2"]
+ },
+
+ "signoff_later_failure": {
+  "_case": "a retried apply followed by a failure that is not KiCad's (the judge's score raises): the exception keeps the apply's record (tools/signoff_retry/README.md:206's gap) and the sign-off's where",
+  "error_type": "RuntimeError", "error": "DRC failed: fake", "signoff_where": "S6",
+  "steps": [{"step": "apply", "where": "S6", "ok": true,
+             "tries": [{"try": 1, "rc": 1, "timeout": false, "s": "<num>", "report": false, "cause": "exit", "err": "",
+                        "after": {"moved": ["out.kicad_pcb", "out_stats.json"], "inputs": "same", "config": "not checked",
+                                  "cache": "not checked", "wait_s": 10}},
+                       {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+             "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"}]
+ },
+
+ "m3_zone_export": {
+  "_case": "JUDGE_MERGED 2.1 / 2.6: the M3 path's zone export is a KiCad step of the helper (step zone_export, KiCad's python, its report, its 1800 s limit); the call is stopped by the spy before the clusters are read",
+  "step": "zone_export", "argv": ["KPY", "SIGNOFF", "--kicad-zone-export", "B", "OUT.spec.json", "OUT.copper.json"],
+  "reports": ["OUT.copper.json"], "watch": [], "timeout": 1800, "other": []
+ },
+
+ "board_pass": {
+  "_case": "run_board to S6 (fake ingest / pcbr), stubbed sign-off passes clean: the row's kicad_steps = S0's steps (strip, pass1), S0j's (ref), then the sign-off's, in start order; kicad_retried false, t_kicad_failed_s 0, no fail; pipeline.json the same list, its log entries of S0 / S0j name their step; no apply_* name anywhere. v3 (check 丙-2, design 1.9): no kicad_failed.json when no attempt failed (v2 had it written at the start); 乙-1: <wd>\\kicad_records.jsonl holds the row's records and every attempt's start, nothing running at the end",
+  "row_kicad": {"kicad_steps": ["$*S0_OK", "$OK_S6"], "kicad_retried": false, "t_signoff_failed_s": 0, "t_kicad_failed_s": 0},
+  "keys_present": true, "has_fail": false,
+  "no_apply_keys": true, "pipe_kicad_steps": ["$*S0_OK", "$OK_S6"], "pipe_log_steps": ["strip", "pass1", "ref"],
+  "wheres": ["S6"], "s6_ok": true, "kicad_failed_json": null, "kicad_failed_json_exists": false,
+  "_n1": "check B 乙 N1 (fixture first, 11-16 17:5x): the records file also holds every attempt's end (S0's and S0j's own attempts too), with its attempt record",
+  "records_file": {"records_equal_row": true, "running": null, "starts": [["strip", "S0", 1], ["pass1", "S0", 1], ["ref", "S0j", 1]],
+                   "ends": [["strip", "S0", 1, null], ["pass1", "S0", 1, null], ["ref", "S0j", 1, null]]}
+ },
+
+ "board_s6_fail": {
+  "_case": "the first sign-off raises KicadStepError: the failure row (board, error, time_s as before) gets fail (JUDGE_MERGED 2.5); its kicad_steps hold S0, S0j and the failed sign-off's record; t_kicad_failed_s = the records' failed seconds; t_signoff_failed_s null (no sign-off kept); kicad_failed.json = what the helper added",
+  "row_kicad": {"kicad_steps": ["$*S0_OK", "$FAIL_S6"], "kicad_retried": true, "fail": "$FAIL_S6_FAIL", "t_kicad_failed_s": 21.5,
+                "t_signoff_failed_s": null},
+  "error": "<re:signoff failed: KicadStepError\\(.KiCad step apply \\(S6\\) failed after 3 attempt\\(s\\).*>",
+  "row_keys_head": ["board", "error", "time_s", "fail"], "keys_present": true,
+  "no_apply_keys": true, "pipe_kicad_steps": ["$*S0_OK", "$FAIL_S6"], "wheres": ["S6"], "s6_ok": false,
+  "kicad_failed_json": 21.5
+ },
+
+ "board_repair_fail": {
+  "_case": "design 4.4 case 6 / ruling 5: the first sign-off leaves an open net, the repair loop's sign-off raises KicadStepError: a failure row naming the step with where 'S6 repair 1' (no pipeline crash; the earlier sign-off's result is not kept); the row and pipeline.json hold both sign-offs' records; stages.json's S6 is not ok and keeps the repair history",
+  "row_kicad": {"kicad_steps": ["$*S0_OK", "$OK_S6", "$FAIL_R1"], "kicad_retried": true, "fail": "$FAIL_R1_FAIL",
+                "t_kicad_failed_s": 21.5, "t_signoff_failed_s": null},
+  "error": "<re:signoff failed: KicadStepError\\(.KiCad step apply \\(S6 repair 1\\) failed after 3 attempt\\(s\\).*>",
+  "pipe_kicad_steps": ["$*S0_OK", "$OK_S6", "$FAIL_R1"],
+  "wheres": ["S6", "S6 repair 1"], "s6_ok": false,
+  "s6_repair_stage": [{"loop": 1, "open": [1], "drop": [], "opt_s": "<num>"}],
+  "row_json": true, "no_apply_keys": true
+ },
+
+ "board_repair_retried": {
+  "_case": "the repair loop's sign-off passes after a retried apply and is kept: the row's kicad_steps hold every sign-off (the first one, not kept, too); t_signoff_failed_s is the kept sign-off's; its s6_repair entry has kicad_retried true",
+  "row_kicad": {"kicad_steps": ["$*S0_OK", "$OK_S6", "$RETRIED_R1"], "kicad_retried": true, "t_signoff_failed_s": 10.5,
+                "t_kicad_failed_s": 10.5},
+  "_judgefix": "X15.2: the stub sign-off writes the sign-off's own verdict names (all4_pipeline, c2_drc_clean_pipeline) and the repair history entry names all4_pipeline; 1.1: the stub takes no ref_cache / ref_from",
+  "s6_repair": [{"loop": 1, "open": [1], "drop": [], "opt_s": "<num>", "unconnected": 0, "route_errs": 0, "excess": 0,
+                 "all4_pipeline": true, "kicad_retried": true}],
+  "pipe_kicad_steps": ["$*S0_OK", "$OK_S6", "$RETRIED_R1"],
+  "wheres": ["S6", "S6 repair 1"], "s6_ok": true, "no_apply_keys": true
+ },
+
+ "board_repair_other_exception": {
+  "_case": "JUDGE_MERGED 2 (pipeline.py:1818-1842): the try covers the repair loop's call, so any exception in it gives a failure row too; one that is not a sign-off's is named by the pipeline (process pipeline, cause error)",
+  "raised": null, "row_json": true, "error": "repair loop failed: ValueError('boom')",
+  "fail": {"process": "pipeline", "where": "S6", "step": "repair_loop", "rcs": [], "cause": "error", "tries": 0},
+  "kicad_steps": ["$*S0_OK", "$OK_S6"]
+ },
+
+ "board_s0_fail": {
+  "_case": "S0's pass 1 ends rc 1 (not rerun, S0's own rule): the failure row as before plus fail naming pass1; its kicad_steps hold strip and the failed pass1 (err = the stderr tail)",
+  "_m52": "M52 (owner 11-16 17:46, final U_TEXTS 9-a; fixture first 11-16 22:2x): S0's two retries and strip take JUDGE_MERGED 2.4's rule, every cause is run again, at most 3 starts, ruling 6's wait. Before: rc 1 and our own timeout ended S0 after one run (S0's own rule); the script fails pass 1 on all 3 attempts now",
+  "error": "ingest failed rc=1: ERR-1",
+  "fail": {
+   "process": "kicad-python",
+   "where": "S0",
+   "step": "pass1",
+   "rcs": [
+    1,
+    1,
+    1
+   ],
+   "cause": "exit",
+   "tries": 3
+  },
+  "kicad_steps": [
+   "$S0_STRIP",
+   {
+    "step": "pass1",
+    "where": "S0",
+    "ok": false,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "ERR-1",
+      "after": {
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "ERR-1",
+      "after": {
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 3,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "ERR-1",
+      "stop_cause": "tries_used"
+     }
+    ],
+    "failed_s": "<ge:20>", "call_id": "<re:[0-9a-f]{32}>"
+   }
+  ],
+  "row_keys_head": [
+   "board",
+   "error",
+   "time_s",
+   "fail"
+  ],
+  "keys_present": true,
+  "kicad_retried": true,
+  "t_kicad_failed_s": "<ge:20>",
+  "t_signoff_failed_s": null,
+  "pipe_equal": true,
+  "pass1_attempts": [
+   1,
+   1,
+   1
+  ]
+ },
+
+ "board_s3_fail": {
+  "_case": "S3's pcbr detail ends rc 2: the failure row as before plus fail (process pcbr)",
+  "error": "detail failed rc=2: ERR-2",
+  "fail": {"process": "pcbr", "where": "S3", "step": "detail", "rcs": [2], "cause": "exit", "tries": 1},
+  "kicad_steps": ["$*S0_OK"]
+ },
+
+ "s0_pass1_wait": {
+  "_case": "ruling 6 with ruling 1 (S0's pass-1 retry, its own rule): a 10 s wait before a rerun, counted in the seconds the stage returns (master's counting plus the wait); the step record (JUDGE_MERGED 2.1) with failed_s = the failed runs and the wait, added to kicad_step.FAILED; a run that is not rerun is recorded as failed and adds its own seconds; pass1_attempts written always. v3 (乙-5, director 11-16): a failed attempt that is rerun gets after {config, cache, wait_s}, 'not checked' without PCBR_KICAD_JOBDIR",
+  "crash_then_ok": {
+   "rcs": [
+    -11,
+    0
+   ],
+   "dt": "<ge:10>",
+   "dt_lt_11": true,
+   "failed_delta": "<ge:10>",
+   "delta_lt_11": true,
+   "wall": "<ge:10>",
+   "record": {
+    "step": "pass1",
+    "where": "S0",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": -11,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "signal",
+      "err": "ERR--11",
+      "after": {
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   "failed_equals_record": true,
+   "retry_entries": 1,
+   "log_steps": [
+    "pass1",
+    "pass1"
+   ]
+  },
+  "plain_error": {
+   "rcs": [
+    1,
+    0
+   ],
+   "dt_lt_1": false,
+   "failed_delta": "<ge:10>",
+   "record": {
+    "step": "pass1",
+    "where": "S0",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 1,
+      "timeout": false,
+      "s": "<num>",
+      "report": false,
+      "cause": "exit",
+      "err": "ERR-1",
+      "after": {
+       "config": "not checked",
+       "cache": "not checked",
+       "wait_s": 10
+      }
+     },
+     {
+      "try": 2,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"
+   },
+   "failed_equals_record": true
+  },
+  "three_crashes": {
+   "rcs": [
+    -11,
+    -11,
+    -11
+   ],
+   "dt": "<ge:20>",
+   "failed_delta": "<ge:20>",
+   "record_ok": false,
+   "record_causes": [
+    "signal",
+    "signal",
+    "signal"
+   ],
+   "failed_equals_record": true
+  },
+  "no_crash": {
+   "rcs": [
+    0
+   ],
+   "dt_lt_1": true,
+   "failed_delta": 0,
+   "record": {
+    "step": "pass1",
+    "where": "S0",
+    "ok": true,
+    "tries": [
+     {
+      "try": 1,
+      "rc": 0,
+      "timeout": false,
+      "s": "<num>",
+      "report": true,
+      "cause": null
+     }
+    ],
+    "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"
+   },
+   "failed_equals_record": true
+  },
+  "_m52": "M52 (owner 11-16 17:46, final U_TEXTS 9-a; fixture first 11-16 22:2x): S0's two retries and strip take JUDGE_MERGED 2.4's rule, every cause is run again, at most 3 starts, ruling 6's wait. Before: rc 1 and our own timeout ended S0 after one run (S0's own rule); plain_error (rc 1, then the fake's default 0) is run again now"
+ },
+
+ "s0_plan_hook": {
+  "_case": "MERGED Q2 2.5.5 with design 1.12: PCBR_TEST_KICAD_PLAN reaches S0's steps too. pass1:signal:1: the first pass 1 is the helper's stand-in (a Windows fault here), S0's own rule reruns it after the wait; the marker names the planted attempt. pass1:exit:1: a planted exit, which S0's own rule does not rerun: one failed attempt",
+  "signal": {
+   "rcs": [
+    3221225477,
+    0
+   ],
+   "record_causes": [
+    "signal",
+    null
+   ],
+   "dt": "<ge:10>",
+   "markers": [
+    "pass1.try1"
+   ],
+   "marker_json": {
+    "step": "pass1",
+    "try": 1,
+    "cause": "signal",
+    "where": "S0",
+    "pid": "<num>",
+    "t": "<num>"
+   },
+   "fake_calls": [
+    "one"
+   ]
+  },
+  "exit": {
+   "rcs": [
+    1,
+    0
+   ],
+   "record_causes": [
+    "exit",
+    null
+   ],
+   "record_ok": true,
+   "markers": [
+    "pass1.try1"
+   ],
+   "fake_calls": [
+    "one"
+   ]
+  },
+  "_m52": "M52 (owner 11-16 17:46, final U_TEXTS 9-a; fixture first 11-16 22:2x): S0's two retries and strip take JUDGE_MERGED 2.4's rule, every cause is run again, at most 3 starts, ruling 6's wait. Before: rc 1 and our own timeout ended S0 after one run (S0's own rule); the planted exit is run again now: the real run passes"
+ },
+
+ "s0_fill_wait": {
+  "_case": "ruling 6 with ruling 1 (S0's fill pass-2 retry, its own rule): the same; S0j's fill is step ref_fill; fill_attempts written always. v3 (乙-5): the rerun attempt's after {config, cache, wait_s}",
+  "rcs": [-11, 0], "dt": "<ge:10>", "failed_delta": "<ge:10>", "fill_attempts": [-11, 0],
+  "record": {"step": "fill", "where": "S0", "ok": true,
+             "tries": [{"try": 1, "rc": -11, "timeout": false, "s": "<num>", "report": false, "cause": "signal", "err": "ERR--11",
+                        "after": {"config": "not checked", "cache": "not checked", "wait_s": 10}},
+                       {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+             "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"},
+  "s0j_record": {"step": "ref_fill", "where": "S0j", "ok": true,
+                 "tries": [{"try": 1, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}], "failed_s": 0, "call_id": "<re:[0-9a-f]{32}>"},
+  "s0j_fill_attempts": [0]
+ },
+
+ "board_s0_failed_in_row": {
+  "_case": "run_board with S0's pass 1 crashing once: S0's seconds, the board's time passed to the sign-off and the row's time_s hold the wait (ruling 1: nothing new taken out); t_kicad_failed_s >= 10; the pass1 record shows the rerun",
+  "t_kicad_failed_s": "<ge:10>", "s0_s": "<ge:10>", "stub_time_s_in": "<ge:10>", "row_time_s": "<ge:10>",
+  "time_s_is_in_plus_signoff": true, "pass1_attempts": [-11, 0], "pass1_record_rcs": [-11, 0], "kicad_retried": true
+ },
+
+ "sources": {
+  "_case": "kicad_step.py is in S6's stage signature (design 1.9); every sign-off call passes its where; every KiCad call of signoff.py is a helper step (JUDGE_MERGED 2.1, 2.6), no _kpy left; no apply_* field and no old retry name; the retry-rule comments point at v2 3.4; the batch timeout's clock and the fallback time_s (wall minus the KiCad-lock wait) are master's lines",
+  "sig6_has_kicad_step": true, "signoff_calls_with_where": 3, "no_apply_names": true,
+  "signoff_kicad_steps": ["apply", "zone_export", "zone_export", "apply_nofill"], "no_kpy": true,
+  "retry_comments_point_at_v2": true, "lockwait_lines_unchanged": true
+ },
+
+ "_v3": "Fixtures v3, before the fixes of the independent check (results/CRASHRETRY_A_CHECK/CHECK.md, 11-16): S0 / S0j's reruns and the job's KiCad config / cache (乙-5, director's ruling 11-16: JUDGE_MERGED 3.4 applies; the three cases he asked for), the bench's crash and timeout rows (乙-1), and the no-failure comparison with 83cada5 through S3 and the sign-off (item 8, 丙-1).",
+
+ "s0_jobdir_restore": {
+  "_case": "乙-5: PCBR_KICAD_JOBDIR set; S0's pass 1 (and its fill) crashes once after writing into the job's config and cache: before the rerun both are put back to what the first attempt read (the rerun reads CFG-ORIG and no new files), the listing hashes check out, the crashed attempt's files are kept under <dir of the first report>\\kicad_fail\\<step>_try1\\jobdir_config / jobdir_cache; the record's failed attempt has after {config, cache, wait_s}; which causes rerun, how many attempts, the wait and the time rule as before",
+  "pass1": {"rcs": [-11, 0],
+            "record": {"step": "pass1", "where": "S0", "ok": true,
+                       "tries": [{"try": 1, "rc": -11, "timeout": false, "s": "<num>", "report": false, "cause": "signal", "err": "ERR--11",
+                                  "after": {"config": "restored: kicad_common.json, new.json", "cache": "restored: x.bin", "wait_s": 10}},
+                                 {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+                       "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"},
+            "fake_calls": ["one", "one"], "dt_lt_1": false,
+            "retry_log": ["<re:S0 pass 1 \\(S0\\) try 1 of at most 3 died by signal 11 \\(rc=-11\\) after [0-9.]+ s; running it again in 10 s>"],
+            "evidence": {"pass1_try1": ["jobdir_cache", "jobdir_config"]},
+            "evidence_text": {"pass1_try1": {"jobdir_cache": {"x.bin": "C"}, "jobdir_config": {"kicad_common.json": "CFG-CHANGED", "new.json": "NEW"}}},
+            "read_by_rerun": [{"config": {"kicad_common.json": "CFG-ORIG", "9.0/pcbnew.json": "PCB-ORIG"}, "cache": {}}],
+            "job_after_equal": true},
+  "fill": {"rcs": [-11, 0],
+           "record": {"step": "fill", "where": "S0", "ok": true,
+                      "tries": [{"try": 1, "rc": -11, "timeout": false, "s": "<num>", "report": false, "cause": "signal", "err": "ERR--11",
+                                 "after": {"config": "restored: kicad_common.json, new.json", "cache": "restored: x.bin", "wait_s": 10}},
+                                {"try": 2, "rc": 0, "timeout": false, "s": "<num>", "report": true, "cause": null}],
+                      "failed_s": "<ge:10>", "call_id": "<re:[0-9a-f]{32}>"},
+           "fake_calls": ["fill", "fill"], "dt_lt_1": false, "retry_log": [],
+           "evidence": {"fill_try1": ["jobdir_cache", "jobdir_config"]},
+           "evidence_text": {"fill_try1": {"jobdir_cache": {"x.bin": "C"}, "jobdir_config": {"kicad_common.json": "CFG-CHANGED", "new.json": "NEW"}}},
+           "read_by_rerun": [{"config": {"kicad_common.json": "CFG-ORIG", "9.0/pcbnew.json": "PCB-ORIG"}, "cache": {}}],
+           "job_after_equal": true}
+ },
+
+ "s0_jobdir_check_fails": {
+  "_m26u": "M26 U (K, router k1 9e69ae4, link 1 90b734a; final v2 F10 (b)): a KiCad step that ends without a passing attempt writes its replay record kicad_fail\\pass1_replay.json. J, 11-17 15:5x, a test changed after it failed on the merged link 1 (7b62d15 + badfcb0): only this evidence entry added, nothing else changed",
+  "_case": "乙-5: the put-back does not take (kicad_step._restore_tree replaced by a no-op), so the listing-hash check after it fails: no rerun (the rerun would not see what the first attempt read), no wait; the step fails as a run that is not rerun does; the log entry says so",
+  "rcs": [
+   -11
+  ],
+  "record": {
+   "step": "pass1",
+   "where": "S0",
+   "ok": false,
+   "tries": [
+    {
+     "try": 1,
+     "rc": -11,
+     "timeout": false,
+     "s": "<num>",
+     "report": false,
+     "cause": "signal",
+     "err": "ERR--11",
+     "after": {
+      "config": "listing hash differs after the restore",
+      "cache": "listing hash differs after the restore",
+      "wait_s": 0
+     },
+     "stop_cause": "put_back_failed"
+    }
+   ],
+   "failed_s": "<lt:1>", "call_id": "<re:[0-9a-f]{32}>"
+  },
+  "fake_calls": [
+   "one"
+  ],
+  "dt_lt_1": true,
+  "retry_log": [
+   "<re:S0 pass 1 \\(S0\\) try 1 of at most 3 died by signal 11 \\(rc=-11\\) after [0-9.]+ s; not run again: KiCad config / cache listing hash differs after the restore>"
+  ],
+  "evidence": {"pass1_replay.json": []},
+  "evidence_text": {"pass1_replay.json": {}}
+ },
+
+ "s0_jobdir_no_failure": {
+  "_case": "乙-5: with no failure nothing changes: PCBR_KICAD_JOBDIR set, pass 1 and the fill pass at once: one run, the record as without PCBR_KICAD_JOBDIR (no after), the job's folders untouched, no kicad_fail folder",
+  "pass1": {"with_jobdir": {"rcs": [0], "record": "$S0_PASS1_ALONE", "fake_calls": ["one"], "dt_lt_1": true, "retry_log": [],
+                            "evidence": {}, "evidence_text": {}},
+            "job_unchanged": true, "same_as_without_jobdir": true},
+  "fill": {"with_jobdir": {"rcs": [0], "record": "$S0_FILL_ALONE", "fake_calls": ["fill"], "dt_lt_1": true, "retry_log": [],
+                           "evidence": {}, "evidence_text": {}},
+           "job_unchanged": true, "same_as_without_jobdir": true}
+ },
+
+ "bench_dead_rows": {
+  "_case": "乙-1: a board process that dies or is timed out without a fresh row.json (fakeboard.py): the row bench.run_one / pipeline.run_one_lockfair writes keeps its fields as before (error, tail, crash, bench_*, time_s; lockfair also lock_wait_s) and gains the KiCad record fields from <wd>\\kicad_records.jsonl when it was written since the start (its finished records; t_signoff_failed_s null) and fail (JUDGE_MERGED 2.5): process pipeline, where / step = the KiCad attempt running at the end (else bench / null), rcs [rc] (null on the bench's timeout), cause exit / timeout / signal / no_report, tries 1. A records file older than the run is not read",
+  "_judgefix": "JUDGE_MERGED X14.a, X14.1, X14.2 (bench.no_row, before kicad_step.dead_row): every such row carries kinds, [\"timeout\"] when the bench's time limit ended the board (crash false: a timeout is not a crash), else [\"crash\"] (crash true)",
+  "_n1": "check B 乙 N1 (fixture first, 11-16 17:5x; changes the expected outputs): the KiCad step running when the board's process ended has a record too, from its start and end lines (an attempt started and not ended: rc null, timeout = the bench's limit ended the run, s from its start, report false, cause = the row's cause, err ''; ok false; failed_s from the step's first start); it joins kicad_steps and t_kicad_failed_s; fail is that step's failure record (2.4); kicad_running_at_end names the step running at the end ({step, where, try, attempt_cut, bench_timed_out}) or null (final audit M60, kind 3 at a timeout). fail.process stays 'pipeline' (丙 N3 is its own item)",
+  "_n3": "check B 丙 N3 (fixture first, 11-16 18:3x; changes timeout_run_one / timeout_lockfair): fail.process is the process that ended the run (JUDGE_MERGED 2.5), bench on the bench's time limit",
+  "crash_run_one": {"error": "crash rc=3 (no fresh row.json)", "tail": "<any>", "crash": true, "kinds": ["crash"],
+                    "kicad_steps": ["$DEAD_STRIP", "$DEAD_PASS1", "$DEAD_APPLY_CUT_EXIT"], "kicad_retried": true, "t_kicad_failed_s": "<ge:30.4>",
+                    "t_signoff_failed_s": null,
+                    "fail": {"process": "pipeline", "where": "S6", "step": "apply", "rcs": [null], "cause": "exit", "tries": 1},
+                    "kicad_running_at_end": {"step": "apply", "where": "S6", "try": 1, "attempt_cut": true, "bench_timed_out": false},
+                    "id": "b1", "bench_rc": 3, "bench_wall_s": "<num>", "bench_timed_out": false, "time_s": "<num>", "tier": "small"},
+  "crash_lockfair": {"error": "crash rc=3 (no fresh row.json)", "tail": "<any>", "crash": true, "kinds": ["crash"],
+                     "kicad_steps": ["$DEAD_STRIP", "$DEAD_PASS1", "$DEAD_APPLY_CUT_EXIT"], "kicad_retried": true, "t_kicad_failed_s": "<ge:30.4>",
+                     "t_signoff_failed_s": null,
+                     "fail": {"process": "pipeline", "where": "S6", "step": "apply", "rcs": [null], "cause": "exit", "tries": 1},
+                     "kicad_running_at_end": {"step": "apply", "where": "S6", "try": 1, "attempt_cut": true, "bench_timed_out": false},
+                     "id": "b1", "bench_rc": 3, "bench_wall_s": "<num>", "bench_timed_out": false, "lock_wait_s": 0, "time_s": "<num>",
+                     "tier": "small"},
+  "timeout_run_one": {"error": "timeout", "tail": "<any>", "crash": false, "kinds": ["timeout"],
+                      "kicad_steps": ["$DEAD_STRIP", "$DEAD_PASS1", "$DEAD_APPLY_CUT_TIMEOUT"], "kicad_retried": true, "t_kicad_failed_s": "<ge:30.4>",
+                      "t_signoff_failed_s": null,
+                      "fail": {"process": "bench", "where": "S6", "step": "apply", "rcs": [null], "cause": "timeout", "tries": 1},
+                      "kicad_running_at_end": {"step": "apply", "where": "S6", "try": 1, "attempt_cut": true, "bench_timed_out": true},
+                      "id": "b1", "bench_rc": "<any>", "bench_wall_s": "<num>", "bench_timed_out": true, "time_s": "<num>", "tier": "small"},
+  "timeout_lockfair": {"error": "timeout", "tail": "<any>", "crash": false, "kinds": ["timeout"],
+                       "kicad_steps": ["$DEAD_STRIP", "$DEAD_PASS1", "$DEAD_APPLY_CUT_TIMEOUT"], "kicad_retried": true, "t_kicad_failed_s": "<ge:30.4>",
+                       "t_signoff_failed_s": null,
+                       "fail": {"process": "bench", "where": "S6", "step": "apply", "rcs": [null], "cause": "timeout", "tries": 1},
+                       "kicad_running_at_end": {"step": "apply", "where": "S6", "try": 1, "attempt_cut": true, "bench_timed_out": true},
+                       "id": "b1", "bench_rc": "<any>", "bench_wall_s": "<num>", "bench_timed_out": true, "lock_wait_s": 0, "time_s": "<num>",
+                       "tier": "small"},
+  "fault_run_one": {"error": "crash rc=3221225477 (no fresh row.json)", "tail": "<any>", "crash": true, "kinds": ["crash"],
+                    "kicad_steps": ["$DEAD_STRIP", "$DEAD_PASS1"], "kicad_retried": true, "t_kicad_failed_s": 10.5, "t_signoff_failed_s": null,
+                    "fail": {"process": "pipeline", "where": "bench", "step": null, "rcs": [3221225477], "cause": "signal", "tries": 1}, "kicad_running_at_end": null,
+                    "id": "b1", "bench_rc": 3221225477, "bench_wall_s": "<num>", "bench_timed_out": false, "time_s": "<num>", "tier": "small"},
+  "fault_lockfair": {"error": "crash rc=3221225477 (no fresh row.json)", "tail": "<any>", "crash": true, "kinds": ["crash"],
+                     "kicad_steps": ["$DEAD_STRIP", "$DEAD_PASS1"], "kicad_retried": true, "t_kicad_failed_s": 10.5, "t_signoff_failed_s": null,
+                     "fail": {"process": "pipeline", "where": "bench", "step": null, "rcs": [3221225477], "cause": "signal", "tries": 1}, "kicad_running_at_end": null,
+                     "id": "b1", "bench_rc": 3221225477, "bench_wall_s": "<num>", "bench_timed_out": false, "lock_wait_s": 0, "time_s": "<num>",
+                     "tier": "small"},
+  "exit0_run_one": {"error": "crash rc=0 (no fresh row.json)", "tail": "<any>", "crash": true, "kinds": ["crash"],
+                    "kicad_steps": [], "kicad_retried": false, "t_kicad_failed_s": 0, "t_signoff_failed_s": null,
+                    "fail": {"process": "pipeline", "where": "bench", "step": null, "rcs": [0], "cause": "no_report", "tries": 1}, "kicad_running_at_end": null,
+                    "id": "b1", "bench_rc": 0, "bench_wall_s": "<num>", "bench_timed_out": false, "time_s": "<num>", "tier": "small"},
+  "exit0_lockfair": {"error": "crash rc=0 (no fresh row.json)", "tail": "<any>", "crash": true, "kinds": ["crash"],
+                     "kicad_steps": [], "kicad_retried": false, "t_kicad_failed_s": 0, "t_signoff_failed_s": null,
+                     "fail": {"process": "pipeline", "where": "bench", "step": null, "rcs": [0], "cause": "no_report", "tries": 1}, "kicad_running_at_end": null,
+                     "id": "b1", "bench_rc": 0, "bench_wall_s": "<num>", "bench_timed_out": false, "lock_wait_s": 0, "time_s": "<num>",
+                     "tier": "small"},
+  "stale_run_one": {"error": "crash rc=1 (no fresh row.json)", "tail": "<any>", "crash": true, "kinds": ["crash"],
+                    "kicad_steps": [], "kicad_retried": false, "t_kicad_failed_s": 0, "t_signoff_failed_s": null,
+                    "fail": {"process": "pipeline", "where": "bench", "step": null, "rcs": [1], "cause": "exit", "tries": 1}, "kicad_running_at_end": null,
+                    "id": "b1", "bench_rc": 1, "bench_wall_s": "<num>", "bench_timed_out": false, "time_s": "<num>", "tier": "small"},
+  "stale_lockfair": {"error": "crash rc=1 (no fresh row.json)", "tail": "<any>", "crash": true, "kinds": ["crash"],
+                     "kicad_steps": [], "kicad_retried": false, "t_kicad_failed_s": 0, "t_signoff_failed_s": null,
+                     "fail": {"process": "pipeline", "where": "bench", "step": null, "rcs": [1], "cause": "exit", "tries": 1}, "kicad_running_at_end": null,
+                     "id": "b1", "bench_rc": 1, "bench_wall_s": "<num>", "bench_timed_out": false, "lock_wait_s": 0, "time_s": "<num>",
+                     "tier": "small"}
+ },
+
+ "identity_83cada5": {
+  "_m26u": "M26 U (K, router k1 9e69ae4, link 1 90b734a; final v2 F10 (b)): a KiCad step that ends without a passing attempt writes its replay record kicad_fail\\<step>_replay.json. J, 11-17 15:5x, a test changed after it failed on the merged link 1 (7b62d15 + badfcb0): only this kicad_fail folder in the failure variants (one_rc1, one_timeout: work dir; ref_rc1: judge dir) added, nothing else changed",
+  "_case": "check item 8 / 丙-1: with no failure (a clean board, a board with custom rules: S0 and S0j fill) and with S0's own failures that are not rerun (pass 1 rc 1, S0j's ref rc 1, our timeout), 83cada5's run_board (its pipeline.py and signoff.py, git show) and this branch's, on the same fakes, through S3, S5 and the real sign-off (its --kicad-apply child on the fake KiCad modules). Every value is compared; only the wall-clock keys listed in wall_clock_keys may differ. Exactly these differ: row.json gains kicad_steps, kicad_retried, t_kicad_failed_s, t_signoff_failed_s (and fail on a failure row) and loses apply_rcs / apply_tries; pipeline.json gains kicad_steps, pass1_attempts (and fill_attempts when a fill ran), each S0 / S0j log entry's step, and the sign-off apply's log entry (the helper's, JUDGE_MERGED 2.5); stages.json's S6 signature differs (kicad_step.py joins it, design 1.9); the work dir gains kicad_records.jsonl (every run) and kicad_steps.jsonl (when a helper step ran); no kicad_failed.json (no attempt failed); the KiCad child's command line and environment and every other subprocess call are 83cada5's",
+  "_judgefix": "router judgefix against 83cada5, each change by its frozen item (judge JUDGE_MERGED.md / MERGED.md): row.json gains all4_pipeline, c2_drc_clean_pipeline and loses all4, c2_drc_clean (X15.2: bench.augment writes all4 / c2_drc_clean), gains ref_pin (1.1 / 1.8), pin_check on every row (1.8: the pin gate's record, unpinned here), signoff_routes_sha256, signoff_board_pcbr_sha256 (5.7), excess_not_comparable, excess_split_missing, ref_drc_capped_types (X1), drc_exclusions_emptied (MERGED.md Q1 1.8); wl_ref_trim_mm, wl_ref_trim_src, c3_wl, c3_vias_wl change (X2.1, X2.3, X2.4: no human_trim.routes on these fakes, so no trimmed length and C3 not checked, where 83cada5 fell back to the untrimmed length). The fake board has its own orig.kicad_pro (RULES_GAPS 11-16 16:5x reading (iii); 83cada5 does not read it). Everything else as the crash-retry branch's expected values",
+  "wall_clock_keys": [
+   "*.s",
+   "*.lock_wait_s",
+   "stages.*.s",
+   "stages.*.lock_wait_s",
+   "log[*].s",
+   "time_s",
+   "t_signoff_s",
+   "t_apply_s",
+   "t_drc_s",
+   "t_ref_judge_s",
+   "lock_wait_s",
+   "stage_s.*",
+   "pipeline.*.s",
+   "pipeline.*.lock_wait_s",
+   "bench_wall_s",
+   "cands[*].time_s"
+  ],
+  "_fixed_after_first_run": "11-16 16:3x, after the first run (16:09) failed: (b) cands[*].time_s added to wall_clock_keys (a candidate's wall-clock seconds; the first list missed it; cands[*].t_det_s, the deterministic time, stays compared); (c) the sign-off apply's log entry stands before S6's ledger entry, so the index compare set log[6] against log[6] and never compared S6's entry: the entries 83cada5 never writes (step apply) are taken out of this branch's log and listed in pipeline_log_inserted as [index, step, keys], and the rest compared entry by entry; (a) calls_env_equal compared the raw environments, and the only key that differed was FAKE_KICAD_DUMP, the test's own dump folder (id_old_<v>_dump against id_new_<v>_dump): the environments are now named by the same path tags as every other value, nothing left out",
+  "_changed_without_failure": "11-16 17:1x (coordinator's go; director's condition: only the way of comparing changes, nothing is compared less), no run had failed on it: the KiCad children's env is compared as the children wrote it, FAKE_KICAD_DUMP included and no key upper-cased, its paths named by the same tags as every other compared value (before: FAKE_KICAD_DUMP dropped, keys upper-cased). kicad_children_dump: every tagged FAKE_KICAD_DUMP value the children of both arms wrote (ROOT_dump: the run's root tag is a prefix of the dump folder). The comparator's own check is the case kid_compare_selftest",
+  "plain": {
+   "calls": {
+    "added": [],
+    "gone": [],
+    "changed": []
+   },
+   "calls_env_equal": true,
+   "calls_mark": [true, true],
+   "kicad_children_mark": [true, true],
+   "kicad_children": {
+    "added": [],
+    "gone": [],
+    "changed": []
+   },
+   "kicad_children_dump": [
+    "ROOT_dump"
+   ],
+   "row": {
+    "added": [
+     "all4_pipeline",
+     "c2_drc_clean_pipeline",
+     "drc_exclusions_emptied",
+     "excess_not_comparable",
+     "excess_split_missing",
+     "kicad_retried",
+     "kicad_steps",
+     "pin_check",
+     "ref_drc_capped_types",
+     "ref_pin",
+     "signoff_board_pcbr_sha256",
+     "signoff_routes_sha256",
+     "t_kicad_failed_s",
+     "t_signoff_failed_s"
+    ],
+    "gone": [
+     "all4",
+     "apply_rcs",
+     "apply_tries",
+     "c2_drc_clean"
+    ],
+    "changed": [
+     "c3_vias_wl",
+     "c3_wl",
+     "wl_ref_trim_mm",
+     "wl_ref_trim_src"
+    ]
+   },
+   "pipeline_json": {
+    "added": [
+     "kicad_steps",
+     "log[0].step",
+     "log[1].step",
+     "log[2].step",
+     "pass1_attempts"
+    ],
+    "gone": [],
+    "changed": [
+     "stages.S6.sig"
+    ]
+   },
+   "pipeline_log_inserted": [
+    [
+     6,
+     "apply",
+     [
+      "cmd",
+      "rc",
+      "result",
+      "s",
+      "stderr",
+      "step"
+     ]
+    ]
+   ],
+   "stages_json": {
+    "added": [],
+    "gone": [],
+    "changed": [
+     "S6.sig"
+    ]
+   },
+   "wd_added": [
+    "kicad_records.jsonl",
+    "kicad_steps.jsonl"
+   ],
+   "wd_gone": [],
+   "jd_added": [],
+   "jd_gone": [],
+   "error": [
+    null,
+    null
+   ],
+   "calls_env_equal_without_reruns": true,
+   "rerun_envs_same": true,
+   "reruns": []
+  },
+  "model": {
+   "calls": {
+    "added": [],
+    "gone": [],
+    "changed": []
+   },
+   "calls_env_equal": true,
+   "calls_mark": [true, true],
+   "kicad_children_mark": [true, true],
+   "kicad_children": {
+    "added": [],
+    "gone": [],
+    "changed": []
+   },
+   "kicad_children_dump": [
+    "ROOT_dump"
+   ],
+   "row": {
+    "added": [
+     "all4_pipeline",
+     "c2_drc_clean_pipeline",
+     "drc_exclusions_emptied",
+     "excess_not_comparable",
+     "excess_split_missing",
+     "kicad_retried",
+     "kicad_steps",
+     "pin_check",
+     "ref_drc_capped_types",
+     "ref_pin",
+     "signoff_board_pcbr_sha256",
+     "signoff_routes_sha256",
+     "t_kicad_failed_s",
+     "t_signoff_failed_s"
+    ],
+    "gone": [
+     "all4",
+     "apply_rcs",
+     "apply_tries",
+     "c2_drc_clean"
+    ],
+    "changed": [
+     "c3_vias_wl",
+     "c3_wl",
+     "wl_ref_trim_mm",
+     "wl_ref_trim_src"
+    ]
+   },
+   "pipeline_json": {
+    "added": [
+     "fill_attempts",
+     "kicad_steps",
+     "log[0].step",
+     "log[1].step",
+     "log[2].step",
+     "log[3].step",
+     "log[4].step",
+     "pass1_attempts"
+    ],
+    "gone": [],
+    "changed": [
+     "stages.S6.sig"
+    ]
+   },
+   "pipeline_log_inserted": [
+    [
+     8,
+     "apply",
+     [
+      "cmd",
+      "rc",
+      "result",
+      "s",
+      "stderr",
+      "step"
+     ]
+    ]
+   ],
+   "stages_json": {
+    "added": [],
+    "gone": [],
+    "changed": [
+     "S6.sig"
+    ]
+   },
+   "wd_added": [
+    "kicad_records.jsonl",
+    "kicad_steps.jsonl"
+   ],
+   "wd_gone": [],
+   "jd_added": [],
+   "jd_gone": [],
+   "error": [
+    null,
+    null
+   ],
+   "calls_env_equal_without_reruns": true,
+   "rerun_envs_same": true,
+   "reruns": []
+  },
+  "one_rc1": {
+   "calls": {
+    "added": [
+     "[2]",
+     "[3]"
+    ],
+    "gone": [],
+    "changed": []
+   },
+   "calls_env_equal": false,
+   "calls_mark": [true, true],
+   "kicad_children_mark": [true, true],
+   "kicad_children": {
+    "added": [],
+    "gone": [],
+    "changed": []
+   },
+   "kicad_children_dump": [],
+   "row": {
+    "added": [
+     "fail",
+     "kicad_retried",
+     "kicad_steps",
+     "pin_check",
+     "t_kicad_failed_s",
+     "t_signoff_failed_s"
+    ],
+    "gone": [],
+    "changed": []
+   },
+   "pipeline_json": {
+    "added": [
+     "kicad_steps",
+     "log[0].step",
+     "log[1].retry",
+     "log[1].step",
+     "pass1_attempts"
+    ],
+    "gone": [],
+    "changed": []
+   },
+   "pipeline_log_inserted": [
+    [
+     2,
+     "pass1",
+     [
+      "cmd",
+      "rc",
+      "result",
+      "retry",
+      "s",
+      "stderr",
+      "step"
+     ]
+    ],
+    [
+     3,
+     "pass1",
+     [
+      "cmd",
+      "rc",
+      "result",
+      "s",
+      "stderr",
+      "step"
+     ]
+    ]
+   ],
+   "stages_json": {
+    "added": [],
+    "gone": [],
+    "changed": []
+   },
+   "wd_added": [
+    "kicad_fail",
+    "kicad_failed.json",
+    "kicad_records.jsonl"
+   ],
+   "wd_gone": [],
+   "jd_added": [],
+   "jd_gone": [],
+   "error": [
+    "ingest failed rc=1: ERR-1",
+    "ingest failed rc=1: ERR-1"
+   ],
+   "calls_env_equal_without_reruns": true,
+   "rerun_envs_same": true,
+   "reruns": [
+    2,
+    3
+   ]
+  },
+  "ref_rc1": {
+   "calls": {
+    "added": [
+     "[4]",
+     "[5]"
+    ],
+    "gone": [],
+    "changed": []
+   },
+   "calls_env_equal": false,
+   "calls_mark": [true, true],
+   "kicad_children_mark": [true, true],
+   "kicad_children": {
+    "added": [],
+    "gone": [],
+    "changed": []
+   },
+   "kicad_children_dump": [],
+   "row": {
+    "added": [
+     "fail",
+     "kicad_retried",
+     "kicad_steps",
+     "pin_check",
+     "t_kicad_failed_s",
+     "t_signoff_failed_s"
+    ],
+    "gone": [],
+    "changed": []
+   },
+   "pipeline_json": {
+    "added": [
+     "fill_attempts",
+     "kicad_steps",
+     "log[0].step",
+     "log[1].step",
+     "log[2].step",
+     "log[3].retry",
+     "log[3].step",
+     "pass1_attempts"
+    ],
+    "gone": [],
+    "changed": []
+   },
+   "pipeline_log_inserted": [
+    [
+     4,
+     "ref",
+     [
+      "cmd",
+      "rc",
+      "result",
+      "retry",
+      "s",
+      "stderr",
+      "step"
+     ]
+    ],
+    [
+     5,
+     "ref",
+     [
+      "cmd",
+      "rc",
+      "result",
+      "s",
+      "stderr",
+      "step"
+     ]
+    ]
+   ],
+   "stages_json": {
+    "added": [],
+    "gone": [],
+    "changed": []
+   },
+   "wd_added": [
+    "kicad_failed.json",
+    "kicad_records.jsonl"
+   ],
+   "wd_gone": [],
+   "jd_added": ["kicad_fail"],
+   "jd_gone": [],
+   "error": [
+    "judge side (S0j, ingest ref) failed rc=1: ERR-1",
+    "judge side (S0j, ingest ref) failed rc=1: ERR-1"
+   ],
+   "calls_env_equal_without_reruns": true,
+   "rerun_envs_same": true,
+   "reruns": [
+    4,
+    5
+   ]
+  },
+  "one_timeout": {
+   "calls": {
+    "added": [
+     "[2]",
+     "[3]"
+    ],
+    "gone": [],
+    "changed": []
+   },
+   "calls_env_equal": false,
+   "calls_mark": [true, true],
+   "kicad_children_mark": [true, true],
+   "kicad_children": {
+    "added": [],
+    "gone": [],
+    "changed": []
+   },
+   "kicad_children_dump": [],
+   "row": {
+    "added": [
+     "fail",
+     "kicad_retried",
+     "kicad_steps",
+     "pin_check",
+     "t_kicad_failed_s",
+     "t_signoff_failed_s"
+    ],
+    "gone": [],
+    "changed": []
+   },
+   "pipeline_json": {
+    "added": [
+     "kicad_steps",
+     "log[0].step",
+     "log[1].retry",
+     "log[1].step",
+     "pass1_attempts"
+    ],
+    "gone": [],
+    "changed": []
+   },
+   "pipeline_log_inserted": [
+    [
+     2,
+     "pass1",
+     [
+      "cmd",
+      "rc",
+      "result",
+      "retry",
+      "s",
+      "stderr",
+      "step"
+     ]
+    ],
+    [
+     3,
+     "pass1",
+     [
+      "cmd",
+      "rc",
+      "result",
+      "s",
+      "stderr",
+      "step"
+     ]
+    ]
+   ],
+   "stages_json": {
+    "added": [],
+    "gone": [],
+    "changed": []
+   },
+   "wd_added": [
+    "kicad_fail",
+    "kicad_failed.json",
+    "kicad_records.jsonl"
+   ],
+   "wd_gone": [],
+   "jd_added": [],
+   "jd_gone": [],
+   "error": [
+    "ingest failed rc=-9: timeout",
+    "ingest failed rc=-9: timeout"
+   ],
+   "calls_env_equal_without_reruns": true,
+   "rerun_envs_same": true,
+   "reruns": [
+    2,
+    3
+   ]
+  },
+  "_m52": "M52 (owner 11-16 17:46, final U_TEXTS 9-a; fixture first 11-16 22:2x): S0's two retries and strip take JUDGE_MERGED 2.4's rule, every cause is run again, at most 3 starts, ruling 6's wait. Before: rc 1 and our own timeout ended S0 after one run (S0's own rule). The failure variants fail on all 3 attempts now (one_rc1 / ref_rc1 rc 1, one_timeout our timeout), so the new arm makes 2 more calls of the failing step (calls added, reruns), 2 more log entries and a `retry` text on each rerun's log entry before it; calls_env_equal is false there (the lists differ in length): calls_env_equal_without_reruns (the reruns taken out) and rerun_envs_same (each rerun's env = the env of the call it repeats) compare the envs instead. Nothing else changes. The reruns' two log entries are taken out of the pipeline.json compare and listed in pipeline_log_inserted (split_inserted, as the sign-off apply's; 11-16 22:4x, test changed after it failed on 2b8c0ee: by index the old arm's S6 ledger entry was set against a rerun); the rerun before the last gets `retry`, the failed first run's entry too (log[k].retry)"
+ },
+
+ "kid_compare_selftest": {
+  "_case": "11-16 17:1x (director's condition on the kicad_children change): identity_83cada5's compare of the KiCad children (kid_env and ident_diff, with tags made as identity_83cada5 makes them) on made-up children of an old and a new run root. The path tags are the same in every sub-case; a content difference must be reported and a root-only difference must not: same (identical) and root_only (FAKE_KICAD_DUMP differs only by the run root) report nothing; dump_content (the same tag, another folder under it), argv_content (an argument naming another file under the same root) and other_key (another value of a key that holds no path) report a change; key_case (PATH against Path) reports the key gone and added: no key is folded to upper case",
+  "same": {"added": [], "gone": [], "changed": []},
+  "root_only": {"added": [], "gone": [], "changed": []},
+  "dump_content": {"added": [], "gone": [], "changed": ["[0].env.FAKE_KICAD_DUMP"]},
+  "argv_content": {"added": [], "gone": [], "changed": ["[0].argv[1]"]},
+  "other_key": {"added": [], "gone": [], "changed": ["[0].env.PCBR_X"]},
+  "key_case": {"added": ["[0].env.Path"], "gone": ["[0].env.PATH"], "changed": []}
+ },
+ "s0_call_id": {
+  "_case": "coordinator 11-17 02:2x, 10:1x (J2: S0 / S0j's records come from pipeline._s0_keep and their start / end lines from _s0_try, not from kicad_step.run; JUDGE_MERGED 2.4, 2.5, 5.9): each S0 / S0j step's chain of attempts has one call_id (32 hex digits), on its record and on every start / end line of its attempts; another step, or the same step run again, has another. pass1 (crash, then pass), fill, strip, pass1 again, one records file. Before: no call_id",
+  "records": [["pass1", "S0", 2], ["fill", "S0", 1], ["strip", "S0", 1], ["pass1", "S0", 1]],
+  "ids_form": [true, true, true, true],
+  "distinct": true,
+  "lines": [["start", "pass1", 1, 0], ["end", "pass1", 1, 0], ["start", "pass1", 2, 0], ["end", "pass1", 2, 0], ["record", "pass1", 2, 0],
+            ["start", "fill", 1, 1], ["end", "fill", 1, 1], ["record", "fill", 1, 1],
+            ["start", "strip", 1, 2], ["end", "strip", 1, 2], ["record", "strip", 1, 2],
+            ["start", "pass1", 1, 3], ["end", "pass1", 1, 3], ["record", "pass1", 1, 3]]
+ }
+}

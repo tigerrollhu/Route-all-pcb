@@ -1,0 +1,6 @@
+{
+ "line": "S5F_PLAN GO parts=R",
+ "exit": 0,
+ "parts_key": true,
+ "_why": "R: 0.72 on B-X (need 0.70), 0.56 on B-M (need 0.50). GO after one step."
+}

@@ -1,0 +1,16 @@
+{
+  "versions": {
+    "10.0.8": {
+      "board_format": 20260206,
+      "boards": 55,
+      "checked": "2026-12-09T02:56:59Z",
+      "cli": "/opt/kicad/10.0.8/bin/kicad-cli",
+      "py": "/opt/kicad/10.0.8/bin/kpython",
+      "root": "/opt/kicad/10.0.8",
+      "status": "SUPPORTED",
+      "template": "/root/pcbr/data/kcfg_templates/first_1008",
+      "template_sha256": "5cda0f5f8977cdd043c8a2fddf404b2edb128abab144aa71fcb8e72b1dff6e90",
+      "verdict": "/root/pcbr/kv/work/verdict.json"
+    }
+  }
+}

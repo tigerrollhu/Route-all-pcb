@@ -1,0 +1,16 @@
+[
+ {"id": "0532_rxadc_14_rxadc_14", "layers": 4,
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\rxadc_14_rxadc_14\\processed_v9_guide_v3.kicad_pcb"},
+ {"id": "0571_Brushless_ESC_Brushless_ESC", "layers": 2,
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\Brushless_ESC_Brushless_ESC\\processed_v9_guide_v3.kicad_pcb"},
+ {"id": "0673_kitspace_40-channel-hv-switching-board", "layers": 4,
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_40-channel-hv-switching-board\\processed_v9_guide_v3.kicad_pcb"},
+ {"id": "H13_zynq-7020-som-pinguz97",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier_k9\\13_zynq-7020-som-pinguz97\\ref_refill.kicad_pcb",
+  "pro": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier_k9\\13_zynq-7020-som-pinguz97\\ref_refill.kicad_pro",
+  "dru": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier_k9\\13_zynq-7020-som-pinguz97\\constraints\\hard.kicad_dru"},
+ {"id": "H24_tinyfpga-ex",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier_k9\\24_tinyfpga-ex\\ref_refill.kicad_pcb",
+  "pro": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier_k9\\24_tinyfpga-ex\\ref_refill.kicad_pro",
+  "dru": "C:\\Users\\notin\\pcb-route-data\\boards\\hardtier_k9\\24_tinyfpga-ex\\constraints\\hard.kicad_dru"}
+]

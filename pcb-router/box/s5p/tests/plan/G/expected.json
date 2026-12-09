@@ -1,0 +1,6 @@
+{
+ "line": "S5F_PLAN GO parts=R,M,L",
+ "exit": 0,
+ "parts_key": true,
+ "_why": "Gains: R 0.40, M 0.036, L 0.36 (>= 0.03: the memo is M + L = 0.396). R and the memo tie (within 0.01): R first; then the memo: 0.796 on both. GO."
+}

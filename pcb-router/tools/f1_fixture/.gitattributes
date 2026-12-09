@@ -1,0 +1,2 @@
+# F1 fixture: byte-exact files (f1_run.py checks every board's sha256; run_f1.sh runs on Linux). No EOL conversion.
+* -text

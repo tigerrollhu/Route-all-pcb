@@ -1,0 +1,163 @@
+[
+ {
+  "id": "0121_OpenHardwareExG_ActiveElectrode_OpenHardwareExG_ActiveElectrode",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\OpenHardwareExG_ActiveElectrode_OpenHardwareExG_ActiveElectrode\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 4
+ },
+ {
+  "id": "0217_esp8266_link_test_esp_micro85-only",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\esp8266_link_test_esp_micro85-only\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0219_tbd_tbd",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\tbd_tbd\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0270_kitspace_BQ25570_Harvester",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_BQ25570_Harvester\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0279_powerfreq-hardware_powerfreq",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\powerfreq-hardware_powerfreq\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0325_nanoSwinSidC_nanoSwinSidC",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\nanoSwinSidC_nanoSwinSidC\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0407_MAGFest-2017-Swadges_magfest_badges",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\MAGFest-2017-Swadges_magfest_badges\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0422_Kefersender_UKW TX",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\Kefersender_UKW TX\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0440_Starling_Starling_V1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\Starling_Starling_V1\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0496_kitspace_f-91w",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_f-91w\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0513_esp32-ethernet_esp32-ethernet",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\esp32-ethernet_esp32-ethernet\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0551_KiwiSDR_PCB_ant",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\KiwiSDR_PCB_ant\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0558_cnlohr_wiflier_B",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\cnlohr_wiflier_B\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0559_Biscay_Blueeye_sipm-fpga",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\Biscay_Blueeye_sipm-fpga\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0583_elec-power-bms_OSBMS Balancer Rev1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\elec-power-bms_OSBMS Balancer Rev1\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0588_DSKY-alarm-panel-replica_DSKY_alarm",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\DSKY-alarm-panel-replica_DSKY_alarm\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0601_kitspace_USB-C-Screen-Adapter",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_USB-C-Screen-Adapter\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 4
+ },
+ {
+  "id": "0643_xmasOrn_xmasOrn",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\xmasOrn_xmasOrn\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0645_Own-Mailbox-Hardware_eth",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\Own-Mailbox-Hardware_eth\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 4
+ },
+ {
+  "id": "0662_stm32_mech_keyboard_TCKB",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\stm32_mech_keyboard_TCKB\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0663_bms-8s50-ic_bms-8s50-ic",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\bms-8s50-ic_bms-8s50-ic\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0669_timecircuits-hardware_BTTF-TimeCircuits",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\timecircuits-hardware_BTTF-TimeCircuits\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0674_opendous_Upconverter",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\opendous_Upconverter\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ }
+]

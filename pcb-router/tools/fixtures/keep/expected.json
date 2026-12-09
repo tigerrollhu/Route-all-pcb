@@ -1,0 +1,22 @@
+{
+ "_about": "FX-KEEP (K, 11-17; AUDIT_MERGED M36, K_B.md:304; JM 5.1 :322; form J 18:37 as valid.py 5.7c reads it; coordinator 11-17 after M26 U: the replay records kicad_fail\\<step>_replay*.json in the manifest and the store, before PCBR_S0_FILL1). Written before the code. run_set.keep_job(root, bid, job_dir) writes boards/<id>/KEEP.json {job, files: [{path, sha256, size}]} once, path from boards/<id> with '/': every regular file under boards/<id>, judge/<id> and the job's config dir (kcfg/<job>), and every input a replay record of the job names, wherever it is (coordinator 11-17 after K-L20: every replay input is in KEEP.json), never a keep manifest; each entry with its file's stat at the job's end {size, mtime_ns, ctime_ns, ino, dev}; blobs at <root>/store/<sha256>, one per sha256, never written over. Driver.work calls it for every scored job before the row.",
+ "K1": {"form": true, "paths": [
+  "../../../outside/prog.py", "../../judge/b1/judge.json", "../../judge/b1/ref/ref.kicad_pcb",
+  "../../kcfg/b1/board/config/kicad/9.0/kicad_common.json", "../../kcfg/b1/judge/config/kicad/9.0/kicad_common.json",
+  "RUNARGS.json", "bare.kicad_pcb", "bench.log", "board.pcbr", "kicad_fail/apply_replay.json",
+  "kicad_fail/apply_try1/stderr.txt", "kicad_steps.jsonl", "opt.routes", "out.kicad_pcb", "out_stats.json", "pipeline.json"]},
+ "K2": true,
+ "K3": null,
+ "K4": {"RUNARGS.json": true, "pipeline.json": true, "opt.routes": true, "board.pcbr": true},
+ "K5": {"KEEP.json unchanged": true, "KEEP_2.json": true, "returned paths": ["KEEP.json", "KEEP_2.json"], "no manifest listed": true},
+ "K6": {"blobs = sha256s": true, "fewer blobs than entries": true},
+ "K7": {"raised": "error", "no KEEP.json": true, "blob unchanged": true},
+ "K8": ["../../judge/b4/seed.json"],
+ "K9": {"calls keep_job": true, "before the row": true, "scored only": true},
+ "K10": true,
+ "_about_K11_K14": "coordinator 11-17, three questions on keep_job. K11 (question 1): keep_job is outside every clock (the board's timeout, time_s, wall_s, the M05 monitor); a guard, it holds before and after. K12-K14 (question 2): a new blob of a file in the job's own folders (boards/<id>, judge/<id>, the job's config dir) is a hard link to it, 0 bytes stored; a replay input outside them is copied (a link would change its ctime on Linux while it may be another job's input); a link refused (OSError: another file system, NTFS's 1023 links per file) falls back to a copy; stored_bytes = the bytes copied, in the manifest and the return; each entry's store: link, copy or have. The check that a kept file was not changed later is the sha256 computed again (valid 5.7c, kind8), not a read-only mode.",
+ "K11": {"after run_one_lockfair": true, "after wall_s": true, "after the monitor stopped": true, "before the row": true, "no time set after it": true},
+ "K12": {"job files linked": true, "outside input copied": true, "linked": 6, "copied": 1, "stored_bytes": 8, "manifest stored_bytes": 8},
+ "K13": {"blob sha256 not the manifest's": true, "file sha256 not the manifest's": true},
+ "K14": {"no blob is a job file": true, "linked": 0, "copied": 6, "stored_bytes = the new blobs' bytes": true, "manifest stored_bytes = returned": true}
+}

@@ -1,0 +1,6 @@
+{
+ "line": "S5F_PLAN VOID PV5",
+ "exit": 1,
+ "parts_key": false,
+ "_why": "PV5: plain B-M ends with STAT backstop 0, not 1 as in U1."
+}

@@ -1,0 +1,49 @@
+F1 judge fixture: plain-Python board check (judge fixture; not a reading of any arm). kpcb_lite + an exact recomputation from the files.
+case               line      intended_nm    min gap from file (nm)   pair ok  second (nm)    result
+tt_d75_m0000       control   75000          75000.000000000000       True     102000.000     ok
+tt_d75_m0100       section 1 74900          74900.000000000000       True     101900.000     ok
+tt_d75_m0400       section 1 74600          74600.000000000000       True     101600.000     ok
+tt_d75_m0600       section 1 74400          74400.000000000000       True     101400.000     ok
+tt_d75_m1000       section 1 74000          74000.000000000000       True     101000.000     ok
+tv45_d75_m0000     control   75000          75000.000001061950       True     687664.000     ok
+tv45_d75_m0100     section 1 74900          74900.000001061950       True     687664.000     ok
+tv45_d75_m0400     section 1 74600          74600.000001061950       True     687664.000     ok
+tv45_d75_m0600     section 1 74400          74400.000001061950       True     687664.000     ok
+tv45_d75_m1000     section 1 74000          74000.000001061950       True     687664.000     ok
+tp_d75_m0000       control   75000          75000.000000000000       True     548000.000     ok
+tp_d75_m0100       section 1 74900          74900.000000000000       True     547900.000     ok
+tp_d75_m0400       section 1 74600          74600.000000000000       True     547600.000     ok
+tp_d75_m0600       section 1 74400          74400.000000000000       True     547400.000     ok
+tp_d75_m1000       section 1 74000          74000.000000000000       True     547000.000     ok
+tt_dunset_m0000    control   88900          88900.000000000000       True     115900.000     ok
+tt_dunset_m0100    section 1 88800          88800.000000000000       True     115800.000     ok
+tt_dunset_m0400    section 1 88500          88500.000000000000       True     115500.000     ok
+tt_dunset_m0600    section 1 88300          88300.000000000000       True     115300.000     ok
+tt_dunset_m1000    section 1 87900          87900.000000000000       True     114900.000     ok
+tv45_dunset_m0000  control   88900          88900.000001061950       True     687664.000     ok
+tv45_dunset_m0100  section 1 88800          88800.000001061950       True     687664.000     ok
+tv45_dunset_m0400  section 1 88500          88500.000001061950       True     687664.000     ok
+tv45_dunset_m0600  section 1 88300          88300.000001061950       True     687664.000     ok
+tv45_dunset_m1000  section 1 87900          87900.000001061950       True     687664.000     ok
+tp_dunset_m0000    control   88900          88900.000000000000       True     561900.000     ok
+tp_dunset_m0100    section 1 88800          88800.000000000000       True     561800.000     ok
+tp_dunset_m0400    section 1 88500          88500.000000000000       True     561500.000     ok
+tp_dunset_m0600    section 1 88300          88300.000000000000       True     561300.000     ok
+tp_dunset_m1000    section 1 87900          87900.000000000000       True     560900.000     ok
+tt_x100_m0000      info      88900          88900.000000000000       True     115900.000     ok
+tt_x100_m0100      info      88800          88800.000000000000       True     115800.000     ok
+tt_x100_m0400      info      88500          88500.000000000000       True     115500.000     ok
+tt_x100_m0600      info      88300          88300.000000000000       True     115300.000     ok
+tt_x100_m1000      info      87900          87900.000000000000       True     114900.000     ok
+tv45_x100_m0000    info      88900          88900.000001061950       True     687664.000     ok
+tv45_x100_m0100    info      88800          88800.000001061950       True     687664.000     ok
+tv45_x100_m0400    info      88500          88500.000001061950       True     687664.000     ok
+tv45_x100_m0600    info      88300          88300.000001061950       True     687664.000     ok
+tv45_x100_m1000    info      87900          87900.000001061950       True     687664.000     ok
+tp_x100_m0000      info      88900          88900.000000000000       True     561900.000     ok
+tp_x100_m0100      info      88800          88800.000000000000       True     561800.000     ok
+tp_x100_m0400      info      88500          88500.000000000000       True     561500.000     ok
+tp_x100_m0600      info      88300          88300.000000000000       True     561300.000     ok
+tp_x100_m1000      info      87900          87900.000000000000       True     560900.000     ok
+
+RESULT: ALL OK (0 of 45 cases bad)

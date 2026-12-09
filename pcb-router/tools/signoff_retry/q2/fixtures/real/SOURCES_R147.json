@@ -1,0 +1,82 @@
+{
+ "from": "rt5d_1118 fixtures (R5, real files of the W-R5d box run, copied out of the kept store)",
+ "h14_kept_uuid_gr_line": "00000000-0000-0000-0000-0000598e0868",
+ "h14_records": 695,
+ "h14_records_kept": 47,
+ "h14_self_check_records_differing_vs_old_1": {
+  "as written": {
+   "new_1": 2,
+   "new_2": 2,
+   "old_2": 4
+  },
+  "children sorted": {
+   "new_1": 0,
+   "new_2": 0,
+   "old_2": 0
+  }
+ },
+ "sources_sha256": {
+  "reference/H14/new_1/judge/H14_zynqpcb-dftboard-juliancoy/bare.kicad_pcb": "12c1424703132c22cf12ea61fbb13e22acb5fb8dabf2a5407ceb83e8ff9210ed",
+  "reference/H14/new_2/judge/H14_zynqpcb-dftboard-juliancoy/bare.kicad_pcb": "34b05baed1ffbff4d1a655df0ea034fa0021c50b4112cc65ed52a5e8087d6811",
+  "reference/H14/old_1/judge/H14_zynqpcb-dftboard-juliancoy/bare.kicad_pcb": "2e2d2354482b9be1ec49971e7b3938986b85f95e9f5ae6e1f99569e4ce0ac798",
+  "reference/H14/old_2/judge/H14_zynqpcb-dftboard-juliancoy/bare.kicad_pcb": "b17ea243a11e04d1e7634e5727bcf7baa05719286d884a624fca105bc7e326ab",
+  "reference/H37/new_1/judge/H37_thunderscope-rev-5-3/ref/ref.kicad_pro": "fd90d8934d14b50433a6b7b2d87e161370be73b7ef5c5b74506bc369b737a493",
+  "reference/H37/new_1/judge/H37_thunderscope-rev-5-3/ref/refdrc/drc.json": "18cda487aba8e5b32b0282767dbf631798c4e02b87153fec672ed086b99ef3b1",
+  "reference/H37/old_1/judge/H37_thunderscope-rev-5-3/ref/ref.kicad_pro": "8f33b288ce550306ebcf7223bf74ecf5e1f6f0ed8b1dd0b7f749a99ef96d5610",
+  "reference/H37/old_1/judge/H37_thunderscope-rev-5-3/ref/refdrc/drc.json": "753bf11adfbf27581cf17d8430f394f190d1b73fc4edb055402ab36ef96a876b",
+  "reference/H37/old_2/judge/H37_thunderscope-rev-5-3/ref/refdrc/drc.json": "01a9b18d8f88cc8575a8a4e637e211b768287d49477214b62d1af05842c67c61",
+  "reference/H37/old_3/judge/H37_thunderscope-rev-5-3/ref/refdrc/drc.json": "2f391a448a322ff6cfdabe63ac764a15bec8cb7f7672a1b8d2c21930fe1b672f"
+ },
+ "written": {
+  "h14_ref_bare_new_1.kicad_pcb.gz": {
+   "bytes": 35838,
+   "sha256": "5c5bf0139746895a73c3e02e3f7cbe4cc531a5bdb8279bd4cdf8a33d47385349",
+   "sha256_gz": "3886e5ddbb2c3243001027143c6e32b9ab0af6eb186d96594a6f187e0718506e"
+  },
+  "h14_ref_bare_new_2.kicad_pcb.gz": {
+   "bytes": 35838,
+   "sha256": "c4d81d418555f4c24a8996c769b7cc06513c3a258dd25bac31e01ec40783804c",
+   "sha256_gz": "8bf14f2a0857064c5a1832007d5563813feb182ade116c3a0f3e65be3d63071f"
+  },
+  "h14_ref_bare_old_1.kicad_pcb.gz": {
+   "bytes": 35838,
+   "sha256": "7926a16555652b49b1c61850487dcf7cad12869f46e05417917e3fcd2f23d104",
+   "sha256_gz": "2c9b78300f2e0d9f3db61bf78043341af3273c8f65f81ff7e144548a3bb447a6"
+  },
+  "h14_ref_bare_old_2.kicad_pcb.gz": {
+   "bytes": 35838,
+   "sha256": "34dfebba13fb8edc76abeb7a3b0c639ab7ac63919bad506fb5b8d9e5d4ee4859",
+   "sha256_gz": "4fdd0fe8bc1afaf694509a9851ce42c40867295f29b7de133a525eb3af2878fa"
+  },
+  "h37_ref_refdrc_new_1.json.gz": {
+   "bytes": 171661,
+   "sha256": "18cda487aba8e5b32b0282767dbf631798c4e02b87153fec672ed086b99ef3b1",
+   "sha256_gz": "5ac5b1f0806dee01eb2c35719a1acf2469443ab6bff53274d2efd7a93fcb7e01"
+  },
+  "h37_ref_refdrc_old_1.json.gz": {
+   "bytes": 179525,
+   "sha256": "753bf11adfbf27581cf17d8430f394f190d1b73fc4edb055402ab36ef96a876b",
+   "sha256_gz": "39e75b0a496269e959cec623396a3f85dbbfa1889939d2e45538afd7783a18f9"
+  },
+  "h37_ref_refdrc_old_2.json.gz": {
+   "bytes": 179525,
+   "sha256": "01a9b18d8f88cc8575a8a4e637e211b768287d49477214b62d1af05842c67c61",
+   "sha256_gz": "dde275d5d9b22130d8bff695018cf770cb5692e35504f54013f3c66eaa08bee5"
+  },
+  "h37_ref_refdrc_old_3.json.gz": {
+   "bytes": 179525,
+   "sha256": "2f391a448a322ff6cfdabe63ac764a15bec8cb7f7672a1b8d2c21930fe1b672f",
+   "sha256_gz": "ccb5cc3414767e9a5336362693604c5019bdd69b433e1f8d0ff182a0cf9e0176"
+  },
+  "h37_ref_refpro_new_1.kicad_pro.gz": {
+   "bytes": 25784,
+   "sha256": "fd90d8934d14b50433a6b7b2d87e161370be73b7ef5c5b74506bc369b737a493",
+   "sha256_gz": "5bc558fe31889044d86627e13e6db6244047d3b6044d950fd80b5fe30a9af43b"
+  },
+  "h37_ref_refpro_old_1.kicad_pro.gz": {
+   "bytes": 43958,
+   "sha256": "8f33b288ce550306ebcf7223bf74ecf5e1f6f0ed8b1dd0b7f749a99ef96d5610",
+   "sha256_gz": "6eb7d54dd7da3a6e3afd1b9913aa19bbc91b7b0c616f8124c43cfc733a110409"
+  }
+ }
+}
