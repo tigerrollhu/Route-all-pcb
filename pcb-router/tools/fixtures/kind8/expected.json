@@ -1,0 +1,64 @@
+{
+ "_about": "FX-KIND8 (K, 11-17; AUDIT_MERGED M26 U, final v2 F10 (b) and (c), JM 0.1 Row :33, 5.3 :330, 5.1 :322, v2 3.6 'A quiet box' = the look's own machine under RR rule 6; coordinator 11-17 after M47, items 1-7). Written before the code. `run_set.py kind8 --root <arm B's set> --arm B`, after the set ended: every board whose FIRST row reads kind 8 of arm B's own step (readout.arm_state tool3), in queue order, whatever it could change; its failed step (the fail record's step, where, call_id) run again alone from its replay record (router kicad_step: <dir of its first report>\\kicad_fail\\<step>_replay.json), one attempt at a time through kicad_step.replay_attempt, at most 2 attempts, the first pass ends it; in a copy of the job's folders under <root>\\kind8\\<id>\\, with the job's config and cache as they were before the step's first attempt; a quiet check before every attempt (a busy box waits and is not an attempt). One line per board in <root>\\kind8_reruns.jsonl {id, arm, step, where, call_id, ok, tries, cause, replay {path, sha256}, host, environment_id, quiet, ...}; ok false with its cause, and no attempt, when: no replay record; the record is not the one the job's keep manifest lists (KEEP.json and its store blob); the step changed its own input during the run; an input differs from its sha256 before the step's first attempt; not the look's machine (host, or JENV.json / its remeasure not the run's environment id). rows.jsonl and the job's folders are never changed (F10 (c)). Fake KiCad (router test_fixtures/crashretry/fakekicad.py); no KiCad starts. Added before the code (coordinator 11-17 on M26 U): the program the step runs (a .py on its command line) must lie in the run's code tree (set.json code), and that tree must be the run's package (run_set.pack_problems: this driver's tree, PACKAGE.json's files by sha256 and its commit and tag = set.json's, no .py it does not list, DONE.json's and the rows' code_py_hash); else ok false and no run. Every regular file in the folder of a .kicad_pcb (fp-lib-table: opened by convention) is an input (router K-L19 made stricter). K-L20 as changed (coordinator 11-17): the record (format 2) keeps each input's stat before the first attempt and after the last, no sha256; the content is the job's KEEP.json's (run_set.keep_job, M36; the fixture's KEEP.json is keep_job's): ok false, no run, when the stats before and after differ (b7), when an input is not in KEEP.json (b15), when KEEP.json's stat of an input is not the record's stat after the step (written between the step's end and the job's end, b14), when an input's sha256 now, in the job or in the copy, is not KEEP.json's (b5, b13); when a library a table in the board's folder names could not be resolved (the record's inputs_unresolved, router K-L19's rest, coordinator 11-17; b16).",
+ "lines": {
+  "b1 kind 8, the replay passes at once": {"ok": true, "tries": 1, "causes": [null], "cause": null},
+  "b2 kind 8, both replays fail": {"ok": false, "tries": 2, "causes": ["exit", "exit"], "cause": "<any>"},
+  "b3 kind 8, the first replay fails and the second passes": {"ok": true, "tries": 2, "causes": ["exit", null], "cause": null},
+  "b4 kind 8, no replay record": {"ok": false, "tries": 0, "causes": [], "cause": "<re:.*no replay record.*>"},
+  "b5 kind 8, an input changed after the run": {"ok": false, "tries": 0, "causes": [], "cause": "<re:.*input.*changed.*>"},
+  "b7 kind 8, the step changed its own input during the run": {"ok": false, "tries": 0, "causes": [], "cause": "<re:.*changed its own input.*>"},
+  "b8 kind 8, the replay record changed after the run (not the keep manifest's)": {"ok": false, "tries": 0, "causes": [], "cause": "<re:.*keep manifest.*>"},
+  "b10 kind 8 on the first row, a later row passed": {"ok": true, "tries": 1, "causes": [null], "cause": null},
+  "b12 kind 8, the step's program is outside the run's code tree": {"ok": false, "tries": 0, "causes": [], "cause": "<re:.*not in the run's code tree.*>"},
+  "b13 kind 8, the library table in the board's folder changed after the run": {"ok": false, "tries": 0, "causes": [], "cause": "<re:.*input.*changed.*fp-lib-table.*>"},
+  "b14 kind 8, an input written after the step's last attempt and before the job's end (KEEP.json's stat is not the record's stat after the step)": {"ok": false, "tries": 0, "causes": [], "cause": "<re:.*between the step's last attempt and the job's end.*apply\\.json.*>"},
+  "b15 kind 8, a replay input the job's keep manifest does not list": {"ok": false, "tries": 0, "causes": [], "cause": "<re:.*replay input.*not in the job's keep manifest.*bare\\.kicad_pcb.*>"},
+  "b16 kind 8, a library the board folder's fp-lib-table names cannot be resolved (the record's inputs_unresolved)": {"ok": false, "tries": 0, "causes": [], "cause": "<re:.*could not be resolved.*missing\\.pretty.*>"}
+ },
+ "no line": {
+  "b6 a row that passed": true,
+  "b9 the first row passed, a later row has kind 8": true,
+  "b11 kind 8 on a shared step (a drop, not arm B's kind 8)": true
+ },
+ "order": ["b1", "b2", "b3", "b4", "b5", "b7", "b8", "b10", "b12", "b13", "b14", "b15", "b16"],
+ "line fields": {"arm": "B", "step": "apply", "where": "S6", "call_id_is_the_fail_record's": true, "host_is_the_run's": true,
+                 "environment_id_is_the_run's": true, "replay_sha256_is_the_keep_manifest's": true,
+                 "replay_path_under_the_job": true},
+ "fake runs": 6,
+ "replay argv in the copy": true,
+ "rows.jsonl unchanged": true,
+ "job folders unchanged": true,
+ "quiet": {"b1 samples": [false, false, true], "b1 tries": 1, "b2 samples": [true, true]},
+ "second call": {"new lines": 0, "fake runs added": 0},
+ "random_kind8 over the file": ["b1", "b10", "b3"],
+ "refused": {
+  "the set has not ended (no DONE.json, no CLOSED.json)": true,
+  "an arm other than B": true,
+  "nothing written when refused": true
+ },
+ "other machine": {
+  "host differs": {"ok": [false], "cause": "<re:.*host.*>", "fake runs added": 0},
+  "the remeasure differs": {"ok": [false], "cause": "<re:.*environment.*>", "fake runs added": 0},
+  "JENV.json is not the run's environment id": {"ok": [false], "cause": "<re:.*environment.*>", "fake runs added": 0}
+ },
+ "pack": {
+  "the run's package differs (the check given)": {"ok": [false], "cause": "<re:not the run's code tree.*fx: router/py/kicad_step.py differs from PACKAGE.json.*>", "fake runs added": 0},
+  "the default check: this driver's code tree is not the run's": {"ok": [false], "cause": "<re:not the run's code tree.*this driver.*>", "fake runs added": 0}
+ },
+ "pack_problems": {
+  "u1: the run's package": {"any": false, "mentions": null},
+  "u2: a packed file changed": {"any": true, "mentions": true},
+  "u3: a packed file missing": {"any": true, "mentions": true},
+  "u4: a .py in the tree the package does not list": {"any": true, "mentions": true},
+  "u5: the commit differs": {"any": true, "mentions": true},
+  "u6: the tag differs": {"any": true, "mentions": true},
+  "u7: no PACKAGE.json": {"any": true, "mentions": true},
+  "u8: this driver's code is another tree": {"any": true, "mentions": true},
+  "u9: DONE.json's code_py_hash differs": {"any": true, "mentions": true},
+  "u10: a row's code_py_hash differs": {"any": true, "mentions": true},
+  "u11: a row's code_git differs": {"any": true, "mentions": true},
+  "u12: set.json names no code tree": {"any": true, "mentions": null}
+ },
+ "record prefixes are jenv.RUN_RECORD_PREFIXES": true,
+ "cli kind8 refuses --arm A": true
+}

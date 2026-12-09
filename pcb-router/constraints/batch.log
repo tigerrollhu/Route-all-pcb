@@ -1,0 +1,483 @@
+﻿22:30:04 01_cern-vme-wren n=1
+22:30:04   probe: 6 skew groups, 0 dp groups, 25 intra-skew groups, 0 length rules, 8 own rules promoted
+22:36:50   DRC 406 s
+22:42:52   DRC 361 s
+22:42:52   validation iter 0: 0 constraint violations
+22:42:52   done 767 s
+22:42:52 02_antmicro-kintex-7-410t-devboard n=2
+22:42:52   probe: 2 skew groups, 30 dp groups, 28 intra-skew groups, 0 length rules, 0 own rules promoted
+22:46:24   DRC 212 s
+22:49:06   DRC 161 s
+22:49:06   validation iter 0: 0 constraint violations
+22:49:06   done 374 s
+22:49:06 04_antmicro-rdimm-ddr5-tester n=4
+22:49:06   extract
+22:49:23   probe: 14 skew groups, 36 dp groups, 32 intra-skew groups, 0 length rules, 0 own rules promoted
+22:50:53   DRC 90 s
+22:52:18   DRC 85 s
+22:52:18   validation iter 0: 0 constraint violations
+22:52:18   done 192 s
+22:52:18 05_antmicro-so-dimm-ddr5-tester n=5
+22:52:18   extract
+22:52:40   probe: 1 skew groups, 21 dp groups, 20 intra-skew groups, 0 length rules, 0 own rules promoted
+23:24:25 01_cern-vme-wren n=1
+23:24:25   probe: 6 skew groups, 0 dp groups, 24 intra-skew groups, 0 length rules, 8 own rules promoted
+23:27:12   DRC 167 s
+23:29:55   DRC 162 s
+23:29:55   validation iter 0: 1 constraint violations
+23:32:30   DRC 155 s
+23:32:30   validation iter 1: 0 constraint violations
+23:32:30   done 485 s
+23:32:30 02_antmicro-kintex-7-410t-devboard n=2
+23:32:30   probe: 2 skew groups, 21 dp groups, 19 intra-skew groups, 0 length rules, 0 own rules promoted
+23:33:57   DRC 88 s
+23:35:16   DRC 79 s
+23:35:16   validation iter 0: 0 constraint violations
+23:35:16   done 166 s
+23:35:16 03_antmicro-rdimm-ddr4-tester n=3
+23:35:16   extract
+23:35:20   probe: 26 skew groups, 20 dp groups, 15 intra-skew groups, 0 length rules, 0 own rules promoted
+23:36:43   DRC 83 s
+23:37:52   DRC 69 s
+23:37:52   validation iter 0: 0 constraint violations
+23:37:52   done 156 s
+23:37:52 04_antmicro-rdimm-ddr5-tester n=4
+23:37:52   probe: 14 skew groups, 26 dp groups, 22 intra-skew groups, 1 length rules, 0 own rules promoted
+23:38:36   DRC 45 s
+23:39:15   DRC 39 s
+23:39:15   validation iter 0: 0 constraint violations
+23:39:15   done 83 s
+23:39:15 05_antmicro-so-dimm-ddr5-tester n=5
+23:39:15   probe: 13 skew groups, 16 dp groups, 11 intra-skew groups, 1 length rules, 0 own rules promoted
+23:40:22   DRC 66 s
+23:41:23   DRC 61 s
+23:41:23   validation iter 0: 3 constraint violations
+23:42:15   DRC 53 s
+23:42:15   validation iter 1: 3 constraint violations
+23:43:15   DRC 60 s
+23:43:15   validation iter 2: 3 constraint violations
+23:43:15   done 240 s
+23:43:15 06_antmicro-polarfire-soc-som n=6
+23:43:15   probe: 5 skew groups, 33 dp groups, 31 intra-skew groups, 2 length rules, 0 own rules promoted
+23:43:39   DRC 24 s
+23:44:10   DRC 30 s
+23:44:10   validation iter 0: 0 constraint violations
+23:44:10   done 55 s
+23:44:10 07_antmicro-osm-l-bmc-som n=7
+23:44:10   probe: 6 skew groups, 26 dp groups, 22 intra-skew groups, 2 length rules, 0 own rules promoted
+23:44:54   DRC 44 s
+23:45:42   DRC 48 s
+23:45:42   validation iter 0: 0 constraint violations
+23:45:42   done 92 s
+23:45:42 08_antmicro-ecp5-dc-scm n=8
+23:45:42   probe: 3 skew groups, 12 dp groups, 10 intra-skew groups, 0 length rules, 0 own rules promoted
+23:46:08   DRC 26 s
+23:46:32   DRC 24 s
+23:46:32   validation iter 0: 0 constraint violations
+23:46:32   done 50 s
+23:46:32 09_antmicro-artix-7-dc-scm n=9
+23:46:32   probe: 3 skew groups, 13 dp groups, 11 intra-skew groups, 0 length rules, 0 own rules promoted
+23:46:49   DRC 17 s
+23:47:05   DRC 16 s
+23:47:05   validation iter 0: 0 constraint violations
+23:47:05   done 33 s
+23:47:05 10_antmicro-lpddr4-test-board n=10
+23:47:05   probe: 4 skew groups, 9 dp groups, 6 intra-skew groups, 0 length rules, 0 own rules promoted
+23:47:20   DRC 15 s
+
+=== restart 23:51:06 (uncoupled measured in validation round 0; signed gap floor) ===
+23:51:28 01_cern-vme-wren n=1
+23:51:28   probe: 6 skew groups, 0 dp groups, 24 intra-skew groups, 0 length rules, 8 own rules promoted
+23:53:43   DRC 134 s
+23:56:09   DRC 147 s
+23:56:09   validation iter 0: 1 constraint violations
+23:58:42   DRC 153 s
+23:58:42   validation iter 1: 0 constraint violations
+23:58:42   done 434 s
+00:01:58   neg test first length group: group mem00_lane tol 2.68 victim /DDR4-PS.DQ4 -> HT_mem00_lane violations: 1 | all constraint violations: 1 | unconnected: 1
+00:04:58   neg test dp17_pcie: group dp17_pcie tol 0.127 victim /PCIE.PER_P -> HT_dp17_pcie_S violations: 1 | all constraint violations: 1 | unconnected: 1
+00:04:58 02_antmicro-kintex-7-410t-devboard n=2
+00:04:58   probe: 2 skew groups, 21 dp groups, 19 intra-skew groups, 0 length rules, 0 own rules promoted
+00:06:35   DRC 97 s
+00:08:16   DRC 101 s
+00:08:16   validation iter 0: 41 constraint violations
+00:09:37   DRC 81 s
+00:09:37   validation iter 1: 0 constraint violations
+00:09:37   done 279 s
+00:09:37 03_antmicro-rdimm-ddr4-tester n=3
+00:09:37   probe: 26 skew groups, 20 dp groups, 15 intra-skew groups, 0 length rules, 0 own rules promoted
+00:10:49   DRC 72 s
+00:12:10   DRC 81 s
+00:12:10   validation iter 0: 53 constraint violations
+00:13:38   DRC 88 s
+00:13:38   validation iter 1: 0 constraint violations
+00:13:38   done 241 s
+00:13:38 04_antmicro-rdimm-ddr5-tester n=4
+00:13:38   probe: 14 skew groups, 26 dp groups, 22 intra-skew groups, 1 length rules, 0 own rules promoted
+00:14:33   DRC 55 s
+00:15:20   DRC 48 s
+00:15:20   validation iter 0: 47 constraint violations
+00:16:12   DRC 51 s
+00:16:12   validation iter 1: 0 constraint violations
+00:16:12   done 153 s
+00:16:12 06_antmicro-polarfire-soc-som n=6
+00:16:12   probe: 5 skew groups, 33 dp groups, 31 intra-skew groups, 2 length rules, 0 own rules promoted
+00:16:34   DRC 22 s
+00:16:56   DRC 23 s
+00:16:56   validation iter 0: 21 constraint violations
+00:17:24   DRC 28 s
+00:17:24   validation iter 1: 0 constraint violations
+00:17:24   done 72 s
+00:17:24 07_antmicro-osm-l-bmc-som n=7
+00:17:24   probe: 6 skew groups, 26 dp groups, 22 intra-skew groups, 2 length rules, 0 own rules promoted
+00:18:04   DRC 40 s
+00:18:38   DRC 34 s
+00:18:38   validation iter 0: 2 constraint violations
+00:19:13   DRC 35 s
+00:19:13   validation iter 1: 0 constraint violations
+00:19:13   done 109 s
+00:19:13 08_antmicro-ecp5-dc-scm n=8
+00:19:13   probe: 3 skew groups, 12 dp groups, 10 intra-skew groups, 0 length rules, 0 own rules promoted
+00:19:32   DRC 19 s
+00:19:55   DRC 23 s
+00:19:55   validation iter 0: 3 constraint violations
+00:20:21   DRC 26 s
+00:20:21   validation iter 1: 0 constraint violations
+00:20:21   done 68 s
+00:20:49   neg test first length group: group mem00_lane tol 2.75 victim DDR3_DQ6 -> HT_mem00_lane violations: 1 | all constraint violations: 1 | unconnected: 1
+00:21:19   neg test dp05_pcie: group dp05_pcie tol 0.127 victim /FPGA banks/PCIE_BMC_TX_C_DN -> HT_dp05_pcie_S violations: 0 | all constraint violations: 0 | unconnected: 1
+00:21:19 09_antmicro-artix-7-dc-scm n=9
+00:21:19   probe: 3 skew groups, 13 dp groups, 11 intra-skew groups, 0 length rules, 0 own rules promoted
+00:21:42   DRC 23 s
+00:22:02   DRC 20 s
+00:22:02   validation iter 0: 3 constraint violations
+00:22:23   DRC 21 s
+00:22:23   validation iter 1: 0 constraint violations
+00:22:23   done 64 s
+00:22:23 10_antmicro-lpddr4-test-board n=10
+00:22:24   probe: 4 skew groups, 9 dp groups, 6 intra-skew groups, 0 length rules, 0 own rules promoted
+00:22:41   DRC 18 s
+00:22:59   DRC 18 s
+00:22:59   validation iter 0: 8 constraint violations
+00:23:17   DRC 18 s
+00:23:17   validation iter 1: 0 constraint violations
+00:23:17   done 54 s
+00:23:17 11_antmicro-arv-som-starfive-jh7100 n=11
+00:23:18   probe: 10 skew groups, 19 dp groups, 17 intra-skew groups, 0 length rules, 0 own rules promoted
+00:23:32   DRC 14 s
+00:23:47   DRC 15 s
+00:23:47   validation iter 0: 13 constraint violations
+00:24:01   DRC 15 s
+00:24:01   validation iter 1: 0 constraint violations
+00:24:01   done 44 s
+00:24:01 12_antmicro-stm32h7-hdmi-board n=12
+00:24:01   probe: 1 skew groups, 15 dp groups, 15 intra-skew groups, 3 length rules, 0 own rules promoted
+00:24:29   DRC 28 s
+00:24:52   DRC 23 s
+00:24:52   validation iter 0: 15 constraint violations
+00:25:19   DRC 27 s
+00:25:19   validation iter 1: 0 constraint violations
+00:25:19   done 78 s
+00:25:19 13_zynq-7020-som-pinguz97 n=13
+00:25:19   probe: 3 skew groups, 9 dp groups, 7 intra-skew groups, 9 length rules, 0 own rules promoted
+00:25:29   DRC 10 s
+00:25:39   DRC 9 s
+00:25:39   validation iter 0: 25 constraint violations
+00:25:48   DRC 9 s
+00:25:48   validation iter 1: 0 constraint violations
+00:25:48   done 28 s
+00:25:48 14_zynqpcb-dftboard-juliancoy n=14
+00:25:48   probe: 5 skew groups, 9 dp groups, 7 intra-skew groups, 0 length rules, 0 own rules promoted
+00:26:22   DRC 34 s
+00:26:53   DRC 31 s
+00:26:53   validation iter 0: 12 constraint violations
+00:27:28   DRC 36 s
+00:27:28   validation iter 1: 0 constraint violations
+00:27:28   done 101 s
+00:27:28 15_olimex-imx8mp-som-rev-b n=15
+00:27:29   probe: 6 skew groups, 18 dp groups, 14 intra-skew groups, 0 length rules, 0 own rules promoted
+00:27:42   DRC 14 s
+00:27:58   DRC 16 s
+00:27:58   validation iter 0: 3 constraint violations
+00:28:14   DRC 16 s
+00:28:14   validation iter 1: 0 constraint violations
+00:28:14   done 46 s
+00:28:14 16_olimex-stmp157-olinuxino-lime2-rev-b1 n=16
+00:28:14   probe: 5 skew groups, 9 dp groups, 7 intra-skew groups, 0 length rules, 0 own rules promoted
+00:28:27   DRC 13 s
+00:28:40   DRC 13 s
+00:28:40   validation iter 0: 5 constraint violations
+00:28:55   DRC 15 s
+00:28:55   validation iter 1: 0 constraint violations
+00:28:55   done 41 s
+00:28:55 17_olimex-a64-olinuxino-rev-h n=17
+00:28:55   probe: 5 skew groups, 8 dp groups, 6 intra-skew groups, 0 length rules, 0 own rules promoted
+00:29:14   DRC 19 s
+00:29:32   DRC 18 s
+00:29:32   validation iter 0: 10 constraint violations
+00:29:51   DRC 19 s
+00:29:51   validation iter 1: 0 constraint violations
+00:29:51   done 56 s
+00:29:51 18_logicbone-ecp5 n=18
+00:29:52   probe: 3 skew groups, 14 dp groups, 12 intra-skew groups, 0 length rules, 0 own rules promoted
+00:30:17   DRC 26 s
+00:30:41   DRC 23 s
+00:30:41   validation iter 0: 7 constraint violations
+00:31:05   DRC 24 s
+00:31:05   validation iter 1: 0 constraint violations
+00:31:05   done 74 s
+00:31:05 19_butterstick-r1-0 n=19
+00:31:05   probe: 3 skew groups, 14 dp groups, 11 intra-skew groups, 0 length rules, 0 own rules promoted
+00:31:16   DRC 10 s
+00:31:24   DRC 9 s
+00:31:24   validation iter 0: 21 constraint violations
+00:31:33   DRC 9 s
+00:31:33   validation iter 1: 0 constraint violations
+00:31:33   done 28 s
+00:31:33 20_ulx4m-ld-ecp5-ddr3-module n=20
+00:31:33   probe: 3 skew groups, 20 dp groups, 18 intra-skew groups, 0 length rules, 0 own rules promoted
+00:31:41   DRC 8 s
+00:31:50   DRC 9 s
+00:31:50   validation iter 0: 28 constraint violations
+00:31:58   DRC 8 s
+00:31:58   validation iter 1: 0 constraint violations
+00:31:58   done 24 s
+00:31:58 21_usb-armory-mk-ii-lan n=21
+00:31:58   probe: 3 skew groups, 5 dp groups, 3 intra-skew groups, 0 length rules, 0 own rules promoted
+00:32:05   DRC 7 s
+00:32:12   DRC 7 s
+00:32:12   validation iter 0: 6 constraint violations
+00:32:19   DRC 7 s
+00:32:19   validation iter 1: 0 constraint violations
+00:32:19   done 21 s
+00:32:19 22_orangecrab-r0-2-1 n=22
+00:32:19   extract
+00:32:20   probe: 4 skew groups, 5 dp groups, 2 intra-skew groups, 0 length rules, 0 own rules promoted
+00:32:24   DRC 4 s
+00:32:29   DRC 4 s
+00:32:29   validation iter 0: 1 constraint violations
+00:32:33   DRC 5 s
+00:32:33   validation iter 1: 0 constraint violations
+00:32:33   done 14 s
+00:32:33 37_thunderscope-rev-5-3 n=37
+00:32:33   extract
+00:32:38   probe: 0 skew groups, 19 dp groups, 19 intra-skew groups, 6 length rules, 4 own rules promoted
+00:33:40   DRC 62 s
+00:34:43   DRC 63 s
+00:34:43   validation iter 0: 22 constraint violations
+00:35:47   DRC 64 s
+00:35:47   validation iter 1: 0 constraint violations
+00:35:47   done 193 s
+00:35:47 38_haasoscope-pro-adc-fpga-board n=38
+00:35:47   extract
+00:35:51   probe: 0 skew groups, 34 dp groups, 34 intra-skew groups, 0 length rules, 0 own rules promoted
+00:36:21   DRC 30 s
+00:36:53   DRC 32 s
+00:36:53   validation iter 0: 7 constraint violations
+00:37:26   DRC 33 s
+00:37:26   validation iter 1: 0 constraint violations
+00:37:26   done 99 s
+00:37:26 39_antmicro-com-express-7-baseboard n=39
+00:37:26   extract
+00:37:32   probe: 0 skew groups, 48 dp groups, 37 intra-skew groups, 0 length rules, 4 own rules promoted
+00:39:19   DRC 107 s
+00:41:06   DRC 107 s
+00:41:06   validation iter 0: 74 constraint violations
+00:42:52   DRC 106 s
+00:42:52   validation iter 1: 26 constraint violations
+00:44:36   DRC 104 s
+00:44:36   validation iter 2: 26 constraint violations
+00:46:14   DRC 98 s
+00:46:14   validation iter 3: 26 constraint violations
+00:46:14   done 528 s
+00:46:14 27_antmicro-lpddr5-testbed n=27
+00:46:14   extract
+00:46:16   probe: 6 skew groups, 6 dp groups, 0 intra-skew groups, 0 length rules, 0 own rules promoted
+00:46:19   DRC 4 s
+00:46:22   DRC 3 s
+00:46:22   validation iter 0: 7 constraint violations
+00:46:24   DRC 2 s
+00:46:24   validation iter 1: 0 constraint violations
+00:46:24   done 10 s
+00:46:24 24_tinyfpga-ex n=24
+00:46:24   extract
+00:46:25   probe: 1 skew groups, 3 dp groups, 3 intra-skew groups, 0 length rules, 0 own rules promoted
+00:46:26   DRC 1 s
+00:46:27   DRC 1 s
+00:46:27   validation iter 0: 1 constraint violations
+00:46:29   DRC 1 s
+00:46:29   validation iter 1: 0 constraint violations
+00:46:29   done 4 s
+00:46:29 25_cynthion-gsg n=25
+00:46:29   extract
+00:46:30   probe: 1 skew groups, 2 dp groups, 2 intra-skew groups, 0 length rules, 0 own rules promoted
+00:46:35   DRC 6 s
+00:46:42   DRC 6 s
+00:46:42   validation iter 0: 0 constraint violations
+00:46:42   done 13 s
+00:46:42 40_antmicro-jetson-orin-baseboard n=40
+00:46:42   extract
+00:46:44   probe: 0 skew groups, 40 dp groups, 40 intra-skew groups, 0 length rules, 0 own rules promoted
+00:47:26   DRC 42 s
+00:48:12   DRC 46 s
+00:48:12   validation iter 0: 49 constraint violations
+00:48:56   DRC 44 s
+00:48:56   validation iter 1: 0 constraint violations
+00:48:56   done 134 s
+00:48:56 41_antmicro-oculink-10gbe-adapter n=41
+00:48:56   extract
+00:48:59   probe: 0 skew groups, 11 dp groups, 11 intra-skew groups, 0 length rules, 0 own rules promoted
+00:49:13   DRC 14 s
+00:49:27   DRC 13 s
+00:49:27   validation iter 0: 7 constraint violations
+00:49:40   DRC 13 s
+00:49:40   validation iter 1: 0 constraint violations
+00:49:40   done 44 s
+00:49:40 42_antmicro-thunderbolt-10gbe-adapter n=42
+00:49:40   extract
+00:49:44   probe: 0 skew groups, 19 dp groups, 19 intra-skew groups, 2 length rules, 0 own rules promoted
+00:50:10   DRC 27 s
+00:50:37   DRC 26 s
+00:50:37   validation iter 0: 8 constraint violations
+00:51:03   DRC 26 s
+00:51:03   validation iter 1: 0 constraint violations
+00:51:03   done 82 s
+00:51:03 23_ulx4m-ecp5-sdram-module n=23
+00:51:03   extract
+00:51:04   probe: 1 skew groups, 19 dp groups, 19 intra-skew groups, 0 length rules, 0 own rules promoted
+00:51:10   DRC 6 s
+00:51:17   DRC 7 s
+00:51:17   validation iter 0: 23 constraint violations
+00:51:23   DRC 6 s
+00:51:23   validation iter 1: 0 constraint violations
+00:51:23   done 21 s
+00:51:23 31_icepi-sbc-allwinner-h3 n=31
+00:51:23   extract
+00:51:25   probe: 3 skew groups, 8 dp groups, 6 intra-skew groups, 1 length rules, 0 own rules promoted
+00:51:35   DRC 10 s
+00:51:44   DRC 9 s
+00:51:44   validation iter 0: 9 constraint violations
+00:51:54   DRC 10 s
+00:51:54   validation iter 1: 0 constraint violations
+00:51:54   done 31 s
+00:51:54 32_allwinner-h616-devboard-ddr3-kononenko-k n=32
+00:51:54   extract
+00:51:55   probe: 0 skew groups, 5 dp groups, 0 intra-skew groups, 0 length rules, 6 own rules promoted
+00:51:58   DRC 3 s
+00:52:02   DRC 4 s
+00:52:02   validation iter 0: 2 constraint violations
+00:52:06   DRC 3 s
+00:52:06   validation iter 1: 0 constraint violations
+00:52:06   done 12 s
+00:52:06 43_antmicro-kria-k26-devboard n=43
+00:52:06   extract
+00:52:09   probe: 0 skew groups, 40 dp groups, 40 intra-skew groups, 0 length rules, 0 own rules promoted
+00:52:32   DRC 23 s
+00:52:55   DRC 23 s
+00:52:55   validation iter 0: 26 constraint violations
+00:53:18   DRC 23 s
+00:53:18   validation iter 1: 0 constraint violations
+00:53:18   done 73 s
+00:53:18 batch: nothing left
+01:02:02 39_antmicro-com-express-7-baseboard n=39
+01:02:02   probe: 0 skew groups, 48 dp groups, 37 intra-skew groups, 0 length rules, 4 own rules promoted
+01:03:34   DRC 92 s
+01:05:14   DRC 101 s
+01:05:14   validation iter 0: 56 constraint violations
+01:06:51   DRC 96 s
+01:06:51   validation iter 1: 8 constraint violations
+01:08:29   DRC 98 s
+01:08:29   validation iter 2: 8 constraint violations
+01:10:12   DRC 103 s
+01:10:12   validation iter 3: 8 constraint violations
+01:10:12   done 490 s
+01:12:13 39_antmicro-com-express-7-baseboard n=39
+01:12:13   probe: 0 skew groups, 48 dp groups, 37 intra-skew groups, 0 length rules, 4 own rules promoted
+01:13:54   DRC 102 s
+01:15:29   DRC 94 s
+01:15:29   validation iter 0: 48 constraint violations
+01:17:11   DRC 102 s
+01:17:11   validation iter 1: 0 constraint violations
+01:17:11   done 298 s
+01:17:11 03_antmicro-rdimm-ddr4-tester n=3
+01:17:11   probe: 11 skew groups, 18 dp groups, 15 intra-skew groups, 0 length rules, 0 own rules promoted
+01:18:36   DRC 85 s
+01:19:53   DRC 76 s
+01:19:53   validation iter 0: 50 constraint violations
+01:20:58   DRC 66 s
+01:20:58   validation iter 1: 0 constraint violations
+01:20:58   done 228 s
+01:20:58 06_antmicro-polarfire-soc-som n=6
+01:20:58   probe: 5 skew groups, 34 dp groups, 32 intra-skew groups, 2 length rules, 0 own rules promoted
+01:21:21   DRC 22 s
+01:21:41   DRC 21 s
+01:21:41   validation iter 0: 21 constraint violations
+01:22:04   DRC 23 s
+01:22:04   validation iter 1: 0 constraint violations
+01:22:04   done 65 s
+01:22:04 25_cynthion-gsg n=25
+01:22:04   probe: 1 skew groups, 9 dp groups, 9 intra-skew groups, 0 length rules, 0 own rules promoted
+01:22:13   DRC 9 s
+01:22:21   DRC 8 s
+01:22:21   validation iter 0: 0 constraint violations
+01:22:21   done 17 s
+01:22:21 27_antmicro-lpddr5-testbed n=27
+01:22:21   probe: 6 skew groups, 10 dp groups, 4 intra-skew groups, 0 length rules, 0 own rules promoted
+01:22:24   DRC 3 s
+01:22:28   DRC 4 s
+01:22:28   validation iter 0: 7 constraint violations
+01:22:31   DRC 3 s
+01:22:31   validation iter 1: 0 constraint violations
+01:22:31   done 10 s
+01:22:32 31_icepi-sbc-allwinner-h3 n=31
+01:22:32   probe: 3 skew groups, 8 dp groups, 6 intra-skew groups, 1 length rules, 0 own rules promoted
+01:22:40   DRC 8 s
+01:22:49   DRC 9 s
+01:22:49   validation iter 0: 9 constraint violations
+01:22:58   DRC 9 s
+01:22:58   validation iter 1: 0 constraint violations
+01:22:58   done 26 s
+detour on /DDR4-PS.DQ4: segment 4.4114 mm -> 9.0914 mm (+4.6800 mm, offset 3.975 mm) 
+01:25:36   DRC 139 s
+group mem00_lane tol 2.68 victim /DDR4-PS.DQ4 -> HT_mem00_lane violations: 10 | all constraint violations: 13 | unconnected: 0
+   length_out_of_range length_DDR_Byte0__htw0 [30.5, 33.7416] ['/DDR4-PS.DQ4']
+   length_out_of_range length_DDR_Byte0__htw0 [26.78, 22.8837] ['/DDR4-PS.DQS_N0']
+   length_out_of_range length_DDR_Byte0__htw0 [26.78, 25.554] ['/DDR4-PS.DQS_P0']
+   skew_out_of_range HT_mem00_lane [2.68, -5.48, 34.1564, 28.6764] ['/DDR4-PS.DM0']
+   skew_out_of_range HT_mem00_lane [2.68, -5.7314, 34.1564, 28.4249] ['/DDR4-PS.DQ0']
+   skew_out_of_range HT_mem00_lane [2.68, -5.18, 34.1564, 28.9764] ['/DDR4-PS.DQ1']
+   skew_out_of_range HT_mem00_lane [2.68, -5.1801, 34.1564, 28.9763] ['/DDR4-PS.DQ2']
+   skew_out_of_range HT_mem00_lane [2.68, -5.18, 34.1564, 28.9763] ['/DDR4-PS.DQ3']
+   skew_out_of_range HT_mem00_lane [2.68, -5.18, 34.1564, 28.9764] ['/DDR4-PS.DQ5']
+   skew_out_of_range HT_mem00_lane [2.68, -5.18, 34.1564, 28.9764] ['/DDR4-PS.DQ6']
+   skew_out_of_range HT_mem00_lane [2.68, -5.2407, 34.1564, 28.9156] ['/DDR4-PS.DQ7']
+   skew_out_of_range HT_mem00_lane [2.68, -7.3571, 34.1564, 26.7993] ['/DDR4-PS.DQS_N0']
+detour on /PCIE.PER_P: segment 0.5374 mm -> 2.6644 mm (+2.1270 mm, offset 1.305 mm) 
+01:29:07   DRC 183 s
+group dp17_pcie tol 0.127 victim /PCIE.PER_P -> HT_dp17_pcie_S violations: 1 | all constraint violations: 1 | unconnected: 0
+   skew_out_of_range HT_dp17_pcie_S [0.127, -2.127, 3.4418, 1.3148] ['/PCIE.PER_N']
+detour on DDR3_DQ6: segment 6.2539 mm -> 11.0039 mm (+4.7500 mm, offset 4.527 mm) 
+01:29:45   DRC 31 s
+group mem00_lane tol 2.75 victim DDR3_DQ6 -> HT_mem00_lane violations: 9 | all constraint violations: 9 | unconnected: 0
+   skew_out_of_range HT_mem00_lane [2.75, -4.766, 21.1451, 16.3791] ['DDR3_DQ0']
+   skew_out_of_range HT_mem00_lane [2.75, -4.778, 21.1451, 16.3672] ['DDR3_DQ1']
+   skew_out_of_range HT_mem00_lane [2.75, -4.3684, 21.1451, 16.7768] ['DDR3_DQ2']
+   skew_out_of_range HT_mem00_lane [2.75, -4.7694, 21.1451, 16.3757] ['DDR3_DQ3']
+   skew_out_of_range HT_mem00_lane [2.75, -4.7651, 21.1451, 16.38] ['DDR3_DQ4']
+   skew_out_of_range HT_mem00_lane [2.75, -5.151, 21.1451, 15.9942] ['DDR3_DQ5']
+   skew_out_of_range HT_mem00_lane [2.75, -4.761, 21.1451, 16.3842] ['DDR3_DQ7']
+   skew_out_of_range HT_mem00_lane [2.75, -4.3701, 21.1451, 16.775] ['DDR3_DQS0+']
+   skew_out_of_range HT_mem00_lane [2.75, -4.3951, 21.1451, 16.75] ['DDR3_DQS0-']
+detour on /FPGA banks/PCIE_BMC_TX_C_DN: segment 2.1866 mm -> 4.3136 mm (+2.1270 mm, offset 1.859 mm) 
+01:30:22   DRC 31 s
+group dp05_pcie tol 0.127 victim /FPGA banks/PCIE_BMC_TX_C_DN -> HT_dp05_pcie_S violations: 1 | all constraint violations: 2 | unconnected: 0
+   skew_out_of_range HT_dp05_pcie_S [0.127, -2.1498, 12.0798, 9.93] ['/FPGA banks/PCIE_BMC_TX_C_DP']
+   diff_pair_uncoupled_length_too_long HT_dp05_pcie_D [5.0, 6.189] ['/FPGA banks/PCIE_BMC_TX_C_DP', '/FPGA banks/PCIE_BMC_TX_C_DN']
+01:35:02 06_antmicro-polarfire-soc-som n=6
+01:35:02   probe: 5 skew groups, 33 dp groups, 31 intra-skew groups, 2 length rules, 0 own rules promoted
+01:35:30   DRC 29 s
+01:35:59   DRC 29 s
+01:35:59   validation iter 0: 21 constraint violations
+01:36:29   DRC 30 s
+01:36:29   validation iter 1: 0 constraint violations
+01:36:29   done 88 s

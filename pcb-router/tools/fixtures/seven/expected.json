@@ -1,0 +1,20 @@
+{
+ "note": "FX-SEVEN (the director's ruling of 11-16 on RULES_GAPS 16:5x reading (iii), coordinator's message 21, addition 2; link 2): on the seven boards with no .kicad_pro, link 1's byte copy of own.kicad_pro (harness/ownpro.py copy_own after own_project's checks) and link 2's Q1 function output (harness/kpro.py write_board_files / project_text) are byte-equal, so link 2 changes nothing on them. Written by hand before link 2's Q1 code. Files: <id>.own.kicad_pro, the own.kicad_pro KiCad 9.0.8 wrote on the PC on its first load of each original (tools/ownpro_check.py, 11-16 17:11 PT, C:\\Users\\notin\\pcb-route-data\\runs\\ownpro_check_1116\\<board>\\own_a; not the pin's: run again with --pin-dir <pin root>\\<set> on the pinned files once J3's pin exists). Light: no KiCad.",
+ "boards": ["H14", "H15", "H16", "H17", "H18", "H22", "H24"],
+ "sha256": {
+  "H14": "58307f22b747",
+  "H15": "45c1a7a8d778",
+  "H16": "228f479863fd",
+  "H17": "4f6572d4ae98",
+  "H18": "689b871b89cb",
+  "H22": "22a182733b5f",
+  "H24": "0921778ca41d"
+ },
+ "per board": {
+  "the file is the one of the 11-16 17:11 generation (sha256 prefix above)": true,
+  "own_project accepts it (one of the seven, drc_exclusions an empty list)": true,
+  "link 1 (ownpro.copy_own) bytes = the file's bytes": true,
+  "link 2 (kpro.write_board_files) bytes = link 1's bytes, exclusions_emptied 0": true,
+  "kpro.project_text(file) = the file's bytes": true
+ }
+}

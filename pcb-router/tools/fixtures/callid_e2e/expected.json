@@ -1,0 +1,11 @@
+{
+ "_about": "FX-CALLID-E2E (coordinator 11-17 11:10, the ruling on Line 32): a row the router really makes on the PC (a small PW board, pc_first_908 under kcfg_run) passes valid's 5.9 call_id check, and every kicad_steps.jsonl line carries its call's call_id. Written before the code; on router e8b563d's kicad_step (call_id on the step records and the records file, not on the log lines) the jsonl cases are expected to FAIL.",
+ "the run made one row, with KiCad step records on the board's side and the bench's": {"bench_rc": 0, "rows": 1, "kicad_steps": true, "kicad_steps_bench": true},
+ "valid.writes_call_id(combo): the pack's kicad_step.py writes call_id": true,
+ "valid 5.9 on the row: no problem about call_id": [],
+ "valid 5.9 on the row: no other problem": [],
+ "every step record of the row (kicad_steps, kicad_steps_bench) has a call_id of 32 hex digits": {"records": true, "all": true, "without": []},
+ "every kicad_steps.jsonl line has a call_id of 32 hex digits": {"lines": true, "all": true, "files_without": []},
+ "every kicad_steps.jsonl line has a record of the row with its (step, call_id)": [],
+ "per (step, call_id) of the lines: start lines = the tries of the row's records with that key": []
+}

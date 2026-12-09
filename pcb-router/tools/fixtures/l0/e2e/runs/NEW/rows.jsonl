@@ -1,0 +1,2 @@
+{"id": "b1", "kinds": [], "vias": 5, "h_vias": 6, "connections": 10, "unconnected": 0, "_fx_e": {"c1": true, "c2": true, "c3": true, "c5": true, "all4": true, "vias_ref": 6, "wl": 10.0, "wl_ref_ll": 11.0}}
+{"id": "b2", "kinds": ["crash"], "crash": true, "error": "crash rc=-11 (no fresh row.json)", "_fx_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}}

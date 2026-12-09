@@ -1,0 +1,6 @@
+{
+ "line": "S5F_PLAN GO parts=R",
+ "exit": 0,
+ "parts_key": true,
+ "_why": "Need 0.30 on both. Gains R 0.32, M 0.324: within 0.01, so the order R, G, K, memo picks R; 0.32 meets 0.30 on both: GO."
+}

@@ -1,0 +1,6 @@
+{
+ "line": "S5F_PLAN STOP parts=R,G,K,M,L gain_BX=0.415 need_BX=0.700 gain_BM=0.415 need_BM=0.500",
+ "exit": 0,
+ "parts_key": true,
+ "_why": "Gains (both cells): R 0.20, G 0.04, K 0.04, M 0.09, L 0.045 (>= 0.03, so the memo is M + L = 0.135). Taken: R, memo, G (ties K, order), K. Sum 0.415 on both; no candidate left: STOP."
+}

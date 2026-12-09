@@ -1,0 +1,25 @@
+PC -> box ssh link probes, 11-16 (G). Coordinator's rule: at most once every 10 min; a fixed small read only (the
+T2R DONE marker); plain single-quoted command, no pipes; one line per probe. No network setting touched.
+Before the rule (for the record): ~10:41Z cat of t2r_9c73490_full/ENV.txt (2473 B) and ls -la of the out dir stalled;
+10:45:46Z echo / date / uptime ok; wc -c ok; head -c 300 ok; size probes ~10:49Z 600 B ok, 1200 B exit 255; ~10:50Z
+POOL.md (~900 B) ok, head -c 3000 VALID.txt exit 255; ~10:52Z / 10:53Z small greps of T2R_CREDIT_<q>.md ok.
+Rule added (coordinator, ~10:55Z): once per hour the slot's read is head -c 1500 of t2r_9c73490_full/load.log, logged as pass / fail and byte count only. First loop (marker only) stopped at 10:54Z before its first probe; second loop from 11:03:30Z.
+2026-11-16T11:03:30Z hourly 1500 B read of load.log: pass, 1501 B received (exit 0)
+2026-11-16T11:13:40Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T11:23:42Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T11:33:43Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T11:43:45Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T11:53:47Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T12:03:49Z hourly 1500 B read of load.log: pass, 1501 B received (exit 0)
+2026-11-16T12:13:50Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T12:23:52Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T12:33:54Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T12:43:56Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T12:53:57Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T13:03:59Z hourly 1500 B read of load.log: pass, 1501 B received (exit 0)
+2026-11-16T13:14:01Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T13:24:03Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T13:34:04Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T13:44:06Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T13:54:08Z marker read: exit 0; got 106 chars: rc=0 step=done pool=dropped=0 t=2026-11-16T10:40:14Z label: 
+2026-11-16T17:15:59Z probe before the read-out segment (coordinator, user's OK ~10:15 PT): marker read exit 0, 106 chars.

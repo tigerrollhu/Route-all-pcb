@@ -1,0 +1,31 @@
+{
+ "env": {
+  "PCB_KICAD_LANG": "\u7b80\u4f53\u4e2d\u6587"
+ },
+ "kicad": {
+  "cli_sha256": "cb73a9a60eba757e3cf3766da4c943dab06ea99e461656b8cea3dc1a302d7816",
+  "cli_version": "9.0.8",
+  "kicad_cli": "C:\\Users\\notin\\pcb-route-data\\KiCad9\\bin\\kicad-cli.exe",
+  "kicad_py": "C:\\Users\\notin\\pcb-route-data\\KiCad9\\bin\\python.exe",
+  "pcbnew_version": "9.0.8"
+ },
+ "kicad_config_template": {
+  "files": 2,
+  "listing_sha256": "de5f9fa030d21d8d93635dac94b22dcd66cbd03736922dc7277de3aff5d2a93a",
+  "path": "D:\\fuether\\pcb-route-link1\\box\\kcfg_templates\\pc_first_908"
+ },
+ "language": {
+  "configured": "\u7b80\u4f53\u4e2d\u6587",
+  "ui_language": "zh-CN"
+ },
+ "online_cpus": 16,
+ "platform": "pc",
+ "preload": {
+  "LD_PRELOAD": [],
+  "ld.so.preload": []
+ },
+ "python": {
+  "kicad": "3.11.5 (main, Jan 18 2026, 05:50:19) [MSC v.1944 64 bit (AMD64)]",
+  "venv": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+ }
+}

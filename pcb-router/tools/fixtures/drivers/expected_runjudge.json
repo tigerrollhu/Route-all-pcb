@@ -1,0 +1,14 @@
+{
+ "note": "FX-DRIVERS run_judge (L, 11-17 PT), written before the code. R2-12 (J's build log item 17, coordinator 00:1x; L's item 4): a hard-tier board's judge.json sits in the board's judge dir <set root>\\judge\\<id>\\judge.json (bench.judge_dir(<set root>\\boards\\<id>) = ingest.judge_dir_for), where valid.py and the read-out read it; box/run_judge.py today writes <out>\\<id>\\judge\\judge.json and changes to <out>\\judge\\<id>\\judge.json, <out> the set root. run_fx_runjudge.py copies the real box/run_judge.py into a stub tree (router/py/plat.py, tools/judge_hard.py whose judge() writes judge.json into the outdir it is given and records it, box/judge_job.py) and runs `all` on two boards and `one` on a third, no KiCad, no pcbr.",
+ "L run_judge all: each board's judge.json at <out>/judge/<id>/judge.json": true,
+ "L run_judge all: judge_hard.judge was given <out>/judge/<id> as its outdir": true,
+ "L run_judge all: no judge.json at the old place <out>/<id>/judge/judge.json": true,
+ "L run_judge all: runs.jsonl says judge_json true for each board": true,
+ "L run_judge all: JUDGE_DONE.json written": true,
+ "L run_judge one: judge.json at <out>/judge/<id>/judge.json": true,
+ "L15_note": "L15 (coordinator 11-17, written before the code): the job's own files go in judge_job.job's layout (box/rejudge_l0.py, rejudge_cand.py: <out>/kcfg/<id>, <out>/locks/, <out>/logs/<id>.log); the set root keeps no <id> dir. The KiCad lock stays one per board (the driver's own rule), at <out>/locks/<id>.lock.",
+ "L15 run_judge all: no <id> dir at the set root": true,
+ "L15 run_judge all: each job's config copy under <out>/kcfg/<id>": true,
+ "L15 run_judge all: each job's KiCad lock is <out>/locks/<id>.lock": true,
+ "L15 run_judge all: each job's output at <out>/logs/<id>.log": true
+}

@@ -1,0 +1,56 @@
+{
+ "about": "leak_test.py sample v3 (owner: G; director 11-14, results\\AUDIT_LEAK.md section 6). boards = the pipeline suite (20): 2L picked from pw679_a404b1a_before rows (two-layer, time_s < 25) plus the audit's named boards: 0003 (R2, 0 human vias), 0010 (R3, in-pad via), 0151 (R11, S6 repair loop at 2327794p, 0 vias), 0018 / 0066 (R10: S3 vias above the human's at 2327794p), 0390 (R1: power-type In1.Cu without human tracks; R2), 0567 / 0657 (role-changed), H07 (R5), H13 (R6), H24 (R4). mode D / S picks the broad arms' variant (width x0.7 / x1.5; first calibration's del / shift). ht_boards = the HT S0 suite (batch-ht on perturbed K9 boards): the audit's HT boards. m4a_boards = plan_escape on perturbed human.routes: E's boards where the old reads changed things (padstack: H06 H12 H19 H31 H38; in-pad: H02 U1, H13 U2, H19 U11 / U12) and H01 (WREN IC14, R13 / R14).",
+ "boards": [
+  {"id": "0006_raspberry_pi_pullup_button_pullup_shutdown_button", "cat": "2L vias", "mode": "D"},
+  {"id": "0010_SmartLaserCO2-PCB_OptAdjust", "cat": "2L vias", "mode": "S", "items": "R3"},
+  {"id": "0149_smt-zvs-driver_IH10-sl", "cat": "2L vias", "mode": "S"},
+  {"id": "0246_LongPixel_AnalogDriverMini", "cat": "2L vias", "mode": "D"},
+  {"id": "0656_Horticulture_Light_EQ_3-Band_light", "cat": "2L vias", "mode": "S"},
+  {"id": "0003_kitspace_grove_adaptor", "cat": "2L 0 vias", "mode": "D", "items": "R2"},
+  {"id": "0039_drawduino_drawduino", "cat": "2L 0 vias", "mode": "S"},
+  {"id": "0105_filament_extruder_sensor", "cat": "2L 0 vias", "mode": "D"},
+  {"id": "0151_BB-PWR-8113_BB-PWR-8113_revA", "cat": "2L 0 vias", "mode": "S", "items": "R11"},
+  {"id": "0573_battmanpi_battmanpi", "cat": "2L 0 vias", "mode": "S"},
+  {"id": "0018_Hardware_Playground_hy_adapter", "cat": "2L R10", "mode": "D", "items": "R10"},
+  {"id": "0066_ESP8266-WS2811-LEDs_ws2811controller_panels", "cat": "2L R10", "mode": "S", "items": "R10"},
+  {"id": "0390_radio_antenna-iridium", "cat": "4L", "mode": "D", "items": "R1 R2"},
+  {"id": "0567_kitspace_T32_ref", "cat": "4L role-changed", "mode": "S", "items": "R1"},
+  {"id": "0657_mppt-2420-hpx_mppt-2420-hpx", "cat": "4L role-changed", "mode": "D", "items": "R1"},
+  {"id": "0067_radio_saw_dcc6c", "cat": "4L", "mode": "D"},
+  {"id": "0470_ChirpHardware_chirp", "cat": "4L", "mode": "S"},
+  {"id": "H07_antmicro-osm-l-bmc-som", "cat": "HT", "mode": "D", "items": "R5"},
+  {"id": "H13_zynq-7020-som-pinguz97", "cat": "HT", "mode": "S", "items": "R6"},
+  {"id": "H24_tinyfpga-ex", "cat": "HT", "mode": "S", "items": "R4"},
+  {"id": "0073_z2amiller_sensorboard_programmer", "cat": "random", "mode": "D", "items": "P1 random"},
+  {"id": "0258_kitspace_ESP8266-PowerMonitor", "cat": "random", "mode": "S", "items": "P1 random"},
+  {"id": "0582_Sensory_Adaptation_Bot_sa_bot", "cat": "random", "mode": "D", "items": "P1 random"},
+  {"id": "0143_kitspace_solenoid_driver", "cat": "uuid", "mode": "S", "items": "null + shared footprint UUIDs (A 11-14, the S0 order channel 1f13fc6 closes; 0018 above has 22 null footprints)"}
+ ],
+ "random_draw": "MERGED P1 'three random boards': random.Random(20261114).sample(sorted q5_pcbworld_679 ids not in the 20 above, 3) -> 0073, 0258, 0582 (drawn 11-14 ~19:50 PT, before any run on them in the leak test)",
+ "ht_boards_note": "coordinator 11-14 (HT arm, after A's S0 determinism commit): H07, H15, H24 plus 2 boards with zones and arrays: H13 (Zynq SOM: BGA arrays, inner planes) and H38 (FPGA + ADC BGAs, planes, the M5 pairs). The 1fe7f53 run used H01 H07 H13 H18 H24 H38.",
+ "ht_boards": [
+  {"id": "H07_antmicro-osm-l-bmc-som", "mode": "D"},
+  {"id": "H15_olimex-imx8mp-som-rev-b", "mode": "S"},
+  {"id": "H24_tinyfpga-ex", "mode": "S"},
+  {"id": "H13_zynq-7020-som-pinguz97", "mode": "S"},
+  {"id": "H38_haasoscope-pro-adc-fpga-board", "mode": "D"}
+ ],
+ "s0x3_rpoly_draw": "coordinator 11-14 (D's S0 nondeterminism on RPOLY / OUTLINE): 5 boards drawn at random from the PW-679 boards that have RPOLY records: router-side S0 of all 679 at b1b07cf-202611142023 on the box (data/leak/s0all_b1b07cf, ingest.py batch --no-judge; 679 ok, 425 with RPOLY), pool = those not already in the s0x3 list (409), random.Random(202611142).sample(sorted pool, 5); drawn 11-14 ~20:27 PT before any s0x3 run on them",
+ "s0x3_rpoly": [
+  {"id": "0143_kitspace_solenoid_driver", "rpoly": 21},
+  {"id": "0235_miniboard-opamp_miniboard-opamp", "rpoly": 8},
+  {"id": "0526_makerspace-emonth_load_box", "rpoly": 56},
+  {"id": "0574_Hardware_Playground_usb_shield", "rpoly": 8},
+  {"id": "0648_zx-sizif-128_sizif128", "rpoly": 110}
+ ],
+ "m4a_boards": [
+  {"id": "H01_cern-vme-wren"},
+  {"id": "H02_antmicro-kintex-7-410t-devboard"},
+  {"id": "H06_antmicro-polarfire-soc-som"},
+  {"id": "H12_antmicro-stm32h7-hdmi-board"},
+  {"id": "H13_zynq-7020-som-pinguz97"},
+  {"id": "H19_butterstick-r1-0"},
+  {"id": "H31_icepi-sbc-allwinner-h3"},
+  {"id": "H38_haasoscope-pro-adc-fpga-board"}
+ ]
+}

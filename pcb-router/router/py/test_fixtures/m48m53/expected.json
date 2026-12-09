@@ -1,0 +1,40 @@
+{
+ "_about": "test_m48m53.py (K, 11-17): AUDIT_MERGED M48 / M53 on the router side (bench.evaluate_row, bench.augment, bench.fab_floor build 2), as JUDGE_FIX_BUILD_LOG.md 'M48/M53 interface for K' (master d1abaf1) gives it; final JUDGE_MERGED 1.4, 1.5, 1.8, 1.11, 2.4. Written before the code.",
+ "evaluate_row": {
+  "E01 stable row, no wl_ref_trim_kicad_mm key (a dev or old row): C3 as today": {"c2": true, "c3": true, "all4": true, "wl_ref_ll": 101.0, "vias_ref": 12, "excess_by_type": {}, "cause": null, "ref_sets": 1, "ref_unstable": []},
+  "E02 M53: KiCad length 99.5 below the pcbr length decides C3": {"c2": true, "c3": false, "all4": false, "wl_ref_ll": 99.5, "vias_ref": 12, "excess_by_type": {}, "cause": "WL > human", "ref_sets": 1, "ref_unstable": []},
+  "E03 M53: KiCad length 102.0 above: the pcbr length 101.0 decides": {"c2": true, "c3": true, "all4": true, "wl_ref_ll": 101.0, "vias_ref": 12, "excess_by_type": {}, "cause": null, "ref_sets": 1, "ref_unstable": []},
+  "E04 M53: the KiCad key present and null: no like-for-like length, C3 not checked": {"c2": true, "c3": false, "all4": false, "wl_ref_ll": null, "vias_ref": 12, "excess_by_type": {}, "cause": "C3 not checked (no pinned trimmed length)", "ref_sets": 1, "ref_unstable": []},
+  "E05 M53: compared as printed (ours 100.00004 against KiCad 100.0)": {"c2": true, "c3": true, "all4": true, "wl_ref_ll": 100.0, "vias_ref": 12, "excess_by_type": {}, "cause": null, "ref_sets": 1, "ref_unstable": []},
+  "E06 M48: unstable, the second build's trimmed length 99.0 fails C3 that build 1 passes": {"c2": true, "c3": false, "all4": false, "wl_ref_ll": 99.0, "vias_ref": 12, "excess_by_type": {}, "cause": "WL > human", "ref_sets": 2, "ref_unstable": ["reference unstable"]},
+  "E07 M48: unstable, the second build's clearance count 1 fails C2": {"c2": false, "c3": true, "all4": false, "wl_ref_ll": 100.9, "vias_ref": 12, "excess_by_type": {"clearance": 1}, "cause": "excess DRC (clearance)", "ref_sets": 2, "ref_unstable": ["reference unstable"]},
+  "E08 M48: build 2's fab_floor_width 1 fails C2": {"c2": false, "c3": true, "all4": false, "wl_ref_ll": 100.9, "vias_ref": 12, "excess_by_type": {"fab_floor_width": 1}, "cause": "excess DRC (fab_floor_width)", "ref_sets": 2, "ref_unstable": ["reference unstable"]},
+  "E09 M48: second build's values, no fab_floor_by_type_build2: C2 fails as fab_floor_check_error": {"c2": false, "c3": true, "all4": false, "wl_ref_ll": 100.9, "vias_ref": 12, "excess_by_type": {"fab_floor_check_error": 1}, "cause": "excess DRC (fab_floor_check_error)", "ref_sets": 2, "ref_unstable": ["reference unstable"]},
+  "E10 M48: both builds pass: C2, C3 and all4 hold": {"c2": true, "c3": true, "all4": true, "wl_ref_ll": 100.9, "vias_ref": 12, "excess_by_type": {}, "cause": null, "ref_sets": 2, "ref_unstable": ["reference unstable"]},
+  "E11 M45 register set with vias_ref 9 decides C3, stricter than both builds": {"c2": true, "c3": false, "all4": false, "wl_ref_ll": 100.9, "vias_ref": 9, "excess_by_type": {}, "cause": "vias > human", "ref_sets": 3, "ref_unstable": ["reference unstable"]},
+  "E12 register set with the human's clearance count 1 decides C2 (build 1's fab output beside it)": {"c2": false, "c3": true, "all4": false, "wl_ref_ll": 101.0, "vias_ref": 12, "excess_by_type": {"clearance": 1}, "cause": "excess DRC (clearance)", "ref_sets": 2, "ref_unstable": []},
+  "E13 reference unstable, one build: no C2 and no C3": {"c2": false, "c3": false, "all4": false, "wl_ref_ll": 101.0, "vias_ref": 12, "excess_by_type": {}, "cause": "reference unstable, one build", "ref_sets": 1, "ref_unstable": ["reference unstable, one build"]},
+  "E14 K reading: marked reference unstable with no ref2_* on the row: C2 and C3 not checked": {"c2": false, "c3": false, "all4": false, "wl_ref_ll": 101.0, "vias_ref": 12, "excess_by_type": {}, "cause": "reference unstable: the second build's values are missing", "ref_sets": 1, "ref_unstable": ["reference unstable"]}
+ },
+ "by_set": {
+  "E06 by_set c3_wl in set order": [true, false],
+  "E07 by_set c2 in set order": [true, false],
+  "E11 by_set c3_vias in set order": [true, true, false]
+ },
+ "black_box": {
+  "E06-E12: c2, c3 and all4 on the row = the AND of evaluate_row on each set alone (valid 5.5b's form)": true
+ },
+ "augment": {
+  "A1 unstable seal: the row fields from the seal": {"wl_ref_trim_kicad_mm": 100.9, "ref2_wl_ref_trim_mm": 99.0, "ref2_wl_ref_trim_kicad_mm": 99.1, "ref_register_sets": [{"vias_ref": 9}], "ref_marks": ["reference unstable"], "pin_confirm_seq": 3},
+  "A2 unstable seal: fab_floor runs for build 1 and build 2, two steps": {"builds": [1, 2], "fab_floor_build2": {"fab_floor_version": 7, "build": 2}, "fab_floor_by_type_build2": {"fab_floor_width": 0, "fab_floor_clearance": 0, "impedance_neck": 0, "pair_neck_mismatch": 0}},
+  "A3 one-build seal: fab_floor runs once, no ref2_*": {"builds": [1], "ref2": [], "ref_marks": ["reference unstable, one build"]},
+  "A4 stable seal: fab_floor runs once, no ref2_*, ref_register_sets []": {"builds": [1], "ref2": [], "ref_register_sets": []},
+  "A5 build 2 fails: fab_floor_build2_error set, fail_bench a bench failure, build 1's output kept": {"builds": [1, 2], "fab_floor_build2_error": "RuntimeError('fx build 2')", "fail_bench_process": "bench", "has_fab_floor_by_type": true, "c2_drc_clean": false},
+  "A6 unpinned work dir: none of the seal fields written": {"builds": [1], "written": []}
+ },
+ "fab_floor_build2": {
+  "F1 build 2: report ingest_report.build2.json, step fab_floor.build2, out <judge dir>/fab_floor_build2, two keys": {"report": "ingest_report.build2.json", "step": "fab_floor.build2", "out": "fab_floor_build2", "keys": ["fab_floor_build2", "fab_floor_by_type_build2"]},
+  "F2 build 1: report ingest_report.json, step fab_floor, out <judge dir>/fab_floor": {"report": "ingest_report.json", "step": "fab_floor", "out": "fab_floor"},
+  "F3 build 2 with no pinned build2 report raises": true
+ }
+}

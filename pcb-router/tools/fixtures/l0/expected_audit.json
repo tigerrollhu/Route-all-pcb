@@ -1,0 +1,74 @@
+{
+ "note": "FX-L0 audit (J2, 11-16 18:3x PT): tools/l0_table.py against these values, written before the code. Link 1 only: no Q1 input (the q5 list has no pcb paths; coordinator 18:03). Basis: AUDIT_MERGED.md M49 (AM:694-696, J_A.md:99), M58 (AM:731-732, J_B.md:267; pin field names from J3's pins/PIN_SCHEMA_AUDIT.md: JUDGED_KEYS with wl_ref_trim_kicad_mm, REPORT_BLOCKS with via_in_pad_decl, pin_tool diff names 'report_blocks:<block>'), M61 (AM:742-744, controls), M16 (AM:567-571, K_B.md:261), M12 table half (AM:548-553, JM 1.11) and M46 U (AM:314, user's choice 17:46 item 8; header fields from PIN_SCHEMA_AUDIT.md 2.1), M14 table half (AM:263-264, J_A.md:75; LEAK_KEYS read from the cited code's router/py/ingest.py), M24 (AM:609-612), M50 (AM:698-700, J_A.md:123: the cause is evaluate_row's, J's code; the table prints it per board, 22:2x). e2e_audit/: q5 = b1..b4; d3 easy b1, medium b2, hard b3 b4; PW-T b1; runs OLD / NEW (set.json fx-box, 8 cores, 2 workers) and NEWN (fx-box2, 16 cores, 4 workers); OLD b1 human_ref true, OLD b2 PCBR_ROLE_HUMAN=1; NEW b2 C2 false with cause 'capped, not comparable', NEW b3 kind 6 that bench.stale_rows lists; pin PX: b4 dropped (tool failure), b3 no like-for-like length, b2 reference unstable, b1 reference unstable, one build (AUDIT_HELPS_CHECK M46, accepted 18:2x: no row passes C2 or C3 on it in a table, counted as not passed in every pass count). 'control': true marks a value current code already gives.",
+ "unit": {
+  "U1 M49 AM:694 stale_ids leaves out a kind-6 row that bench.stale_rows lists": {"want": ["s1"]},
+  "U2 M61 AM:744 a capped-not-comparable row carries no own-failure kind": {"want": [], "control": true},
+  "U3 M61 AM:744 a capped-not-comparable row is not (a)": {"want": false, "control": true},
+  "U4 M58 AM:731 a W on C3 when the pins' wl_ref_trim_mm differ reads T": {"want": "T"},
+  "U5 M58 AM:731 a W on C1 when only the pins' wl_ref_trim_mm differs stands": {"want": "W"},
+  "U6 M58 AM:731 an L stands": {"want": "L", "control": true}
+ },
+ "reads_moved (M58 AM:731: a measure reads a moved value when any pin field entering its formula differs; all4 / (a) / (b) read every field their checks read)": [
+  ["c1", ["vias_ref", "wl_ref_trim_mm", "ref_drc_by_type", "report_blocks:fab_rule"], false],
+  ["c2", ["ref_drc_by_type"], true],
+  ["c2", ["ref_drc_route_by_type"], true],
+  ["c2", ["ref_drc_capped_types"], true],
+  ["c2", ["report_blocks:fab_rule"], true],
+  ["c2", ["report_blocks:impedance"], true],
+  ["c2", ["vias_ref", "wl_ref_trim_mm"], false],
+  ["c3", ["vias_ref"], true],
+  ["c3", ["wl_ref_trim_mm"], true],
+  ["c3", ["wl_ref_trim_kicad_mm"], true],
+  ["c3", ["ref_drc_by_type", "report_blocks:fab_rule"], false],
+  ["c5", ["vias_ref", "wl_ref_trim_mm", "ref_drc_by_type", "report_blocks:fab_rule"], false],
+  ["all4", ["vias_ref"], true],
+  ["all4", ["ref_drc_by_type"], true],
+  ["all4", ["report_blocks:via_in_pad_decl"], true],
+  ["all4", [], false],
+  ["a", ["ref_drc_route_by_type"], true],
+  ["b", ["wl_ref_trim_mm"], true],
+  ["c3s", ["wl_ref_trim_mm"], true],
+  ["c3s", ["report_blocks:via_in_pad_decl"], false],
+  ["vias", ["vias_ref"], false],
+  ["wl", ["wl_ref_trim_mm"], false]
+ ],
+ "e2e_no_pin": {
+  "PW-679 boards": 4,
+  "a_pass": {"OLD": 1, "NEW": 1, "NEW-N": 3},
+  "b_beats": {"OLD": 1, "NEW": 1, "NEW-N": 3},
+  "c3star": {"OLD": 1, "NEW": 1, "NEW-N": 3},
+  "c2_drc_clean NEW (M61 control)": 1,
+  "stale": {"PW-679 OLD": [], "PW-679 NEW": [], "PW-679 NEW-N": []},
+  "human_informed": {"PW-679 OLD": ["b1", "b2"], "PW-679 NEW": [], "PW-679 NEW-N": []},
+  "machine": {"OLD": {"host": "fx-box", "cpus": 8, "workers": 2}, "NEW": {"host": "fx-box", "cpus": 8, "workers": 2},
+              "NEW-N": {"host": "fx-box2", "cpus": 16, "workers": 4}},
+  "c2_not_comparable": {"PW-679 OLD": {}, "PW-679 NEW": {"b2": "capped, not comparable (error:clearance)"}, "PW-679 NEW-N": {}},
+  "md_contains": [
+   "C2 not comparable (JUDGE_MERGED X1.5 with AUDIT_MERGED M50: a C2 failure with its cause, never kind 6): PW-679 NEW b2 capped, not comparable (error:clearance).",
+   "Machine (C5, the timeout rows and the backstop rows are that machine's time): OLD fx-box, 8 cores, 2 workers; NEW fx-box, 8 cores, 2 workers; NEW-N fx-box2, 16 cores, 4 workers.",
+   "| tier | boards | OLD (a, fx-box) | NEW (a, fx-box) | NEW-N (a, fx-box2) | OLD (b, fx-box) | NEW (b, fx-box) | NEW-N (b, fx-box2) |",
+   "| criterion, PW-679 | OLD (fx-box) | NEW (fx-box) | NEW-N (fx-box2) |",
+   "Human-informed, not a result (JUDGE_MERGED 5.6): PW-679 OLD b1, b2.",
+   "| PW-679 | 4 | 1 | 1 | 3 | 1 | 1 | 3 |"
+  ]
+ },
+ "e2e_pin": {
+  "PW-679 boards": 3,
+  "D3-C (hard) boards": 1,
+  "a_pass": {"OLD": 0, "NEW": 0, "NEW-N": 1},
+  "b_beats": {"OLD": 0, "NEW": 0, "NEW-N": 1},
+  "c3star": {"OLD": 0, "NEW": 0, "NEW-N": 1},
+  "pin_marks": {"tool failure": ["b4"], "no like-for-like length": ["b3"], "reference unstable": ["b2"],
+                "reference unstable, one build": ["b1"]},
+  "md_contains": [
+   "Pin marks (JUDGE_MERGED 1.5, 1.11; pin PX): dropped in the pin job, in no board count and not in the drop count (v2 3.5): b4; no like-for-like length, in the board count and never passed: b3; reference unstable: b2; reference unstable, one build, never passes C2 or C3: b1.",
+   "Reference unstable by the confirmation register (JUDGE_MERGED 1.5, AUDIT_MERGED M45; rows that carry ref_register_sets, every value set read by evaluate_row; K, coordinator 12:2x): PW-679 NEW-N: b2.",
+   "| PW-679 | 3 | 0 | 0 | 1 | 0 | 0 | 1 |"
+  ]
+ },
+ "e2e_invalid": {
+  "rc": 1,
+  "md_contains": ["## invalid, for the director", "2.7 lines on the rows as they stand: OLD (a) 1, NEW-N (a) 3"],
+  "md_lacks": ["| tier | boards |"]
+ }
+}

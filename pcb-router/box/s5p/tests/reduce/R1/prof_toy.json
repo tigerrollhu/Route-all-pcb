@@ -1,0 +1,72 @@
+{
+ "schema": "chkprof/1",
+ "label": "S5 profile: diagnostic; not a gate row",
+ "_fixture": "Hand-made. 500 profiled calls (seg 390, via 110), every call 1 ms after the timer cost; 8 sampled calls (new seg 5, new via 2, rep seg 1). Timer: 1 tick = 1 ns, one read costs 10 ticks, so every (t, r) pair below is (corrected ns + 10 r, r). Shares are written out by hand in expected.json.",
+ "sample_every": 64,
+ "timer": {"kind": "tsc", "cost_ticks": 10.0, "hz": 1000000000.0, "cost_reads": 1000000},
+ "s5": {"limit_s": 100.0, "work_s": 42.0, "wall_s": 0.99, "backstop": 1},
+ "cell": {"max_clr": 200000, "mask_reach": 0, "bucket_side": 800000, "layers": 2},
+ "calls": {
+  "seg": {"n": 390, "t": 390004990, "r": 499},
+  "via": {"n": 110, "t": 110001480, "r": 148}
+ },
+ "units": {
+  "seg": {"static": 2000000000, "routed": 3000000000, "vertex": 535165000, "region": 922, "region_tests": 922},
+  "via": {"static": 1000000000, "routed": 3000000000, "vertex": 744388000, "region": 296, "region_tests": 296}
+ },
+ "class": {
+  "rep": {"seg": {"n": 50, "t": 50000640, "r": 64}, "via": {"n": 10, "t": 10000100, "r": 10}},
+  "loc": {"seg": {"n": 20, "t": 20000200, "r": 20}, "via": {"n": 0, "t": 0, "r": 0}},
+  "new": {"seg": {"n": 320, "t": 320004150, "r": 415}, "via": {"n": 100, "t": 100001380, "r": 138}},
+  "new_seen": {"seg": 12, "via": 3},
+  "loc_fp_mismatch": 0
+ },
+ "sampled": {
+  "rep": {
+   "seg": {
+    "n": 1,
+    "call": {"t": 1000150, "r": 15},
+    "phase": {"pre": {"t": 100020, "r": 2}, "squery": {"t": 100020, "r": 2}, "sloop": {"t": 300040, "r": 4},
+              "rquery": {"t": 200020, "r": 2}, "rloop": {"t": 200040, "r": 4}, "post": {"t": 100010, "r": 1}}
+   }
+  },
+  "new": {
+   "seg": {
+    "n": 5,
+    "call": {"t": 5001000, "r": 100},
+    "phase": {"pre": {"t": 500100, "r": 10}, "squery": {"t": 500100, "r": 10}, "sloop": {"t": 1500400, "r": 40},
+              "rquery": {"t": 800100, "r": 10}, "rloop": {"t": 1200250, "r": 25}, "post": {"t": 500050, "r": 5}},
+    "rq_miss": {"t": 400050.0, "r": 5.0},
+    "entries": {"read": 40, "meet": 20, "dedup": 13},
+    "rloop": {"far": {"n": 6, "t": 500080, "r": 8}, "same": {"n": 2, "t": 100020, "r": 2},
+              "clear": {"n": 3, "t": 300070, "r": 7}, "close": {"n": 2, "t": 200060, "r": 6}},
+    "rule": {"intervals": 3, "t": 150030, "r": 3, "lookups": {"clr_pair": 3, "pair_clearance": 3}},
+    "rule_far": {"intervals": 2, "t": 100020, "r": 2},
+    "region": {"intervals": 1, "tests": 1, "t": 100010, "r": 1},
+    "tests": {
+     "static": {"rr": {"n": 4, "t": 400080, "r": 8, "cn": 2, "ct": 200040, "cr": 4},
+                "rp:general:65+": {"n": 2, "t": 400040, "r": 4, "cn": 1, "ct": 100020, "cr": 2},
+                "rp:poly:17-64": {"n": 1, "t": 200020, "r": 2, "cn": 0, "ct": 0, "cr": 0}},
+     "routed": {"rr": {"n": 3, "t": 300060, "r": 6, "cn": 2, "ct": 200040, "cr": 4}},
+     "far": {"rr": {"n": 3, "t": 300060, "r": 6, "cn": 3, "ct": 300060, "cr": 6}},
+     "nested": {"rp:general:65+": {"n": 2, "t": 200040, "r": 4, "cn": 1, "ct": 100020, "cr": 2}}
+    }
+   },
+   "via": {
+    "n": 2,
+    "call": {"t": 2000400, "r": 40},
+    "phase": {"pre": {"t": 200040, "r": 4}, "squery": {"t": 200040, "r": 4}, "sloop": {"t": 500120, "r": 12},
+              "rquery": {"t": 400080, "r": 8}, "rloop": {"t": 500100, "r": 10}, "post": {"t": 200020, "r": 2}},
+    "rq_miss": {"t": 200040.0, "r": 4.0},
+    "entries": {"read": 30, "meet": 15, "dedup": 9},
+    "rloop": {"far": {"n": 4, "t": 400040, "r": 4}, "close": {"n": 1, "t": 100030, "r": 3}},
+    "rule": {"intervals": 1, "t": 50010, "r": 1, "lookups": {"via_params": 1}},
+    "tests": {
+     "static": {"rr": {"n": 2, "t": 200040, "r": 4, "cn": 1, "ct": 100020, "cr": 2},
+                "rp:general:65+": {"n": 1, "t": 100020, "r": 2, "cn": 0, "ct": 0, "cr": 0}},
+     "routed": {"rr": {"n": 1, "t": 100020, "r": 2, "cn": 1, "ct": 100020, "cr": 2}}
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+# R4 kit (11-16): box files, byte-exact with LF line endings; no EOL conversion (as tools/signoff_retry/.gitattributes).
+rejudge_l0_kept.py -text
+t2r_r4_ctl.py -text
+t2r_r4.sh -text

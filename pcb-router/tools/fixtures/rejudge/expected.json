@@ -1,0 +1,38 @@
+{
+ "note": "FX-REJUDGE (JUDGE_MERGED 1.1, 1.4 code line, 1.8, 3.2, 3.4, 5.7): box/rejudge_l0.py and box/rejudge_cand.py read the pin and run every job on a fresh copy of the pinned config template under PCB_JENV. Written by hand before the code. run_fx.py runs both drivers on a stub code dir (router/py signoff, bench, plat; harness kicad_env) in a temp folder: no KiCad, no pcbr.",
+ "rejudge_l0 run": {
+  "refused without --pin and --jenv": true,
+  "RUN.json scored: environment id, pin id, manifest sha256": true,
+  "b1: the sign-off read the base copper": {"routes": "opt.routes", "board": "board.pcbr"},
+  "b2: the sign-off read the kept candidate's copper (5.7)": {"routes": "kept.routes", "board": "kept_board.pcbr"},
+  "the judge dir holds the pin's seal and the pinned files, not the set's ref cache": true,
+  "signoff got judge_dir = the seeded dir and no ref_cache / ref_from": true,
+  "each job had PCB_JENV and its own fresh config copy with the template's hash": true,
+  "rows.jsonl and DONE.json written, every row with pin_check ok": true,
+  "every row records kicad_language: the job copy's language on the PC, null elsewhere": true
+ },
+ "M15 (JM:234, J-A-31)": {
+  "_note": "AUDIT_MERGED M15: at a set's start the driver measures every item of 3.2 again and refuses to start when one differs from JENV.json; each job records the kicad-cli binary's sha256 and version line in the job ledger. JENV.json here is what box/jenv.py collect measures in the driver's own setting (the stub harness first), with stand-in kicad-cli / KiCad python programs that print fixed lines.",
+  "jenv.collect runs in the driver's setting (stand-in KiCad programs)": true,
+  "a JENV.json with one item this machine does not measure: refused before any board, the item named": true,
+  "each job's ledger line records kicad_cli {path, sha256, version}": true
+ },
+ "rejudge_l0 refusals": {
+  "run stops before any board when the pin's preflight fails": true,
+  "one on a pinned file that does not match: a skipped row with pin_check ok false and no sign-off": true
+ },
+ "rejudge_cand run": {
+  "refused without --pin and --jenv": true,
+  "the sign-off read the candidate's opt.routes and board.pcbr": true,
+  "the judge dir seeded from the pin, not the set's judge dir": true,
+  "the job had PCB_JENV and a fresh config copy with the template's hash": true,
+  "the row records kicad_language: the job copy's language on the PC, null elsewhere": true
+ },
+ "M15 part c: run records": {
+  "_note": "RUN_RECORDS.md rules 1-2 (next to the job's log, where its .out/.err land: <out>/logs/) and AUDIT_MERGED M15 (JM 5.6: every job of a scored set has its run record; JM 3.4: the copy's path and hash in it). The driver writes <out>/logs/<id>.RUNARGS.json (rejudge_cand: <id>_<gen>) with jenv.run_record before it starts the job's `one` process; boards/<id> is not used because `one` starts from an empty boards/<id> (rejudge_l0 clears it, rejudge_cand refuses one that exists).",
+  "l0: each job's run record logs/<id>.RUNARGS.json, written before its process started": true,
+  "l0: the record's argv, exe, script, config variable, lock, copy, job dir, environment id, id, log and timeout": true,
+  "cand: the job's run record logs/<id>_<gen>.RUNARGS.json, written before its process started": true,
+  "cand: the record's fields as l0's, and gen": true
+ }
+}

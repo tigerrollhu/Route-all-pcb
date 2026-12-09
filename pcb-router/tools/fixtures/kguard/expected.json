@@ -1,0 +1,61 @@
+{
+ "_note": "FX-KGUARD, written before the code (J, 11-17 13:2x PT). JUDGE_MERGED 2.1: 'A KiCad launch in the pack that does not go through kicad_step.run raises a named error before any KiCad process starts.' Coordinator 11-17 12:5x on J's line 34: option (a): an audit hook installed by harness/kicad_env.py and by a .pth in the pack's venv, KicadLaunchOutsideStep, kicad_step.run's own launch allowed by a thread-local flag; os.system / os.exec* / os.spawn* too; calib_time.py unchanged and refused; jenv's remeasure and kicad_cli_record, f1_run.kicad_versions and ingest._run_kicad through kicad_step.run; kicad_env.py run -- through kicad_step.run; KiCad's Python = kicad_env.py:28-29, :36-37's path, a bare name looked up on PATH, symbolic links not followed. Second 12:5x message: a .pth in KiCad's own Python refuses at start a process started by the pack (script under a pack's code root, or a PCBR_ key) without kicad_step's mark; a python not started by the pack runs as before. 'refused' = KicadLaunchOutsideStep raised; 'ok:<x>' = it ran (the stand-ins are copies of whoami.exe: rc 1 on any argument). Fixture fix 11-17 13:1x, before the code: the first version's empty stand-in files made cmd.exe wait on Windows' can't-run prompt; os.execv runs in a process of its own; record mode uses the stand-in root; the allowed control git --version became shell=True echo ok (git is not on this PATH: FileNotFoundError in the run before the code, 13:09); the time of this note's first line was 13:0x, not 13:2x. Labels for the new kicad_step.run calls (bookkeeping, v2 F4 reading, as the 11-16 17:10 names): kicad_env_run, jenv_measure, kicad_cli_record, f1_cli_version, f1_pcbnew_version; ingest's own steps keep pipeline's names (strip, pass1, ref, fill, ref_fill).",
+ "module": {"exports": true, "installed": true, "mark": true, "guard_file": true},
+ "programs": {"py": true, "cli": true, "with PCB_KICAD_ROOT": [true, true], "linux defaults": [true, true], "linux set": [true, true]},
+ "launch": {
+  "subprocess.run([KiCad's Python, ...])": "refused",
+  "subprocess.Popen([kicad-cli, 'version'])": "refused",
+  "subprocess.run(['x'], executable=KiCad's Python)": "refused",
+  "a kicad-cli in another folder": "refused",
+  "shell=True 'kicad-cli version'": "refused",
+  "shell=True with kicad-cli's quoted path": "refused",
+  "os.system of KiCad's Python": "refused",
+  "os.spawnv of KiCad's Python": "refused",
+  "os.execv of KiCad's Python": "refused",
+  "'python' by name, found on PATH in KiCad's bin": "refused",
+  "timeout 5 <KiCad's Python>": "refused",
+  "this venv's python": "ok:0",
+  "'python' by name, found on PATH in this venv": "ok:0",
+  "shell=True 'echo ok' (no KiCad word)": "ok:0",
+  "kicad_step.run([kicad-cli, 'version'])": "ok:tuple",
+  "pipeline._s0_try([KiCad's Python, ...])": "ok:1",
+  "refusals recorded": 10
+ },
+ "mark": {"run": true, "s0": true},
+ "record": {
+  "kicad_env.py run -- kicad-cli version": [0, ["kicad_env_run"]],
+  "kicad_env.py run -- timeout 5 <KiCad's Python>": [0, ["kicad_env_run"]],
+  "kicad_env.py run -- <this venv's python>: not a KiCad program, run as before": [0, []],
+  "jenv._run (collect / remeasure)": ["jenv_measure"],
+  "jenv.kicad_cli_record, no env": ["kicad_cli_record"],
+  "jenv.kicad_cli_record, a job's env": ["kicad_cli_record"],
+  "f1_run.kicad_versions": ["f1_cli_version", "f1_pcbnew_version"],
+  "ingest._run_kicad(['fill', d])": [["fill"], 0]
+ },
+ "venvs": {"install kicad-python": true, "install venv": true, "check": true},
+ "start check": {
+  "outside, no PCBR_": [0, true, false],
+  "outside, PCBR_": [77, false, true],
+  "inside a pack": [77, false, true],
+  "-c, PCBR_": [77, false, true],
+  "mark": [0, true, false],
+  "venv python, PCBR_": [0, true, false],
+  "through kicad_step.run": [true, true]
+ },
+ "replay": {"_note": "K, 11-17 (coordinator on J's finding): kicad_step.replay_attempt of a replay record as S0 writes it (pipeline._s0_replay: the env without kicad_step's mark), in a driver that imported kicad_env. [error raised in the driver, rc, the script ran, KicadLaunchOutsideStep in the program's stderr]; launch guard: [error raised in the driver, rc] (whoami stand-in: rc 1).", "start check": [null, 0, true, false], "launch guard": [null, 1]},
+ "venv hook": {"refused": [true, true]},
+ "calib_time": {"sha256": "59c81146e0d28ae30e1232d7ad96c96ff9ed81e94e64e45a1cc91011289a38d3", "refused": [true, true, true, false]},
+ "box scripts": {"kpriv": [true, true, false], "install": [true, true]},
+ "real": {
+  "kicad_env.py run -- kicad-cli version": 0,
+  "jenv.kicad_cli_record, a job's env": true,
+  "f1_run.kicad_versions": [true, true],
+  "a direct kicad-cli start": "refused"
+ },
+ "linux": {
+  "_note": "Line 53 (coordinator 11-18 06:2x, J, written before the box run of this version): the wants that differ on Linux; every other want is the same. Stand-ins: #!/bin/sh scripts (exit 1), mode 755, named to kicad_env by PCB_KICAD_PY / PCB_KICAD_CLI (kicad_env.py:36-37). os.spawnv: on POSIX os.py runs it as fork and os.execv; the guard refuses the os.exec event in the forked copy, os.py's bare except turns that into _exit(127): no KiCad process starts (the stand-in would give 1), the caller gets rc 127 and no KicadLaunchOutsideStep, and the refusal is recorded in the forked copy, so this process records 9 (a line for the coordinator: JM 2.1's 'raises a named error' is not seen by the caller there; no pack code calls os.spawn*). calib_time.py: a PC script (its KICAD_PY is the PC's KiCad9 python.exe and free_gb starts powershell), so its run is the PC's case; on Linux the case checks it is still that script.",
+  "programs with PCB_KICAD_PY / PCB_KICAD_CLI": [true, true],
+  "launch": {"os.spawnv of KiCad's Python": "ok:127", "refusals recorded": 9},
+  "calib_time is a PC script": [true, true]
+ }
+}

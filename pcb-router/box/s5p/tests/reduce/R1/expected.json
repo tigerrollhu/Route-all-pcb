@@ -1,0 +1,37 @@
+{
+ "line": "S5F_PLAN STOP parts=R,M gain_BX=0.160 need_BX=0.700 gain_BM=0.160 need_BM=0.500",
+ "exit": 0,
+ "parts_key": true,
+ "_why": [
+  "Timer correction: seconds = (t - 10 r) / 1e9. The profiled cell's S5 wall W = its STAT seconds = 1.000 s (B-X, B-M).",
+  "rep = (50 ms + 10 ms) / W = 0.06; loc = 20 ms / W = 0.02.",
+  "new calls: 420, 0.42 s; sampled new calls: 7, 7 ms; scale = 0.42 / 0.007 = 60 (420 / 7 = 60 by count too).",
+  "far = 60 x (0.5 + 0.4 + 0.4 + 0.2 ms) / W = 0.09 (far candidates in the routed loop + rquery x the miss share, seg + via).",
+  "clear = 60 x (0.2 + 0.1 + 0.2 + 0.1 + 0.1 ms) / W = 0.042 (clear tests, static and routed; far and nested tests left out).",
+  "poly = 60 x (0.3 + 0.1 ms) / W = 0.024 (non-clear tests with a 65+ vertex shape, static and routed).",
+  "rule = 60 x (0.15 + 0.05 ms) / W = 0.012 (rule_far and region left out).",
+  "w: B-X 45 / 100 = 0.45 (need 0.70), B-M 67.5 / 100 = 0.675 (need 0.50).",
+  "Gains: R 0.1056, G 0.0192, K 0.0096, M 0.054, L 0.018 (< 0.03 on both: the memo is M alone).",
+  "B-X leads: R; B-X leads: M (0.1596); then G (K within 0.01, order) at 0.0192 < 0.03: STOP with R, M."
+ ],
+ "reduced": {
+  "rule_cells": {
+   "BX": {"w": 0.45, "shares": {"rep": 0.06, "loc": 0.02, "far": 0.09, "clear": 0.042, "poly": 0.024, "rule": 0.012}},
+   "BM": {"w": 0.675, "shares": {"rep": 0.06, "loc": 0.02, "far": 0.09, "clear": 0.042, "poly": 0.024, "rule": 0.012}}
+  },
+  "pv": {
+   "PV1": {"BI_plain": {"same": true, "backstop": "0"}, "BI_prof": {"same": true, "backstop": "0"},
+           "H17_prof": {"same": true, "backstop": "0"}, "H37_prof": {"same": true, "backstop": "0"},
+           "H06_prof": {"same": true, "backstop": "0"}, "H13_prof": {"same": true, "backstop": "0"}},
+   "PV2": {"BI": {"phase_ratio": 1.0, "mean_ratio": 1.0}, "BX": {"phase_ratio": 1.0, "mean_ratio": 1.0},
+           "BM": {"phase_ratio": 1.0, "mean_ratio": 1.0}},
+   "PV3": {"BI_wall_ratio": 1.05, "BX_work_ratio": 0.9333333333333333, "BM_work_ratio": 0.8888888888888888},
+   "PV4": {"seg": 5535165922, "via": 4744388296},
+   "PV5": {"BX_plain_backstop": "1", "BM_plain_backstop": "1"}
+  },
+  "report": {
+   "BX": {"outside_s": 0.5, "checker_s": 0.5},
+   "BM": {"outside_s": 0.5, "checker_s": 0.5}
+  }
+ }
+}

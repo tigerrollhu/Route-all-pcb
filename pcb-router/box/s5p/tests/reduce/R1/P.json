@@ -1,0 +1,26 @@
+{
+ "schema": "s5p_run/1",
+ "label": "S5 profile: diagnostic; not a gate row",
+ "_fixture": "Toy P.json for chkprof_plan.py reduce: every profiled cell points at prof_toy.json. Made-up STAT values.",
+ "sample_every": 64,
+ "cells": {
+  "BI": {"kind": "identity", "set": "RIfl", "id": "H15_olimex-imx8mp-som-rev-b", "time_limit": "100",
+         "plain": {"rc": 1, "stat": {"seconds": "100.000", "seconds_work": "80.000", "backstop": "0"}, "same": true},
+         "prof": {"rc": 1, "stat": {"seconds": "105.000", "seconds_work": "80.000", "backstop": "0"}, "same": true, "prof_json": "prof_toy.json"}},
+  "BX": {"kind": "BX", "set": "BX", "id": "H15_olimex-imx8mp-som-rev-b", "time_limit": "100",
+         "plain": {"rc": 1, "stat": {"seconds": "400.000", "seconds_work": "45.000", "backstop": "1"}, "same": null},
+         "prof": {"rc": 1, "stat": {"seconds": "1.000", "seconds_work": "42.000", "backstop": "1"}, "same": null, "prof_json": "prof_toy.json"}},
+  "BM": {"kind": "BM", "set": "BM", "id": "H15_olimex-imx8mp-som-rev-b", "time_limit": "100",
+         "plain": {"rc": 1, "stat": {"seconds": "400.000", "seconds_work": "67.500", "backstop": "1"}, "same": null},
+         "prof": {"rc": 1, "stat": {"seconds": "1.000", "seconds_work": "60.000", "backstop": "1"}, "same": null, "prof_json": "prof_toy.json"}},
+  "H17": {"kind": "identity", "set": "RI", "id": "H17_olimex-a64-olinuxino", "time_limit": "100",
+          "prof": {"rc": 1, "stat": {"seconds": "1.000", "seconds_work": "1.000", "backstop": "0"}, "same": true, "prof_json": "prof_toy.json"}},
+  "H37": {"kind": "identity", "set": "RIfl", "id": "H37_thunderscope-rev-5-3", "time_limit": "100",
+          "prof": {"rc": 1, "stat": {"seconds": "1.000", "seconds_work": "1.000", "backstop": "0"}, "same": true, "prof_json": "prof_toy.json"}},
+  "H06": {"kind": "identity", "set": "RI", "id": "H06_antmicro-polarfire-som", "time_limit": "100",
+          "prof": {"rc": 1, "stat": {"seconds": "1.000", "seconds_work": "1.000", "backstop": "0"}, "same": true, "prof_json": "prof_toy.json"}},
+  "H13": {"kind": "identity", "set": "RI", "id": "H13_zynq-7020-som-pinguz", "time_limit": "100",
+          "prof": {"rc": 1, "stat": {"seconds": "1.000", "seconds_work": "1.000", "backstop": "0"}, "same": true, "prof_json": "prof_toy.json"}}
+ },
+ "problems": []
+}

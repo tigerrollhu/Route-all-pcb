@@ -1,0 +1,45 @@
+{
+ "note": "FX-L0 unit rows (JUDGE_MERGED 4.3, X5, X6, X7, X8, X9, X14, 2.8). `_e` stands in for bench.evaluate_row's output. Written before the code.",
+ "rows": {
+  "R1_clean": {"id": "R1_clean", "kinds": [], "vias": 5, "_e": {"c1": true, "c2": true, "c3": true, "c5": true, "all4": true, "vias_ref": 6, "wl": 10.0, "wl_ref_ll": 11.0}},
+  "R2_backstop_pass": {"id": "R2_backstop_pass", "kinds": ["backstop"], "s3_backstop": true, "vias": 6, "_e": {"c1": true, "c2": true, "c3": true, "c5": true, "all4": true, "vias_ref": 6, "wl": 10.0, "wl_ref_ll": 11.0}},
+  "R3_integrity_reject": {"id": "R3_integrity_reject", "kinds": ["integrity reject"], "integrity_ok": false, "vias": 5, "_e": {"c1": true, "c2": true, "c3": true, "c5": true, "all4": true, "vias_ref": 6, "wl": 10.0, "wl_ref_ll": 11.0}},
+  "R4_crash_new": {"id": "R4_crash_new", "kinds": ["crash"], "crash": true, "error": "crash rc=-11 (no fresh row.json)", "_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}},
+  "R5_old_timeout": {"id": "R5_old_timeout", "bench_timed_out": true, "crash": true, "error": "timeout after 900 s", "_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}},
+  "R6_old_crash_nofresh": {"id": "R6_old_crash_nofresh", "crash": true, "error": "crash rc=-11 (no fresh row.json)", "_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}},
+  "R7_old_memcap": {"id": "R7_old_memcap", "crash": true, "error": "memory cap 6.0 GB exceeded (peak 7.10 GB); ", "_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}},
+  "R8_old_detail_signal": {"id": "R8_old_detail_signal", "error": "detail failed rc=-11: segfault", "_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}},
+  "R9_old_ingest_signal": {"id": "R9_old_ingest_signal", "error": "ingest failed rc=-11: Fatal Python error", "_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}},
+  "R10_old_s0j": {"id": "R10_old_s0j", "error": "judge side (S0j, ingest ref) failed rc=1: Traceback", "_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}},
+  "R11_old_signoff_kicad": {"id": "R11_old_signoff_kicad", "error": "signoff failed: RuntimeError('KiCad python signoff.py failed: ')", "_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}},
+  "R12_old_fab_error": {"id": "R12_old_fab_error", "fab_floor_error": "RuntimeError('fab_floor rc=1: x')", "vias": 5, "_e": {"c1": true, "c2": false, "c3": true, "c5": true, "all4": false}},
+  "R13_old_runset": {"id": "R13_old_runset", "crash": true, "error": "run_set: KeyError('x')", "_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}},
+  "R14_old_no_process": {"id": "R14_old_no_process", "error": "something odd happened", "_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}},
+  "R15_old_pcbr_error": {"id": "R15_old_pcbr_error", "error": "pcbr opt exited 2: bad input", "_e": {"c1": false, "c2": false, "c3": false, "c5": false, "all4": false}},
+  "R16_old_integrity": {"id": "R16_old_integrity", "integrity_ok": false, "vias": 5, "_e": {"c1": true, "c2": true, "c3": true, "c5": true, "all4": true, "vias_ref": 6, "wl": 10.0, "wl_ref_ll": 11.0}},
+  "R17_old_backstop_pass": {"id": "R17_old_backstop_pass", "s5_backstop": true, "vias": 5, "_e": {"c1": true, "c2": true, "c3": true, "c5": true, "all4": true, "vias_ref": 6, "wl": 10.0, "wl_ref_ll": 11.0}},
+  "R18_c3s_not_all4": {"id": "R18_c3s_not_all4", "kinds": [], "vias": 5, "_e": {"c1": true, "c2": true, "c3": true, "c5": false, "all4": false, "router_ok": false}},
+  "R19_missing_measure": {"id": "R19_missing_measure", "kinds": ["missing measure"], "_e": {"c1": true, "c2": true, "c3": false, "c5": true, "all4": false}},
+  "R20_equal_vias": {"id": "R20_equal_vias", "kinds": [], "vias": 6, "_e": {"c1": true, "c2": true, "c3": true, "c5": true, "all4": true, "vias_ref": 6, "wl": 10.0, "wl_ref_ll": 11.0}},
+  "R21_pipeline_fields": {"id": "R21_pipeline_fields", "kinds": [], "all4": true, "all4_pipeline": false, "c2_drc_clean": true, "_e": {"c1": true, "c2": true, "c3": true, "c5": true, "all4": true}},
+  "R22_no_pipeline_fields": {"id": "R22_no_pipeline_fields", "kinds": [], "all4": true, "c2_drc_clean": true, "_e": {"c1": true, "c2": true, "c3": true, "c5": true, "all4": true}}
+ },
+ "paired": {
+  "a": {
+   "p1": {"id": "p1", "kinds": [], "_out_unconnected": 0, "wl_mm": 100.0, "vias": 1},
+   "p2": {"id": "p2", "kinds": [], "_out_unconnected": 0, "wl_mm": 150.0, "vias": 1},
+   "p3": {"id": "p3", "kinds": [], "_out_unconnected": 0, "wl_mm": 120.0, "vias": 2},
+   "p4": {"id": "p4", "kinds": [], "_out_unconnected": 0, "wl_mm": null, "vias": 2},
+   "p5": {"id": "p5", "kinds": [], "_out_unconnected": 1, "wl_mm": 80.0, "vias": 0}
+  },
+  "b": {
+   "p1": {"id": "p1", "kinds": [], "_out_unconnected": 0, "wl_mm": 90.0, "vias": 1},
+   "p2": {"id": "p2", "kinds": ["backstop"], "s3_backstop": true, "_out_unconnected": 0, "wl_mm": 160.0, "vias": 1},
+   "p3": {"id": "p3", "kinds": [], "_out_unconnected": 0, "wl_mm": 110.0, "vias": null},
+   "p4": {"id": "p4", "kinds": [], "_out_unconnected": 0, "wl_mm": 100.0, "vias": 2},
+   "p5": {"id": "p5", "kinds": [], "_out_unconnected": 3, "wl_mm": 70.0, "vias": 0}
+  },
+  "ids": ["p1", "p2", "p3", "p4", "p5"]
+ },
+ "lines": [[0, 0], [4, 0], [3, 0], [5, 0], [5, 1], [4, 1], [0, 4], [1, 5], [2, 2], [12, 4]]
+}

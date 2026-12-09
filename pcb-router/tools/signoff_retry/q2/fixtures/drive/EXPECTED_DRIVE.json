@@ -1,0 +1,3567 @@
+{
+ "_note": "Q2 driver fixtures (test_q2drive.py): what each case must give, written before the driver code from MERGED.md 2.0-2.6 and SPEC.md 6. Orders follow 2.1.1 per board, boards in turn. Exit 1 = FAIL or VOID (every reading is VOID until 2.4.5's self-test exists, Part 3), 2 = STOP. Part 5 built 2.4.5's self-test: a plan that plants no change (planted [], every case but the selftest_* ones) reads VOID for want of it; a _why that says \"no 2.4.5 self-test yet\" reads so.",
+ "pass_order": {
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS",
+   "B2": "PASS"
+  },
+  "forced": {
+   "B1": "PASS",
+   "B2": "PASS"
+  },
+  "order": [
+   "sg B1 old 1",
+   "sg B2 old 1",
+   "sg B1 old 2",
+   "sg B2 old 2",
+   "sg B1 old 3",
+   "sg B2 old 3",
+   "sg B1 new 1",
+   "sg B2 new 1",
+   "sg B1 fx 1",
+   "sg B2 fx 1",
+   "sg B1 old 4",
+   "sg B2 old 4",
+   "sg B1 old 5",
+   "sg B2 old 5",
+   "sg B1 old 6",
+   "sg B2 old 6",
+   "sg B1 new 2",
+   "sg B2 new 2",
+   "sg B1 fx 2",
+   "sg B2 fx 2",
+   "sg B1 old 7",
+   "sg B2 old 7",
+   "sg B1 old 8",
+   "sg B2 old 8",
+   "sg B1 old 9",
+   "sg B2 old 9",
+   "sg B1 new 3",
+   "sg B2 new 3",
+   "sg B1 fx 3",
+   "sg B2 fx 3",
+   "sg B1 old 10",
+   "sg B2 old 10"
+  ],
+  "counts": {
+   "sg/B1": {
+    "old": [
+     10,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   },
+   "sg/B2": {
+    "old": [
+     10,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  },
+  "calls": {
+   "sg/B1/old_1": [
+    [
+     "python",
+     0
+    ],
+    [
+     "kicad-cli",
+     0
+    ]
+   ],
+   "sg/B2/new_2": [
+    [
+     "python",
+     0
+    ],
+    [
+     "kicad-cli",
+     0
+    ]
+   ],
+   "sg/B1/fx_1": [
+    [
+     "python",
+     11
+    ],
+    [
+     "python",
+     0
+    ],
+    [
+     "kicad-cli",
+     0
+    ]
+   ],
+   "sg/B2/fx_3": [
+    [
+     "python",
+     11
+    ],
+    [
+     "python",
+     0
+    ],
+    [
+     "kicad-cli",
+     0
+    ]
+   ]
+  }
+ },
+ "nokicad_to_50": {
+  "exit": 1,
+  "verdict": "FAIL",
+  "boards": {
+   "B1": "FAIL"
+  },
+  "order": [
+   "sn B1 old 1",
+   "sn B1 new 1",
+   "sn B1 old 2",
+   "sn B1 new 2",
+   "sn B1 new 3",
+   "sn B1 old 3",
+   "sn B1 old 4",
+   "sn B1 old 5",
+   "sn B1 old 6",
+   "sn B1 old 7",
+   "sn B1 old 8",
+   "sn B1 old 9",
+   "sn B1 old 10",
+   "sn B1 old 11",
+   "sn B1 old 12",
+   "sn B1 old 13",
+   "sn B1 old 14",
+   "sn B1 old 15",
+   "sn B1 old 16",
+   "sn B1 old 17",
+   "sn B1 old 18",
+   "sn B1 old 19",
+   "sn B1 old 20",
+   "sn B1 old 21",
+   "sn B1 old 22",
+   "sn B1 old 23",
+   "sn B1 old 24",
+   "sn B1 old 25",
+   "sn B1 old 26",
+   "sn B1 old 27",
+   "sn B1 old 28",
+   "sn B1 old 29",
+   "sn B1 old 30",
+   "sn B1 old 31",
+   "sn B1 old 32",
+   "sn B1 old 33",
+   "sn B1 old 34",
+   "sn B1 old 35",
+   "sn B1 old 36",
+   "sn B1 old 37",
+   "sn B1 old 38",
+   "sn B1 old 39",
+   "sn B1 old 40",
+   "sn B1 old 41",
+   "sn B1 old 42",
+   "sn B1 old 43",
+   "sn B1 old 44",
+   "sn B1 old 45",
+   "sn B1 old 46",
+   "sn B1 old 47",
+   "sn B1 old 48",
+   "sn B1 old 49",
+   "sn B1 old 50"
+  ],
+  "counts": {
+   "sn/B1": {
+    "old": [
+     50,
+     50
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  },
+  "reasons_has": {
+   "sn/B1": [
+    "FAIL:difference_majority"
+   ]
+  },
+  "need_old": {
+   "sn/B1": 50
+  },
+  "rounds": {
+   "sn/B1": [
+    12,
+    22,
+    32,
+    42,
+    50
+   ]
+  },
+  "calls": {
+   "sn/B1/old_1": [],
+   "sn/B1/new_3": []
+  }
+ },
+ "extra_settle": {
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "order": [
+   "sn B1 old 1",
+   "sn B1 new 1",
+   "sn B1 old 2",
+   "sn B1 new 2",
+   "sn B1 new 3",
+   "sn B1 old 3",
+   "sn B1 old 4",
+   "sn B1 old 5",
+   "sn B1 old 6",
+   "sn B1 old 7",
+   "sn B1 old 8",
+   "sn B1 old 9",
+   "sn B1 old 10",
+   "sn B1 old 11",
+   "sn B1 old 12"
+  ],
+  "counts": {
+   "sn/B1": {
+    "old": [
+     12,
+     12
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  },
+  "need_old": {
+   "sn/B1": 12
+  },
+  "rounds": {
+   "sn/B1": [
+    12
+   ]
+  }
+ },
+ "crash_spacer": {
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS",
+   "B2": "PASS"
+  },
+  "order": [
+   "sg B1 old 1",
+   "sg B2 old 1",
+   "sg B1 old 2",
+   "sg B2 old 2",
+   "sg B1 old 3",
+   "sg B2 old 3",
+   "sg B1 new 1",
+   "sg B2 new 1",
+   "sg B1 old 4",
+   "sg B2 old 4",
+   "sg B1 old 5",
+   "sg B2 old 5",
+   "sg B1 old 6",
+   "sg B2 old 6",
+   "sg B1 new 2",
+   "sg B2 new 2",
+   "sg B1 old 7",
+   "sg B2 old 7",
+   "sg B1 old 8",
+   "sg B2 old 8",
+   "sg B1 old 9",
+   "sg B2 old 9",
+   "sg B1 new 3",
+   "sg B2 new 3",
+   "sg B1 old 10",
+   "sg B2 old 10",
+   "sg B1 spacer",
+   "sg B2 old 11"
+  ],
+  "status": {
+   "sg/B2/old_10": "crash_touched",
+   "sg/B2/old_11": "clean"
+  },
+  "counts": {
+   "sg/B1": {
+    "old": [
+     10,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   },
+   "sg/B2": {
+    "old": [
+     11,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  },
+  "spacers": [
+   "sg/B1/spacer_1"
+  ],
+  "calls": {
+   "sg/B2/old_10": [
+    [
+     "python",
+     0
+    ],
+    [
+     "kicad-cli",
+     3221225477
+    ]
+   ],
+   "sg/B2/old_11": [
+    [
+     "python",
+     0
+    ],
+    [
+     "kicad-cli",
+     0
+    ]
+   ]
+  },
+  "box": {
+   "_why": "Line 53, on Linux: the KiCad crash is a death by SIGSEGV (-11; fakekicad.py dies by the signal), not 0xC0000005; the rest as on the PC",
+   "calls": {
+    "sg/B2/old_10": [
+     [
+      "python",
+      0
+     ],
+     [
+      "kicad-cli",
+      -11
+     ]
+    ],
+    "sg/B2/old_11": [
+     [
+      "python",
+      0
+     ],
+     [
+      "kicad-cli",
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "start_cap": {
+  "exit": 1,
+  "verdict": "FAIL",
+  "boards": {
+   "B1": "FAIL",
+   "B2": "PASS"
+  },
+  "order": [
+   "sg B1 old 1",
+   "sg B2 old 1",
+   "sg B1 old 2",
+   "sg B2 old 2",
+   "sg B1 old 3",
+   "sg B2 old 3",
+   "sg B1 old 4",
+   "sg B2 new 1",
+   "sg B1 new 1",
+   "sg B2 old 4",
+   "sg B1 new 2",
+   "sg B2 old 5",
+   "sg B1 new 3",
+   "sg B2 old 6",
+   "sg B1 new 4",
+   "sg B2 new 2",
+   "sg B1 new 5",
+   "sg B2 old 7",
+   "sg B1 new 6",
+   "sg B2 old 8",
+   "sg B1 new 7",
+   "sg B2 old 9",
+   "sg B1 new 8",
+   "sg B2 new 3",
+   "sg B1 new 9",
+   "sg B2 old 10",
+   "sg B1 old 5",
+   "sg B1 old 6",
+   "sg B1 old 7",
+   "sg B1 old 8",
+   "sg B1 old 9",
+   "sg B1 old 10",
+   "sg B1 old 11"
+  ],
+  "counts": {
+   "sg/B1": {
+    "old": [
+     11,
+     10
+    ],
+    "new": [
+     9,
+     0
+    ]
+   },
+   "sg/B2": {
+    "old": [
+     10,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  },
+  "reasons_has": {
+   "sg/B1": [
+    "FAIL:arm_short"
+   ]
+  },
+  "notes_has": {
+   "sg/B1": "cap of 9"
+  },
+  "status": {
+   "sg/B1/old_1": "crash_touched",
+   "sg/B1/new_9": "crash_touched"
+  },
+  "calls": {
+   "sg/B1/new_9": [
+    [
+     "python",
+     0
+    ],
+    [
+     "kicad-cli",
+     3221225477
+    ]
+   ]
+  },
+  "box": {
+   "_why": "Line 53, on Linux: the KiCad crash is a death by SIGSEGV (-11; fakekicad.py dies by the signal), not 0xC0000005; the rest as on the PC",
+   "calls": {
+    "sg/B1/new_9": [
+     [
+      "python",
+      0
+     ],
+     [
+      "kicad-cli",
+      -11
+     ]
+    ]
+   }
+  }
+ },
+ "single_board_chain": {
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "VOID"
+  },
+  "order": [
+   "s0 B1 old 1",
+   "s0 B1 old 2",
+   "s0 B1 old 3",
+   "s0 B1 new 1",
+   "s0 B1 old 4",
+   "s0 B1 old 5",
+   "s0 B1 old 6",
+   "s0 B1 new 2",
+   "s0 B1 old 7",
+   "s0 B1 old 8",
+   "s0 B1 old 9",
+   "s0 B1 new 3",
+   "s0 B1 old 10",
+   "s1 B1 old 1",
+   "s1 B1 new 1",
+   "s1 B1 old 2",
+   "s1 B1 new 2",
+   "s1 B1 new 3",
+   "s0 B1 old 11",
+   "s0 B1 old 12",
+   "s0 B1 old 13",
+   "s0 B1 new 4",
+   "s0 B1 old 14",
+   "s0 B1 old 15",
+   "s0 B1 old 16",
+   "s0 B1 new 5",
+   "s0 B1 old 17",
+   "s0 B1 old 18",
+   "s0 B1 old 19",
+   "s0 B1 new 6",
+   "s0 B1 old 20",
+   "s1 B1 old 3",
+   "s1 B1 new 4",
+   "s1 B1 old 4",
+   "s1 B1 new 5",
+   "s1 B1 new 6"
+  ],
+  "status": {
+   "s0/B1/old_1": "crash_touched",
+   "s0/B1/old_2": "clean"
+  },
+  "counts": {
+   "s0/B1": {
+    "old": [
+     20,
+     19
+    ],
+    "new": [
+     6,
+     6
+    ]
+   },
+   "s1/B1": {
+    "old": [
+     4,
+     4
+    ],
+    "new": [
+     6,
+     6
+    ]
+   }
+  },
+  "reasons_has": {
+   "s0/B1": [
+    "VOID:old_short"
+   ]
+  },
+  "notes_has": {
+   "s0/B1": "not started"
+  },
+  "frozen_source": {
+   "s1/B1/s0out": "runs/s0/B1/runs/old_2"
+  },
+  "calls": {
+   "s0/B1/old_1": [
+    [
+     "python",
+     0
+    ],
+    [
+     "kicad-cli",
+     3221225477
+    ]
+   ]
+  },
+  "_part4": "Part 4 V8 (final 2.4.2, M72; changed before the driver code, 11-17): the extension is made for every VOID board, once, before the verdict: one more full set of runs under 2.1.1 in each of the board's segments (10 old and 3 new per new arm in a KiCad segment; old, new, old, new, new in a no-KiCad one), pooled with the first; more old runs on demand only while the board's old need is below 50. B1 is VOID (s0's old arm short, 9 of 10): s0 gets 13 more starts, s1 5 more; s0's crash-touched old_1 is still not replaced (one board), so s0 stays short (19 of 20): VOID.",
+  "pooled": {
+   "s0/B1": 1,
+   "s1/B1": 1
+  },
+  "box": {
+   "_why": "Line 53, on Linux: the KiCad crash is a death by SIGSEGV (-11; fakekicad.py dies by the signal), not 0xC0000005; the rest as on the PC",
+   "calls": {
+    "s0/B1/old_1": [
+     [
+      "python",
+      0
+     ],
+     [
+      "kicad-cli",
+      -11
+     ]
+    ]
+   }
+  }
+ },
+ "driver_kill": {
+  "_why": "Re-check Y7, read again for the P2 check's P1 (甲, coordinator 11-16 22:18; written before the code change): only a crash takes a run out of the reading (2.5.2). Each new run's DRC hangs and the driver's wall limit kills the tree: the killed kicad-cli is a crash (a signal the code under test did not send), so each new run is crash-touched with a kind no old run shows. Single board: each replacement is not started (R35), so 2.1.1's 13 starts run in order, then the unseen kind calls for the extra controls, 10 old runs at a time up to 50 (2.1.1, 2.5.4). FAIL: the new arm 0 of 3 clean while the old arm reaches, and the crash kind in three runs.",
+  "exit": 1,
+  "verdict": "FAIL",
+  "boards": {
+   "B1": "FAIL"
+  },
+  "order": [
+   "sg B1 old 1",
+   "sg B1 old 2",
+   "sg B1 old 3",
+   "sg B1 new 1",
+   "sg B1 old 4",
+   "sg B1 old 5",
+   "sg B1 old 6",
+   "sg B1 new 2",
+   "sg B1 old 7",
+   "sg B1 old 8",
+   "sg B1 old 9",
+   "sg B1 new 3",
+   "sg B1 old 10",
+   "sg B1 old 11",
+   "sg B1 old 12",
+   "sg B1 old 13",
+   "sg B1 old 14",
+   "sg B1 old 15",
+   "sg B1 old 16",
+   "sg B1 old 17",
+   "sg B1 old 18",
+   "sg B1 old 19",
+   "sg B1 old 20",
+   "sg B1 old 21",
+   "sg B1 old 22",
+   "sg B1 old 23",
+   "sg B1 old 24",
+   "sg B1 old 25",
+   "sg B1 old 26",
+   "sg B1 old 27",
+   "sg B1 old 28",
+   "sg B1 old 29",
+   "sg B1 old 30",
+   "sg B1 old 31",
+   "sg B1 old 32",
+   "sg B1 old 33",
+   "sg B1 old 34",
+   "sg B1 old 35",
+   "sg B1 old 36",
+   "sg B1 old 37",
+   "sg B1 old 38",
+   "sg B1 old 39",
+   "sg B1 old 40",
+   "sg B1 old 41",
+   "sg B1 old 42",
+   "sg B1 old 43",
+   "sg B1 old 44",
+   "sg B1 old 45",
+   "sg B1 old 46",
+   "sg B1 old 47",
+   "sg B1 old 48",
+   "sg B1 old 49",
+   "sg B1 old 50"
+  ],
+  "driver_killed": [
+   "sg/B1/new_1",
+   "sg/B1/new_2",
+   "sg/B1/new_3"
+  ],
+  "status": {
+   "sg/B1/old_1": "clean",
+   "sg/B1/new_1": "crash_touched",
+   "sg/B1/new_2": "crash_touched",
+   "sg/B1/new_3": "crash_touched",
+   "sg/B1/old_50": "clean"
+  },
+  "counts": {
+   "sg/B1": {
+    "old": [
+     50,
+     50
+    ],
+    "new": [
+     3,
+     0
+    ]
+   }
+  },
+  "reasons_has": {
+   "sg/B1": [
+    "FAIL:arm_short",
+    "FAIL:crash_kind"
+   ]
+  },
+  "notes_has": {
+   "sg/B1": "replacement of new not started"
+  },
+  "calls": {
+   "sg/B1/new_1": [
+    [
+     "python",
+     0
+    ],
+    [
+     "kicad-cli",
+     null
+    ]
+   ],
+   "sg/B1/old_1": [
+    [
+     "python",
+     0
+    ],
+    [
+     "kicad-cli",
+     0
+    ]
+   ]
+  },
+  "rounds": {
+   "sg/B1": [
+    20,
+    30,
+    40,
+    50
+   ]
+  }
+ },
+ "kill_two_boards": {
+  "_why": "The P2 check's P1 probe (甲, coordinator 11-16 22:18; written before the code change). Two boards; B1's new_1 (B1's 4th start) hangs in its DRC and the driver's wall limit (20 s) kills it. The old reading (R37) took it out of the reading, replaced it and B1 PASSed. By 2.5.2 only a crash takes a run out: the kill ended a live kicad-cli, a crash of a kind no old run shows, so new_1 is crash-touched (RUN.json driver_killed), replaced after a run of B2 (new_2), and the unseen kind calls for B1's extra controls up to 50 old runs; one such new run: B1 VOID (2.5.4). B2 PASS. The test VOID (also: no 2.4.5 self-test yet).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "VOID",
+   "B2": "PASS"
+  },
+  "driver_killed": [
+   "sg/B1/new_1"
+  ],
+  "status": {
+   "sg/B1/new_1": "crash_touched",
+   "sg/B1/new_2": "clean",
+   "sg/B1/new_4": "clean",
+   "sg/B2/new_3": "clean"
+  },
+  "counts": {
+   "sg/B1": {
+    "old": [
+     60,
+     60
+    ],
+    "new": [
+     7,
+     6
+    ]
+   },
+   "sg/B2": {
+    "old": [
+     10,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  },
+  "reasons_has": {
+   "sg/B1": [
+    "VOID:crash_kind"
+   ]
+  },
+  "rounds": {
+   "sg/B1": [
+    20,
+    30,
+    40,
+    50
+   ],
+   "sg/B2": []
+  },
+  "n_starts": 80,
+  "_part4": "Part 4 V8 (final 2.4.2, M72; changed before the driver code, 11-17): the extension is made for every VOID board, once, before the verdict: one more full set of runs under 2.1.1 in each of the board's segments (10 old and 3 new per new arm in a KiCad segment; old, new, old, new, new in a no-KiCad one), pooled with the first; more old runs on demand only while the board's old need is below 50. B1 is VOID after the first reading: 13 more starts of B1 (old_51..old_60, new_5..new_7), all clean; pooled, B1 still VOID (the unseen crash kind in one new run). 67 + 13 = 80 starts.",
+  "pooled": {
+   "sg/B1": 1,
+   "sg/B2": 0
+  }
+ },
+ "own_timeout": {
+  "_why": "Re-check Y7, 11-16, before the comparator and driver change: the code's own time limit on one DRC attempt (2 s) at old_2 (start 2) and new_2 (start 8); the attempt is killed (a start with no end), recorded as a timed-out try, and tried again to a normal end. Per call, the record covers the start with no end: both runs are clean; PASS (the test is VOID until 2.4.5's self-test exists).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "order": [
+   "sg B1 old 1",
+   "sg B1 old 2",
+   "sg B1 old 3",
+   "sg B1 new 1",
+   "sg B1 old 4",
+   "sg B1 old 5",
+   "sg B1 old 6",
+   "sg B1 new 2",
+   "sg B1 old 7",
+   "sg B1 old 8",
+   "sg B1 old 9",
+   "sg B1 new 3",
+   "sg B1 old 10"
+  ],
+  "no_end_ok": [
+   "sg/B1/old_2",
+   "sg/B1/new_2"
+  ],
+  "status": {
+   "sg/B1/old_2": "clean",
+   "sg/B1/new_2": "clean"
+  },
+  "counts": {
+   "sg/B1": {
+    "old": [
+     10,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  },
+  "kstep": {
+   "sg/B1/old_1": [],
+   "sg/B1/old_2": [
+    [
+     false
+    ],
+    [
+     true,
+     false
+    ]
+   ],
+   "sg/B1/new_2": [
+    [
+     false
+    ],
+    [
+     true,
+     false
+    ]
+   ]
+  },
+  "calls": {
+   "sg/B1/old_2": [
+    [
+     "python",
+     0
+    ],
+    [
+     "kicad-cli",
+     null
+    ],
+    [
+     "kicad-cli",
+     0
+    ]
+   ]
+  }
+ },
+ "lang_config": {
+  "_why": "LANG_CFG_CHECK, coordinator 11-16 17:43, before the driver change: every KiCad process runs with the plan's language (PCB_KICAD_LANG zh_CN.UTF-8, not the inherited C.UTF-8; on POSIX LANG = LC_ALL = it, set by kicad_env.py) and with the run's own fresh copy of the pinned config template (G11); 13 runs of two KiCad processes each.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 13,
+  "kenv_rows": 26
+ },
+ "user_config_written": {
+  "_why": "The director, 11-16: no KiCad process on the PC uses or writes the user's own config. old_1's DRC writes it: the driver stops after that run.",
+  "exit": 2,
+  "stop_has": "user's KiCad config",
+  "n_starts": 1,
+  "user_config_written": true
+ },
+ "config_no_template": {
+  "_why": "The plan names the pinned config template; none is refused before any run.",
+  "exit": 2,
+  "stop_has": "kicad_config",
+  "no_runs": true
+ },
+ "config_no_cache": {
+  "_why": "P2 check P2 (乙; coordinator 11-16 22:18; written before the code change): the plan's kicad_config.env names no KiCad cache dir (KICAD_CACHE_HOME on the PC, XDG_CACHE_HOME on the box), so the runs would share the user's cache: refused before any run (2.0.4 'an empty KiCad cache directory'; JUDGE_MERGED 3.4; box/kcfg.py's per-job keys).",
+  "exit": 2,
+  "stop_has": "kicad_config",
+  "no_runs": true
+ },
+ "driver_record": {
+  "_why": "P2 check P4 (乙; coordinator 11-16 22:18; written before the code change): 2.7.1 freezes the board list with the driver's commit, so the driver records its own files by sha256 and their commit, read by itself, in GATE.json and READING.json. A no-KiCad board, 2 old and 3 new runs, every reading VOID until 2.4.5's self-test exists. P2 check P5 (rule 6): the read-out states System's cores at the start of the runs (from the quiet checks, fakequiet: 0.5) and during them (from system_sample at each run's start and end: 0.25), with the machine's busy cores (2.0), as min and max. P2 check P19: started by the venv's launcher, <DRIVER_PIDS> holds the driver and that launcher (two pids, the launcher the harness started).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5,
+  "driver_record": true,
+  "gate_expected": true,
+  "system_read": {
+   "start_cores": [
+    0.5,
+    0.5
+   ],
+   "during_cores": [
+    0.25,
+    0.25
+   ],
+   "busy_cores": [
+    2.0,
+    2.0
+   ]
+  },
+  "quiet_pids": "launcher",
+  "box": {
+   "_why": "Line 53, on Linux: the venv's python is the driver itself (no launcher process, as on Windows): <DRIVER_PIDS> holds the pid the harness started, only",
+   "quiet_pids": "driver_only"
+  }
+ },
+ "driver_dirty": {
+  "_why": "P2 check P4 (乙): a driver file with a change not committed (q2cmp.py) cannot be named by a commit: refused before any run.",
+  "exit": 2,
+  "stop_has": "driver files",
+  "no_runs": true
+ },
+ "system_sample_missing": {
+  "_why": "P2 check P5 (乙; RUN_RECORDS.md rule 6: every read-out states System's cores at the start and during the run): on the PC the plan must name driver.system_sample; refused before any run.",
+  "exit": 2,
+  "stop_has": "system_sample",
+  "no_runs": true,
+  "pc_only": "driver.system_sample is the PC's: Windows' System process (pid 4) sampled by q2quiet.ps1 -Sample; a box plan names none (validate_driver)"
+ },
+ "quiet_pairing": {
+  "_why": "P2 check P6 (乙; written before the code change): q2quiet.ps1 pairs its two perf samples by process (IDProcess and start time), not by instance name. The checker's example replayed (-Replay): pid 2222 used 3 cores and changed its instance name from python#1 to python when pid 1111 ended; a node process that started between the samples used 0.9 cores. Rule 6: FAIL.",
+  "exit": 1,
+  "out_has": [
+   "max_single=3",
+   "foreign_sum_cores=3.9",
+   "-> FAIL"
+  ],
+  "pc_only": "q2quiet.ps1 is the PC's rule 6 check (PowerShell over Windows' process performance counters); the box's check is box/quiet.py's sample, which has its own cases"
+ },
+ "tree_late": {
+  "_why": "P2 check P7 (乙; written before the code change): 2.0.4 gives each run its own process tree, and runs of one board never overlap. old_1 leaves a process that writes late.txt 3 s after old_1's main process ended; the driver waits for the whole tree to end before it renames the run dir, so late.txt is in old_1's dir only. Board PASS, test VOID (no 2.4.5 self-test yet).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5,
+  "late_in": {
+   "sn/B1/old_1": [
+    "old_1"
+   ]
+  }
+ },
+ "tree_stuck": {
+  "_why": "P2 check P7 (乙): old_1 leaves a process that would live 120 s; with driver.tree_wait_s 3 the driver ends it before the next run, RUN.json tree says it had not ended, and the reading lists a set-up failure (the run's process tree outlived it). The board's runs read as usual.",
+  "exit": 1,
+  "verdict": "VOID",
+  "n_starts": 5,
+  "tree_left": [
+   "sn/B1/old_1"
+  ],
+  "detached_dead": true,
+  "setup_has": [
+   "process tree"
+  ]
+ },
+ "unexpected_error": {
+  "_why": "P2 check P8 (丙; written before the code change): an error the driver does not foresee (the plan's run.cwd names no folder, so the run cannot start) ends the driver with STOP.json holding the traceback and exit 3, never exit 1 (FAIL / VOID).",
+  "exit": 3,
+  "stop_has": "unexpected",
+  "stop_trace_has": "Error"
+ },
+ "quiet_pids_base": {
+  "_why": "P2 check P19 (丙; written before the code change): started by the base python (no venv launcher), the driver's parent is the harness; <DRIVER_PIDS> must be the driver's own pid only (rule 6: a process outside our own run is foreign).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5,
+  "quiet_pids": "driver_only"
+ },
+ "kill_no_end": {
+  "_why": "P2 check P23 (丙; written before the code change): after the wall limit (10 s) the driver ends the run's tree and waits at most driver.kill_wait_s (3 s). With the test hook the tree does not end: the driver stops (STOP.json), it does not wait for ever; the fake KiCad is gone when the driver has ended (G5).",
+  "exit": 2,
+  "stop_has": "did not end",
+  "n_starts": 1
+ },
+ "real_path": {
+  "_why": "P2 check P22 (丙; written before the code change): the real test path, never run by a fixture: no fixture key, 2.1.3 (b)'s 14 boards on line b, no --fixture, the rule 6 check and the System sample through <Q2>\\q2quiet.ps1 (a committed stand-in; P21). A no-KiCad segment, 14 x 5 runs, each board PASS; the reading names no fixture; the test VOID only for want of 2.4.5's self-test (exit 1).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "0003_kitspace_grove_adaptor": "PASS",
+   "0018_Hardware_Playground_hy_adapter": "PASS",
+   "0022_OpenVNAVI_motor unit": "PASS",
+   "0024_memsarray_mems_modules": "PASS",
+   "0046_mearm-base-pcb_ServoPCB": "PASS",
+   "0091_rufs_dra818v_breakout_board": "PASS",
+   "0344_mavbridge_mavbridge": "PASS",
+   "0448_uedaino_uedaino": "PASS",
+   "0571_Brushless_ESC_Brushless_ESC": "PASS",
+   "0599_RGBMatrixPanelCPLD-PhotonBackpack_RGBMatrixPanel_CPLD": "PASS",
+   "0511_boatcontrol_CommonCathode60A": "PASS",
+   "0532_rxadc_14_rxadc_14": "PASS",
+   "0673_kitspace_40-channel-hv-switching-board": "PASS",
+   "H32_allwinner-h616-devboard-ddr3-kononenko-k": "PASS"
+  },
+  "n_starts": 70,
+  "not_fixture": true,
+  "box": {
+   "_why": "Line 53, on Linux: the box's real path (validate_driver): the rule 6 quiet check is box/quiet.py's sample until one is quiet (quiet_check names no program) and there is no System sample, so every RUN.json states system null (G13, system_none); box/quiet.py and box/jenv.py are the committed stand-ins; the rest as on the PC",
+   "system_none": true
+  }
+ },
+ "real_quiet_argv": {
+  "_why": "P2 check P21 (丙): on the real path the rule 6 check is the committed q2quiet.ps1; a plan that names another program as its quiet check is refused before any run.",
+  "exit": 2,
+  "stop_has": "quiet_check",
+  "no_runs": true
+ },
+ "seg_setup_rc": {
+  "_why": "P2 check P22 (丙): an exit status the segment names in run.setup_rc (q2seg.py's 3: the tree lacks the function or module) means the run could not be set up: a set-up failure in the reading, not an output two arms can share.",
+  "exit": 1,
+  "verdict": "VOID",
+  "setup_has": [
+   "setup_rc"
+  ]
+ },
+ "seg_q2seg_no_setup_rc": {
+  "_why": "P2 check P22 (丙): a segment that runs q2seg.py must name q2seg's exit 3 in run.setup_rc; refused before any run.",
+  "exit": 2,
+  "stop_has": "setup_rc",
+  "no_runs": true
+ },
+ "q2seg_units": {
+  "_why": "P2 check P22 (丙; written before the code change): q2seg.py on a stub code tree (fixtures/drive/segtree). Each command calls the tree's own function with the arguments q2seg.py's docstring names; exit 0 ok, 1 the code raised (an output), 3 the tree lacks the function or the module (signoff_no_module: a tree with no signoff.py, read as the code's own failure before).",
+  "subs": {
+   "signoff": {
+    "exit": 0,
+    "ok": true,
+    "calls": [
+     "signoff"
+    ],
+    "args": {
+     "wd": "<WD>",
+     "orig": "<ORIG>",
+     "routes": "<WD>/opt.routes",
+     "ref_cache": "<JD>/ref",
+     "ref_from": null,
+     "time_s": null,
+     "out": "<WD>/row.json",
+     "judge_dir": "<JD>"
+    },
+    "api": "ref_cache"
+   },
+   "signoff_where": {
+    "exit": 3,
+    "missing": true,
+    "error_has": "where",
+    "calls": []
+   },
+   "signoff_raises": {
+    "exit": 1,
+    "ok": false,
+    "missing": null,
+    "error_has": "stub signoff failed",
+    "calls": [
+     "signoff"
+    ]
+   },
+   "signoff_no_module": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "calls": []
+   },
+   "prime_ref": {
+    "exit": 0,
+    "ok": true,
+    "ref_s": 1.23,
+    "calls": [
+     "ref_stats"
+    ],
+    "args": {
+     "orig": "<ORIG>",
+     "ref_dir": "<JD>/ref",
+     "ref_from": null
+    },
+    "api": "ref_from"
+   },
+   "repair_pick": {
+    "exit": 0,
+    "ok": true,
+    "open": [
+     1,
+     2,
+     4
+    ],
+    "drop": [
+     3
+    ],
+    "files": [
+     "rep2_in.routes"
+    ],
+    "calls": [
+     "_drc_nets",
+     "_strip_nets"
+    ]
+   },
+   "repair_opt": {
+    "exit": 0,
+    "ok": true,
+    "rc": 0,
+    "files": [
+     "rep2.routes"
+    ],
+    "calls": [
+     "_run_router"
+    ],
+    "args": {
+     "backstop": 90.0
+    }
+   },
+   "signoff_jd": {
+    "exit": 0,
+    "ok": true,
+    "api": "judge_dir",
+    "calls": [
+     "signoff"
+    ],
+    "args": {
+     "wd": "<WD>",
+     "orig": "<ORIG>",
+     "routes": "<WD>/opt.routes",
+     "time_s": null,
+     "out": "<WD>/row.json",
+     "judge_dir": "<JD>",
+     "where": "S6"
+    },
+    "args_absent": [
+     "ref_cache",
+     "ref_from"
+    ]
+   },
+   "signoff_jd_where": {
+    "exit": 0,
+    "ok": true,
+    "api": "judge_dir",
+    "calls": [
+     "signoff"
+    ],
+    "args": {
+     "where": "M3",
+     "judge_dir": "<JD>"
+    },
+    "args_absent": [
+     "ref_cache",
+     "ref_from"
+    ]
+   },
+   "prime_jd": {
+    "exit": 0,
+    "ok": true,
+    "api": "no_ref_from",
+    "ref_s": 1.23,
+    "calls": [
+     "ref_stats"
+    ],
+    "args": {
+     "orig": "<ORIG>",
+     "ref_dir": "<JD>/ref"
+    },
+    "args_absent": [
+     "ref_from"
+    ]
+   },
+   "prime_jd_ref_from": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "api": "no_ref_from",
+    "error_has": "takes no ref_from",
+    "calls": []
+   },
+   "signoff_unknown": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "not a sign-off API",
+    "calls": []
+   },
+   "prime_unknown": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "not a sign-off API",
+    "calls": []
+   }
+  },
+  "_why_s2": "S2 (the coordinator 11-18 07:4x; D's job b: q2seg.py called the link routers' signoff with ref_cache / ref_from and ref_stats with three arguments, a TypeError, rc 1): each tree is called with its own API, told by its parameter names. segtree: the ref_cache API (9c73490); segtree_jd: the link routers' judge_dir API (e5230fa, 9739c14), never handed ref_cache or ref_from, its reference read at <JD>/ref; a --ref-from it cannot take and a signature q2seg.py does not know exit 3 (the run cannot be set up)",
+  "link_subs": {
+   "route": {
+    "exit": 0,
+    "ok": true,
+    "rc": 0,
+    "calls": [
+     "pipeline"
+    ],
+    "pcbr_is_map": true,
+    "call_args": {
+     "0": {
+      "from_stage": "S3",
+      "threads": 4,
+      "id": "B1",
+      "pcbr": "pcbr"
+     }
+    },
+    "wd_files": [
+     "opt.routes",
+     "row.json"
+    ]
+   },
+   "route_fails": {
+    "exit": 1,
+    "ok": false,
+    "missing": null,
+    "rc": 1,
+    "calls": [
+     "pipeline"
+    ]
+   },
+   "route_unknown": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "--from-stage",
+    "calls": []
+   },
+   "route_not_in_map": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "for the tree's commit",
+    "calls": []
+   },
+   "route_pcbr_sha": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "sha256",
+    "calls": []
+   },
+   "route_no_map": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "--pcbr-map",
+    "calls": []
+   },
+   "route_bad_args": {
+    "exit": 3,
+    "stderr_has": "--bogus",
+    "calls": []
+   },
+   "route_no_threads": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "--threads",
+    "calls": []
+   },
+   "route_env_stop": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "rc": 79,
+    "error_has": "STOP_RC 79",
+    "calls": [
+     "pipeline"
+    ]
+   },
+   "reference": {
+    "exit": 0,
+    "ok": true,
+    "api": "no_ref_from",
+    "calls": [
+     "_run_pass1",
+     "_run_fill",
+     "_run",
+     "ref_stats"
+    ],
+    "pcbr_is_map": true,
+    "call_args": {
+     "0": {
+      "key": "S0j",
+      "timeout": 300,
+      "locked": true
+     },
+     "1": {
+      "timeout": 300,
+      "locked": true
+     },
+     "2": {
+      "pcbr": "pcbr",
+      "timeout": 3600
+     }
+    },
+    "jd_files": [
+     "board.pcbr",
+     "human.routes",
+     "human_trim.routes",
+     "human_stats.json",
+     "ingest_report.json",
+     "ref/ref_stats.json"
+    ],
+    "jd_absent": [
+     "model.json"
+    ],
+    "s0h_has": {
+     "rc": 0,
+     "timeout": false,
+     "set_aside": false
+    }
+   },
+   "reference_s0h_fails": {
+    "exit": 0,
+    "ok": true,
+    "calls": [
+     "_run_pass1",
+     "_run_fill",
+     "_run",
+     "ref_stats"
+    ],
+    "s0h_has": {
+     "rc": 1,
+     "set_aside": true
+    },
+    "jd_files": [
+     "human_trim.routes.s0h_failed"
+    ],
+    "jd_absent": [
+     "human_trim.routes"
+    ]
+   },
+   "reference_no_human": {
+    "exit": 0,
+    "ok": true,
+    "calls": [
+     "_run_pass1",
+     "_run_fill",
+     "ref_stats"
+    ],
+    "s0h": null,
+    "jd_absent": [
+     "human_trim.routes"
+    ]
+   },
+   "reference_unknown": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "_run_pass1",
+    "calls": []
+   },
+   "reference_pcbr_sha": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "sha256",
+    "calls": []
+   },
+   "reference_limit_m90": {
+    "exit": 0,
+    "ok": true,
+    "calls": [
+     "_run_pass1",
+     "_run_fill",
+     "_run",
+     "ref_stats"
+    ],
+    "call_args": {
+     "0": {
+      "timeout": 120
+     },
+     "1": {
+      "timeout": 120
+     }
+    }
+   },
+   "reference_no_limits_m": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "LIMITS_M",
+    "calls": []
+   },
+   "reference_keyerror": {
+    "exit": 1,
+    "ok": false,
+    "missing": null,
+    "error_has": "KeyError",
+    "calls": [
+     "_run_pass1"
+    ]
+   },
+   "reference_env_stop": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "KicadRunStop",
+    "calls": [
+     "_run_pass1"
+    ]
+   },
+   "reference_ref_env": {
+    "exit": 0,
+    "ok": true,
+    "calls": [
+     "_run_pass1",
+     "_run_fill",
+     "_run",
+     "ref_stats"
+    ],
+    "call_args": {
+     "0": {
+      "env_seen": []
+     }
+    }
+   },
+   "reference_no_ref_env_keys": {
+    "exit": 3,
+    "ok": false,
+    "missing": true,
+    "error_has": "REF_ENV_KEYS",
+    "calls": []
+   }
+  },
+  "_why_chk_q2fix": "chk_q2fix (the coordinator 11-18 15:0x; written before the code): 甲1 reference's S0j limit is the pin's s0j_limit (judge 7764154 pins/pin_tool.py:3498-3503), max(LIMITS['S0'], LIMITS_M['S0']) of the tree's own pipeline (1b94070 :1782-1783): 300 on the stub (LIMITS_M S0 300, as the link routers), 120 with LIMITS_M S0 90, exit 3 with no LIMITS_M; 乙1 a KeyError raised by the router's own S0j is a failed run (exit 1, an output), not a set-up stop; 乙2 an environment stop exits 3: the tree's kicad_step.KicadRunStop (a BaseException) in reference, the child's kicad_step.STOP_RC (79) in route; 乙3 reference unsets the tree's ingest.REF_ENV_KEYS (read from its source, as pin_tool.ref_env_keys_from) before the tree's modules are imported, as the pin's step_env (pin_tool.py:759-770): S0j sees neither PCBR_HUMAN_REF nor KBOARD_REFILL_TIMEOUT though the caller set both; a tree whose ingest.py states no REF_ENV_KEYS exits 3; 乙5 route's --threads is required (exit 3 without it).",
+  "_why_r133": "R133 (the coordinator 11-18 13:3x, item 2; written before the code): q2seg.py route and reference on a stub tree with the link routers' shapes (fixtures/drive/segtree_link: pipeline.py STAGES, INGEST, LIMITS, kicad_lock(path), _kicad_py, _env_kicad, _run_pass1, _run_fill, _run and its command line; kicad_step.context; signoff.ref_stats(orig, cache_dir)). route: the tree's own pipeline.py --from-stage S3 --threads 4 with the map's pcbr for the tree's PACKAGE.json commit (by sha256), exit 0; the child's failure is an output (exit 1). reference: S0j (_run_pass1, then _run_fill, under the KiCad lock), S0h (pcbr opt on human.routes, kill 3600 s; a failed S0h sets its human_trim.routes aside as .s0h_failed, as pins/pin_tool.py run_board does; an empty human.routes: no S0h), ref_stats into jd/ref. A pipeline.py of another shape, a commit the map does not hold, a pcbr whose sha256 is not the map's, a missing --pcbr-map and a command line q2seg.py cannot parse: exit 3 (set-up), never 1 or 2."
+ },
+ "tree_link": {
+  "_why": "P2 check P12 (丙; written before the code change): both code trees hold a directory link (a junction on Windows, a symbolic link on POSIX) to a folder outside the tree; what it points to is in no tree hash, so the driver refuses the tree before any run.",
+  "exit": 2,
+  "stop_has": "link",
+  "no_runs": true
+ },
+ "lang_default": {
+  "_why": "P2 check P18 (丙; RULES_GAPS 11-16 18:18, 18:23; written before the code change): on the PC KiCad's language is the template's system.language; \"Default\" names none, so KiCad is not started: refused before any run.",
+  "exit": 2,
+  "stop_has": "system.language",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "lang_unnamed": {
+  "_why": "P2 check P18 (丙): a PC template with no system.language: refused before any run.",
+  "exit": 2,
+  "stop_has": "system.language",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "box_gate": {
+  "_why": "P2 check P14 (丙; 2.0.1 'committed before the first run'; written before the code change): without git the plan gate takes a proof (the commit object and the tree objects down to the plan, each named by its git object id). A sha256 alone is refused; a proof whose objects do not hash to their ids, or do not chain to the plan's bytes, is refused; a good proof gives the commit.",
+  "subs": {
+   "sha_only": {
+    "accepted": false,
+    "error_has": "proof"
+   },
+   "good": {
+    "accepted": true,
+    "commit": "HEAD",
+    "how": "proof"
+   },
+   "good_no_sha": {
+    "accepted": true,
+    "commit": "HEAD",
+    "how": "proof"
+   },
+   "plan_changed": {
+    "accepted": false
+   },
+   "tree_bit": {
+    "accepted": false
+   },
+   "commit_swapped": {
+    "accepted": false
+   },
+   "forged_id": {
+    "accepted": false
+   }
+  }
+ },
+ "disk_stop": {
+  "_why": "Coordinator 11-16 22:18 (written before the code): before each run the free space under the output is compared with the floor (driver.disk_floor_gb) plus the next run's estimate; below it the test stops (STOP.json) before that run. A floor of a million GB stops it before the first run.",
+  "exit": 2,
+  "stop_has": "disk",
+  "no_runs": true
+ },
+ "disk_floor_real": {
+  "_why": "Coordinator 11-16 22:18: the floor is 10 GB; only a fixture plan may name less. A real-path plan naming 1 GB is refused before any run.",
+  "exit": 2,
+  "stop_has": "disk_floor_gb",
+  "no_runs": true
+ },
+ "max_starts": {
+  "_why": "A fixture plan's measurement cap (driver.fixture_max_starts; read only with --fixture; written before the code): one board, a no-KiCad segment, at most 2 starts: old_1 and new_1, nothing more; the arms stay short; the reading is no test (FIXTURE). G16 holds for its two runs. Corrected after the first run of the code (11-17 00:09): the reading is FAIL, not VOID, as R35 reads a short new arm (FAIL) before a short old arm (VOID).",
+  "exit": 1,
+  "verdict": "FAIL",
+  "n_starts": 2,
+  "order": [
+   "sn B1 old 1",
+   "sn B1 new 1"
+  ],
+  "_part4": "Part 4 V5 follow-up (9946284, the shift line read once the old arm has its clean runs; found by e28 11-17 02:10): old_1 and new_1 only, both arms short. The FAIL of before was the shift line on one old run (new_1's value shown by at most one old run); with the old arm short no shift is read, no FAIL line holds, and 2.4.1 reads VOID (both arms cannot reach their clean runs). The reading is VOID.",
+  "_part6": "Part 6 F-01 (coordinator 11-17 13:18: R83 withdrawn): the shift line is read on the short old arm again (MERGED:377, :404): new_1's value is shown by at most one old run, a shift, marked 'FAIL without evidence: old arm short'. The reading is FAIL, as before Part 4's follow-up."
+ },
+ "tree_not_commit": {
+  "_why": "P2 check P3 (乙; the checker's example; written before the code): a change made in both trees after they were packed, the plan's driver.trees taken from the changed trees. The trees are not the files their PACKAGE.json lists, so not its commit: refused before any run.",
+  "exit": 2,
+  "stop_has": "PACKAGE.json lists",
+  "no_runs": true
+ },
+ "tree_no_package": {
+  "_why": "P2 check P3 (乙): code trees with no PACKAGE.json: nothing ties them to a commit; refused before any run.",
+  "exit": 2,
+  "stop_has": "no PACKAGE.json",
+  "no_runs": true
+ },
+ "tree_commit_wrong": {
+  "_why": "P2 check P3 (乙): the old tree's PACKAGE.json names another commit than the plan's old commit; RUN.json's commit is read from the tree, never copied from the plan: refused before any run.",
+  "exit": 2,
+  "stop_has": "commit",
+  "no_runs": true
+ },
+ "tree_judge_dirty": {
+  "_why": "P2 check P3 (乙): commits.repo judge: each tree's judge_git is its commit; a package made with a judge change not committed (judge_dirty_files) is no commit: refused before any run.",
+  "exit": 2,
+  "stop_has": "judge_dirty_files",
+  "no_runs": true
+ },
+ "tree_judge_ok": {
+  "_why": "P2 check P3 (乙): commits.repo judge, both packages clean, judge_git the plan's commits: runs; each RUN.json names the judge commit read from its tree (G1, G15). Board PASS, test VOID (no 2.4.5 self-test yet).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5
+ },
+ "config_template_sha": {
+  "_why": "The template folder must hold the tree sha256 the plan names; refused before any run.",
+  "exit": 2,
+  "stop_has": "template",
+  "no_runs": true
+ },
+ "lang_missing": {
+  "_why": "The plan pins KiCad's language (JUDGE_MERGED 3.2); a plan without driver.kicad_lang is refused before any run.",
+  "exit": 2,
+  "stop_has": "kicad_lang",
+  "no_runs": true
+ },
+ "fixture_needs_flag": {
+  "_why": "Re-check Y11, 11-16, before the driver change: a fixture plan runs only with --fixture.",
+  "exit": 2,
+  "stop_has": "--fixture",
+  "no_runs": true
+ },
+ "quiet_wait": {
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "order": [
+   "sn B1 old 1",
+   "sn B1 new 1",
+   "sn B1 old 2",
+   "sn B1 new 2",
+   "sn B1 new 3"
+  ],
+  "quiet": {
+   "sn/B1/old_1": [
+    1,
+    1,
+    0
+   ],
+   "sn/B1/new_1": [
+    0
+   ],
+   "sn/B1/new_3": [
+    0
+   ]
+  }
+ },
+ "quiet_stop": {
+  "exit": 2,
+  "stop_has": "quiet check",
+  "no_runs": true
+ },
+ "frozen_bad_sha": {
+  "exit": 2,
+  "stop_has": "has sha256",
+  "no_runs": true
+ },
+ "frozen_changed": {
+  "exit": 2,
+  "stop_has": "frozen input changed by the run",
+  "n_starts": 1,
+  "frozen_changed": "s0/B1/old_1"
+ },
+ "fallback_stop": {
+  "exit": 2,
+  "stop_has": "fallback",
+  "n_starts": 1
+ },
+ "gate_untracked": {
+  "exit": 2,
+  "stop_has": "not committed (not tracked)",
+  "no_runs": true
+ },
+ "gate_modified": {
+  "exit": 2,
+  "stop_has": "changes not committed",
+  "no_runs": true
+ },
+ "gate_wrong_sha": {
+  "exit": 2,
+  "stop_has": "differs from the committed",
+  "no_runs": true
+ },
+ "gate_no_git": {
+  "exit": 2,
+  "stop_has": "--git",
+  "no_runs": true,
+  "box": {
+   "_why": "Line 53, on Linux: the box's driver names its commit from git or, without git, from the PACKAGE.json of the package it sits in; without --git and with no PACKAGE.json above it the driver is no commit and the plan is refused before any run",
+   "stop_has": "no git and no PACKAGE.json"
+  }
+ },
+ "trees_extra_file": {
+  "exit": 2,
+  "stop_has": "code trees differ",
+  "no_runs": true
+ },
+ "trees_wrong_hash": {
+  "exit": 2,
+  "stop_has": "tree sha256",
+  "no_runs": true
+ },
+ "recorder": {
+  "rc": {
+   "0": 0,
+   "5": 5,
+   "75": 75,
+   "3221225477": 3221225477
+  },
+  "report": {
+   "ok": "readable",
+   "none": "missing",
+   "partial": "unreadable"
+  },
+  "report_forms": {
+   "eq_output": "readable",
+   "no_output": "no_output_arg",
+   "stale": "stale"
+  },
+  "box": {
+   "_why": "Line 53, on Linux: the recorder hands back a death by signal as the same signal (SIGSEGV, -11, in place of 0xC0000005); PATH is handed on as kicad_env set it (the PATH change is the PC's, q2rec.py's docstring); the rest as on the PC",
+   "rc": {
+    "0": 0,
+    "5": 5,
+    "75": 75,
+    "-11": -11
+   }
+  }
+ },
+ "spacer_crash": {
+  "_why": "Part 4 V3 (final 2.5.3, M74; written before the driver code): the spacer is 'one extra clean old-code run of the plan's first other board'. B2's old_10 (its 13th start) crashes when B1 has no run left; B1's first spacer (B1's 14th start) crashes too, so it is no spacer: a second one is made, clean, and then B2's replacement old_11. Both spacers are kept and listed in the read-out with their status; neither enters a reading. B1, B2 PASS; the test VOID (no 2.4.5 self-test yet).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS",
+   "B2": "PASS"
+  },
+  "order": [
+   "sg B1 old 1",
+   "sg B2 old 1",
+   "sg B1 old 2",
+   "sg B2 old 2",
+   "sg B1 old 3",
+   "sg B2 old 3",
+   "sg B1 new 1",
+   "sg B2 new 1",
+   "sg B1 old 4",
+   "sg B2 old 4",
+   "sg B1 old 5",
+   "sg B2 old 5",
+   "sg B1 old 6",
+   "sg B2 old 6",
+   "sg B1 new 2",
+   "sg B2 new 2",
+   "sg B1 old 7",
+   "sg B2 old 7",
+   "sg B1 old 8",
+   "sg B2 old 8",
+   "sg B1 old 9",
+   "sg B2 old 9",
+   "sg B1 new 3",
+   "sg B2 new 3",
+   "sg B1 old 10",
+   "sg B2 old 10",
+   "sg B1 spacer",
+   "sg B1 spacer",
+   "sg B2 old 11"
+  ],
+  "status": {
+   "sg/B2/old_10": "crash_touched",
+   "sg/B2/old_11": "clean"
+  },
+  "counts": {
+   "sg/B1": {
+    "old": [
+     10,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   },
+   "sg/B2": {
+    "old": [
+     11,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  },
+  "spacers": [
+   "sg/B1/spacer_1",
+   "sg/B1/spacer_2"
+  ],
+  "reading_spacers": {
+   "sg/B1": {
+    "spacer_1": "crash_touched",
+    "spacer_2": "clean"
+   }
+  }
+ },
+ "void_extended": {
+  "_why": "Part 4 V8 (final 2.4.2, M72; written before the driver code): new_2 (start 4) shows B; the extra controls go 12, 22, 32, 42, 50 and B stays one sighting of three: VOID. The extension, made for every VOID board before the verdict, is one more full set under 2.1.1 (no KiCad: old, new, old, new, new), pooled: old 52, new 6, B in one new run of six: VOID; no more controls (the old need is past 50). STATE pooled 1.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "VOID"
+  },
+  "n_starts": 58,
+  "order": [
+   "sn B1 old 1",
+   "sn B1 new 1",
+   "sn B1 old 2",
+   "sn B1 new 2",
+   "sn B1 new 3",
+   "sn B1 old 3",
+   "sn B1 old 4",
+   "sn B1 old 5",
+   "sn B1 old 6",
+   "sn B1 old 7",
+   "sn B1 old 8",
+   "sn B1 old 9",
+   "sn B1 old 10",
+   "sn B1 old 11",
+   "sn B1 old 12",
+   "sn B1 old 13",
+   "sn B1 old 14",
+   "sn B1 old 15",
+   "sn B1 old 16",
+   "sn B1 old 17",
+   "sn B1 old 18",
+   "sn B1 old 19",
+   "sn B1 old 20",
+   "sn B1 old 21",
+   "sn B1 old 22",
+   "sn B1 old 23",
+   "sn B1 old 24",
+   "sn B1 old 25",
+   "sn B1 old 26",
+   "sn B1 old 27",
+   "sn B1 old 28",
+   "sn B1 old 29",
+   "sn B1 old 30",
+   "sn B1 old 31",
+   "sn B1 old 32",
+   "sn B1 old 33",
+   "sn B1 old 34",
+   "sn B1 old 35",
+   "sn B1 old 36",
+   "sn B1 old 37",
+   "sn B1 old 38",
+   "sn B1 old 39",
+   "sn B1 old 40",
+   "sn B1 old 41",
+   "sn B1 old 42",
+   "sn B1 old 43",
+   "sn B1 old 44",
+   "sn B1 old 45",
+   "sn B1 old 46",
+   "sn B1 old 47",
+   "sn B1 old 48",
+   "sn B1 old 49",
+   "sn B1 old 50",
+   "sn B1 old 51",
+   "sn B1 new 4",
+   "sn B1 old 52",
+   "sn B1 new 5",
+   "sn B1 new 6"
+  ],
+  "counts": {
+   "sn/B1": {
+    "old": [
+     52,
+     52
+    ],
+    "new": [
+     6,
+     6
+    ]
+   }
+  },
+  "reasons_has": {
+   "sn/B1": [
+    "VOID:difference_single"
+   ]
+  },
+  "rounds": {
+   "sn/B1": [
+    12,
+    22,
+    32,
+    42,
+    50
+   ]
+  },
+  "pooled": {
+   "sn/B1": 1
+  }
+ },
+ "expected_bytes_stop": {
+  "_why": "Part 4 V10 (final 2.0.5; ruling (b); written before the driver code): the plan states the expected bytes and the free space; the driver reads the free space itself and refuses to start below 1.5 x the bytes. 1e15 bytes: refused before any run.",
+  "exit": 2,
+  "stop_has": "1.5",
+  "no_runs": true
+ },
+ "expected_bytes_missing": {
+  "_why": "Part 4 V10: a plan that states no expected bytes is refused before any run.",
+  "exit": 2,
+  "stop_has": "expected_bytes",
+  "no_runs": true
+ },
+ "expected_bytes_runs_low": {
+  "_why": "Part 6 V10 (R85 withdrawn, coordinator 11-17 13:18; MERGED:416 'it is not a choice'; written before the code. Part 5's text: a plan counting 4 refused, stop_has 'base set'; Part 4's: 5 refused, 'the most runs the plan can reach'): the bytes count, per board and segment, 2.1.1's on-demand cap (50 old), one extension (2.4.2: 10 old, 2 without KiCad) and 3 + 3 per new arm, plus 2.1.4's traced runs and 2.5.3's spacer runs; one board without KiCad, one new arm: 50 + 2 + 6 = 58; a plan counting 57 is refused before any run.",
+  "exit": 2,
+  "stop_has": "on-demand cap",
+  "no_runs": true
+ },
+ "expected_bytes_runs_base": {
+  "_why": "Part 6 V10 (written before the code; Part 5's text: runs = 5, 2.1.1's base set, accepted, B1 PASS, the test VOID): the plan counts 2.1.1's base set only (5 runs); under MERGED:416 the extension and the on-demand cap are counted too (58): refused before any run.",
+  "exit": 2,
+  "stop_has": "on-demand cap",
+  "no_runs": true
+ },
+ "expected_bytes_runs_416": {
+  "_why": "Part 6 V10 (written before the code): a plan counting 58 runs (50 old on demand + 2 old of the extension + 3 + 3 new; no traced run, no spacer run) is accepted; the board's five runs agree: B1 PASS, no extension; the test VOID (no 2.4.5 self-test).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5,
+  "gate_expected": true
+ },
+ "expected_bytes_spacers_missing": {
+  "_why": "Part 5 V10b: the plan states how many spacer runs (2.5.3) its bytes count, 0 or more; a plan without spacer_runs is refused before any run.",
+  "exit": 2,
+  "stop_has": "spacer_runs",
+  "no_runs": true
+ },
+ "extension_no_space": {
+  "_why": "Part 6 V10 / F-09 (R85 withdrawn, coordinator 11-17 13:18; MERGED:416 'The extension is made for every VOID board of every test, once ... it is not a choice'; written before the code. Part 5's text: the board not extended, read VOID and listed apart, exit 1): void_extended's board reads VOID after its first runs (5 + the controls to 50 old: 53 starts); the extension's first run meets the disk gate with the fixture plan's 1 byte free: the test stops before that run (STOP.json); no reading is written, so no board is set aside or read PASS. Part 7 (the coordinator's second brief, N8: MERGED:429; R92 rewritten): the first reading is kept: READING.json is written (B1 VOID) and says the extension stopped; STOP.json records the stop. Part 10 A1 (RULES_GAPS 11-17 20:46; MERGED:416, :424, :429; before the code): a stop in the extension writes the first reading as a record only (FIRST_READING.json); the test's verdict is FAIL when a board FAILed, else none; no set-aside, no PASS or VOID in READING.json, DECISION.json or VERDICT.md. Now: B1 VOID in the first reading and no board FAILed: FIRST_READING.json only; no READING.json, DECISION.json or VERDICT.md (the Part 7 expectation of READING.json with B1 VOID is withdrawn).",
+  "exit": 2,
+  "stop_has": "2.4.2",
+  "n_starts": 53,
+  "no_reading": true,
+  "no_decision": true,
+  "first_reading": {
+   "B1": "VOID"
+  }
+ },
+ "extension_space_bad": {
+  "_why": "Part 5 V10b, Part 6: driver.fixture_free_bytes_extension (the free space the disk gate reads during the extension, a fixture plan's test value) must be a whole number of bytes and is refused in a plan that is no fixture; a string is refused before any run.",
+  "exit": 2,
+  "stop_has": "fixture_free_bytes_extension",
+  "no_runs": true
+ },
+ "canon_restore": {
+  "_why": "Part 6 (the coordinator 11-17, after the R85 recount: the canonical form stored per record; written before the code): one no-KiCad board, its runs holding staged in wd an empty file (wd/empty.txt) and a board file with one record written twice (wd/rep.kicad_pcb). Every run's CANON.json lists per form the ordered chunks (G2); q2restore.py restores each form byte for byte as written whole, empty file and repeated record included; two chunks swapped, a chunk's byte changed or a chunk missing: exit 1; a chunk list naming one chunk twice restores whole. The board's five runs agree: B1 PASS; the test VOID (no 2.4.5 self-test).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5,
+  "wd_extra": [
+   "empty.txt",
+   "rep.kicad_pcb"
+  ],
+  "canon_restore": true
+ },
+ "staged_rewritten_stop": {
+  "_why": "Part 4 V12 (final 2.0.2, M70; written before the driver code): old_1 rewrites its staged copy in/brd.txt; the plan does not name it in rewritten_inputs, so the copy must be found unchanged: the driver stops after that run.",
+  "exit": 2,
+  "stop_has": "rewritten_inputs",
+  "n_starts": 1
+ },
+ "staged_rewritten_named": {
+  "_why": "Part 4 V12: every run rewrites its staged copy wd/brd.txt, named in rewritten_inputs: left out of the frozen-input check, recorded in RUN.json as changed, compared as an output in wd (the same in every run): B1 PASS; the test VOID (no 2.4.5 self-test yet).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5,
+  "staged_after": {
+   "sn/B1/old_1": "changed",
+   "sn/B1/new_3": "changed"
+  },
+  "wd_extra": [
+   "brd.txt"
+  ]
+ },
+ "staged_rewritten_outside": {
+  "_why": "Part 4 V12: an input the plan names as rewritten is compared as an output, so it is staged inside wd or jd; one staged at in/brd.txt is refused before any run.",
+  "exit": 2,
+  "stop_has": "wd or jd",
+  "no_runs": true
+ },
+ "hunk_traced": {
+  "_why": "Part 4 V14 (final 2.1.4; written before the driver code): two changed hunks in the new tree's fakeseg.py, each named with B1, segment sn, arm new. After the board's runs, one extra uncompared run of the new arm per hunk with line tracing on (q2trace.py), kept under traced/, in no old or new set. Hunk 1 runs, hunk 2 (in failed(), reached only after a KiCad call) does not: the read-out lists it as not covered by a PASS. B1 PASS; the test VOID (no 2.4.5 self-test yet).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 7,
+  "order": [
+   "sn B1 old 1",
+   "sn B1 new 1",
+   "sn B1 old 2",
+   "sn B1 new 2",
+   "sn B1 new 3",
+   "sn B1 traced 1",
+   "sn B1 traced 2"
+  ],
+  "counts": {
+   "sn/B1": {
+    "old": [
+     2,
+     2
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  },
+  "hunks": {
+   "executed": [
+    1
+   ],
+   "not_executed": [
+    2
+   ]
+  },
+  "traced_kept": [
+   "sn/B1/traced/hunk_1",
+   "sn/B1/traced/hunk_2"
+  ]
+ },
+ "hunk_child": {
+  "_why": "Part 5 V14b (final 2.1.4; coordinator 11-17 02:3x; written before the driver code): the new tree's fakeseg.py starts itself again as a Python child (no -I). Hunk 1 runs only in that child, hunk 2 is the line in main that starts it. In the traced runs only, PYTHONPATH names a tracing folder outside the code tree whose sitecustomize writes <run>/trace/<pid>.json per Python process: the child's trace shows hunk 1's line, so both hunks are executed. The fake KiCad python (without -I here, as KiCad's python.exe is started) is traced through the recorder, which puts the folder back after kicad_env() drops PYTHONPATH. No compared run has the env or a trace. B1 PASS; the test VOID (no 2.4.5 self-test yet).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 15,
+  "counts": {
+   "sg/B1": {
+    "old": [
+     10,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  },
+  "hunks": {
+   "executed": [
+    1,
+    2
+   ],
+   "not_executed": []
+  },
+  "traced_kept": [
+   "sg/B1/traced/hunk_1",
+   "sg/B1/traced/hunk_2"
+  ],
+  "traced_procs": {
+   "sg/B1/traced/hunk_1": {
+    "--q2child": {
+     "traced": true,
+     "ended": true,
+     "lines_any": true
+    },
+    "fakekicad.py": {
+     "traced": true,
+     "ended": true
+    }
+   }
+  },
+  "compared_untraced": true
+ },
+ "selftest_pass": {
+  "_why": "Part 5 (final 2.4.5; written before the code): before the verdict is read, a copy of one clean old run gets one planted change per file kind, each read alone against the board's old runs. Segment sn (no KiCad) compares JSON only; the plan plants one JSON leaf (wd/out.json /value): it comes out as a difference, the self-test passes, and the fixture reading is PASS (exit 10).",
+  "exit": 0,
+  "verdict": "PASS",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5,
+  "selftest": {
+   "ok": true,
+   "detected": [
+    true
+   ],
+   "missing_kinds": []
+  }
+ },
+ "selftest_kicad": {
+  "_why": "Part 5 (final 2.4.5): a KiCad segment compares a board (pcb), a DRC report (drc) and JSON; one copper record moved 1 nm (the first top-level segment record's first coordinate), one DRC entry's type renamed, one JSON leaf changed (jd/row.json /value): three planted copies, each a difference: PASS.",
+  "exit": 0,
+  "verdict": "PASS",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 13,
+  "selftest": {
+   "ok": true,
+   "detected": [
+    true,
+    true,
+    true
+   ],
+   "missing_kinds": []
+  }
+ },
+ "selftest_missed": {
+  "_why": "Part 5 (final 2.4.5): selftest_kicad's three planted changes and a fourth on a leaf the reading leaves out (wd/drc.json /date, 2.2.2's DRC form drops the date): it does not come out as a difference, so the test is VOID although B1 reads PASS.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 13,
+  "selftest": {
+   "ok": false,
+   "detected": [
+    true,
+    true,
+    true,
+    false
+   ]
+  }
+ },
+ "selftest_kind_missing": {
+  "_why": "Part 5 (final 2.4.5: one planted change per file kind): the KiCad segment's compared files are of kinds pcb, drc and json; the plan plants only a JSON leaf: the board and DRC kinds are untested, so the test is VOID although the one planted change is seen.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 13,
+  "selftest": {
+   "ok": false,
+   "detected": [
+    true
+   ],
+   "missing_kinds": [
+    "sg drc",
+    "sg pcb"
+   ]
+  }
+ },
+ "jenv_ids": {
+  "_why": "Part 5 (final 2.0.4; written before the driver code): the plan names the template id (box/kcfg.py's listing hash, JUDGE_MERGED 3.2, JUDGE_PACKS.md) and the JENV id (JENV.json's sha256, box/jenv.py); the driver checks both before any run (the file's sha256, the template's listing hash, JENV.json's template, language and kicad-cli sha256) and records them in GATE.json and READING.json. B1 PASS; the test VOID (the plan plants no change).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5,
+  "ids_recorded": true
+ },
+ "jenv_missing": {
+  "_why": "Part 5 (2.0.4): a plan naming no JENV.json is refused before any run.",
+  "exit": 2,
+  "stop_has": "driver.jenv",
+  "no_runs": true
+ },
+ "jenv_id_wrong": {
+  "_why": "Part 5 (2.0.4): the plan's JENV id is not JENV.json's sha256: refused before any run.",
+  "exit": 2,
+  "stop_has": "JENV id",
+  "no_runs": true
+ },
+ "template_id_wrong": {
+  "_why": "Part 5 (2.0.4): the plan's template id is not the template's listing hash: refused before any run.",
+  "exit": 2,
+  "stop_has": "template_id",
+  "no_runs": true
+ },
+ "jenv_template_other": {
+  "_why": "Part 5 (2.0.4): JENV.json pins a template with another listing hash: the plan's template is not the pinned environment's; refused before any run.",
+  "exit": 2,
+  "stop_has": "kicad_config_template",
+  "no_runs": true
+ },
+ "jenv_lang_other": {
+  "_why": "Part 5 (2.0.4): JENV.json's language (PC: the configured label; box: PCB_KICAD_LANG) is not the plan's kicad_lang: refused before any run.",
+  "exit": 2,
+  "stop_has": "JENV.json's language",
+  "no_runs": true
+ },
+ "jenv_cli_other": {
+  "_why": "Part 5 (2.0.4): JENV.json's kicad.cli_sha256 is not the sha256 of the real kicad-cli the recorder runs (the plan's real_kicad): refused before any run.",
+  "exit": 2,
+  "stop_has": "cli_sha256",
+  "no_runs": true
+ },
+ "hunk_bad_file": {
+  "_why": "Part 4 V14: a hunk names a file that is not among the plan's changed files: refused before any run.",
+  "exit": 2,
+  "stop_has": "changed_hunks",
+  "no_runs": true
+ },
+ "lang_label_mismatch": {
+  "_why": "Part 4 V16 (coordinator ruling (c), 11-17; R61 without a label table; written before the driver code): on the PC the plan's driver.kicad_lang is KiCad's own system.language label, byte-equal to the template's (简体中文); a plan naming zh_CN.UTF-8 is refused and KiCad is not started.",
+  "exit": 2,
+  "stop_has": "byte-equal",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "segment_env": {
+  "_why": "Part 6 (Q2_P345_CHECK F-04; coordinator 11-17 13:18; written before the driver code): MERGED:143 'a PCBR_HUMAN_REF=1 arm for S0', :235 'Both arms use the same environment ... except the code tree and the arm's stated switches'. A segment's env reaches every run of the segment, old and new, so the switch is read against old runs made with it: segment sh (env PCBR_HUMAN_REF=1) gets it in RUNARGS.json, RUN.json segment_env and the program's own out.json; segment sn gets none. Both PASS; the test VOID (no planted change).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 10,
+  "segment_env": {
+   "sh": "1",
+   "sn": null
+  }
+ },
+ "segment_env_spacer": {
+  "_why": "Part 6 (Q2_P345_CHECK F-04; coordinator 11-17 13:18; written before the driver code): the segment's env reaches its spacer runs too (2.5.3, old code): spacer_crash's schedule on a segment with env PCBR_HUMAN_REF=1; every kept run, both spacers included, ran with it.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS",
+   "B2": "PASS"
+  },
+  "spacers": [
+   "sg/B1/spacer_1",
+   "sg/B1/spacer_2"
+  ],
+  "segment_env": {
+   "sg": "1"
+  }
+ },
+ "plan_segment_env_pinned": {
+  "_why": "Part 6 (Q2_P345_CHECK F-04; coordinator 11-17 13:18; written before the driver code): a segment's env is its own switch, never a key of the pinned environment (driver.kicad_lang, driver.kicad_config): a segment env naming PCB_KICAD_LANG is refused before any run.",
+  "exit": 2,
+  "stop_has": "segment 'sn': env",
+  "no_runs": true
+ },
+ "box_kcfg_env": {
+  "_why": "Part 6 (Q2_P345_CHECK F-05; coordinator 11-17 13:18; written before the driver code): JM:246 'On every platform, every KiCad process we start, scored or not, has KICAD_CONFIG_HOME and KICAD_CACHE_HOME set to a private copy of the pinned template'; the coordinator: the box env as link 1's kcfg.env_for from 36f14e6, all four variables set. The driver's per-job keys resolved for one run are, on the PC and on the box, what the judge repo's box/kcfg.py env_for gives (no driver run)."
+ },
+ "kcfg_env_other": {
+  "_why": "Part 6 (Q2_P345_CHECK F-05; coordinator 11-17 13:18; written before the driver code): each run's per-job keys are the judge repo's box/kcfg.py env_for, not a second table: with an env_for that gives a key the plan's kicad_config.env does not name, the driver stops before any run.",
+  "exit": 2,
+  "stop_has": "env_for",
+  "no_runs": true
+ },
+ "user_cache_written": {
+  "_why": "Part 6 (Q2_P345_CHECK F-06; coordinator 11-17 13:18; written before the driver code): JM:246 'The user's own KiCad folders are never read or written; after each run their files are compared with the recorded sha256, and a difference stops further KiCad starts'. The folders are harness/kicad_env.py user_config_dirs (J's): old_1's DRC writes into the user's KiCad cache (%LOCALAPPDATA%\\kicad): the driver stops after that run.",
+  "exit": 2,
+  "stop_has": "user's KiCad",
+  "n_starts": 1,
+  "user_config_written": true
+ },
+ "user_docs_written": {
+  "_why": "Part 6 (Q2_P345_CHECK F-06; coordinator 11-17 13:18; written before the driver code): old_1's DRC writes into the user's KiCad libraries (%USERPROFILE%\\Documents\\KiCad), one of harness/kicad_env.py user_config_dirs: the driver stops after that run.",
+  "exit": 2,
+  "stop_has": "user's KiCad",
+  "n_starts": 1,
+  "user_config_written": true
+ },
+ "preflight_jenv_differ": {
+  "_why": "Part 6 (Q2_P345_CHECK F-07; coordinator 11-17 13:18; written before the driver code): MERGED:232 'The pre-flights of JUDGE_MERGED 1.8 and 3.7 compare the items other than those paths'. box/jenv.py check (here its stand-in) finds language.configured and env.PCB_KICAD_ROOT differing; the language is no KiCad program path: the driver stops before any run.",
+  "exit": 2,
+  "stop_has": "3.7",
+  "no_runs": true
+ },
+ "preflight_jenv_paths": {
+  "_why": "Part 6 (Q2_P345_CHECK F-07; coordinator 11-17 13:18; written before the driver code): the pre-flight finds only KiCad program paths differing (env.PCB_KICAD_PY, env.PCB_KICAD_ROOT: they point at the recorder, MERGED:232): the runs go ahead; PREFLIGHT.json keeps the items, excused; the check ran once, before the first run, in the runs' shared environment (the plan's language, its own fresh copy of the template under <out>/preflight).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 13,
+  "preflight": {
+   "jenv_excused": [
+    "env.PCB_KICAD_PY",
+    "env.PCB_KICAD_ROOT"
+   ],
+   "jenv_env": true
+  }
+ },
+ "preflight_pin_bad": {
+  "_why": "Part 6 (Q2_P345_CHECK F-07; coordinator 11-17 13:18; written before the driver code): JUDGE_MERGED 1.8 'Before the first row: a missing board, a missing file or a wrong sha256 stops the set'. A segment that reads the pin, whose pinned file's sha256 is not the manifest's: box/pinseed.py preflight (J's) finds it and the driver stops before any run.",
+  "exit": 2,
+  "stop_has": "1.8",
+  "no_runs": true
+ },
+ "preflight_pin_ok": {
+  "_why": "Part 6 (Q2_P345_CHECK F-07; coordinator 11-17 13:18; written before the driver code): the same segment with a whole pin: box/pinseed.py preflight finds nothing; PREFLIGHT.json keeps the check; B1 PASS, the test VOID (no planted change).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5,
+  "preflight": {
+   "pin": {
+    "sp": []
+   }
+  }
+ },
+ "plan_pin_no_manifest": {
+  "_why": "Part 6 (Q2_P345_CHECK F-07; coordinator 11-17 13:18; written before the driver code): a segment that reads the pin names it (reference.pin: manifest, its sha256, the pin's root) so that 1.8's pre-flight can run: one that does not is refused before any run.",
+  "exit": 2,
+  "stop_has": "reference.pin",
+  "no_runs": true
+ },
+ "real_preflight_argv": {
+  "_why": "Part 6 (Q2_P345_CHECK F-07; coordinator 11-17 13:18; written before the driver code): on the real path the 3.7 pre-flight is the judge repo's box/jenv.py check (as P2 check P21 for the quiet check): a plan naming another program is refused before any run.",
+  "exit": 2,
+  "stop_has": "preflight",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "monitor_foreign": {
+  "_why": "Part 6 (Q2_P345_CHECK F-08; coordinator 11-17 13:18; written before the driver code): RUN_RECORDS.md rule 6 line 4 'During a timed step the same sample is taken every 60 s by a monitor started with the job. A step during which a guard was broken keeps its row and is marked foreign_load in its run record at run time ... The read-out lists the marked rows per arm. A marked row is read as it is.' During new_1 the stand-in sampler reports a foreign process at 3 cores: new_1 alone is marked, read as it is (B1 PASS), and listed under arm new; the sampler is given the driver's own pid.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5,
+  "foreign_load": {
+   "sn/B1/old_1": false,
+   "sn/B1/new_1": true,
+   "sn/B1/old_2": false,
+   "sn/B1/new_2": false,
+   "sn/B1/new_3": false
+  },
+  "reading_foreign": {
+   "new": [
+    "sn/B1/new_1"
+   ]
+  },
+  "monitor_own_pid": true
+ },
+ "quiet_sampler_wait": {
+  "_why": "Part 6 (Q2_P345_CHECK F-08; coordinator 11-17 13:18; written before the driver code): rule 6 line 3 (the box): 'Before each timed job the driver records the 1-minute load and every process outside its own tree above 0.5 core, and does not start while one exists or while the two guards above fail'. A quiet check with no program (the box's form; a fixture plan on the PC here) samples box/quiet.py's sample (the stand-in) until one is quiet: old_1 starts after two broken samples and a quiet one; each sample is kept.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5,
+  "quiet_ok": {
+   "sn/B1/old_1": [
+    false,
+    false,
+    true
+   ],
+   "sn/B1/new_1": [
+    true
+   ]
+  }
+ },
+ "monitor_missing": {
+  "_why": "Part 6 (Q2_P345_CHECK F-08; coordinator 11-17 13:18; written before the driver code): every run is timed (rule 6 line 1: the driver's wall limit can cut it short), so the plan names its monitor: a plan without driver.monitor is refused before any run.",
+  "exit": 2,
+  "stop_has": "driver.monitor",
+  "no_runs": true
+ },
+ "real_monitor_cadence": {
+  "_why": "Part 6 (Q2_P345_CHECK F-08; coordinator 11-17 13:18; written before the driver code): on the real path the monitor samples every 60 s over a 5 s window (rule 6 lines 2 and 4) with the judge repo's box/quiet.py: a plan naming every 30 s is refused before any run.",
+  "exit": 2,
+  "stop_has": "driver.monitor",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "plan_parallel_missing": {
+  "_why": "Part 7 (parallel; the director 16:4x, the coordinator item 2; written before the driver code): N is written in the plan and fixed before the first run: a plan without driver.parallel is refused before any run.",
+  "exit": 2,
+  "stop_has": "driver.parallel",
+  "no_runs": true
+ },
+ "plan_parallel_cores": {
+  "_why": "Part 7 (parallel; the director 16:4x, the coordinator item 2; written before the driver code): N x the KiCad threads of one run may not pass the cores less 2: N 2 x 2 threads on a 4-core machine (driver.fixture_machine) is refused before any run. Part 8 item 4: the threads are one run's measured busy cores (a BUSY.json named by the plan), and the driver's worker processes count one core each: 2 x 2 + 1 on 4 cores.",
+  "exit": 2,
+  "stop_has": "cores",
+  "no_runs": true
+ },
+ "plan_parallel_mem": {
+  "_why": "Part 7 (parallel; the director 16:4x, the coordinator item 2; written before the driver code): N x one run's measured peak memory may not pass 0.7 x the available memory: 4 x 2 GB with 10 GB available is refused before any run.",
+  "exit": 2,
+  "stop_has": "available memory",
+  "no_runs": true
+ },
+ "plan_parallel_pc26": {
+  "_why": "Part 7 (parallel; the director 16:4x, the coordinator item 2; written before the driver code): on the PC N x one run's peak also stays within the PC's 26 GB: 10 x 3 GB with 100 GB available is refused before any run.",
+  "exit": 2,
+  "stop_has": "26 GB",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "real_parallel_machine": {
+  "_why": "Part 7 (parallel; the director 16:4x, the coordinator item 2; written before the driver code): driver.fixture_machine (the cores and memory a fixture plan names in place of the machine's) is a fixture plan's test value: on the real path the driver reads the machine; a plan naming it is refused.",
+  "exit": 2,
+  "stop_has": "fixture_machine",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "real_parallel_pc": {
+  "_why": "Part 7 (parallel; the director 16:4x, the coordinator item 2; written before the driver code): on the PC PC_HEAVY_SLOT.txt's rules hold, and they allow one KiCad process ('KiCad: at most one process'): a real plan on the PC with N 2 is refused before any run, whatever the machine's cores and memory allow.",
+  "exit": 2,
+  "stop_has": "PC_HEAVY_SLOT",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "parallel_n1_any": {
+  "_why": "Part 7 (parallel; the director 16:4x, the coordinator item 2; written before the driver code): read for N = 1 (R100): one board at a time is the driver as it was before Part 7; the bounds choose an N above 1 and do not refuse the serial driver. 5 GB peak on a 4-core machine with 1 GB and no busy-core measurement (Part 8 item 4): it runs (two boards, one at a time), and GATE.json records N 1 with the machine read.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS",
+   "B2": "PASS"
+  },
+  "parallel": {
+   "n": 1
+  },
+  "overlap": false,
+  "n_starts": 26
+ },
+ "parallel_spacer": {
+  "_why": "Part 7 (parallel; the director 16:4x, the coordinator item 1, 4; written before the driver code): crash_spacer's plan with N = 2: B2's 13th start (old_10) crashes; its replacement waits for a run of B1 that started after old_10 ended and ended before the replacement starts, or for a spacer run of B1 made then (G21). Both boards PASS as in crash_spacer; runs of the two boards were in flight at once; GATE.json records N 2. Whether a spacer was needed depends on what B1 was doing then, so no spacer is asserted.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS",
+   "B2": "PASS"
+  },
+  "parallel": {
+   "n": 2
+  },
+  "overlap": true,
+  "status": {
+   "sg/B2/old_10": "crash_touched",
+   "sg/B2/old_11": "clean"
+  },
+  "counts": {
+   "sg/B1": {
+    "old": [
+     10,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   },
+   "sg/B2": {
+    "old": [
+     11,
+     10
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  },
+  "box": {
+   "_replace": true,
+   "_why": "Line 53: on Linux the driver refuses N > 1 before any run until box/quiet.py's own-tree walk tells reused pids apart by start time (Part 10 B2, BOX_QUIET_START_TIME False until a ruling; q2drive.parallel_gate): the same plan is refused there, naming N = 1; parallel_off_pc tests that gate itself",
+   "exit": 2,
+   "stop_has": "off the PC N is 1",
+   "no_runs": true
+  }
+ },
+ "parallel_same": {
+  "_why": "Part 7 (parallel; the director 16:4x, the coordinator item 6; written before the driver code): the director's fixture: the same plan with N = 1 and N = 3 gives the same decision file, byte for byte (DECISION.json: READING.json without the records of the machine and the moment, SPEC R104), and the same verdict and runs on every board. Three boards, a KiCad segment; by name (fakeseg.py, Part 7): B1 old_2 and B2 old_5 and new_2 crash (each replaced, G21), B3's new_2 writes a value only the extra controls' old_12 shows. Each run is also checked as a case of its own: N = 1 never has two boards in flight, N = 3 does.",
+  "runs": {
+   "1": {
+    "exit": 1,
+    "verdict": "VOID",
+    "parallel": {
+     "n": 1
+    },
+    "overlap": false,
+    "boards": {
+     "B1": "PASS",
+     "B2": "PASS",
+     "B3": "PASS"
+    }
+   },
+   "3": {
+    "exit": 1,
+    "verdict": "VOID",
+    "parallel": {
+     "n": 3
+    },
+    "overlap": true,
+    "boards": {
+     "B1": "PASS",
+     "B2": "PASS",
+     "B3": "PASS"
+    }
+   }
+  },
+  "box": {
+   "_why": "Line 53, N = 3: on Linux the driver refuses N > 1 before any run until box/quiet.py's own-tree walk tells reused pids apart by start time (Part 10 B2, BOX_QUIET_START_TIME False until a ruling; q2drive.parallel_gate): the same plan is refused there, naming N = 1; parallel_off_pc tests that gate itself; N = 1 runs as on the PC (the crashes SIGSEGV), and there is no second decision to compare",
+   "runs": {
+    "1": {
+     "exit": 1,
+     "verdict": "VOID",
+     "parallel": {
+      "n": 1
+     },
+     "overlap": false,
+     "boards": {
+      "B1": "PASS",
+      "B2": "PASS",
+      "B3": "PASS"
+     }
+    },
+    "3": {
+     "exit": 2,
+     "stop_has": "off the PC N is 1",
+     "no_runs": true
+    }
+   },
+   "compare": false
+  }
+ },
+ "quiet_pid_reuse": {
+  "_why": "Part 7 (parallel; the director 16:4x, the coordinator item 5; written before the driver code): q2quiet.ps1 (the PC's rule 6 check before each run): a process whose parent pid is the driver's but which was created before the driver is foreign. It used 1.5 cores: the check FAILs; the driver's real child using 1.5 cores is our own.",
+  "exit": 1,
+  "out_has": [
+   "max_single=1.5",
+   "kicad-cli:5555=1.5",
+   "-> FAIL"
+  ],
+  "pc_only": true
+ },
+ "router_pinned": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N1, N2 (乙), N13 (丙); written before the code): the 3.7 pre-flight and the user-folder check load router code (kicad_step, plat) from the old code tree the driver copied and checked against the plan (<out>/code/old/router/py), never from the router folder beside the judge code, which no plan pins (the coordinator: 'load it from the package's router tree'); the pre-flight's temp folder, where box/jenv.py keeps its KiCad steps' records, is under <out>/preflight.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "router_from_tree": true,
+  "preflight_tmp_in_out": true
+ },
+ "plan_jenv_env_segment": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N4 (乙; R94 void, MERGED:232); written before the code): a segment's env may not set a variable box/jenv.py records as a JENV item (its ENV_PREFIXES KICAD, PCB_KICAD, LC_, LANG, LD_, DISPLAY): the pre-flight does not see a segment's switches. LANGUAGE is refused before any run (the strict side of 'refuse or compare').",
+  "exit": 2,
+  "stop_has": "JENV item",
+  "no_runs": true
+ },
+ "plan_jenv_env_arm": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N4 (乙); written before the code): the same for an arm's env: PCB_KICAD_ROOT is refused before any run.",
+  "exit": 2,
+  "stop_has": "JENV item",
+  "no_runs": true
+ },
+ "selftest_zone_copper": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N5 (乙; R87 void, MERGED:436 'one copper record moved 1 nm'; F-12); written before the code): the planted pcb_move_1nm names zone; the board's zones are, in order, a keepout (rule area), a zone on F.SilkS and a copper zone on F.Cu: the change moves the copper zone's first coordinate, 7.25 (to 7.250001), not 5.5 or 6.5.",
+  "exit": 1,
+  "verdict": "VOID",
+  "planted_what": [
+   {
+    "record": "zone",
+    "from": "7.25",
+    "to": "7.250001"
+   }
+  ]
+ },
+ "plan_planted_not_copper": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check d30 (F-12's mutant was not caught by the driver's own cases); written before the code): a planted pcb_move_1nm naming gr_text, no copper record, is refused before any run (MERGED:436).",
+  "exit": 2,
+  "stop_has": "copper record",
+  "no_runs": true
+ },
+ "extension_stop_fail": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N8 (乙; R92 cannot tell, MERGED:429 'A FAIL found on any board in any run stands'); written before the code): B1 reads FAIL in the first reading, B2 VOID; B2's extension meets the disk gate with 1 byte free and the test stops (STOP.json, exit 2). The first reading is kept: READING.json is written with B1 FAIL and B2 VOID, and says the extension stopped under 2.4.2. Part 10 A1 (RULES_GAPS 11-17 20:46; MERGED:416, :424, :429; before the code): a stop in the extension writes the first reading as a record only (FIRST_READING.json); the test's verdict is FAIL when a board FAILed, else none; no set-aside, no PASS or VOID in READING.json, DECISION.json or VERDICT.md. Now: FIRST_READING.json B1 FAIL, B2 VOID; READING.json test FAIL with B1 FAIL and B2 not read (no verdict), nothing set aside; VERDICT.md and DECISION.json's line say the extension stopped (C5); DECISION.json holds no output path (C5).",
+  "exit": 2,
+  "stop_has": "2.4.2",
+  "verdict": "FAIL",
+  "boards": {
+   "B1": "FAIL",
+   "B2": null
+  },
+  "reading_stopped_has": "2.4.2",
+  "first_reading": {
+   "B1": "FAIL",
+   "B2": "VOID"
+  },
+  "verdict_md_has": "2.4.2 extension stopped",
+  "decision_line_has": "2.4.2 extension stopped",
+  "decision_no_out_path": true,
+  "set_aside_none": true
+ },
+ "monitor_first_sample": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N9 (丙; RUN_RECORDS rule 6 line 4); written before the code): the monitor's first sample is taken when the run starts: with every_s 30 and runs of about 2 s, every run has a sample during it.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "monitor_samples_min": 1
+ },
+ "monitor_sample_error": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check d12 / N18; written before the code): the sampler fails on its first call (the first run's first sample): the driver stops after that run (rule 6 line 4: no run is made without its monitor; Part 6 F-08).",
+  "exit": 2,
+  "stop_has": "could not sample",
+  "n_starts": 1
+ },
+ "pull_partial_file": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check d28 / N19 (R91); written before the code): old_2 of B1 writes extra.txt in its run dir and no other run does: the file differs between two runs of the board, so PULL.json lists its blob (G19).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  }
+ },
+ "pull_two_segments": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N10 (丙; R91 void, MERGED:243 'every file that differs between any two runs of a board'); written before the code): one board in two segments; wd/out.json names its segment: equal within a segment, different between them; PULL.json lists both blobs (G19 reads a board's runs of all its segments together).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  }
+ },
+ "tree_not_for_scored": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N14 (丙; link1 box/pack.py 7b62d15); written before the code): the old code tree's PACKAGE.json says not_for_scored_run: no test's code; refused before any run.",
+  "exit": 2,
+  "stop_has": "not_for_scored_run",
+  "no_runs": true
+ },
+ "tree_judge_not_commit": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N14 (丙); written before the code): the new code tree's PACKAGE.json says judge_trees_equal_commit false (its judge part is not its commit's bytes): refused before any run.",
+  "exit": 2,
+  "stop_has": "judge_trees_equal_commit",
+  "no_runs": true
+ },
+ "preflight_user_config": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N13 (丙; JM:246); written before the code): the pre-flight writes into the user's own KiCad config; the folders are compared right after the pre-flight: the test stops before any run.",
+  "exit": 2,
+  "stop_has": "pre-flight",
+  "no_runs": true,
+  "user_config_written": true
+ },
+ "preflight_pin_arm_bad": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check N17 (丙; JUDGE_MERGED 1.8); written before the code): an arm that reads the pin names it (arm pin) in a segment whose reference is not the pin; 1.8's pre-flight runs for the arm and finds a wrong sha256: the test stops before any run.",
+  "exit": 2,
+  "stop_has": "JUDGE_MERGED 1.8",
+  "no_runs": true
+ },
+ "restore_guards": {
+  "_why": "Part 7, the coordinator's second brief (the Part 6 check d25 (R90), N11 (丙); written before the code): q2restore.py: a chunk blob with other bytes is named (exit 1, 'holds other bytes'); restore --file with a path the manifest does not hold exits non-zero; check names a kept run without CANON.json (exit 1). Part 10 C4 (R114, before the code): file_missing wants exit 1 exactly, not any non-zero exit."
+ },
+ "plan_parallel_busy_missing": {
+  "_why": "Part 8 (the coordinator 11-17 18:5x; written before the driver code): item 4, 'KiCad threads per run' read anew: the CPU bound takes one run's measured busy cores, named from a BUSY.json the driver wrote (busy_cores_per_run, busy_from); with no measurement N is 1: N 2 without them is refused before any run.",
+  "exit": 2,
+  "stop_has": "busy_cores_per_run",
+  "no_runs": true
+ },
+ "plan_parallel_busy_sha": {
+  "_why": "Part 8 (the coordinator 11-17 18:5x; written before the driver code): item 4: busy_from names the measurement by sha256; a file whose bytes are not it is refused before any run.",
+  "exit": 2,
+  "stop_has": "busy_from",
+  "no_runs": true
+ },
+ "plan_parallel_busy_low": {
+  "_why": "Part 8 (the coordinator 11-17 18:5x; written before the driver code): item 4: busy_cores_per_run is at least the largest peak of the measurement it names: 1 against a measured 3 is refused before any run.",
+  "exit": 2,
+  "stop_has": "busy_cores_per_run",
+  "no_runs": true
+ },
+ "plan_parallel_busy_platform": {
+  "_why": "Part 8 (the coordinator 11-17 18:5x; written before the driver code): item 4: the measurement is of the same platform: a BUSY.json of the other platform is refused before any run.",
+  "exit": 2,
+  "stop_has": "platform",
+  "no_runs": true
+ },
+ "plan_parallel_threads": {
+  "_why": "Part 8 (the coordinator 11-17 18:5x; written before the driver code): item 4: threads_per_run (KiCad's thread pool, Part 7's reading) is no longer read: a plan naming it is refused before any run.",
+  "exit": 2,
+  "stop_has": "threads_per_run",
+  "no_runs": true
+ },
+ "busy_meter": {
+  "_why": "Part 8 (the coordinator 11-17 18:5x; written before the driver code): item 4: every run's busy cores are measured from its start in back-to-back 5 s windows by the CPU time of its whole process tree, the peak rounded up, kept in RUN.json busy (G23); BUSY.json lists every run and the largest. B1's old_1 starts two child processes that each spin 7 s: its peak is above 1.2 cores.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "busy_peak_min": {
+   "sn/B1/old_1": 1.2
+  }
+ },
+ "real_workers_pc": {
+  "_why": "Part 8 (the coordinator 11-17 18:5x; written before the driver code): item 3, on the PC: the user's cap of two heavy Python processes (the driver and one worker): a real plan with driver.workers 2 is refused before any run.",
+  "exit": 2,
+  "stop_has": "workers",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "workers_same": {
+  "_why": "Part 8 (the coordinator 11-17 18:5x; written before the driver code): item 3: the canonical forms, their chunks and the keeping of each run in worker processes (multiprocessing), the next run going on meanwhile; driver.workers 0 does it in the driver's own process. One plan with 0 and with 2 workers: DECISION.json byte for byte, the verdicts and runs per board, and every run's canonical forms the same; with 2 a run starts while another is being kept, with 0 never; KEEP.json names the process that kept the run.",
+  "runs": {
+   "0": {
+    "exit": 1,
+    "verdict": "VOID",
+    "boards": {
+     "B1": "PASS",
+     "B2": "PASS"
+    }
+   },
+   "2": {
+    "exit": 1,
+    "verdict": "VOID",
+    "boards": {
+     "B1": "PASS",
+     "B2": "PASS"
+    }
+   }
+  }
+ },
+ "kept_restore": {
+  "_why": "Part 8 (the coordinator 11-17 18:5x; written before the driver code): item 1, the store compressed (gzip, the key the sha256 of the bytes inside): the checker's tool reads a kept run back: q2restore.py restore-run writes every file KEEP.json lists, each its sha256 (exit 0); with a store where one byte of one blob is changed it exits 1 naming the blob that holds other bytes and writes nothing for that file."
+ },
+ "eb_ratio_median": {
+  "_why": "MED (RULES_GAPS 11-18 01:15, second row, with 11-17 22:15; the coordinator 01:1x; written before the driver code): the expected bytes take each kind's MEDIAN measured ratio, not the lowest. This case was eb_ratio_lowest: the samples 6 and 4 now give 5; the plan states 5 and names 0.8 MB + 1 MB + 3 + 9 = 1800012 bytes: accepted; eb_kinds .kicad_pcb 5.0, eb_computed 1800012, files_bytes 1800000. Before MED: Part 8 R119 (the director 19:2x through the coordinator, tighter than item 5; written before the driver code): the expected bytes count each kind of file by the lowest compression ratio measured on stored real outputs; a kind with no sample counts uncompressed (ratio 1). Raw .kicad_pcb 4 MB with two samples of ratio 6 (600/100) and 4 (400/100): 4 is taken; raw .json 1 MB, no sample: 1. 1 MB + 1 MB = 2 MB, the bytes the plan names: accepted; GATE.json expected_bytes names each kind's ratio and samples and the 2 MB; the board's five runs agree. Part 9 (R120, before the driver code): the plan names files {kind, raw_bytes, count} in place of raw_by_kind, with driver.fixture_fs frsize 1 and alloc_unit 1 (no rounding) and a 1-byte in-flight run x (N + 2W) = 3: the plan names 2 MB + 3 bytes, eb_computed (now the expected bytes, the files' 2 MB and the in-flight 3) 2000003. Parts 8-10 check E1 (the coordinator 11-18 00:1x; before the driver code): the gate also counts B1's frozen input, which the driver keeps raw under <out>/frozen (9 bytes at the unit 1): the plan names 2 MB + 12 bytes, eb_computed 2000012, GATE.json expected_bytes.frozen 9 bytes in 1 file.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "gate_expected": true,
+  "eb_kinds": {
+   ".kicad_pcb": 5.0,
+   ".json": 1.0
+  },
+  "eb_computed": 1800012,
+  "eb_gate": {
+   "files_bytes": 1800000,
+   "inflight.bytes_total": 3,
+   "frozen.bytes": 9,
+   "frozen.files": 1
+  }
+ },
+ "eb_ratio_bytes_low": {
+  "_why": "Part 8 R119 (the director 19:2x through the coordinator, tighter than item 5; written before the driver code): the expected bytes count each kind of file by the lowest compression ratio measured on stored real outputs; a kind with no sample counts uncompressed (ratio 1). The same samples; the plan names 1.7 MB, enough had the higher ratio 6 been taken (0.67 + 1 MB) but below the 2 MB the lowest gives: refused before any run. Part 9 (R120, before the driver code): the plan names files {kind, raw_bytes, count} in place of raw_by_kind, with driver.fixture_fs frsize 1 and alloc_unit 1 (no rounding) and a 1-byte in-flight run x (N + 2W) = 3: 1.7 MB is still below; unchanged. MED (RULES_GAPS 11-18 01:15, second row; before the driver code): the median 5 gives 1.8 MB; 1.7 MB is below it: refused, the stop naming the median.",
+  "exit": 2,
+  "stop_has": "median",
+  "no_runs": true
+ },
+ "eb_ratio_stated_high": {
+  "_why": "Part 8 R119 (the director 19:2x through the coordinator, tighter than item 5; written before the driver code): the expected bytes count each kind of file by the lowest compression ratio measured on stored real outputs; a kind with no sample counts uncompressed (ratio 1). The plan states ratio 6 for .kicad_pcb, its higher sample, not the lowest: refused before any run. Part 9 (R120, before the driver code): the plan names files {kind, raw_bytes, count} in place of raw_by_kind, with driver.fixture_fs frsize 1 and alloc_unit 1 (no rounding) and a 1-byte in-flight run x (N + 2W) = 3: unchanged. MED: 6 is not the median 5 either: refused.",
+  "exit": 2,
+  "stop_has": "ratio",
+  "no_runs": true
+ },
+ "eb_ratio_stated_lowest": {
+  "_why": "MED (RULES_GAPS 11-18 01:15, second row, with 11-17 22:15; the coordinator 01:1x; written before the driver code): the plan states ratio 4 for .kicad_pcb, its lowest sample (R119 before MED), not the median 5, and names the 2 MB + 12 bytes that gives: refused before any run, the stop naming the median.",
+  "exit": 2,
+  "stop_has": "median",
+  "no_runs": true
+ },
+ "eb_sample_wrong": {
+  "_why": "Part 8 R119 (the director 19:2x through the coordinator, tighter than item 5; written before the driver code): the expected bytes count each kind of file by the lowest compression ratio measured on stored real outputs; a kind with no sample counts uncompressed (ratio 1). A sample file that is on this machine is measured again (its size, gzip -6 as the store): a stated raw size one byte off is refused before any run. Part 9 (R120, before the driver code): the plan names files {kind, raw_bytes, count} in place of raw_by_kind, with driver.fixture_fs frsize 1 and alloc_unit 1 (no rounding) and a 1-byte in-flight run x (N + 2W) = 3: unchanged.",
+  "exit": 2,
+  "stop_has": "sample",
+  "no_runs": true
+ },
+ "eb_kinds_missing": {
+  "_why": "Part 8 R119 (the director 19:2x through the coordinator, tighter than item 5; written before the driver code): the expected bytes count each kind of file by the lowest compression ratio measured on stored real outputs; a kind with no sample counts uncompressed (ratio 1). A plan without raw_by_kind (the raw bytes per kind of file) is refused before any run. Part 9 (R120, before the driver code): the plan names files {kind, raw_bytes, count} in place of raw_by_kind, with driver.fixture_fs frsize 1 and alloc_unit 1 (no rounding) and a 1-byte in-flight run x (N + 2W) = 3: the case now drops files (raw_by_kind is refused, eb_raw_by_kind_old): stop_has files.",
+  "exit": 2,
+  "stop_has": "files",
+  "no_runs": true
+ },
+ "eb_alloc_round": {
+  "_why": "Part 9 item 1 (RULES_GAPS 11-17 20:41, first row; R120; written before the driver code): the expected bytes count bytes on disk: each file's raw size over its kind's lowest ratio, rounded up to the allocation unit (the plan's, never below the unit read under the output), plus the in-flight peak x (N + 2W); free inodes below 1.5 x the expected files are refused. 1000 .json files of 100 B (ratio 1) and 10 .kicad_pcb of 10 kB (ratio 4: 2500 B) at 4096: 4136960 bytes (unrounded 125000); in flight 100 kB and 100 files x 3: 300000 bytes, 300 files; expected 4436960 bytes, 1310 files, 1965 inodes needed. The plan names 4436960 bytes: accepted; GATE.json names the unit (the plan's and the one read), each kind's files rounded, the in-flight peak with N and W, the expected bytes and files and the free inodes; LOG.txt prints them. Parts 8-10 check E1 (the coordinator 11-18 00:1x; before the driver code): the gate also counts B1's frozen input, kept raw under <out>/frozen (9 bytes, one unit of 4096, one file): expected 4441056 bytes, 1311 files, 1967 inodes; the plan names 4441056 bytes: accepted; GATE.json expected_bytes.frozen names 4096 bytes in 1 file.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "gate_expected": true,
+  "eb_gate": {
+   "computed_bytes": 4441056,
+   "frozen.bytes": 4096,
+   "frozen.files": 1,
+   "frozen.inputs": 1,
+   "files.0.ratio": 1.0,
+   "files.1.ratio": 4.0,
+   "alloc_unit": 4096,
+   "alloc_unit_read.unit": 4096,
+   "files.0.kind": ".json",
+   "files.0.on_disk_bytes": 4096,
+   "files.0.total_bytes": 4096000,
+   "files.1.stored_bytes": 2500,
+   "files.1.on_disk_bytes": 4096,
+   "files_bytes": 4136960,
+   "inflight.n": 1,
+   "inflight.w": 1,
+   "inflight.times": 3,
+   "inflight.bytes_total": 300000,
+   "inflight.files_total": 300,
+   "expected_files": 1311,
+   "inodes.free": 1000000,
+   "inodes.need": 1967,
+   "inodes.checked": true
+  },
+  "eb_log_has": [
+   "allocation unit 4096",
+   "in flight",
+   "inodes"
+  ]
+ },
+ "eb_alloc_bytes_low": {
+  "_why": "Part 9 item 1 (RULES_GAPS 11-17 20:41, first row; R120; written before the driver code): the expected bytes count bytes on disk: each file's raw size over its kind's lowest ratio, rounded up to the allocation unit (the plan's, never below the unit read under the output), plus the in-flight peak x (N + 2W); free inodes below 1.5 x the expected files are refused. 1000 .json files of 100 B (ratio 1) and 10 .kicad_pcb of 10 kB (ratio 4: 2500 B) at 4096: 4136960 bytes (unrounded 125000); in flight 100 kB and 100 files x 3: 300000 bytes, 300 files; expected 4436960 bytes, 1310 files, 1965 inodes needed. The plan names 1 MB, above the 425000 bytes unrounded (enough under Part 8's R119) but below 4436960: refused before any run. E1: unchanged (1 MB is below the files' 4136960 alone).",
+  "exit": 2,
+  "stop_has": "rounded up to the allocation unit",
+  "no_runs": true
+ },
+ "eb_inflight": {
+  "_why": "Part 9 item 1 (RULES_GAPS 11-17 20:41, first row; R120; written before the driver code): the expected bytes count bytes on disk: each file's raw size over its kind's lowest ratio, rounded up to the allocation unit (the plan's, never below the unit read under the output), plus the in-flight peak x (N + 2W); free inodes below 1.5 x the expected files are refused. 1000 .json files of 100 B (ratio 1) and 10 .kicad_pcb of 10 kB (ratio 4: 2500 B) at 4096: 4136960 bytes (unrounded 125000); in flight 100 kB and 100 files x 3: 300000 bytes, 300 files; expected 4436960 bytes, 1310 files, 1965 inodes needed. The plan names 4300000 bytes, enough for the files and one in-flight run (4236960) but below the in-flight run x (N + 2W) = x 3 (4436960): refused before any run. E1: with B1's frozen input (4096) the files, the frozen input and one in-flight run are 4241056 and the whole 4441056: still refused on the in-flight count.",
+  "exit": 2,
+  "stop_has": "in flight",
+  "no_runs": true
+ },
+ "eb_inodes": {
+  "_why": "Part 9 item 1 (RULES_GAPS 11-17 20:41, first row; R120; written before the driver code): the expected bytes count bytes on disk: each file's raw size over its kind's lowest ratio, rounded up to the allocation unit (the plan's, never below the unit read under the output), plus the in-flight peak x (N + 2W); free inodes below 1.5 x the expected files are refused. 1000 .json files of 100 B (ratio 1) and 10 .kicad_pcb of 10 kB (ratio 4: 2500 B) at 4096: 4136960 bytes (unrounded 125000); in flight 100 kB and 100 files x 3: 300000 bytes, 300 files; expected 4436960 bytes, 1310 files, 1965 inodes needed. 1964 free inodes (driver.fixture_fs), below 1965: refused before any run. Parts 8-10 check E1 (before the driver code): with B1's frozen input the expected files are 1311 and the inodes needed 1967; the case now gives 1966 free inodes, enough without the frozen input (1965) and below 1967: refused before any run.",
+  "exit": 2,
+  "stop_has": "inodes",
+  "no_runs": true
+ },
+ "eb_unit_low": {
+  "_why": "Part 9 item 1 (RULES_GAPS 11-17 20:41, first row; R120; written before the driver code): the expected bytes count bytes on disk: each file's raw size over its kind's lowest ratio, rounded up to the allocation unit (the plan's, never below the unit read under the output), plus the in-flight peak x (N + 2W); free inodes below 1.5 x the expected files are refused. 1000 .json files of 100 B (ratio 1) and 10 .kicad_pcb of 10 kB (ratio 4: 2500 B) at 4096: 4136960 bytes (unrounded 125000); in flight 100 kB and 100 files x 3: 300000 bytes, 300 files; expected 4436960 bytes, 1310 files, 1965 inodes needed. The plan's alloc_unit 512 is below the 4096 read (driver.fixture_fs): refused before any run.",
+  "exit": 2,
+  "stop_has": "alloc_unit 512 is below",
+  "no_runs": true
+ },
+ "eb_raw_by_kind_old": {
+  "_why": "Part 9 item 1 (RULES_GAPS 11-17 20:41, first row; R120; written before the driver code): the expected bytes count bytes on disk: each file's raw size over its kind's lowest ratio, rounded up to the allocation unit (the plan's, never below the unit read under the output), plus the in-flight peak x (N + 2W); free inodes below 1.5 x the expected files are refused. 1000 .json files of 100 B (ratio 1) and 10 .kicad_pcb of 10 kB (ratio 4: 2500 B) at 4096: 4136960 bytes (unrounded 125000); in flight 100 kB and 100 files x 3: 300000 bytes, 300 files; expected 4436960 bytes, 1310 files, 1965 inodes needed. A plan in Part 8's shape, raw_by_kind (no file sizes, nothing to round per file): refused before any run.",
+  "exit": 2,
+  "stop_has": "raw_by_kind",
+  "no_runs": true
+ },
+ "eb_inflight_missing": {
+  "_why": "Part 9 item 1 (RULES_GAPS 11-17 20:41, first row; R120; written before the driver code): the expected bytes count bytes on disk: each file's raw size over its kind's lowest ratio, rounded up to the allocation unit (the plan's, never below the unit read under the output), plus the in-flight peak x (N + 2W); free inodes below 1.5 x the expected files are refused. 1000 .json files of 100 B (ratio 1) and 10 .kicad_pcb of 10 kB (ratio 4: 2500 B) at 4096: 4136960 bytes (unrounded 125000); in flight 100 kB and 100 files x 3: 300000 bytes, 300 files; expected 4436960 bytes, 1310 files, 1965 inodes needed. A plan without inflight_run: refused before any run.",
+  "exit": 2,
+  "stop_has": "inflight_run",
+  "no_runs": true
+ },
+ "eb_frozen_low": {
+  "_why": "Parts 8-10 check E1 (the coordinator 11-18 00:1x; MERGED:243, RULES_GAPS 11-17 20:41; written before the driver code): the expected bytes count what the driver keeps raw on disk outside the store. eb_alloc_round's plan naming 4436960 bytes, the files and the in-flight run x 3 but not B1's frozen input (kept raw under <out>/frozen: 9 bytes, one unit of 4096; 4441056 in all): refused before any run.",
+  "exit": 2,
+  "stop_has": "frozen",
+  "no_runs": true
+ },
+ "eb_frozen_from_missing": {
+  "_why": "Parts 8-10 check E1 (written before the driver code): s1 takes s0's wd/out.json from s0's first clean old run, a frozen input the driver keeps raw that the gate cannot size before the runs; the plan's files name no frozen_input: refused before any run.",
+  "exit": 2,
+  "stop_has": "frozen_input",
+  "no_runs": true
+ },
+ "eb_frozen_kind_sampled": {
+  "_why": "Parts 8-10 check E1 (written before the driver code): the frozen copies are kept raw, so the kind frozen_input counts at ratio 1; a plan giving it a compression sample (ratio 4) is refused before any run.",
+  "exit": 2,
+  "stop_has": "kept raw",
+  "no_runs": true
+ },
+ "eb_selftest_kind_missing": {
+  "_why": "Parts 8-10 check E1 (written before the driver code): the plan plants a change (2.4.5); its copy is kept raw under <out>/selftest; the plan's files name no selftest_copy: refused before any run.",
+  "exit": 2,
+  "stop_has": "selftest_copy",
+  "no_runs": true
+ },
+ "eb_kept_counted": {
+  "_why": "Parts 8-10 check E1 (written before the driver code): s0 with B1's brd (a path), s1 with s0's wd/out.json (from s0's run), one planted JSON leaf per segment; the plan's files name frozen_input (1) and selftest_copy (2): accepted; GATE.json expected_bytes.frozen counts the input with a path itself (9 bytes, one unit of 65536, one file) and names the input taken from a run (1, named 1); selftest_copies names the planted copies (2, named 2); the self-test detects both: PASS.",
+  "exit": 0,
+  "verdict": "PASS",
+  "boards": {
+   "B1": "PASS"
+  },
+  "selftest": {
+   "ok": true,
+   "detected": [
+    true,
+    true
+   ],
+   "missing_kinds": []
+  },
+  "gate_expected": true,
+  "eb_gate": {
+   "frozen.bytes": 65536,
+   "frozen.files": 1,
+   "frozen.inputs": 1,
+   "frozen.from_inputs": 1,
+   "frozen.from_named": 1,
+   "selftest_copies.planted": 2,
+   "selftest_copies.named": 2
+  }
+ },
+ "real_fixture_fs": {
+  "_why": "Part 9 item 1 (RULES_GAPS 11-17 20:41, first row; R120; written before the driver code): the expected bytes count bytes on disk: each file's raw size over its kind's lowest ratio, rounded up to the allocation unit (the plan's, never below the unit read under the output), plus the in-flight peak x (N + 2W); free inodes below 1.5 x the expected files are refused. 1000 .json files of 100 B (ratio 1) and 10 .kicad_pcb of 10 kB (ratio 4: 2500 B) at 4096: 4136960 bytes (unrounded 125000); in flight 100 kB and 100 files x 3: 300000 bytes, 300 files; expected 4436960 bytes, 1310 files, 1965 inodes needed. driver.fixture_fs is a fixture plan's only: a real plan naming it is refused before any run.",
+  "exit": 2,
+  "stop_has": "fixture_fs",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "extension_stop_aside": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): A1, the checker's set-aside case: B1's old arm short (21 faults), B2 PASS, the self-test planted; B1's extension meets the disk gate (1 byte) and the test stops. No board FAILed: FIRST_READING.json (B1 VOID, B2 PASS) only; no READING.json, DECISION.json or VERDICT.md, no PASS.",
+  "exit": 2,
+  "stop_has": "2.4.2",
+  "no_reading": true,
+  "no_decision": true,
+  "first_reading": {
+   "B1": "VOID",
+   "B2": "PASS"
+  }
+ },
+ "extension_error_other": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): B1: an OSError in the extension (driver.fixture_extension_error) takes A1's way: FIRST_READING.json (B1 FAIL, B2 VOID); READING.json test FAIL, B1 FAIL, B2 not read; VERDICT.md says the extension stopped; STOP.json the unforeseen error, exit 3.",
+  "exit": 3,
+  "stop_has": "fixture_extension_error",
+  "verdict": "FAIL",
+  "boards": {
+   "B1": "FAIL",
+   "B2": null
+  },
+  "first_reading": {
+   "B1": "FAIL",
+   "B2": "VOID"
+  },
+  "verdict_md_has": "2.4.2 extension stopped",
+  "set_aside_none": true
+ },
+ "plan_switch_arm_other": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): A2: a switch may set only PCBR_* keys; an arm's PYTHONUSERBASE is refused before any run.",
+  "exit": 2,
+  "stop_has": "PCBR_",
+  "no_runs": true
+ },
+ "plan_switch_segment_other": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): A2: a segment's HOME is refused before any run.",
+  "exit": 2,
+  "stop_has": "PCBR_",
+  "no_runs": true
+ },
+ "plan_switch_hunk_other": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): A2: a changed hunk's APPDATA is refused before any run.",
+  "exit": 2,
+  "stop_has": "PCBR_",
+  "no_runs": true
+ },
+ "quiet_created_null": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): A3: q2quiet.ps1, a child of the driver's pid whose creation time cannot be read counts as foreign; it used 1.5 cores: the check FAILs.",
+  "exit": 1,
+  "out_has": [
+   "max_single=1.5",
+   "-> FAIL"
+  ],
+  "pc_only": true
+ },
+ "stop_ends_flight": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): A4: N = 2; B1's old_1 writes the user's KiCad config, B2's old_1 (50 s DRC) is in flight: on the stop B2's run is ended at once by the driver, kept, marked; nothing more is handed out.",
+  "exit": 2,
+  "stop_has": "user's KiCad config",
+  "n_starts": 2,
+  "user_config_written": true,
+  "ended_by_stop": [
+   "sg/B2/old_1"
+  ],
+  "box": {
+   "_replace": true,
+   "_why": "Line 53: on Linux the driver refuses N > 1 before any run until box/quiet.py's own-tree walk tells reused pids apart by start time (Part 10 B2, BOX_QUIET_START_TIME False until a ruling; q2drive.parallel_gate): the same plan is refused there, naming N = 1; parallel_off_pc tests that gate itself",
+   "exit": 2,
+   "stop_has": "off the PC N is 1",
+   "no_runs": true
+  }
+ },
+ "preflight_stop_user_config": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): B3: a pre-flight that stops (the language differs) and wrote the user's KiCad config: the folders are compared in a finally, and the stop names both.",
+  "exit": 2,
+  "stop_has_all": [
+   "pre-flight",
+   "user's KiCad config"
+  ],
+  "no_runs": true,
+  "user_config_written": true
+ },
+ "parallel_off_pc": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): B2: parallel_gate with PLATFORM box: N 2 refused until box/quiet.py tells reused pids apart by start time; N 1 accepted."
+ },
+ "time_limited_n1": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): B4 (2): a time-limited segment runs at N = 1 whatever driver.parallel.n (2) says: never two runs at once; GATE.json parallel.by_segment {sg: 1}; READING.json and VERDICT.md name N.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS",
+   "B2": "PASS"
+  },
+  "overlap": false,
+  "gate_parallel": {
+   "by_segment.sg": 1,
+   "n": 2
+  },
+  "reading_parallel": {
+   "sg": 1
+  },
+  "verdict_md_has": "N per segment: sg 1"
+ },
+ "untimed_n2": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): B4: an untimed segment keeps driver.parallel.n (2): runs of the two boards at once; GATE.json parallel.by_segment {sg: 2}.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS",
+   "B2": "PASS"
+  },
+  "overlap": true,
+  "gate_parallel": {
+   "by_segment.sg": 2
+  },
+  "reading_parallel": {
+   "sg": 2
+  },
+  "box": {
+   "_replace": true,
+   "_why": "Line 53: on Linux the driver refuses N > 1 before any run until box/quiet.py's own-tree walk tells reused pids apart by start time (Part 10 B2, BOX_QUIET_START_TIME False until a ruling; q2drive.parallel_gate): the same plan is refused there, naming N = 1; parallel_off_pc tests that gate itself",
+   "exit": 2,
+   "stop_has": "off the PC N is 1",
+   "no_runs": true
+  }
+ },
+ "plan_selftest_n_differs": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): B4 (1): the self-test's GATE.json says sg ran at 2, the plan's sg is at 1: refused before any run.",
+  "exit": 2,
+  "stop_has": "self-test",
+  "no_runs": true
+ },
+ "plan_selftest_n_same": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): B4 (1): the self-test's sg at 1, the plan's at 1: accepted; GATE.json parallel names the self-test. Parts 8-10 check W1 (RULES_GAPS 11-18 00:10 (2)): the stand-in names the self-test's workers {n 1, read_k 0}, the plan's own: accepted, and GATE.json parallel.selftest.workers names them.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS",
+   "B2": "PASS"
+  },
+  "gate_parallel": {
+   "by_segment.sg": 1,
+   "selftest.by_segment.sg": 1,
+   "selftest.workers.n": 1,
+   "selftest.workers.read_k": 0
+  }
+ },
+ "plan_rewritten_set": {
+  "_why": "RS (RULES_GAPS 11-18 01:15, first row, on MERGED:209; the coordinator 01:1x; written before the code): a plan that is not a fixture (1.11's and the 2.7.1 self-test's) names only bare.kicad_pro, bare.kicad_dru, and ref_stats.json in a sign-off segment, each staged at that file. q2plan.validate on real_plan's plan: the three: accepted; brd: refused; ref_stats.json in the S0 segment: refused; bare.kicad_pro staged at another file: refused; brd in a fixture plan: accepted. Each refusal is for its rewritten_inputs alone and names the row."
+ },
+ "pack_same": {
+  "_why": "PACK (the coordinator 11-18 01:1x; written before the code): a run's new chunks and chunk lists in a pack file (store/packs/<id>.pack, one gzip member per blob) with an index (<id>.idx: each sha256 -> [offset, length, size]); every read verifies the sha256; lossless, no compared value changes. One plan with driver.store_pack false (a fixture plan's: every chunk a <sha256>.gz blob, as before PACK) and with the key absent (the pack on, the default), driver.workers 2 and a 0.5 s post sleep (post jobs write packs at once): DECISION.json and each board's STATE.json byte for byte; the same kept runs (KEEP.json files), the same CANON.json but for stored_new_bytes and store, every run's forms restored the same from either store; GATE.json store.pack; packs only with it on (G24: no sha256 in two packs), fewer store files. B1 PASS, B2 FAIL, B3 more controls.",
+  "runs": {
+   "off": {
+    "exit": 1,
+    "verdict": "FAIL",
+    "boards": {
+     "B1": "PASS",
+     "B2": "FAIL"
+    }
+   },
+   "on": {
+    "exit": 1,
+    "verdict": "FAIL",
+    "boards": {
+     "B1": "PASS",
+     "B2": "FAIL"
+    }
+   }
+  }
+ },
+ "pack_corrupt": {
+  "_why": "PACK (the coordinator 11-18 01:1x: 'a read that fails loudly on a corrupted pack'; written before the code): after one small run with the pack on, on copies of its output folder, q2restore.py restore and check: untouched, exit 0; one byte of a chunk's member changed in its pack: exit 1 naming the chunk ('holds other bytes', nothing written for the form) and, check, the pack whose bytes are no longer its name; two index entries swapped: exit 1, a chunk that holds other bytes; the pack one byte short: exit 1 ('shorter'); the index gone: exit 1, the chunk not in the store, check naming the pack without its index; the index's JSON garbled: exit 1 or 2 naming the index."
+ },
+ "rec_guard": {
+  "_why": "S1, the integration check (INTEGRATION_CHECK.md S1; RULES_GAPS 11-18 04:34; the coordinator 04:3x; written before the code): the recorder under a Python whose site-packages holds harness/kicad_guard.py's .pth (a throwaway venv, `kicad_guard.py install`), real programs stand-ins named kicad-cli and, for KiCad's Python, the program the environment names. With kicad_step's mark (PCBR_KICAD_STEP_CHILD) the recorder starts the real program inside the guard's allow(): start and end lines, the rc handed back (cli 5, python 3), the mark in the program's environment. Without the mark the guard still refuses (KicadLaunchOutsideStep), the program never runs, no end line. On b7a59f7 cli_mark and py_mark are refused.",
+  "calls": {
+   "cli_mark": {
+    "rc": 5,
+    "starts": 1,
+    "ends": 1,
+    "ran": 1,
+    "refused": false,
+    "mark_seen": [
+     "s1-call-1"
+    ],
+    "report": "readable"
+   },
+   "cli_nomark": {
+    "rc": 1,
+    "ends": 0,
+    "ran": 0,
+    "refused": true
+   },
+   "py_mark": {
+    "rc": 3,
+    "starts": 1,
+    "ends": 1,
+    "ran": 1,
+    "refused": false,
+    "mark_seen": [
+     "s1-call-3"
+    ],
+    "report": null
+   }
+  }
+ },
+ "tl_keep_error_user_config": {
+  "_why": "The diff-only check of 3396704..70e7b86, F1 (the coordinator 11-18 01:3x; JUDGE_MERGED 3.4 :246; written before the driver code): in a time_limited segment the post job runs in the driver's own process (W1); old_1's keeping fails (a KEEP.json of the run's own in its folder) and its DRC writes the user's KiCad config. The post job's error is recorded (LOG.txt 'post job failed' with keep_run's text) and the user-folder compare still runs after the run: the test stops naming the user's KiCad config; one start.",
+  "exit": 2,
+  "stop_has": "user's KiCad config",
+  "n_starts": 1,
+  "user_config_written": true,
+  "eb_log_has": [
+   "post job failed",
+   "KEEP.json exists already"
+  ]
+ },
+ "stop_user_config": {
+  "_why": "The diff-only check 2 of 70e7b86..d26e554, G1 (the coordinator 11-18 02:0x; JUDGE_MERGED 3.4 :246; written before the driver code): the test stops after a run started and before run_one's compare (the kill wait: the run's tree does not end, as kill_no_end). old_1's DRC wrote the user's KiCad config first. The stop compares the user's folders with USER_KICAD_START.json: STOP.json user_config names the config folder and kicad_common.json; the stop is still the kill wait's; one start.",
+  "exit": 2,
+  "stop_has": "did not end",
+  "n_starts": 1,
+  "user_config_written": true,
+  "stop_user_config": {
+   "compared": true,
+   "changed": true,
+   "changed_dirs": [
+    0
+   ],
+   "change_has": "9.0/kicad_common.json"
+  }
+ },
+ "stop_user_config_error": {
+  "_why": "The diff-only check 2 of 70e7b86..d26e554, G1 (the coordinator 11-18 02:0x; written before the driver code): the same stop, but the compare cannot be made (old_1's apply step changed the judge repo's harness/kicad_env.py, whose sha256 the driver recorded at the start). STOP.json records the compare as not made, naming why; the stop is still the kill wait's (exit 2); one start.",
+  "exit": 2,
+  "stop_has": "did not end",
+  "n_starts": 1,
+  "stop_user_config": {
+   "compared": false,
+   "error_has": "changed since the start"
+  }
+ },
+ "plan_selftest_workers_differ": {
+  "_why": "Parts 8-10 check W1 (the coordinator 11-18 00:1x; RULES_GAPS 11-18 00:10 (2); written before the driver code): a test's driver.workers and driver.read_workers equal its self-test's. The self-test's GATE.json workers says W 2, the plan's W is 1: refused before any run. plan_selftest_n_same's stand-in GATE.json now names the self-test's workers {n 1, read_k 0}, the plan's own, and GATE.json parallel.selftest names them.",
+  "exit": 2,
+  "stop_has": "driver.workers 1 differs",
+  "no_runs": true
+ },
+ "plan_selftest_read_workers_differ": {
+  "_why": "Parts 8-10 check W1 (RULES_GAPS 11-18 00:10 (2); written before the driver code): the self-test read in 2 worker processes (read_k 2), the plan in the driver's own (0): refused before any run.",
+  "exit": 2,
+  "stop_has": "driver.read_workers 0 differs",
+  "no_runs": true
+ },
+ "plan_selftest_workers_missing": {
+  "_why": "Parts 8-10 check W1 (RULES_GAPS 11-18 00:10 (2); written before the driver code): a self-test GATE.json without its workers record: W and k cannot be matched: refused before any run.",
+  "exit": 2,
+  "stop_has": "names no workers",
+  "no_runs": true
+ },
+ "tl_post_between": {
+  "_why": "Parts 8-10 check W1 (the coordinator 11-18 00:1x; RULES_GAPS 11-18 00:10 (1); written before the driver code): in a time_limited segment each run's post job runs only while no run of the test is in flight, after the run ends and before the next starts (Post as W = 0 for that segment); a segment that is not time_limited keeps W as built. One board, no KiCad: tl (time_limited) then ut (not), driver.workers 1, each keeping 1.5 s longer (fixture_post_sleep_s): in tl no run starts between a run's end and its kept line and the driver keeps every run itself; in ut the next run starts while a worker keeps the last; GATE.json workers names tl. No planted change: the self-test reads VOID, the board PASS.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "post_between": {
+   "tl": true,
+   "ut": false
+  },
+  "kept_by": {
+   "tl": "driver",
+   "ut": "worker"
+  },
+  "gate_workers": {
+   "n": 1,
+   "post_between_runs": [
+    "tl"
+   ]
+  }
+ },
+ "real_selftest_missing": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): B4 (1): a real plan without driver.parallel.selftest is refused before any run.",
+  "exit": 2,
+  "stop_has": "selftest",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "real_time_limited_missing": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): B4 (2): a real plan whose segments do not say time_limited is refused before any run.",
+  "exit": 2,
+  "stop_has": "time_limited",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "package_marks_missing": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): C3 (R109): a PACKAGE.json without not_for_scored_run is refused before any run (the fixture packages now carry both marks, as box/pack.py writes them).",
+  "exit": 2,
+  "stop_has": "not_for_scored_run",
+  "no_runs": true
+ },
+ "pack_commit_ok": {
+  "_why": "R135 (J, the coordinator 11-18 20:2x; JUDGE_MERGED :26 and X10.1 :690-693, a scored run's pack is built only by box/pack_commit.py; written before the code): both code trees are packages as pack_commit.py writes them: PACKAGE.json without not_for_scored_run and packed_by (:125-128), COMPOSITE.txt at the root outside the files list, its bytes as :113-124 write them for that PACKAGE.json and tree. They run: board PASS, test VOID (no 2.4.5 self-test), as tree_judge_ok.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_starts": 5
+ },
+ "pack_commit_first_line": {
+  "_why": "R135 (written before the code): the old tree's COMPOSITE.txt line 1 names another router commit than its PACKAGE.json: not what pack_commit.py writes for it; refused before any run.",
+  "exit": 2,
+  "stop_has": "not what box/pack_commit.py writes",
+  "no_runs": true
+ },
+ "pack_commit_body": {
+  "_why": "R135 (written before the code): the new tree's COMPOSITE.txt says RESULT: DIFFERS (the line tools/f1_fixture/f1_run.py and box/l0/roles_ht35*.sh read) under a PACKAGE.json with judge_trees_equal_commit true: refused before any run.",
+  "exit": 2,
+  "stop_has": "not what box/pack_commit.py writes",
+  "no_runs": true
+ },
+ "pack_commit_extra_line": {
+  "_why": "R135 (written before the code): a line after the working-copy section (as box/l0/roles_ht35*.sh appends its own checks to the pack's COMPOSITE.txt): nothing else is allowed; refused before any run.",
+  "exit": 2,
+  "stop_has": "not what box/pack_commit.py writes",
+  "no_runs": true
+ },
+ "pack_commit_not_root": {
+  "_why": "R135 (written before the code; its stop_has widened from P3's 'not listed' wording after the first run on 8a84e24, before the code, since the changed-file check names the file first): COMPOSITE.txt at tools/COMPOSITE.txt, not at the package root: no record of the package but a file its PACKAGE.json does not list, which differs between the arms (P2 check P3; the plan's changed files); refused before any run.",
+  "exit": 2,
+  "stop_has": "tools/COMPOSITE.txt",
+  "no_runs": true
+ },
+ "pack_commit_flag_true": {
+  "_why": "R135 with R109 (written before the code): a pack_commit.py-shaped package that says not_for_scored_run true: no test's code (X10.1); refused before any run.",
+  "exit": 2,
+  "stop_has": "not_for_scored_run",
+  "no_runs": true
+ },
+ "pack_py_flag_missing": {
+  "_why": "R135 with C3 (R109; written before the code): a package as box/pack.py writes it (packed_by box/pack.py, judge_from git archive) without not_for_scored_run: still refused before any run; only pack_commit.py's shape may leave the field out.",
+  "exit": 2,
+  "stop_has": "not_for_scored_run",
+  "no_runs": true
+ },
+ "read_pool_same": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): the reading per board in a pool (the director 21:3x): one plan with driver.read_workers 0 and 2: DECISION.json and each board's STATE.json byte for byte, the run order (SCHEDULE.jsonl, N = 1) and each board's runs the same; GATE.json names read_workers. B1 PASS, B2 FAIL, B3 more controls. Widened for the per-board reading (READPOOL_DESIGN_0355; the director RULES_GAPS 11-19 03:2x; J's fixtures, written before the code, coordinator 11-19 04:0x; Q's corrections 04:3x, 05:0x): a fourth board B4 VOID after its first runs (start 4 shows B, as void_extended), so 2.4.2's extension runs and its second reading re-reads B4 alone; read/first/<bid>.json for every board at k=0 and k=2, read/second/B4.json only; GATE.json read_workers at k=2 {k, how, board_peak_bytes null, mem_available_bytes, mem_floor_bytes 64 GiB, rereads []}, at k=0 (no P) exactly {k 0, how} (Q 11-19 05:2x: the switch-off guard). Byte for byte: a driver pair (k=0 / k=2 runs) DECISION.json and every STATE.json (READING.json and VERDICT.md hold measured parts and the plan's sha256); a reread pair (k=0 / k=2 rereads of the same stored runs) READING.json, DECISION.json and VERDICT.md, FIRST_READING.json too for a 2.4.2 output. reread of the k=0 output's stored runs at k=0 and 2 reads both passes (the first on the view before B4's extension record): exit 11 both, FIRST_READING.json, READING.json, DECISION.json, VERDICT.md byte for byte, READING.json extension {boards [B4], segments, first_reading, rule}. reread_mismatch: a copy of the k=0 output with an extension record added by hand to B1 (read PASS): exit 2, STOP.json naming B1, no reading. R151 (Q 11-19 05:3x): the k > 0 plans name P 1000 and driver.fixture_machine {cores 64, mem_available_bytes 10**12}; GATE.json read_workers with k > 0 or P has reading_starts (one item per reading pass) and READ_JOBS.json is written (each job's stats with cache_entries_released, rss_after_release_kb). Q 11-19 06:4x: GATE.json read_workers in its long form has an eighth key hand_out {how, boards [{board, pcb_bytes, planned_runs, key}]}, key descending, ties in plan order (REREAD.json read_gate.hand_out at reread k 2). R152 (q2bd 45c0fb0; the R150 checker's 甲D1 on a5052df): a reread at k > 0 needs P from --read-board-peak-bytes or the plan's driver.read_board_peak_bytes; the k=0 plan names none (its GATE.json stays {k, how}), so its k=2 reread gives --read-board-peak-bytes 1000, the plan's driver.fixture_machine the stand-in machine; REREAD.json board_peak_bytes_from names the flag at k 2, null at k 0. reread_nop: the k=2 reread of the k=0 output with no P (no flag, none in the plan) is refused: exit 2, STOP.json naming no P, no verdict.",
+  "runs": {
+   "0": {
+    "exit": 1,
+    "verdict": "FAIL",
+    "boards": {
+     "B1": "PASS",
+     "B2": "FAIL",
+     "B4": "VOID"
+    }
+   },
+   "2": {
+    "exit": 1,
+    "verdict": "FAIL",
+    "boards": {
+     "B1": "PASS",
+     "B2": "FAIL",
+     "B4": "VOID"
+    }
+   }
+  },
+  "reread": 11,
+  "reread_mismatch": 2,
+  "reread_nop": 2
+ },
+ "read_pool_kill_once": {
+  "_why": "the per-board reading (READPOOL_DESIGN_0355; the director RULES_GAPS 11-19 03:2x; J's fixtures, written before the code, coordinator 11-19 04:0x; Q's corrections 04:3x, 05:0x): a worker that dies is never a verdict; its board is read again. B1 PASS, B2 FAIL, no KiCad; at k=2 Q2DRIVE_TEST_READ_KILL B2:1 (the worker ends itself, os._exit(9), after B2's first run's units, on attempt 1); attempt 2 in a fresh worker reads it. GATE.json read_workers.rereads [{job read_board, board B2, attempt 1, why, next re-read}]. Byte for byte: a driver pair (k=0 / k=2 runs) DECISION.json and every STATE.json (READING.json and VERDICT.md hold measured parts and the plan's sha256); a reread pair (k=0 / k=2 rereads of the same stored runs) READING.json, DECISION.json and VERDICT.md, FIRST_READING.json too for a 2.4.2 output. reread k=0 vs k=2 with the same kill: exit 11 both, no FIRST_READING.json (one pass), REREAD.json rereads the same record. R151 (Q 11-19 05:3x): the k > 0 plans name P 1000 and driver.fixture_machine {cores 64, mem_available_bytes 10**12}; GATE.json read_workers with k > 0 or P has reading_starts (one item per reading pass) and READ_JOBS.json is written (each job's stats with cache_entries_released, rss_after_release_kb). Q 11-19 06:4x: GATE.json read_workers in its long form has an eighth key hand_out {how, boards [{board, pcb_bytes, planned_runs, key}]}, key descending, ties in plan order (REREAD.json read_gate.hand_out at reread k 2). R152 (q2bd 45c0fb0; the R150 checker's 甲D1 on a5052df): a reread at k > 0 needs P from --read-board-peak-bytes or the plan's driver.read_board_peak_bytes; the k=0 plan names none (its GATE.json stays {k, how}), so its k=2 reread gives --read-board-peak-bytes 1000, the plan's driver.fixture_machine the stand-in machine; REREAD.json board_peak_bytes_from names the flag at k 2, null at k 0.",
+  "runs": {
+   "0": {
+    "exit": 1,
+    "verdict": "FAIL",
+    "boards": {
+     "B1": "PASS",
+     "B2": "FAIL"
+    }
+   },
+   "2": {
+    "exit": 1,
+    "verdict": "FAIL",
+    "boards": {
+     "B1": "PASS",
+     "B2": "FAIL"
+    }
+   }
+  },
+  "reread": 11
+ },
+ "read_pool_kill_thrice": {
+  "_why": "the per-board reading (READPOOL_DESIGN_0355; the director RULES_GAPS 11-19 03:2x; J's fixtures, written before the code, coordinator 11-19 04:0x; Q's corrections 04:3x, 05:0x): a board whose worker dies on all three attempts (Q2DRIVE_TEST_READ_KILL B2:3; attempt 2 in a fresh worker, attempt 3 alone) stops the test: exit 2, STOP.json naming B2 and \"died on 3 attempts\", no READING.json, DECISION.json, VERDICT.md or FIRST_READING.json; GATE.json rereads (read_board, B2, 1, re-read), (read_board, B2, 2, re-read alone), (read_board, B2, 3, stop). reread (R151 item 5): the stopped output's runs are refused, STOP.json beside them an A1 sign (reread_stopped: exit 2, no verdict); the deaths in reread on a k=0 driver output that ended (runs 0: B1 PASS, B2 FAIL, exit 1): its reread at k=2 with B2:3 stops the same way (reread: exit 2, \"died on 3 attempts\", REREAD.json the three records). R151 (Q 11-19 05:3x): the k > 0 plans name P 1000 and driver.fixture_machine {cores 64, mem_available_bytes 10**12}; GATE.json read_workers with k > 0 or P has reading_starts (one item per reading pass) and READ_JOBS.json is written (each job's stats with cache_entries_released, rss_after_release_kb). Q 11-19 06:4x: GATE.json read_workers in its long form has an eighth key hand_out {how, boards [{board, pcb_bytes, planned_runs, key}]}, key descending, ties in plan order (REREAD.json read_gate.hand_out at reread k 2). R152 (q2bd 45c0fb0; the R150 checker's 甲D1 on a5052df): a reread at k > 0 needs P from --read-board-peak-bytes or the plan's driver.read_board_peak_bytes; the k=0 plan names none (its GATE.json stays {k, how}), so its k=2 reread gives --read-board-peak-bytes 1000, the plan's driver.fixture_machine the stand-in machine; REREAD.json board_peak_bytes_from names the flag at k 2, null at k 0.",
+  "runs": {
+   "2": {
+    "exit": 2,
+    "no_reading": true
+   },
+   "0": {
+    "exit": 1,
+    "verdict": "FAIL",
+    "boards": {
+     "B1": "PASS",
+     "B2": "FAIL"
+    }
+   }
+  },
+  "reread_stopped": 2,
+  "reread": 2
+ },
+ "read_pool_k_check": {
+  "_why": "the per-board reading (READPOOL_DESIGN_0355; the director RULES_GAPS 11-19 03:2x; J's fixtures, written before the code, coordinator 11-19 04:0x; Q's corrections 04:3x, 05:0x): the k check, MemAvailable >= 64 GiB + k x 1.5 x P at the reading's start when P is given and k > 0. One board B1 (PASS; the test VOID, no planted change: exit 1, a fixture's 11), no KiCad: k0_peak (k 0, P 10**15): no check; k2_peak (k 2, P 10**15): exit 2, STOP.json naming the k rule, no verdict; k2_low (k 2, P 1000, driver.fixture_machine {cores 64, mem_available_bytes 64 GiB + 2999}): exit 2, no verdict; k2_edge (64 GiB + 3000): the check holds, GATE.json P 1000 and the stand-in. reread of k0_peak's runs with --read-board-peak-bytes 10**15: at k 2 exit 2, no verdict; at k 0 the reading (exit 11). R151 (Q 11-19 05:3x): the k > 0 plans name P 1000 and driver.fixture_machine {cores 64, mem_available_bytes 10**12}; GATE.json read_workers with k > 0 or P has reading_starts (one item per reading pass) and READ_JOBS.json is written (each job's stats with cache_entries_released, rss_after_release_kb). Q 11-19 06:4x: GATE.json read_workers in its long form has an eighth key hand_out {how, boards [{board, pcb_bytes, planned_runs, key}]}, key descending, ties in plan order (REREAD.json read_gate.hand_out at reread k 2).",
+  "runs": {
+   "k0_peak": {
+    "exit": 1,
+    "verdict": "VOID",
+    "boards": {
+     "B1": "PASS"
+    }
+   },
+   "k2_peak": {
+    "exit": 2,
+    "stop_has": "k rule",
+    "no_reading": true
+   },
+   "k2_low": {
+    "exit": 2,
+    "stop_has": "k rule",
+    "no_reading": true
+   },
+   "k2_edge": {
+    "exit": 1,
+    "verdict": "VOID",
+    "boards": {
+     "B1": "PASS"
+    }
+   }
+  },
+  "reread": {
+   "reread_k2_peak": 2,
+   "reread_k0_peak": 11
+  }
+ },
+ "read_pool_u1": {
+  "_why": "the per-board reading (READPOOL_DESIGN_0355; the director RULES_GAPS 11-19 03:2x; J's fixtures, written before the code, coordinator 11-19 04:0x; Q's corrections 04:3x, 05:0x): U1-masked boards (R142, R148). B1, B2 on a KiCad segment whose board file's segment uuid is fresh in every run (fakeseg.py), the plan's pcb_uuid ignore entry over wd/board.kicad_pcb: the keep and the child multiset from the record texts before they are dropped. Both boards PASS, the test VOID (no planted change: exit 1, a fixture's 11). Byte for byte: a driver pair (k=0 / k=2 runs) DECISION.json and every STATE.json (READING.json and VERDICT.md hold measured parts and the plan's sha256); a reread pair (k=0 / k=2 rereads of the same stored runs) READING.json, DECISION.json and VERDICT.md, FIRST_READING.json too for a 2.4.2 output. READING.json names uuid_masked for wd/board.kicad_pcb on both boards, the driver's k=0 and the reread's k=0; reread k=0 vs k=2: exit 11 both. R151 (Q 11-19 05:3x): the k > 0 plans name P 1000 and driver.fixture_machine {cores 64, mem_available_bytes 10**12}; GATE.json read_workers with k > 0 or P has reading_starts (one item per reading pass) and READ_JOBS.json is written (each job's stats with cache_entries_released, rss_after_release_kb). Q 11-19 06:4x: GATE.json read_workers in its long form has an eighth key hand_out {how, boards [{board, pcb_bytes, planned_runs, key}]}, key descending, ties in plan order (REREAD.json read_gate.hand_out at reread k 2). R152 (q2bd 45c0fb0; the R150 checker's 甲D1 on a5052df): a reread at k > 0 needs P from --read-board-peak-bytes or the plan's driver.read_board_peak_bytes; the k=0 plan names none (its GATE.json stays {k, how}), so its k=2 reread gives --read-board-peak-bytes 1000, the plan's driver.fixture_machine the stand-in machine; REREAD.json board_peak_bytes_from names the flag at k 2, null at k 0.",
+  "runs": {
+   "0": {
+    "exit": 1,
+    "verdict": "VOID",
+    "boards": {
+     "B1": "PASS",
+     "B2": "PASS"
+    }
+   },
+   "2": {
+    "exit": 1,
+    "verdict": "VOID",
+    "boards": {
+     "B1": "PASS",
+     "B2": "PASS"
+    }
+   }
+  },
+  "reread": 11
+ },
+ "read_pool_job_error": {
+  "_why": "the per-board reading (R151; the coordinator 11-19 06:4x; J's fixture, written before the code): a read job's own error is never a verdict. Q2DRIVE_TEST_READ_ERROR (a fixture plan only) makes that job of that board raise ValueError on every attempt. k0_selftest_probe: one board B1, no KiCad, read_workers 0, selftest_probe:B1 (before: 'the self-test did not run', VOID). k2_mc_want: void_extended's board (new_2 shows B; more controls; the 2.4.2 extension), read_workers 2, P 1000, driver.fixture_machine {cores 64, mem_available_bytes 10**12}, mc_want:B1 (before: in the extension, A1's way with FIRST_READING.json). Each: exit 3, STOP.json 'unexpected error' naming the hook (k 0 the ValueError, k > 0 a RuntimeError with the worker's message), none of READING.json, DECISION.json, VERDICT.md, FIRST_READING.json; GATE.json read_workers at k 2 with its eight keys.",
+  "runs": {
+   "k0_selftest_probe": {
+    "exit": 3,
+    "stop_has": "Q2DRIVE_TEST_READ_ERROR",
+    "stop_has_all": [
+     "unexpected error",
+     "Q2DRIVE_TEST_READ_ERROR"
+    ],
+    "no_reading": true
+   },
+   "k2_mc_want": {
+    "exit": 3,
+    "stop_has": "Q2DRIVE_TEST_READ_ERROR",
+    "stop_has_all": [
+     "unexpected error",
+     "Q2DRIVE_TEST_READ_ERROR"
+    ],
+    "no_reading": true
+   }
+  }
+ },
+ "plan_read_workers_cores": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): the pool's k workers count with the runs and the post workers: 1 x 1 + 1 + 2 = 4 above 4 - 2 cores: refused before any run. R151 (Q 11-19 05:3x): the plan names P 1000 and 10**12 bytes, so it is the cores that refuse, not a missing P or the k rule.",
+  "exit": 2,
+  "stop_has": "read_workers",
+  "no_runs": true
+ },
+ "real_read_workers_pc": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): on the PC's real path driver.workers 1 and read_workers 1 (three heavy Python processes) is refused before any run. R151 (Q 11-19 05:3x): the plan names P, so it is the PC rule that refuses.",
+  "exit": 2,
+  "stop_has": "read_workers",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "run_temp_own": {
+  "_why": "Part 10 (the Part 7 check, CHECK.md section 7; RULES_GAPS 11-17 20:46; written before the code): C6: each run has its own temp folder (TEMP, TMP, TMPDIR inside its run folder); N = 2.",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS",
+   "B2": "PASS"
+  },
+  "temp_own": true,
+  "box": {
+   "_replace": true,
+   "_why": "Line 53: on Linux the driver refuses N > 1 before any run until box/quiet.py's own-tree walk tells reused pids apart by start time (Part 10 B2, BOX_QUIET_START_TIME False until a ruling; q2drive.parallel_gate): the same plan is refused there, naming N = 1; parallel_off_pc tests that gate itself",
+   "exit": 2,
+   "stop_has": "off the PC N is 1",
+   "no_runs": true
+  }
+ },
+ "real_routing_missing": {
+  "_why": "Part 10, RULES_GAPS 11-17 21:46 as the coordinator narrowed it (22:0x; written before the code): MERGED 2.0.2 (:208, :210): a real plan without a routing segment, neither run nor skipped with source lines, is refused before any run.",
+  "exit": 2,
+  "stop_has": "routing",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "real_routing_skip_lines": {
+  "_why": "Part 10, RULES_GAPS 11-17 21:46 as the coordinator narrowed it (22:0x; written before the code): a skipped routing segment whose proof names no source line (file:line) is refused before any run.",
+  "exit": 2,
+  "stop_has": "source_lines",
+  "no_runs": true,
+  "pc_only": true
+ },
+ "selftest_segment_absent": {
+  "_why": "Part 10, RULES_GAPS 11-17 21:46 as the coordinator narrowed it (22:0x; written before the code): a segment the self-test does not run (prime's case) has no self-test N to match and runs at N = 1: the self-test names sg only; pr (untimed, n 2) runs at 1 and the plan is accepted. One start per board and segment (fixture_max_starts 1).",
+  "gate_parallel": {
+   "by_segment.sg": 1,
+   "by_segment.pr": 1,
+   "n_most": 1
+  }
+ },
+ "test_n1": {
+  "_why": "Part 10, RULES_GAPS 11-17 21:46 as the coordinator narrowed it (22:0x; written before the code): a plan that is not a fixture runs at N = 1 in every segment: parallel_gate on the box (start-time walk taken as there, 64 cores) refuses N 2 for a test, naming N = 1, and accepts it for a fixture. RULES_GAPS 11-18 09:23 (the coordinator 09:2x): off the PC N > 1 also needs a switch ON, so the fixture names post_off_inline with the listed ruling."
+ },
+ "quiet_job_left": {
+  "_why": "Part 10 C7 (the Part 7 check W20; written before the code): quiet_gate's check passes, but a job pid passed as ours left its job meanwhile (it may have been reused): that pass is not taken and the check runs again (2 checks, the first marked)."
+ },
+ "seg_api_link": {
+  "_why": "S2 (the coordinator 11-18 07:4x; D's job b, plans plan_ST9_2 / plan_STD9_1): the self-test's and 1.11's shape (prime_ref, then one sign-off of the frozen reference, both by q2seg.py) on stand-in trees with the link routers' API (fixtures/drive/segtree_jd: signoff without ref_cache / ref_from, ref_stats(orig, cache_dir); e5230fa signoff.py:456 / :364, 9739c14 :463 / :362). Every prime and sign-off run ok, seg.json naming the API (no_ref_from, judge_dir); ref_cache / ref_from never handed; every sign-off read the frozen jd/ref/ref_stats.json of prime's first clean old run; B1 PASS, the reading VOID only for want of 2.4.5's self-test (as pass_order; a fixture plan exits 11). Before S2: every prime run rc 1 (TypeError) and the driver stopped before sign-off.",
+  "prime_api": "no_ref_from",
+  "signoff_api": "judge_dir",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "frozen_from": "runs/prime/B1/runs/old_1",
+  "n_runs": 10,
+  "wd_extra": [
+   "board.pcbr",
+   "opt.routes",
+   "row.json"
+  ],
+  "jd_extra": [
+   "ref/ref_stats.json",
+   "stub_calls.jsonl"
+  ],
+  "counts": {
+   "prime/B1": {
+    "old": [
+     2,
+     2
+    ],
+    "new": [
+     3,
+     3
+    ]
+   },
+   "signoff/B1": {
+    "old": [
+     2,
+     2
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  }
+ },
+ "seg_api_cache": {
+  "_why": "S2: the same plan on stand-in trees with the ref_cache API (fixtures/drive/segtree; the router at 9c73490 / 0efc440, signoff.py:368 / :287): ref_cache=J/ref and ref_from=None handed to every sign-off, ref_stats(orig, J/ref, None) at prime; B1 PASS, the reading VOID only for want of 2.4.5's self-test (as pass_order; a fixture plan exits 11).",
+  "prime_api": "ref_from",
+  "signoff_api": "ref_cache",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "frozen_from": "runs/prime/B1/runs/old_1",
+  "n_runs": 10,
+  "wd_extra": [
+   "board.pcbr",
+   "opt.routes",
+   "row.json"
+  ],
+  "jd_extra": [
+   "ref/ref_stats.json",
+   "stub_calls.jsonl"
+  ],
+  "counts": {
+   "prime/B1": {
+    "old": [
+     2,
+     2
+    ],
+    "new": [
+     3,
+     3
+    ]
+   },
+   "signoff/B1": {
+    "old": [
+     2,
+     2
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  }
+ },
+ "plan_selftest_b": {
+  "_why": "R132 (the coordinator 11-18 13:3x, item 1; written before the code): 2.1.3 (b)'s 14 boards are in every test (1.11's rule), and the 2.7.1 self-test runs the old code in both arms on the boards of 2.1.3 (a) (MERGED:516). q2plan.validate on real plans: the self-test's own plan (driver.parallel.selftest \"this\", commits old = new, no changed file, the ten (a) boards only) with (b) empty: accepted; with old and new different and a changed file (a test such as 1.11): refused for (b) alone; the self-test's marker with a board on line d: refused for (b) alone; a plan naming its self-test's GATE.json: refused for (b) alone; real_plan (the 14 (b) boards): accepted as before."
+ },
+ "seg_route_ref": {
+  "_why": "R133 (the coordinator 11-18 13:3x, item 2; written before the code): 1.11's reference and routing segments end to end through q2seg.py (setup_rc [3]) on stand-in trees with the link routers' shapes, one per arm (commits OLD_C, NEW_C), each arm's pcbr a stand-in file the plan's pcbr map names (a frozen input of both segments). reference: S0j, S0h, ref_stats in jd; routing: pipeline.py --from-stage S3 on the staged board model. Every run ok with the pcbr of its own arm's commit; B1 PASS, the reading VOID only for want of 2.4.5's self-test (a fixture plan exits 11).",
+  "exit": 1,
+  "verdict": "VOID",
+  "boards": {
+   "B1": "PASS"
+  },
+  "n_runs": 10,
+  "tree_calls": {
+   "reference": [
+    "_run_pass1",
+    "_run_fill",
+    "_run",
+    "ref_stats"
+   ],
+   "routing": [
+    "pipeline"
+   ]
+  },
+  "wd_extra": [
+   "board.pcbr",
+   "opt.routes",
+   "row.json",
+   "stub_calls.jsonl"
+  ],
+  "jd_extra": [
+   "board.pcbr",
+   "human.routes",
+   "human_stats.json",
+   "human_trim.routes",
+   "ingest_report.json",
+   "ref/ref_stats.json",
+   "stub_calls.jsonl"
+  ],
+  "counts": {
+   "reference/B1": {
+    "old": [
+     2,
+     2
+    ],
+    "new": [
+     3,
+     3
+    ]
+   },
+   "routing/B1": {
+    "old": [
+     2,
+     2
+    ],
+    "new": [
+     3,
+     3
+    ]
+   }
+  }
+ }
+}

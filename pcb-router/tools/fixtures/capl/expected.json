@@ -1,0 +1,75 @@
+{
+ "_about": "FX-CAPL (CAP-L; RULES_GAPS 11-18 01:28, coordinator 11-18 01:3x-01:5x): written before the code. Wherever the judge compares DRC per-type counts for equality, every count of a type capped under X13.2 compares as 'capped'; below its limit a count compares by its exact number. (1) forms: the form tools/valid.py and box/pinseed.py compare in (harness/evaluate.py drc_compare_form, read by ast) is J3's pins/pin_tool.py drc_compare_form (pin1 bc5523d) on every value set; each want is [valid's form = pin_tool's, pinseed's form = pin_tool's]. (2) register: pinseed.register_sets and valid's Checker.register_sets fold in that form, the first raw set kept; the sets named run_fx.py's NAMED (raw values); 'pin_tool' cases: the mirror equals pin_tool._fold's values minus the two builds' (compare form). (3) moved: pinseed.moved_values names the fields pin_tool.diff names, with the raw values.",
+ "forms": {
+  "F1 H24 hole_clearance 244": [true, true],
+  "F2 H24 hole_clearance 249": [true, true],
+  "F3 H24 hole_clearance 246": [true, true],
+  "F4 H24 hole_clearance 250": [true, true],
+  "F5 H24 hole_clearance 248": [true, true],
+  "F6 H24 hole_clearance 250, route 43": [true, true],
+  "F7 CAP-2 clearance 250 beside a capped hole_clearance": [true, true],
+  "F8 CAP-2 clearance 251 beside a capped hole_clearance": [true, true],
+  "F9 CAP-2 unconnected 498 beside a capped type": [true, true],
+  "F10 CAP-2 unconnected 499": [true, true],
+  "F11 unconnected 520": [true, true],
+  "F12 CAP-3 hole_clearance 198": [true, true],
+  "F13 CAP-3 hole_clearance 199": [true, true],
+  "F14 CAP-3 hole_clearance 230": [true, true],
+  "F15 severity total 150 + 49": [true, true],
+  "F16 severity total 150 + 48": [true, true],
+  "F17 a value that is not a number": [true, true],
+  "F18 a route count above the limit of a type below it": [true, true],
+  "F19 clearance 499 (extended limit)": [true, true],
+  "F20 no DRC list, no unconnected number": [true, true],
+  "F21 not a dict": [true, true]
+ },
+ "forms_equal": {
+  "E1 the six H24 sets compare equal (valid's form)": true,
+  "E2 clearance 250 and 251 beside a capped type differ (valid's form)": false,
+  "E3 hole_clearance 198 and 199 differ (pinseed's form)": false,
+  "E4 hole_clearance 199 and 230 compare equal (pinseed's form)": true
+ },
+ "register": {
+  "R1 pinseed.register_sets, stable board, seq 3": ["B34", "U498"],
+  "R2 pinseed.register_sets, stable board, seq 1": ["B34", "U498"],
+  "R3 pinseed.register_sets, unstable board, seq 3": ["C33"],
+  "R4 valid Checker.register_sets, stable board, seq 3": ["B34", "U498"],
+  "R5 valid Checker.register_sets, unstable board, seq 3": ["C33"],
+  "R6 pin_tool: pinseed.register_sets = pin_tool._fold minus the two builds', stable board, seq 3": true,
+  "R7 pin_tool: pinseed.register_sets = pin_tool._fold minus the two builds', unstable board, seq 3": true
+ },
+ "h1 (check 3 [H1], coordinator 02:1x: valid's and pinseed's ast read of evaluate.py's table applies pin_tool.drc_limits' check, two positive ints that are not bools and a list of names, and fails closed with a ValueError; each want is [valid refused, pinseed refused])": {
+  "H1-1 ERROR_LIMIT = 0": [true, true],
+  "H1-2 ERROR_LIMIT = False": [true, true],
+  "H1-3 EXTENDED_ERROR_LIMIT = -1": [true, true],
+  "H1-4 ERROR_LIMIT = 199.0 (not an int)": [true, true],
+  "H1-5 EXTENDED_TYPES = 'clearance' (a string, not a list of names)": [true, true],
+  "H1-6 EXTENDED_TYPES = ('clearance', 3)": [true, true],
+  "H1-7 the table as it is: read, not refused": [false, false]
+ },
+ "h2 (check 3 [H2], coordinator 02:1x: supersede_check's default flip compares the moved values with G3's list in drc_compare_form, each value in its own pin's judged values, as moved_values chooses fields; G3's list format unchanged)": {
+  "H2-1 default flip, second pin: G3's list differs from the moved values only by capped overshoots": {"ok": true},
+  "H2-2 default flip, second pin: G3's list has clearance 33 where b2 moved to 34": {"ok": false, "has": "G3"},
+  "H2-3 default flip, no second pin: G3's list differs only by capped overshoots, nothing for the director": [],
+  "H2-4 default flip, no second pin: G3's list has clearance 33 where b2 moved to 34, b2 for the director": ["b2"]
+ },
+ "newpin cli (moved from FX-NEWPIN, coordinator 11-18 02:3x, Line 47: these cases run pins/newpin.py, which is in no pack; names and wants unchanged)": {
+  "K23 record writes REF_PIN_<new id>.supersedes.json beside the new manifest; the manifest is not rewritten": {"rc": 0, "written": true, "manifest_same": true},
+  "K24 record refuses a failing check and writes nothing": {"rc": 1, "written": false},
+  "K25 record refuses an existing record (read-only once written)": {"rc": 1},
+  "K26 stamp writes REF_PIN_<new id>.supersedes.stamp.json naming the record's sha256; the record is not changed": {"rc": 0, "record_same": true, "stamp_to": ["director", "owner"], "reported_utc": "2026-11-20T18:00:00Z", "record_sha256_is_the_record's": true},
+  "K27 a second stamp is refused; the first stamp and the record are not changed": {"rc": 1, "stamp_same": true, "record_same": true},
+  "K39 a stamp that does not name both the director and the owner is refused; nothing is written": {"rc_record": 0, "rc": 1, "written": false}
+ },
+ "installgate package (moved from FX-INSTALLGATE, coordinator 11-18 02:5x, Line 48: this case reads the judge repo's git HEAD, which a pack is not; git from --git only; name and want unchanged)": {
+  "package: pack.py packs the pinned box template, its listing hash the pinned one": {"template": "box/kcfg_templates/box_first_908", "files_packed": true, "hash_is_pinned": true}
+ },
+ "moved": {
+  "M1 pinseed.moved_values: an overshoot alone moves nothing (b1 hole_clearance, b3 unconnected); clearance 34 against 35 moves (b2), raw values": {"b2": {"ref_drc_by_type": ["J0", "B34"], "ref_drc_route_by_type": ["J0", "B34"]}},
+  "M2 pin_tool: the fields moved_values names are pin_tool.diff's": true
+ },
+ "ownpro (moved from FX-OWNPRO's light part, coordinator 11-18 02:0x, Line 46: the cases that need pins/, which is in no pack; names and wants as they were)": {
+  "pin_tool.PackSteps.function (link 2): MERGED.md Q1's function, kpro.project_text": true,
+  "F17 (link 2; coordinator 11-18, Line 43): pin_tool.pack_function on this repo's harness/ownpro.py gives kpro.project_bytes, and PackSteps.function in that form returns exactly kpro.project_text's bytes on a project with exclusions and on one without": {"pack_function": "kpro.project_bytes", "with exclusions": true, "without exclusions": true}
+ }
+}

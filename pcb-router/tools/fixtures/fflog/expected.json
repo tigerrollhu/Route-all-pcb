@@ -1,0 +1,39 @@
+{
+ "_about": "FX-FFLOG (K, 11-17; final JUDGE_MERGED 7.1, 7.2, 7.4, 7.5): tools/FAB_FLOOR_CHANGELOG.md and tools/fab_floor_history/ against git and the tarballs. Every fact below was read by K from git and from the tarballs (judge_A_1115b..e.tar, sha256 as CAMPAIGN.md:311, 323, 326, 341 and box/l0/abj_go.sh:15 give them) before the file was written.",
+ "changelog": "tools/FAB_FLOOR_CHANGELOG.md",
+ "history_dir": "tools/fab_floor_history",
+ "committed": [
+  {"v": 1, "commit": "7c86795", "parent_version": null},
+  {"v": 2, "commit": "9f04c87", "parent_version": 1},
+  {"v": 2, "commit": "9d69c1a", "parent_version": 2, "only_file": "tools/fab_floor.py"},
+  {"v": 6, "commit": "e6a656a", "parent_version": 2},
+  {"v": 7, "commit": "be03e3f", "parent_version": 6}
+ ],
+ "versions_in_git": [1, 2, 6, 7],
+ "l0_pack_fab_floor": {"commit": "9f04c87", "sha256": "411d90ca927ea14f797cf9fe08714f8527450f7ce6a21a9f6776f000fe93a905"},
+ "tarballs": [
+  {"v": 3, "name": "judge_A_1115b.tar", "sha256": "be8bb20399add175b913f4134712d782210b7eca598aca06dd7df27bec6261e2",
+   "fab_floor_sha256": "4c90ad2843892cd52980f7b7c3e4a639d8e5ac70cd3e5edc3054cb4ca05eb3cc"},
+  {"v": 4, "name": "judge_A_1115c.tar", "sha256": "d003ca3ea9e76a3d11e1ca4151a6d0a92ef5b6a267deb7b2008ada3890505070",
+   "fab_floor_sha256": "e6774a41f8ca478bfb0a07c2dcc6e82cf529f2f316d1cd045a7308e209b339e5"},
+  {"v": 4, "name": "judge_A_1115d.tar", "sha256": "3adfa33a87d3b533c294085d7b02ce888ae2093bc8d92be8eba08b92ed7788d2",
+   "fab_floor_sha256": "ca9ba12133c1f805dfea30c07a6aa3e2cce40d796acd1dbee5baee6d0e9155d4"},
+  {"v": 5, "name": "judge_A_1115e.tar", "sha256": "9965581e84f33af9e671b9343d055612893b1549236b7e49477f02061774e18f",
+   "fab_floor_sha256": "b35d9d6a84231dd33e6eb8fe0158e4888445c7973003da1ad9c0c71786d19b45"}
+ ],
+ "fixes": [
+  {"fix": 1, "judge": {"71906d8": "tools/fab_floor.py", "01975c2": "tools/fab_floor.py", "8db10a7": "harness/evaluate.py"},
+   "router": {"b3b1363": "py/bench.py", "ff54d7f": "py/bench.py", "4e7d030": "py/bench.py"}},
+  {"fix": 2, "judge": {"5e001fa": "harness/ownpro.py", "dc662a4": "harness/ownpro.py", "531959f": "harness/ownpro.py"},
+   "router": {"ce4c741": "py/bench.py"}},
+  {"fix": 3, "judge": {"8d054fa": "tools/fab_floor.py", "f03b0f5": "tools/fab_floor.py"},
+   "router": {"064825a": "py/bench.py", "e8632bf": "py/bench.py"}},
+  {"fix": 4, "judge": {"3f8305a": "harness/evaluate.py"}, "router": {"2d15a73": "py/bench.py"}},
+  {"fix": 5, "judge": {}, "router": {"79dab86": "py/bench.py"}}
+ ],
+ "md_absent": ["nor `readout.py` reads it"],
+ "link2_q1": {"judge": {"472825a": "harness/evaluate.py"}},
+ "pointer": "tools\\FAB_FLOOR_CHANGELOG.md",
+ "md_headings": ["## v1", "## v2", "## v3", "## v4", "## v5", "## v6", "## v7",
+                 "### v7, fix 1", "### v7, fix 2", "### v7, fix 3", "### v7, fix 4", "### v7, fix 5"]
+}

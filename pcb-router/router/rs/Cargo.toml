@@ -1,0 +1,20 @@
+[package]
+name = "pcbr"
+version = "0.1.0"
+edition = "2021"
+description = "PCB autorouter core (std only)"
+
+[lib]
+name = "pcbr"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pcbr"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = false
+incremental = false

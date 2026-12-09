@@ -1,0 +1,109 @@
+{
+ "from": "rt5c_1118 noise_small rt5c_1118_noise_kept_early (NOISE's kept files, prime old runs, link 1)",
+ "kept_entries": {
+  "h10": {
+   "old_1": {
+    "schematic_parity": 0,
+    "unconnected_items": 2,
+    "violations": 19
+   },
+   "old_2": {
+    "schematic_parity": 0,
+    "unconnected_items": 2,
+    "violations": 19
+   },
+   "old_3": {
+    "schematic_parity": 0,
+    "unconnected_items": 2,
+    "violations": 19
+   }
+  },
+  "h12": {
+   "old_1": {
+    "schematic_parity": 0,
+    "unconnected_items": 0,
+    "violations": 47
+   },
+   "old_2": {
+    "schematic_parity": 0,
+    "unconnected_items": 0,
+    "violations": 47
+   },
+   "old_3": {
+    "schematic_parity": 0,
+    "unconnected_items": 0,
+    "violations": 47
+   }
+  }
+ },
+ "plant": {
+  "h10": {
+   "old_1": [
+    "unconnected_items",
+    0
+   ],
+   "old_2": [
+    "unconnected_items",
+    0
+   ],
+   "old_3": [
+    "unconnected_items",
+    0
+   ]
+  },
+  "h12": {
+   "old_1": [
+    "violations",
+    4
+   ],
+   "old_2": [
+    "violations",
+    6
+   ],
+   "old_3": [
+    "violations",
+    5
+   ]
+  }
+ },
+ "sources_sha256": {
+  "prime/H10_antmicro-lpddr4-test-board/old_1/judge/H10_antmicro-lpddr4-test-board/ref/refdrc/drc.json": "60f014bd441109d550fc3deb7a152403640e450db840d3debf2a720d34cc6acf",
+  "prime/H10_antmicro-lpddr4-test-board/old_2/judge/H10_antmicro-lpddr4-test-board/ref/refdrc/drc.json": "c482842c1674b5392d59c2fdb197c7fcf304ae887d5b693bc4c6160d03061171",
+  "prime/H10_antmicro-lpddr4-test-board/old_3/judge/H10_antmicro-lpddr4-test-board/ref/refdrc/drc.json": "4021e42d916f17038332e53fc215cc8ab74a073b32db7a9246197482049de7f3",
+  "prime/H12_antmicro-stm32h7-hdmi-board/old_1/judge/H12_antmicro-stm32h7-hdmi-board/ref/refdrc/drc.json": "4c0979ce0d3194a407673586ab2d27c537e20f2bfb01fced8d4fc3512a6aa8c3",
+  "prime/H12_antmicro-stm32h7-hdmi-board/old_2/judge/H12_antmicro-stm32h7-hdmi-board/ref/refdrc/drc.json": "e1d6aa80b5a0227b8d229593fdf271f1d4e4b3659a44cdc7824a19210ea1c3e7",
+  "prime/H12_antmicro-stm32h7-hdmi-board/old_3/judge/H12_antmicro-stm32h7-hdmi-board/ref/refdrc/drc.json": "7327e293c8eae207d0237c09e8d757a0f496a847f14b929468d39f5124971d87"
+ },
+ "written": {
+  "h10_prime_refdrc_old_1.json.gz": {
+   "bytes": 15786,
+   "sha256": "09b4f15ceb53ce179499431618c2f439330bf4c4847efadf2b3f7505201f16c9",
+   "sha256_gz": "bd9f1ff75952586a349eb5951fafed7e69cfa7e91680e9569cb4d2e12a2619bd"
+  },
+  "h10_prime_refdrc_old_2.json.gz": {
+   "bytes": 15778,
+   "sha256": "c764b969cbe250734f1af1cf2eee3ade0b32b23b83745387c40f43a3cfce26c8",
+   "sha256_gz": "3fa0e82c3e8b09cfbe4fa367ffe85cf6bb31afcc51b6025e06507ade825f85cb"
+  },
+  "h10_prime_refdrc_old_3.json.gz": {
+   "bytes": 15776,
+   "sha256": "d978aafd54c97df86d0c5e0d3ab9c7bc3cc3a7735f28d5f66bc8e3bcf24e5c56",
+   "sha256_gz": "ca845e27d64bea4c4f16909500896bd37d20eea8e6469be7327e5888efbc81ed"
+  },
+  "h12_prime_refdrc_old_1.json.gz": {
+   "bytes": 37712,
+   "sha256": "3b2c1761e3004a83c4a9f5efc71d5edd344ba274868696531636e90c1262fd57",
+   "sha256_gz": "e7ebad3575403f113ebf07e5aef57a0f1dd2990fc7b079b6a38a744058aa6a1c"
+  },
+  "h12_prime_refdrc_old_2.json.gz": {
+   "bytes": 37816,
+   "sha256": "d34afaddfdfa61faaf856e5646a2a405e7ec269050319448ce86d6166d8f414a",
+   "sha256_gz": "2f8d5259f8e22495d241e3ad9ac1197d15105f4cd9abc4e82faebdd135f88178"
+  },
+  "h12_prime_refdrc_old_3.json.gz": {
+   "bytes": 37886,
+   "sha256": "1fcec3e7fdb742370aa08938e6d156eaddd7da85c152c769af2f7a5035687ee4",
+   "sha256_gz": "b4f0e463002dfbcb7be3ebcdc32d6efe27bad1ff11769cea2c28ac34e78a8e8f"
+  }
+ }
+}

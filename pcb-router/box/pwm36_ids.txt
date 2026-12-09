@@ -1,0 +1,36 @@
+0390_radio_antenna-iridium
+0425_Radar-System_fmcw_radar
+0429_R1007_R1007
+0468_boatcontrol_NonLatchingNO30A
+0470_ChirpHardware_chirp
+0511_boatcontrol_CommonCathode60A
+0531_mini_ice40_mini_ice40
+0532_rxadc_14_rxadc_14
+0533_headstage-adapter_headstage adapter
+0566_TinyTracker_ub-minimal
+0567_kitspace_T32_ref
+0575_kitspace_USBee32-S2
+0581_a123-battery-integration_BCM
+0593_vhf-radio_exp-1
+0595_LoRaPP_loramod
+0598_PDB_OSD_HARDWARE_Quadcopter Power Board
+0601_kitspace_USB-C-Screen-Adapter
+0620_memsarray_mems_array
+0621_eeg_brainboardv0
+0622_Aria_Aria
+0631_kitspace_dropbot-front-panel
+0638_DoroidOscillo-Board_Android_Oscilloscope
+0640_kitspace_d20_r0.1
+0645_Own-Mailbox-Hardware_eth
+0650_kitspace_PSLab
+0652_kitspace_lpa96
+0657_mppt-2420-hpx_mppt-2420-hpx
+0665_kitspace_d20_tri_r0.2
+0666_kitspace_d20_tri_r0.3
+0667_kitspace_tri_panel_4up_r0.1
+0671_VB-IoT1_VB-IoT1_v1
+0672_DAC-ADAU1966_DAC-ADAU1966
+0673_kitspace_40-channel-hv-switching-board
+0675_DSP-ADAU1452_DSP-ADAU1452
+0677_kitspace_glasgow
+0678_oskirby_logicbone

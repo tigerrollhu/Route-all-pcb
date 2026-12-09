@@ -1,0 +1,37 @@
+{
+ "_note": "FX-VIPDECL (AUDIT_MERGED M44 D, J-A-03; final JUDGE_MERGED 1.2 'the board file's own via-in-pad declaration (fp_field, board_setup), computed by the pin job', 1.10 'a via is exempt only under the board file's own declaration pinned in 1.2', 5.8 the router report's via_in_pad block against the pin's; v2 F7: fab_floor took the declaration from the router's own S0 report). Written before the code. The pin's fifth report block report_blocks.via_in_pad_decl {fp_field, board_setup, fab_bga_regions} (J3's pins/PIN_SCHEMA_AUDIT.md 3.1): box/pinseed.py writes it into the judge dir as via_in_pad_decl.json and seals it (a board without it: preflight and seed refuse); router bench.fab_floor passes it to harness/evaluate.py fab_floor_check (vip_decl, a pinned judge dir without it: an error, so fab_floor_check_error) and maps three row keys into row['fab_floor'] (via_in_pad, via_in_pad_report, via_in_pad_pin; coordinator ~23:33, the build log's field names for J2); tools/fab_floor.py --vip-decl: the declared exemptions come from the pin, the PCBR_VIP packages (pofv) still from the router report's switch and labels (5.8 checks them in valid.py). Without a pin (an unscored run) nothing changes. FAB_FLOOR_VERSION stays 7 (JM 7.2: a v7 fix). Light: no KiCad; fab_floor.py is loaded with stand-in pcbnew / kquiet / ingest / kpcb_lite / vip_kind modules, bench.py with a stand-in evaluate.",
+ "vip_state": {
+  "router report with PCBR_VIP labels and its own declarations; the pin's declaration": {"router_report": true, "vip_row": true, "pofv": ["U1"], "declared": ["U3"], "declared_all": false, "declared_from": "pin"},
+  "the pin's board setup filled and capped: every footprint": {"pofv": ["U1"], "declared": ["U3"], "declared_all": true, "declared_from": "pin"},
+  "no pin (an unscored run): the router report's declarations, as before": {"router_report": true, "vip_row": true, "pofv": ["U1"], "declared": ["U2"], "declared_all": true, "declared_from": "router report"},
+  "no router report, a pin": {"router_report": false, "vip_row": false, "pofv": [], "declared": ["U3"], "declared_all": false, "declared_from": "pin"},
+  "switch off in the router report: no pofv, the pin's declaration": {"vip_row": false, "pofv": [], "declared": ["U3"], "declared_from": "pin"},
+  "a router report without a via_in_pad block, a pin": {"vip_row": false, "pofv": [], "declared": ["U3"], "declared_from": "pin"},
+  "neither": {"router_report": false, "vip_row": false, "pofv": [], "declared": [], "declared_all": false, "declared_from": null}
+ },
+ "vip_record": {
+  "all three: the block as in the report, the report's path and sha256, the pin's fp_field and board_setup": {"block": true, "report": true, "pin": {"fp_field": ["U3"], "board_setup": {"filling": false, "capping": false, "filled_capped": false}}},
+  "nothing given": {"via_in_pad_block": null, "via_in_pad_report": null, "via_in_pad_pin": null},
+  "a report without the block, no pin": {"block": null, "report": true, "pin": null}
+ },
+ "read_vip_decl": {
+  "the pin's block": {"fp_field": ["U3"], "board_setup": {"filling": false, "capping": false, "filled_capped": false}},
+  "a missing file, a block without board_setup, fp_field not a list: ValueError": [true, true, true]
+ },
+ "fab_floor main: --vip-decl read with read_vip_decl, vip_state(rr, decl), vip_record's keys in the output": true,
+ "evaluate.fab_floor_check": {
+  "vip_decl given: --vip-decl <its absolute path> on fab_floor's command": true,
+  "none given: no --vip-decl": true
+ },
+ "pinseed": {
+  "seed: via_in_pad_decl.json written, equal to the block, in the seal with its sha256": true,
+  "seed: a board without the block is refused (no seal, a problem naming via_in_pad_decl)": true,
+  "preflight: a board without the block is a problem naming via_in_pad_decl; with it, none": [true, true]
+ },
+ "bench.fab_floor": {
+  "pinned: fab_floor_check gets vip_decl = <judge dir>/via_in_pad_decl.json and router_report = <work dir>/ingest_report.json": true,
+  "pinned: row['fab_floor'] has via_in_pad, via_in_pad_report, via_in_pad_pin from fab_floor's output": true,
+  "pinned without via_in_pad_decl.json: an error naming it before fab_floor runs": true,
+  "unpinned: vip_decl None": true
+ }
+}

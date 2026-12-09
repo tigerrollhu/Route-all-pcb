@@ -1,0 +1,67 @@
+{
+ "note": "Judge-fix phase 2, router side (judge repo JUDGE_MERGED.md 1.1, 1.8, X5, X7, X14, X15; MERGED.md Q1 1.3-1.5). Written by hand before the code. test_judgefix.py runs in a combined tree (router/py beside the judge-fix harness/, tools/, box/; judge repo tools/combo_tree.py). No KiCad and no pcbr process: the bench cases run a plain python child.",
+ "bench_timeout_row": {"error": "timeout", "kinds": ["timeout"], "crash": false, "bench_timed_out": true},
+ "bench_crash_row": {"kinds": ["crash"], "crash": true, "bench_timed_out": false, "fail_process": "pipeline", "error_prefix": "crash rc="},
+ "row_kinds": {
+  "complete result": [],
+  "result lacking the human's routing split, no fail record": ["missing measure"],
+  "result with an S3 backstop flag": ["backstop"],
+  "result with integrity_ok false": ["integrity reject"],
+  "result whose fab_floor failed (fail_bench), no fab output": [],
+  "sign-off failed in KiCad (fail process kicad-python)": [],
+  "our pipeline raised (fail process pipeline, cause error)": ["error"],
+  "pcbr ended by a signal (fail process pcbr, cause signal)": ["crash"],
+  "kept kinds of the bench row": ["timeout"]
+ },
+ "set_verdict_fields": {"all4 is the judge's": true, "all4_pipeline kept as the sign-off wrote it": true, "no value moved": true},
+ "score_missing_numbers_rank_last": true,
+ "pinned": {
+  "seal ok": {"ok": true, "problems": 0},
+  "seal tampered": {"ok": false, "problems": 1},
+  "ref_stats reads the pinned file and computes nothing": true,
+  "ref_stats under a pin with no ref_stats.json refuses": true,
+  "PCB_JENV without a seal refuses": true,
+  "no PCB_JENV and no seal: not pinned, no refusal": true
+ },
+ "ref_cache (Q1 1.3)": {
+  "board with exclusions, cache without the project record: remade": true,
+  "board without exclusions, cache without the record: reused": true,
+  "fresh cache records ref_project_sha256 = the function's file": true
+ },
+ "copy_project (Q1 1.3-1.5)": {
+  "exclusions emptied in the copy": 2,
+  "stale .kicad_dru removed when the board has none": true,
+  "board .kicad_dru copied byte for byte": true
+ },
+ "no ref_from anywhere": {"signoff.signoff params": ["judge_dir", "orig", "out", "routes_path", "time_s", "wd", "where"],
+                         "pipeline has FR_RUNS": false},
+ "X15 names at the source": {"signoff writes all4": false, "signoff writes c2_drc_clean": false,
+                             "signoff writes all4_pipeline": true, "signoff writes c2_drc_clean_pipeline": true,
+                             "pipeline writes all4": false, "pipeline writes all4_pipeline": true},
+ "leak guard (1.12)": {"pin dir": true, "pin manifest": true, "seal": true, "router file": false, "REF_ENV_KEYS": true},
+ "run_record callback (M15 part c)": {
+  "_note": "RUN_RECORDS.md rules 1-2 and AUDIT_MERGED M15 (JM 5.6: every job of a scored set has its run record): pipeline.run_one_lockfair(..., run_record=None) calls run_record(cmd=, argv=, cwd=, env=, wd=) once, just before the board's process starts, with the command line, the argument vector Popen gets, the working dir, the process's env and the board's work dir; the caller writes the record. A callback that raises stops the job before its process starts. Without a callback the router writes nothing (STAT, pipeline.json and row.json unchanged, RR rule 2).",
+  "parameter run_record, default None": true,
+  "called once": true,
+  "keyword arguments": ["argv", "cmd", "cwd", "env", "wd"],
+  "called before the process started": true,
+  "cmd, argv, cwd and wd are what was run": true,
+  "env is the process's (OMP_NUM_THREADS and OPENBLAS_NUM_THREADS 1)": true,
+  "the process ran after the call": true,
+  "the router itself wrote no RUNARGS.json": true,
+  "a callback that raises: the job raises and its process never starts": true
+ },
+ "s0_fill1": {
+  "_about": "K, PCBR_S0_FILL1 (JUDGE_MERGED A2 (a); coordinator 11-17: the private directory becomes a copy of the job's config, plus kicad_advanced, with the language). ingest.kicad_one_thread in a child process. With the switch: KICAD_CONFIG_HOME becomes a fresh directory holding every file of the job's copy byte for byte (kicad_common.json and its language included), and 9.0/kicad_advanced = the job's lines without MaximumThreads, then MaximumThreads=1; the job's copy is not changed. Without a job copy (KICAD_CONFIG_HOME unset) nothing is copied and KiCad's own configuration stays (never a directory without the language). Off, and with PCBR_KICAD_THREADS=0: as before.",
+  "F1 PCBR_S0_FILL1=1, KICAD_CONFIG_HOME the job's copy (language zh_CN, a kicad_advanced with MaximumThreads=8)": {
+   "private dir is not the job's": true,
+   "files": {"9.0/kicad_advanced": "EnableFoo=1\nMaximumThreads=1\n", "9.0/kicad_common.json": "{\"system\": {\"language\": \"zh_CN\"}}", "9.0/pcbnew.json": "{}"},
+   "note": "private copy of the job's KiCad configuration, MaximumThreads=1 (KiCad reads kicad_advanced only in a process with a wxApp)",
+   "job copy unchanged": true
+  },
+  "F2 PCBR_S0_FILL1 unset": {"home is the job's": true, "note": "KiCad's own configuration (PCBR_S0_FILL1 unset, the default)"},
+  "F3 PCBR_S0_FILL1=1, KICAD_CONFIG_HOME unset (no job configuration): nothing is copied, KiCad's own": {
+   "home": null, "note": "KiCad's own configuration (PCBR_S0_FILL1=1, but KICAD_CONFIG_HOME is unset: no job configuration to copy)"},
+  "F4 PCBR_S0_FILL1=1 with PCBR_KICAD_THREADS=0": {"home is the job's": true, "note": "KiCad's own configuration (PCBR_KICAD_THREADS=0)"}
+ }
+}

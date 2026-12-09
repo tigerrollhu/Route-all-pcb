@@ -1,0 +1,219 @@
+[
+ {
+  "id": "0146_pulse_v1_pulse",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\pulse_v1_pulse\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0151_BB-PWR-8113_BB-PWR-8113_revA",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\BB-PWR-8113_BB-PWR-8113_revA\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0169_hardware-designs_energy-harvester",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\hardware-designs_energy-harvester\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0195_kitspace__autosave-postcard",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace__autosave-postcard\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0267_m2-electronics_m2pa",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\m2-electronics_m2pa\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0268_m2-electronics_m2pa-instrument",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\m2-electronics_m2pa-instrument\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "medium",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0390_radio_antenna-iridium",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\radio_antenna-iridium\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 4
+ },
+ {
+  "id": "0413_bmw-ibus-bluetooth_bmw_bt_cdcemu_analog",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\bmw-ibus-bluetooth_bmw_bt_cdcemu_analog\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0423_induction-hob_temperature-sender",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\induction-hob_temperature-sender\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0457_mojo-nes_mojo-nes",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\mojo-nes_mojo-nes\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0482_Hardware_Playground_rfm69w_adapter",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\Hardware_Playground_rfm69w_adapter\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0503_WS2811LEDMatrix_matrixcontrol",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\WS2811LEDMatrix_matrixcontrol\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0516_MicroMaple_MicroMaple",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\MicroMaple_MicroMaple\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0527_WHCS-Base-Station_base-station",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\WHCS-Base-Station_base-station\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0544_wavegen_waveform-generator-rev1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\wavegen_waveform-generator-rev1\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0545_wavegen_wavegen",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\wavegen_wavegen\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0547_kitspace_Oak",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_Oak\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0558_cnlohr_wiflier_B",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\cnlohr_wiflier_B\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0559_Biscay_Blueeye_sipm-fpga",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\Biscay_Blueeye_sipm-fpga\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0592_protoarray_proto_array",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\protoarray_proto_array\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0607_tmk_HHKB_controller",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\tmk_HHKB_controller\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0608_cdi-tach_cdi-tach",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\cdi-tach_cdi-tach\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0612_balena-rover-wide-hat_resin-rover",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\balena-rover-wide-hat_resin-rover\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0622_Aria_Aria",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\Aria_Aria\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 4
+ },
+ {
+  "id": "0633_NRC2016_z80",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\NRC2016_z80\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0634_arduino-led-driver_arduino-led-driver",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\arduino-led-driver_arduino-led-driver\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0640_kitspace_d20_r0.1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_d20_r0.1\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 4
+ },
+ {
+  "id": "0649_kitspace_mppt-1210-hus",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_mppt-1210-hus\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0657_mppt-2420-hpx_mppt-2420-hpx",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\mppt-2420-hpx_mppt-2420-hpx\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 4
+ },
+ {
+  "id": "0658_sweet-sixteen_sweet-sixteen",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\sweet-sixteen_sweet-sixteen\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ },
+ {
+  "id": "0668_Keyboard_PCB_Keyboard",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\Keyboard_PCB_Keyboard\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train",
+  "layers": 2
+ }
+]

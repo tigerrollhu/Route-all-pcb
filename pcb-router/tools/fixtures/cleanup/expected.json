@@ -1,0 +1,7 @@
+{
+ "note": "FX-CLEANUP (L21, coordinator 11-17: the other places that stop a process by pid with the same gap). box/cleanup.sh, run at box return (owner G), lists the processes naming a path under $BOX/ and then sends kill -STOP / -KILL by pid. A pid can end and be reused between the listing and a signal. New: each listed pid carries its starttime (/proc/<pid>/stat field 22), read before and after its command line. Each signal goes through sig_checked, which re-reads the starttime just before the kill and sends nothing if it changed, writing a line instead. Run under Git bash on the functions alone (PCBR_CLEANUP_LIB=1 returns after them): a stand-in proc dir and a stand-in kill. The script's body never runs (no listing of real processes, nothing deleted); pids not multiples of 4. Written before the code.",
+ "ours: 5101 and 5103 name a path under $BOX/ (starttimes 9000, 9100); 5102 does not": ["5101:9000", "5103:9100"],
+ "sig_checked STOP 5101 9000 while 5101 is still that process: kill -STOP 5101 sent, rc 0": [["-STOP 5101"], 0],
+ "5103's pid is now another process (starttime 9999, a command line without $BOX/): sig_checked KILL 5103 9100 sends nothing, rc 1, a line names 5103": [[], 1, true],
+ "the kill rounds send every STOP and KILL through sig_checked, no bare kill by pid (source)": true
+}

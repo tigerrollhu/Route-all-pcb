@@ -1,0 +1,9 @@
+{
+ "_note": "FX-INSTALLGATE (coordinator 11-17 02:4x on J's line 29; JUDGE_MERGED:246, JM 3.4 bullet 5). install.sh starts KiCad only after it found the pinned box template in the code package (its hash checked by harness/kicad_env.py), and then only on its private copy; with no package, or no pinned template in it, it starts no KiCad, prints 'no pinned template, KiCad not started' and exits non-zero. Before (line 25's install.sh): kpriv fell back to an empty private dir with no package; no gate. Written by hand before the code, 11-17 02:5x. Light: no KiCad.",
+ "static: pinned_gate is called at top level before the first KiCad start": {"gate_defined": true, "gate_calls": 1, "gate_before_first_start": true},
+ "static: kpriv runs harness/kicad_env.py run -- from code/current and has no fallback of its own": {"runs_helper": true, "no_empty_dir": true, "sets_no_kicad_vars": true},
+ "static: the gate prints the line and exits non-zero": {"line": true, "exit_nonzero": true},
+ "shell: no code package: the line, exit non-zero, no KiCad start": {"rc": 78, "line": true, "gate_passed": false, "kicad_cli_calls": 0, "private_config": false},
+ "shell: a package whose template kicad_env refuses: the line, exit non-zero, no KiCad start": {"rc": 78, "line": true, "gate_passed": false, "kicad_cli_calls": 0, "private_config": false},
+ "shell: a package with the pinned template: the gate passes, KiCad on the private copy": {"rc": 0, "line": false, "gate_passed": true, "kicad_cli_calls": 1, "private_config": true}
+}

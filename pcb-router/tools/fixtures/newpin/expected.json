@@ -1,0 +1,47 @@
+{
+ "_about": "FX-NEWPIN (K, 11-17; AUDIT_MERGED M47, J-A-05; final JM 1.9 'A difference makes a new pin only when its cause is one of these, named per board' with its third cause, and 'A new pin gets a new id. It lists every board whose judged values moved from the previous pin, with the cause'). Manifests and registers in pin1 f422b7b's form (pins/PIN_SCHEMA_AUDIT.md: format 2, top-level set, built.switches / environment_id / treatment / ref_env_keys, boards.<id>.judged (9 keys) / report_blocks (5) / board_files). Written before the code. Each want: ok (no problem) and, when not ok, a substring every listed problem set must contain. Coordinator after M47 (K-L17): the record is never changed once written, the stamp included; the stamp is its own file REF_PIN_<new id>.supersedes.stamp.json, written once, naming the director, the owner, the time and the record it stamps by its sha256 (K6, K7, K26, K27 rewritten; K35-K42 added).",
+ "check": {
+  "K1 default flip, second pin: moved boards and values exactly G3's": {"ok": true},
+  "K2 default flip, second pin: a board moved that G3 did not list": {"ok": false, "has": "changed the judge"},
+  "K3 default flip, second pin: G3's board moved to another value": {"ok": false, "has": "G3"},
+  "K4 default flip, second pin: the new pin was not built with the flipped key set": {"ok": false, "has": "switch"},
+  "K5 default flip, no second pin, no stamp": {"ok": false, "has": "director"},
+  "K6 default flip, no second pin, stamped": {"ok": true},
+  "K7 default flip, no second pin: a board moved outside G3's list": {"ok": false, "has": "changed the judge"},
+  "K8 default flip without G3 passed": {"ok": false, "has": "G3"},
+  "K9 default flip without the owner's yes": {"ok": false, "has": "owner"},
+  "K10 default flip of a key that is not a 1.6 key": {"ok": false, "has": "1.6"},
+  "K11 a cause outside 1.9's closed list": {"ok": false, "has": "closed list"},
+  "K12 F7 fix naming its commit, frozen line and fresh check, covering its boards": {"ok": true},
+  "K13 F7 fix without the fresh check": {"ok": false, "has": "fresh"},
+  "K14 a moved board that no cause covers": {"ok": false, "has": "changed the judge"},
+  "K15 environment change covers every board": {"ok": true},
+  "K16 environment cause with the same environment id": {"ok": false, "has": "environment"},
+  "K17 the record's moved list leaves a moved board out": {"ok": false, "has": "moved"},
+  "K18 the new pin has the previous pin's id": {"ok": false, "has": "new id"},
+  "K19 board file cause on a board whose files did not change": {"ok": false, "has": "board file"},
+  "K20 trim rule cause naming its commit": {"ok": true},
+  "K21 the two pins are of different sets": {"ok": false, "has": "set"},
+  "K35 default flip, no second pin: the stamp's record_sha256 is not the record's": {"ok": false, "has": "record_sha256"},
+  "K36 default flip, no second pin: a stamp that names the director only": {"ok": false, "has": "owner"},
+  "K37 default flip, no second pin: a stamp without its time": {"ok": false, "has": "reported_utc"},
+  "K38 a record that carries a stamp inside it": {"ok": false, "has": "own file"}
+ },
+ "moved": {
+  "K22 a judged value and a report block moved; a board in one pin only": {
+   "b2": {"vias_ref": [12, 13], "report_blocks:fab_rule": [{"r": 1}, {"r": 2}]},
+   "b4": {"(board)": [false, true]}}
+ },
+ "run_set": {
+  "K28 a pin with a good supersedes record": [],
+  "K29 a supersedes record whose manifest sha256 is not the manifest's": "manifest_sha256",
+  "K30 a later switch-free pin of the same set with no supersedes record": "supersedes",
+  "K31 the first pin of its set, no record": [],
+  "K32 a gate's second pin (built with a switch), no record": [],
+  "K33 default flip without a second pin, record not stamped": "director",
+  "K40 default flip without a second pin, stamped in its own file": [],
+  "K41 the record changed after it was stamped": "record_sha256",
+  "K42 a stamp whose record_sha256 is not the record's": "record_sha256",
+  "K34 scored_setup calls pin_supersedes_problems": true
+ }
+}

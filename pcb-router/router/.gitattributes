@@ -1,0 +1,3 @@
+# routes SOURCE = FNV-1a 64 of the board.pcbr bytes: never let git rewrite line endings of these
+*.pcbr -text
+*.routes -text

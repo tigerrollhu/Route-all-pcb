@@ -1,0 +1,6 @@
+{
+ "line": "S5F_PLAN VOID PV2",
+ "exit": 1,
+ "parts_key": false,
+ "_why": "PV2: on B-X the sampled calls' phases add up to 0.90 of their time (outside 1 +- 0.05)."
+}

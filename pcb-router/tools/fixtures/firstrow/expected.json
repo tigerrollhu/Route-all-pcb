@@ -1,0 +1,9 @@
+{
+ "hardtier_table: runs (rc 0, one s1 line)": {"rc": 0, "s1_lines": 1},
+ "hardtier_table: s1 shows the first ref_table row (pads 111, vias 3), not the later one (999, 88)": {"first": true, "later": false},
+ "hardtier_table: s1 shows the first Freerouting row (first-fr-error), not the later one": {"first": true, "later": false},
+ "hardtier_table: the later rows it did not read are listed (ref_table s1 row 3, fr_hard_rows s1 row 2)": {"ref": true, "fr": true},
+ "judge_hard_runs: the report's reader keeps each (rows, slug)'s first line, in order of first appearance": [1, 2, 4],
+ "judge_hard_runs: the report calls first_rows only (no latest left)": ["first_rows"],
+ "rejudge_l0.read_rows: b1's row is its first (orig first.kicad_pcb), the order is first appearance": {"b1": "first.kicad_pcb", "order": ["b1", "b2"]}
+}

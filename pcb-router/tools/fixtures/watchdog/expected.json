@@ -1,0 +1,9 @@
+{
+ "note": "FX-WATCHDOG (L21, coordinator 11-17 at the director's word): the heavy-job memory watchdog (original C:\\Users\\notin\\pcb-route-data\\tools\\heavy_watchdog.ps1, in no repo, left as it is; the new one tools\\heavy_watchdog_v2.ps1) stops a process only when its creation time and command line still match the record: the root's taken when the watchdog started, each child's taken when the tree was collected. A process that does not match is not stopped, and a line names it. A child belongs to the tree only if it was created at or after its parent. Stops go children first. Stand-ins only (pids not multiples of 4). Written before the code.",
+ "memory low; 801 names 601 as parent but was created before 601: rc 3, stopped 701, 601, 501 (children first), not 801": [3, [701, 601, 501]],
+ "memory low; at the stop 601's pid is another process (created later, other command line): rc 3, stopped 701 and 501, a line names 601": [3, [701, 501], true],
+ "memory low; at the stop 701 has the recorded creation time but another command line: rc 3, stopped 601 and 501, a line names 701": [3, [601, 501], true],
+ "memory low; at the stop the root's pid is another process: rc 3, stopped 701 and 601, a line names 501": [3, [701, 601], true],
+ "memory fine for one round, then the root ends: rc 0, nothing stopped": [0, 0],
+ "the root pid is not running: rc 2, nothing stopped": [2, 0]
+}

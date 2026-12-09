@@ -1,0 +1,135 @@
+[
+ {
+  "id": "0533_headstage-adapter_headstage adapter",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\headstage-adapter_headstage adapter\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0601_kitspace_USB-C-Screen-Adapter",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_USB-C-Screen-Adapter\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0620_memsarray_mems_array",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\memsarray_mems_array\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0631_kitspace_dropbot-front-panel",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_dropbot-front-panel\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0640_kitspace_d20_r0.1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_d20_r0.1\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0645_Own-Mailbox-Hardware_eth",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\Own-Mailbox-Hardware_eth\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0652_kitspace_lpa96",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_lpa96\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0657_mppt-2420-hpx_mppt-2420-hpx",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\mppt-2420-hpx_mppt-2420-hpx\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0665_kitspace_d20_tri_r0.2",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_d20_tri_r0.2\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0666_kitspace_d20_tri_r0.3",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_d20_tri_r0.3\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0667_kitspace_tri_panel_4up_r0.1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_tri_panel_4up_r0.1\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0671_VB-IoT1_VB-IoT1_v1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\VB-IoT1_VB-IoT1_v1\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0672_DAC-ADAU1966_DAC-ADAU1966",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\DAC-ADAU1966_DAC-ADAU1966\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0673_kitspace_40-channel-hv-switching-board",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_40-channel-hv-switching-board\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0675_DSP-ADAU1452_DSP-ADAU1452",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\DSP-ADAU1452_DSP-ADAU1452\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0677_kitspace_glasgow",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_glasgow\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0678_oskirby_logicbone",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\oskirby_logicbone\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 8
+ },
+ {
+  "id": "0496_kitspace_f-91w",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\kitspace_f-91w\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "test",
+  "layers": 2
+ },
+ {
+  "id": "0599_RGBMatrixPanelCPLD-PhotonBackpack_RGBMatrixPanel_CPLD",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_subset\\newdrc\\RGBMatrixPanelCPLD-PhotonBackpack_RGBMatrixPanel_CPLD\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "test",
+  "layers": 2
+ }
+]

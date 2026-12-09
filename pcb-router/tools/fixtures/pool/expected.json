@@ -1,0 +1,77 @@
+{
+ "note": "FX-POOL (L, 11-17; AUDIT_CODE_PLAN 3.3: t2r_pool / t2r_job become the one implementation, new box/pool.py and box/pool_job.py, T2R's originals byte for byte; R2-16: the pool writes every arm's plan-register start before any job, through run_set.plan_run_lines; 1.7: judge/<id> seeded from the pin before the job, set.json records the pin id and manifest sha256; 3.4: a fresh private copy of the pinned template per job; final JM 5.6 'How the arms run': one pool, a board's two runs on the same worker back to back, the first arm alternating by board, set.json records the worker count and the job order and valid.py compares the ledger with them; final RUN_RECORDS rule 6 lines 1-4 on the pool's jobs; JM 5.3 close step and v2 F9). Written by hand before the code, from the drafts of the previous builder and J (judgefix tools/fixtures/pool, box/pool_job.py, scratchpad pool_draft.py), which stay where they are. Every case is L's (prefix 'L'). The resume of a stopped pool (v2 F9: in-flight pairs, partials, VOID) is a second fixture commit, after the coordinator's ruling on the pair (JM:329).",
+ "L t2r originals sha256 (byte for byte, not edited)": {
+  "box/t2r/t2r_pool.py": "2364f223a5fb38bdb305cd431df769e7924773b0af45ba01b64ebae9aadbab36",
+  "box/t2r/t2r_job.py": "2bfa174040e905533e6b75231799244a43ae5d558f234a099b324a980e6ee848"
+ },
+ "refusals": {
+  "L a run without --jenv, --pin or --plan is refused and makes no out dir and no set": true,
+  "L a pin whose file is off its sha256 stops the run before any set, out dir or plan line exists": true,
+  "L an out dir that exists is refused": true,
+  "L the same plan again on the same board list (a second run, no --rerun-of) is refused before any set, out dir or line exists": true
+ },
+ "sets": {
+  "L each arm's set.json: environment_id = sha256 of JENV.json, pin id and manifest sha256; JENV.json a byte copy": true,
+  "L each arm's set.json pool: driver pool, ledger <out>/LEDGER.jsonl, workers = slots (= set.json workers), the same job order in both": true,
+  "L set.json job order [set dir, id]: largest first; off then on for even k, on then off for odd k": [["off", "b1"], ["on", "b1"], ["on", "b2"], ["off", "b2"], ["off", "b3"], ["on", "b3"], ["on", "b4"], ["off", "b4"]],
+  "L the arms' set.json agree in ARM_SAME, code_id, plan_sha256 (the plan's), run_roots (both set dirs) and run_id": true,
+  "L the on arm's env holds --env and --on-env, the off arm's --env only; env_pcbr records them": true,
+  "L POOL.json: order [queue, arm, id], slots, run_env holding a PCB_KICAD key set for the run (A4)": [[["q1", "off", "b1"], ["q1", "on", "b1"], ["q1", "on", "b2"], ["q1", "off", "b2"], ["q1", "off", "b3"], ["q1", "on", "b3"], ["q1", "on", "b4"], ["q1", "off", "b4"]], 2, "1"]
+ },
+ "plan": {
+  "L R2-16: both arms' start lines in the machine register and in each set's PLAN_RUNS.jsonl, none a resume, written before the first job's start": true,
+  "L the first job's arm (off) has the run's first start (arm_of null, plan_run its run_id); the on arm's arm_of names it; run_roots both set dirs": true
+ },
+ "ledger": {
+  "L the first event is the pool's run event: roots both set dirs, the sets' code_id, workers 2, the pool's pid, resume false": true,
+  "L the starts in ledger order are set.json's job order": [["off", "b1"], ["on", "b1"], ["on", "b2"], ["off", "b2"], ["off", "b3"], ["on", "b3"], ["on", "b4"], ["off", "b4"]],
+  "L each board's two jobs on one slot, back to back on it: between them only the first job's end or abort on that slot": true,
+  "L start / end / abort events carry run_id, q, arm, id, attempt 0, slot and root": true,
+  "L b1-b3: an end event each, recorded true; b4: an abort event each, recorded false, rc 9 (no end event: 5.9 counts ends)": [["off", "b1", "end", true], ["off", "b2", "end", true], ["off", "b3", "end", true], ["off", "b4", "abort", false, 9], ["on", "b1", "end", true], ["on", "b2", "end", true], ["on", "b3", "end", true], ["on", "b4", "abort", false, 9]],
+  "L end events carry job_dir and kcfg board / judge with the template's listing hash (3.4)": true,
+  "L the events of a clean run": ["abort", "end", "run", "start"]
+ },
+ "jobs": {
+  "L every job had its own board and judge copies under <set>/kcfg/<id>, each with the template's listing hash": true,
+  "L no config copy is used by two jobs (8 jobs, 16 copies)": [16, 16],
+  "L the board copy's variables are in the board command, the judge copy's in the job process": true,
+  "L PCB_JENV in the job process is the set's JENV.json": true,
+  "L the job's judge/<id> holds the pin's seal, declaration and files before the pipeline runs": true,
+  "L the board command's KiCad lock is the slot's <out>/locks/w<K>.lock (the same for both arms of a board)": true,
+  "L the judge step's KiCad lock (the job process's PCBR_KICAD_LOCK) is the slot's <out>/locks/j<K>.lock": true,
+  "L every job ran in its own process, not the pool's": true,
+  "L the job's rule-6 samples count the pool's process tree as ours (end event own_pid = the pool's pid)": true
+ },
+ "rule6": {
+  "L every job's pre-start samples are in its arm's FOREIGN.log, taken by the pool (own_pid its pid), the last before its start quiet": true,
+  "L the first job (b1 off) started after its third sample (two broken)": [false, false, true],
+  "L run records of b1-b3: foreign_load false, foreign {log FOREIGN.log, samples 0, pre quiet}, timeout_s 600": true,
+  "L box_meta.jsonl: b1-b3, foreign_load false": {"off": [["b1", false], ["b2", false], ["b3", false]], "on": [["b1", false], ["b2", false], ["b3", false]]}
+ },
+ "rows": {
+  "L b1, b2: one row per arm, kinds [], pin_check ok, run_env_pcbr has the on key on the on arm only": true,
+  "L b3 (driver exception): one row per arm, kinds [error], crash false; no rerun": true,
+  "L b4 (job process died, no row): one kind-7 row per arm from the close step, no ledger entry for it": true,
+  "L every non-kind-7 id has as many rows as box_done ledger entries (valid 5.3b)": true
+ },
+ "finish": {
+  "L each set has DONE.json, TABLE.md and CLOSED.json with one close naming b4": true,
+  "L POOL_DONE.json per set: rows 4, error rows (not kind 7) 1, kind-7 rows 1": {"q1_off": [4, 1, 1], "q1_on": [4, 1, 1]},
+  "L close after the finish writes nothing more": true
+ },
+ "valid": {
+  "L tools/valid.py's 5.6f, 5.6q, 5.3b and 5.3d find nothing in the run (one pool, the ledger, the samples)": {"5.6f": [], "5.6q": [], "5.3d": [], "5.3b": []}
+ },
+ "close": {
+  "L close on a pool that died with unfinished boards: refused (rc 1), no kind-7 row, no CLOSED.json (v2 F9: resumed, not closed)": [1, {"off": [], "on": []}, false]
+ },
+ "steps": {
+  "L a KiCad step line under a job's work dir is matched to its arm and id": true
+ },
+ "K s0_fill1 (A2 (a))": {
+  "note": "K 11-17 (JUDGE_MERGED A2 (a), coordinator): pool.py's make_set writes run_set.s0_fill1's block into every arm's set.json; a scored pool run with PCBR_S0_FILL1 in force on an arm (--env or --on-env) and a plan that does not name PCBR_S0_FILL1=<value> as a whole word is refused before any out dir, set or plan line exists",
+  "K2 the run's set.json s0_fill1, per arm": {"off": {"value": null, "declared": false}, "on": {"value": null, "declared": false}},
+  "K1 --on-env PCBR_S0_FILL1=1, the plan does not name it": {"refused": true, "nothing made": true, "names A2 (a)": true},
+  "K3 --on-env PCBR_S0_FILL1=1, the plan names PCBR_S0_FILL1=1": {"rc": 0, "s0_fill1": {"off": {"value": null, "declared": false}, "on": {"value": "1", "declared": true}}}
+ }
+}

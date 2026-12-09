@@ -1,0 +1,1898 @@
+{
+  "boards": {
+    "RoyalBlue54L-NFC-Antenna.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/old/RoyalBlue54L-NFC-Antenna/RoyalBlue54L-NFC-Antenna.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 23.2,
+        "all4_pipeline": false,
+        "completion": 0.2,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 3.53,
+        "unconnected": 4,
+        "vias": 0,
+        "wl_mm": 0.7
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 33.9,
+        "all4_pipeline": false,
+        "completion": 0.2,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 3.99,
+        "unconnected": 4,
+        "vias": 0,
+        "wl_mm": 0.7
+      },
+      "why": []
+    },
+    "StickHub.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/old/StickHub/StickHub.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 144.7,
+        "all4_pipeline": false,
+        "completion": 0.9292,
+        "error": null,
+        "excess_drc": 13,
+        "time_s": 135.76,
+        "unconnected": 16,
+        "vias": 35,
+        "wl_mm": 515.3
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 158.4,
+        "all4_pipeline": false,
+        "completion": 0.9292,
+        "error": null,
+        "excess_drc": 13,
+        "time_s": 136.36,
+        "unconnected": 16,
+        "vias": 35,
+        "wl_mm": 515.3
+      },
+      "why": []
+    },
+    "complex_hierarchy.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/old/complex_hierarchy/complex_hierarchy.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 57.2,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 6.35,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 1137.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 13.4,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 6.35,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 1137.8
+      },
+      "why": []
+    },
+    "ecc83-pp.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/old/ecc83-pp/ecc83-pp.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 80.4,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 3.34,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 204.7
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 24.6,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 3.21,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 204.7
+      },
+      "why": []
+    },
+    "ecc83-pp_v2.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/old/ecc83-pp_v2/ecc83-pp_v2.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 20.5,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 3.3,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 219.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 59.2,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 3.12,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 219.8
+      },
+      "why": []
+    },
+    "interf_u.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/old/interf_u/interf_u.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 195.7,
+        "all4_pipeline": false,
+        "completion": 0.995,
+        "error": null,
+        "excess_drc": 1,
+        "time_s": 191.8,
+        "unconnected": 1,
+        "vias": 43,
+        "wl_mm": 4317.0
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 238.9,
+        "all4_pipeline": false,
+        "completion": 0.995,
+        "error": null,
+        "excess_drc": 1,
+        "time_s": 197.78,
+        "unconnected": 1,
+        "vias": 43,
+        "wl_mm": 4317.0
+      },
+      "why": []
+    },
+    "kit-dev-coldfire-xilinx_5213.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/old/kit-dev-coldfire-xilinx_5213/kit-dev-coldfire-xilinx_5213.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 323.8,
+        "all4_pipeline": false,
+        "completion": 0.7397,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 316.33,
+        "unconnected": 139,
+        "vias": 103,
+        "wl_mm": 6634.6
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 356.5,
+        "all4_pipeline": false,
+        "completion": 0.7397,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 344.28,
+        "unconnected": 139,
+        "vias": 103,
+        "wl_mm": 6634.6
+      },
+      "why": []
+    },
+    "microwave.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/old/microwave/microwave.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 38.4,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 2.24,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 0
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order KiCad's)",
+        "_rc": 0,
+        "_wall_s": 24.3,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 2.44,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 0
+      },
+      "why": []
+    },
+    "multichannel_mixer.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/old/multichannel_mixer/multichannel_mixer.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 71.7,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 2,
+        "time_s": 63.11,
+        "unconnected": 0,
+        "vias": 16,
+        "wl_mm": 2233.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 82.0,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 2,
+        "time_s": 63.15,
+        "unconnected": 0,
+        "vias": 16,
+        "wl_mm": 2233.5
+      },
+      "why": []
+    },
+    "pic_programmer.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/old/pic_programmer/pic_programmer.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 17.7,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 8.39,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 1655.1
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 25.0,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 8.36,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 1655.1
+      },
+      "why": []
+    },
+    "tp_d75_m0000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_d75_m0000/tp_d75_m0000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 15.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.6,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 7.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.95,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_d75_m0100.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_d75_m0100/tp_d75_m0100.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 10.8,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.56,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 42.2,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.86,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_d75_m0400.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_d75_m0400/tp_d75_m0400.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 65.7,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.65,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 19.4,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.95,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_d75_m0600.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_d75_m0600/tp_d75_m0600.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 37.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.59,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 57.6,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.83,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_d75_m1000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_d75_m1000/tp_d75_m1000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 10.4,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.57,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 15.9,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 2.38,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_dunset_m0000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_dunset_m0000/tp_dunset_m0000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 68.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.66,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 3.7,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.89,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_dunset_m0100.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_dunset_m0100/tp_dunset_m0100.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 6.2,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.59,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 32.7,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.85,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_dunset_m0400.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_dunset_m0400/tp_dunset_m0400.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 17.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.62,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 10.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.87,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_dunset_m0600.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_dunset_m0600/tp_dunset_m0600.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 14.0,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.58,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 40.7,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.88,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_dunset_m1000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_dunset_m1000/tp_dunset_m1000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 9.0,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.6,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 9.8,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.9,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_x100_m0000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_x100_m0000/tp_x100_m0000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 36.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.64,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 22.3,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.9,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_x100_m0100.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_x100_m0100/tp_x100_m0100.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 17.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.66,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 9.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.83,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_x100_m0400.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_x100_m0400/tp_x100_m0400.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 37.4,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.62,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 24.2,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.86,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_x100_m0600.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_x100_m0600/tp_x100_m0600.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 18.8,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.6,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 7.9,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.88,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tp_x100_m1000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tp_x100_m1000/tp_x100_m1000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 36.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.63,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 8.3,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.88,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 7.5
+      },
+      "why": []
+    },
+    "tt_d75_m0000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_d75_m0000/tt_d75_m0000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 24.9,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.58,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 46.4,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.88,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_d75_m0100.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_d75_m0100/tt_d75_m0100.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 35.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.61,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 15.3,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.88,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_d75_m0400.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_d75_m0400/tt_d75_m0400.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 16.3,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.62,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 54.3,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.81,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_d75_m0600.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_d75_m0600/tt_d75_m0600.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 23.6,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.6,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 23.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.86,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_d75_m1000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_d75_m1000/tt_d75_m1000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 32.7,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.66,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 53.9,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.79,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_dunset_m0000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_dunset_m0000/tt_dunset_m0000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 4.0,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.61,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 5.9,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.85,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_dunset_m0100.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_dunset_m0100/tt_dunset_m0100.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 4.2,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.59,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 16.9,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.83,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_dunset_m0400.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_dunset_m0400/tt_dunset_m0400.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 17.0,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.63,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 6.9,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.85,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_dunset_m0600.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_dunset_m0600/tt_dunset_m0600.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 53.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.62,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 35.2,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.86,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_dunset_m1000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_dunset_m1000/tt_dunset_m1000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 49.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.64,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 11.3,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.85,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_x100_m0000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_x100_m0000/tt_x100_m0000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 18.0,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.58,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 25.9,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.87,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_x100_m0100.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_x100_m0100/tt_x100_m0100.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 10.6,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.61,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 33.7,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.88,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_x100_m0400.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_x100_m0400/tt_x100_m0400.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 33.0,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.58,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 28.8,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.81,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_x100_m0600.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_x100_m0600/tt_x100_m0600.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 7.8,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.6,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 5.2,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.83,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tt_x100_m1000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tt_x100_m1000/tt_x100_m1000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 14.8,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.56,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 18.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.81,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 12.8
+      },
+      "why": []
+    },
+    "tv45_d75_m0000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_d75_m0000/tv45_d75_m0000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 36.8,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.59,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 31.9,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.85,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "why": []
+    },
+    "tv45_d75_m0100.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_d75_m0100/tv45_d75_m0100.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 67.2,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.63,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 44.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.82,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "why": []
+    },
+    "tv45_d75_m0400.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_d75_m0400/tv45_d75_m0400.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 4.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.63,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 44.7,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.86,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "why": []
+    },
+    "tv45_d75_m0600.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_d75_m0600/tv45_d75_m0600.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 17.3,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.65,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 4.7,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.85,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "why": []
+    },
+    "tv45_d75_m1000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_d75_m1000/tv45_d75_m1000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 20.9,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.62,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 26.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.82,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "why": []
+    },
+    "tv45_dunset_m0000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_dunset_m0000/tv45_dunset_m0000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 8.0,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.6,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 25.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.88,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "why": []
+    },
+    "tv45_dunset_m0100.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_dunset_m0100/tv45_dunset_m0100.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 85.7,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.58,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 12.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.83,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "why": []
+    },
+    "tv45_dunset_m0400.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_dunset_m0400/tv45_dunset_m0400.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 14.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.63,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 50.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.86,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "why": []
+    },
+    "tv45_dunset_m0600.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_dunset_m0600/tv45_dunset_m0600.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 29.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.61,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 4.6,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.81,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "why": []
+    },
+    "tv45_dunset_m1000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_dunset_m1000/tv45_dunset_m1000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 54.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.62,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 22.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.88,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.6
+      },
+      "why": []
+    },
+    "tv45_x100_m0000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_x100_m0000/tv45_x100_m0000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 36.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.62,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.4
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 17.7,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.84,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.4
+      },
+      "why": []
+    },
+    "tv45_x100_m0100.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_x100_m0100/tv45_x100_m0100.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 47.5,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.6,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.4
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 48.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.87,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.4
+      },
+      "why": []
+    },
+    "tv45_x100_m0400.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_x100_m0400/tv45_x100_m0400.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 4.8,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.57,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.4
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 14.9,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.86,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.4
+      },
+      "why": []
+    },
+    "tv45_x100_m0600.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_x100_m0600/tv45_x100_m0600.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 17.6,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.69,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.4
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 4.7,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.87,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.4
+      },
+      "why": []
+    },
+    "tv45_x100_m1000.kicad_pcb": {
+      "both_failed": false,
+      "judge": {
+        "_board": "/root/pcbr/kv/boards/fx/tv45_x100_m1000/tv45_x100_m1000.kicad_pcb",
+        "_kicad": "9.0.8 (board format 20241229 (generator 9.0))",
+        "_rc": 0,
+        "_wall_s": 31.6,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.56,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.4
+      },
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 13.1,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 1.87,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 3.4
+      },
+      "why": []
+    }
+  },
+  "both_failed": [],
+  "ended": "2026-12-09T03:19:48Z",
+  "judge": "9.0.8",
+  "read_boards": {
+    "RoyalBlue54L-NFC-Antenna.kicad_pcb": {
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 25.1,
+        "all4_pipeline": false,
+        "completion": 0.2,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 3.98,
+        "unconnected": 4,
+        "vias": 0,
+        "wl_mm": 0.7
+      },
+      "why": []
+    },
+    "StickHub.kicad_pcb": {
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 225.6,
+        "all4_pipeline": false,
+        "completion": 0.9292,
+        "error": null,
+        "excess_drc": 13,
+        "time_s": 194.42,
+        "unconnected": 16,
+        "vias": 35,
+        "wl_mm": 515.3
+      },
+      "why": []
+    },
+    "complex_hierarchy.kicad_pcb": {
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order KiCad's)",
+        "_rc": 0,
+        "_wall_s": 43.8,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 7.13,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 1137.5
+      },
+      "why": []
+    },
+    "ecc83-pp.kicad_pcb": {
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 16.6,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 3.17,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 204.7
+      },
+      "why": []
+    },
+    "ecc83-pp_v2.kicad_pcb": {
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 33.1,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 3.29,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 219.8
+      },
+      "why": []
+    },
+    "interf_u.kicad_pcb": {
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 234.2,
+        "all4_pipeline": false,
+        "completion": 0.995,
+        "error": null,
+        "excess_drc": 1,
+        "time_s": 195.73,
+        "unconnected": 1,
+        "vias": 43,
+        "wl_mm": 4317.0
+      },
+      "why": []
+    },
+    "kit-dev-coldfire-xilinx_5213.kicad_pcb": {
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order KiCad's)",
+        "_rc": 0,
+        "_wall_s": 395.2,
+        "all4_pipeline": false,
+        "completion": 0.7116,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 334.25,
+        "unconnected": 154,
+        "vias": 38,
+        "wl_mm": 5449.9
+      },
+      "why": []
+    },
+    "microwave.kicad_pcb": {
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order KiCad's)",
+        "_rc": 0,
+        "_wall_s": 9.3,
+        "all4_pipeline": true,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 2.37,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 0
+      },
+      "why": []
+    },
+    "multichannel_mixer.kicad_pcb": {
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order file table)",
+        "_rc": 0,
+        "_wall_s": 68.9,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 2,
+        "time_s": 62.08,
+        "unconnected": 0,
+        "vias": 16,
+        "wl_mm": 2233.5
+      },
+      "why": []
+    },
+    "pic_programmer.kicad_pcb": {
+      "new": {
+        "_kicad": "10.0.8 (PCB_KICAD_VER; net order KiCad's)",
+        "_rc": 0,
+        "_wall_s": 52.7,
+        "all4_pipeline": false,
+        "completion": 1.0,
+        "error": null,
+        "excess_drc": 0,
+        "time_s": 8.43,
+        "unconnected": 0,
+        "vias": 0,
+        "wl_mm": 1655.8
+      },
+      "why": []
+    }
+  },
+  "registered": "/root/pcbr/data/kicad_versions.json",
+  "root": "/opt/kicad/10.0.8",
+  "started": "2026-12-09T02:56:59Z",
+  "status": "SUPPORTED",
+  "steps": {
+    "board_format": {
+      "err": null,
+      "value": 20260206
+    },
+    "probe": {
+      "cli": "10.0.8",
+      "err": "",
+      "pcbnew": "10.0.8",
+      "rc": [
+        0,
+        0
+      ]
+    },
+    "template": {
+      "path": "/root/pcbr/data/kcfg_templates/first_1008",
+      "sha256": "5cda0f5f8977cdd043c8a2fddf404b2edb128abab144aa71fcb8e72b1dff6e90"
+    }
+  },
+  "version": "10.0.8"
+}

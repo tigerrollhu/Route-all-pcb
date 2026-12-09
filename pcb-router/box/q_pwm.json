@@ -1,0 +1,254 @@
+[
+ {
+  "id": "0390_radio_antenna-iridium",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\radio_antenna-iridium\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0425_Radar-System_fmcw_radar",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\Radar-System_fmcw_radar\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0429_R1007_R1007",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\R1007_R1007\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0468_boatcontrol_NonLatchingNO30A",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\boatcontrol_NonLatchingNO30A\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0470_ChirpHardware_chirp",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\ChirpHardware_chirp\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0511_boatcontrol_CommonCathode60A",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\boatcontrol_CommonCathode60A\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0531_mini_ice40_mini_ice40",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\mini_ice40_mini_ice40\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0532_rxadc_14_rxadc_14",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\rxadc_14_rxadc_14\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0533_headstage-adapter_headstage adapter",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\headstage-adapter_headstage adapter\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0566_TinyTracker_ub-minimal",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\TinyTracker_ub-minimal\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0567_kitspace_T32_ref",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_T32_ref\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0575_kitspace_USBee32-S2",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_USBee32-S2\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0581_a123-battery-integration_BCM",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\a123-battery-integration_BCM\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0593_vhf-radio_exp-1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\vhf-radio_exp-1\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0595_LoRaPP_loramod",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\LoRaPP_loramod\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0598_PDB_OSD_HARDWARE_Quadcopter Power Board",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\PDB_OSD_HARDWARE_Quadcopter Power Board\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0601_kitspace_USB-C-Screen-Adapter",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_USB-C-Screen-Adapter\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0620_memsarray_mems_array",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\memsarray_mems_array\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0621_eeg_brainboardv0",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\eeg_brainboardv0\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0622_Aria_Aria",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\Aria_Aria\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0631_kitspace_dropbot-front-panel",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_dropbot-front-panel\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0638_DoroidOscillo-Board_Android_Oscilloscope",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\DoroidOscillo-Board_Android_Oscilloscope\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0640_kitspace_d20_r0.1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_d20_r0.1\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0645_Own-Mailbox-Hardware_eth",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\Own-Mailbox-Hardware_eth\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0650_kitspace_PSLab",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_PSLab\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0652_kitspace_lpa96",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_lpa96\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0657_mppt-2420-hpx_mppt-2420-hpx",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\mppt-2420-hpx_mppt-2420-hpx\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0665_kitspace_d20_tri_r0.2",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_d20_tri_r0.2\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0666_kitspace_d20_tri_r0.3",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_d20_tri_r0.3\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0667_kitspace_tri_panel_4up_r0.1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_tri_panel_4up_r0.1\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0671_VB-IoT1_VB-IoT1_v1",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\VB-IoT1_VB-IoT1_v1\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0672_DAC-ADAU1966_DAC-ADAU1966",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\DAC-ADAU1966_DAC-ADAU1966\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0673_kitspace_40-channel-hv-switching-board",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_40-channel-hv-switching-board\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0675_DSP-ADAU1452_DSP-ADAU1452",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\DSP-ADAU1452_DSP-ADAU1452\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0677_kitspace_glasgow",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\kitspace_glasgow\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 4
+ },
+ {
+  "id": "0678_oskirby_logicbone",
+  "pcb": "C:\\Users\\notin\\pcb-route-data\\boards\\pcbworld_full\\newdrc\\oskirby_logicbone\\processed_v9_guide_v3.kicad_pcb",
+  "tier": "hard",
+  "split": "train_multilayer",
+  "layers": 8
+ }
+]

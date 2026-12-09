@@ -1,0 +1,30 @@
+{
+ "_about": "test_fabcap (K, 11-17; JUDGE_MERGED X1.5 third bullet, X13 :554; a v7 fix, coordinator K-L14). base_row passes C2; fab_floor.clearance_drc.capped is fab_floor's own clearance cap flag (X13's one table). Written before the code.",
+ "base_row": {"id": "x", "unconnected": 0, "vias": 10, "wl_exact_mm": 100.0, "time_s": 10.0,
+              "vias_ref": 12, "wl_ref_mm": 120.0, "wl_ref_trim_mm": 101.0, "wl_ref_trim_src": "pcbr-opt-human",
+              "ref_unconnected": 0, "ref_drc_by_type": {"error:clearance": 2}, "ref_drc_route_by_type": {"error:clearance": 2},
+              "ref_drc_capped_types": [],
+              "drc_by_type": {"error:clearance": 2}, "drc_route_by_type": {"error:clearance": 2},
+              "fab_floor_by_type": {"fab_floor_width": 0, "fab_floor_clearance": 0, "impedance_neck": 0, "pair_neck_mismatch": 0},
+              "fab_floor": {"fab_floor_version": 7, "clearance_drc": {"capped": false}},
+              "router_contract_by_type": {"via_below_class": 0, "via_in_pad": 0}, "router_contract_checked": true},
+ "rows": {
+  "F1 control: fab_floor's clearance list not capped, no hit: C2 holds": {
+    "want": {"c2": true, "c2_not_comparable": [], "fab_floor_clearance excess": null}},
+  "F2 capped with no counted hit: capped, not comparable, the cause names fab_floor_clearance": {
+    "set": {"fab_floor": {"fab_floor_version": 7, "clearance_drc": {"capped": true}}},
+    "want": {"c2": false, "c2_not_comparable": ["fab_floor_clearance"], "fab_floor_clearance excess": null,
+             "cause_contains": "capped, not comparable (fab_floor_clearance)"}},
+  "F3 capped with counted hits: the type fails with at least them, not 'not comparable'": {
+    "set": {"fab_floor": {"fab_floor_version": 7, "clearance_drc": {"capped": true}},
+            "fab_floor_by_type": {"fab_floor_width": 0, "fab_floor_clearance": 3, "impedance_neck": 0, "pair_neck_mismatch": 0}},
+    "want": {"c2": false, "c2_not_comparable": [], "fab_floor_clearance excess": 3}},
+  "F4 build 2's clearance list capped with no hit (build 1's not): not comparable": {
+    "unstable": true,
+    "set": {"fab_floor_build2": {"fab_floor_version": 7, "clearance_drc": {"capped": true}}},
+    "want": {"c2": false, "c2_not_comparable": ["fab_floor_clearance"], "fab_floor_clearance excess": null}},
+  "F5 no clearance DRC record (fab_floor --no-drc): the flag is absent, nothing added": {
+    "set": {"fab_floor": {"fab_floor_version": 7}},
+    "want": {"c2": true, "c2_not_comparable": [], "fab_floor_clearance excess": null}}
+ }
+}

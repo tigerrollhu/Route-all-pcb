@@ -1,0 +1,6 @@
+{
+ "line": "S5F_PLAN GO parts=R,M",
+ "exit": 0,
+ "parts_key": true,
+ "_why": "B-X need 0.70, B-M 0.50. Gains B-X: R 0.56, G 0.016, K 0.016, M 0.18; B-M: R 0.40, M 0.18. B-X leads: R (0.56 / 0.40, both short). B-X leads: M (0.74 / 0.58). GO."
+}

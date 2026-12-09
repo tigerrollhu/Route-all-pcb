@@ -1,0 +1,34 @@
+{
+ "_note": "FX-KTPL (AUDIT_MERGED M54 b, J-A-26; final JUDGE_MERGED 3.2 'The first template on each platform is the folder KiCad 9.0.8 writes on a first start with an empty config home, with the language set and nothing else added; how it was made is written in JUDGE_PACKS.md with its listing hash before the first pin. A template with a footprint or symbol library table that names a path outside the template is refused.'; RULES_GAPS 11-16 18:18 / 18:23, the PC template names its language; coordinator 11-17 00:50 (a): the PC template names \"简体中文\"). Written before the template and the register. The register R/design/JUDGE_PACKS.md has a table whose first header cell is 'template' (read as valid.py reads tables: the first header cell, lower case, keys the table) with one row per template: template, platform, path (relative to the judge repo), files, listing sha256, KiCad, language, first-start kicad.json sha256, first-start kicad_common.json sha256, made. This fixture checks the PC row against the committed folder with box/kcfg.py. Light: no KiCad, no pcbr; the job copies go to a new work dir.",
+ "platform": "PC (Windows)",
+ "language": "简体中文",
+ "kicad": "9.0.8",
+ "files": ["kicad/9.0/kicad.json", "kicad/9.0/kicad_common.json"],
+ "cases": {
+  "JUDGE_PACKS.md has a 'template' table with one row for the PC": true,
+  "the row's path is a folder of the judge repo under box/kcfg_templates": true,
+  "the folder's files are the first-start files, kicad/9.0/kicad.json and kicad/9.0/kicad_common.json": true,
+  "kcfg.listing of the folder = the row's listing sha256 and file count": true,
+  "the row names KiCad 9.0.8 and the language 简体中文": true,
+  "kcfg.template_language of the folder = the row's language": true,
+  "kcfg.libs_outside of the folder is empty": true,
+  "kicad.json's sha256 = the row's first-start kicad.json sha256": true,
+  "kicad_common.json holds \"language\": \"<the row's language>\" once, and with it put back to \"language\": \"Default\" its sha256 = the row's first-start kicad_common.json sha256 (the language set, nothing else added)": true,
+  "box/kcfg_templates/.gitattributes stores the templates byte for byte (* -text)": true,
+  "kcfg.job_env(new job dir, folder, want = the row's listing sha256, Windows): two copies, each with the row's listing sha256 and kicad_language = the row's language": true
+ },
+ "box": {
+  "_note": "Added 11-17 01:2x before the box template (coordinator 01:15, window W-J1). On the box the language is the environment's (JM 3.2's items: 'PCB_KICAD_LANG, LC_ALL and LANG on the box'; JM 3.4's 'names the language' rule is the PC's), so the box template is the first-start folder with nothing changed: its row's language cell reads Default, and kcfg names no language for it.",
+  "platform": "box (Linux)",
+  "language": "Default",
+  "cases": {
+   "JUDGE_PACKS.md's 'template' table has one row for the box": true,
+   "the box row's path is a folder of the judge repo under box/kcfg_templates, whose files are the first-start files": true,
+   "kcfg.listing of the box folder = the box row's listing sha256 and file count": true,
+   "the box row names KiCad 9.0.8 and the language Default, and kcfg.template_language of the box folder is None": true,
+   "kcfg.libs_outside of the box folder is empty": true,
+   "the box folder's kicad.json and kicad_common.json have the box row's first-start sha256s (nothing changed)": true,
+   "kcfg.job_env(new job dir, box folder, want = the box row's listing sha256, Linux): two copies with the box row's listing sha256 and no kicad_language; the same folder on Windows is refused (TemplateNamesNoLanguage)": true
+  }
+ }
+}

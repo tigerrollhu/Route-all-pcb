@@ -1,0 +1,13 @@
+{
+ "note": "FX-QUIETPS (L19, coordinator 11-17 after Q2's check of box/quiet.py; final RUN_RECORDS rule 6 line 3): every quiet check follows Q2's two rules. tools\\item3\\quiet_check.ps1 (item3 bp jobs, bp_jobs.py's BUSY line, kind8 on the PC) records every foreign process above 0.5 core, none left out, and at least the 8 busiest (it kept the 8 busiest); its -Exclude takes \"pid\" (a live caller's own pid) or \"pid@created\" (creation time as FILETIME UTC), the latter ours only while that pid's running process has that creation time, else counted foreign and named. tools\\item3\\own_chain.ps1 gives bp_job.ps1 its launcher chain as pid@created, a parent never created after its child (ParentProcessId can name an ended process whose pid was reused). Stand-ins for Get-CimInstance and Start-Sleep. Written before the code.",
+ "twelve foreign processes of 0.55 core and three of 0.1: FAIL (rc 1), twelve listed, every one above 0.5 core": [1, 12, true],
+ "three of 0.6 core and nine of 0.2: FAIL (rc 1), the 8 busiest listed, the three among them": [1, 8, true],
+ "-Exclude 3000@created, the running 3000 created then, 1.5 cores: PASS (rc 0), 3000 not listed": [0, false],
+ "-Exclude 3000@created, the running 3000 created later (a reused pid), 1.5 cores: FAIL (rc 1), 3000 listed, a line names it": [1, true, true],
+ "-Exclude 3000 (a plain pid, as bp_jobs.py and kind8 pass their own), 1.5 cores: PASS (rc 0), not listed": [0, false],
+ "bp_job.ps1 takes its -Exclude from own_chain.ps1 and walks no ParentProcessId itself": [true, false],
+ "L20_note": "L20 (coordinator 11-17; RUN_RECORDS rule 6 line 2: the mean over one 5 s window per process from CPU-time deltas): a process is its IDProcess with its perf ElapsedTime raw value (its creation time, 100 ns; checked on this PC against Win32_Process.CreationDate at 17:5x); one born inside the window, or behind a pid reused in it, counts all its CPU time from 0 over the window (it was left out); a perf instance renamed inside the window (python#3 -> python#2) is the same process (it was left out). Written before the code.",
+ "3300 only in the second sample, 6 cpu s from 0 over the 5 s window: 1.2 cores, FAIL (rc 1)": [1, "1.2"],
+ "3400 created at 800 in the first sample (900 cpu s), at 1600 in the second (6 cpu s): 1.2 cores, FAIL (rc 1)": [1, "1.2"],
+ "3500 named python#3 then python#2, the same creation time, 3 cpu s more: 0.6 core, PASS (rc 0)": [0, "0.6"]
+}

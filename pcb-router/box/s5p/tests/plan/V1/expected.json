@@ -1,0 +1,6 @@
+{
+ "line": "S5F_PLAN VOID PV3",
+ "exit": 1,
+ "parts_key": false,
+ "_why": "PV3: profiled B-I wall / plain = 1.20 > 1.15."
+}
