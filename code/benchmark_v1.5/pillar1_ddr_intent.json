@@ -1,0 +1,87 @@
+{
+  "116_armory": {
+    "source": "results/benchmark_v1_4plus/source/116_armory/hardware/mark-one/RAM.sch and armory-cache.lib",
+    "bar_pairs": [
+      ["/RAM/DRAM_SDCLK_0", "/RAM/DRAM_SDCLK_0_B"],
+      ["/RAM/DRAM_SDQS0", "/RAM/DRAM_SDQS0_B"],
+      ["/RAM/DRAM_SDQS1", "/RAM/DRAM_SDQS1_B"]
+    ]
+  },
+  "145_Wii_PCB": {
+    "source": "results/benchmark_v1_4plus/source/145_Wii_PCB/KiCad_Files/Wii_PCB/GDDR.kicad_sch; GDDR read and write strobes are separate",
+    "memory_refs": ["RAM1"],
+    "single_ended_dqs": {
+      "RAM_RDQS0": ["HOLLYWOOD1.W4", "RAM1.D3"],
+      "RAM_RDQS1": ["HOLLYWOOD1.D3", "RAM1.D10"],
+      "RAM_RDQS2": ["HOLLYWOOD1.G4", "RAM1.P10"],
+      "RAM_RDQS3": ["HOLLYWOOD1.T3", "RAM1.P3"],
+      "RAM_WDQS0": ["HOLLYWOOD1.W2", "RAM1.D2"],
+      "RAM_WDQS1": ["HOLLYWOOD1.D1", "RAM1.D11"],
+      "RAM_WDQS2": ["HOLLYWOOD1.F2", "RAM1.P11"],
+      "RAM_WDQS3": ["HOLLYWOOD1.U1", "RAM1.P2"]
+    }
+  },
+  "146_sam_board": {
+    "source": "results/benchmark_v1_4plus/source/146_sam_board/hardware/sam_board.sch, DQS0 and DQS1 labels on U5 and U3",
+    "single_ended_dqs": {
+      "/DQS0": ["U3.F7", "U5.B8"],
+      "/DQS1": ["U3.B7", "U5.A7"]
+    }
+  },
+  "149_armory": {
+    "source": "results/benchmark_v1_4plus/source/149_armory/sch/usbarmory/alpha/RAM.sch and armory-cache.lib",
+    "bar_pairs": [
+      ["/RAM/DRAM_SDCLK_0", "/RAM/DRAM_SDCLK_0_B"],
+      ["/RAM/DRAM_SDQS0", "/RAM/DRAM_SDQS0_B"],
+      ["/RAM/DRAM_SDQS1", "/RAM/DRAM_SDQS1_B"]
+    ]
+  },
+  "154_tessel-v2": {
+    "source": "results/benchmark_v1_4plus/source/154_tessel-v2/tessel-v2-mediatek-ram.sch",
+    "single_ended_dqs": {
+      "/RAM/DQS0": ["U201.103", "U501.F7"],
+      "/RAM/DQS1": ["U201.89", "U501.B7"]
+    },
+    "series": [
+      {
+        "nets": ["/RAM/M_DDR2_CLK", "/RAM/DDR2_CLK"],
+        "pins": ["U201.90", "R503.2", "R503.1", "U501.J8"],
+        "source": "tessel-v2-mediatek-ram.sch: R503 (22R), M_DDR2_CLK to DDR2_CLK"
+      },
+      {
+        "nets": ["/RAM/M_~{DDR2_CLK}", "/RAM/~{DDR2_CLK}"],
+        "pins": ["U201.16", "R504.2", "R504.1", "U501.K8"],
+        "source": "tessel-v2-mediatek-ram.sch: R504 (22R), M_~DDR2_CLK to ~DDR2_CLK"
+      }
+    ],
+    "net_aliases": {
+      "/RAM/M_DDR2_CLK": "/RAM/DDR2_CLK_P",
+      "/RAM/M_~{DDR2_CLK}": "/RAM/DDR2_CLK_N",
+      "/RAM/DDR2_CLK": "/RAM/DDR2_CLK_LOAD_P",
+      "/RAM/~{DDR2_CLK}": "/RAM/DDR2_CLK_LOAD_N"
+    }
+  },
+  "155_slimarm_carambola": {
+    "source": "Frozen schematic-derived pad functions on U1 and U2, DQS0/LDQS and DQS1/UDQS",
+    "single_ended_dqs": {
+      "/DDR_DQS0": ["U1.A11", "U2.F7"],
+      "/DDR_DQS1": ["U1.A9", "U2.B7"]
+    }
+  },
+  "159_pcb": {
+    "source": "results/benchmark_v1_4plus/source/159_pcb/pcb/ddr.sch and pcb-cache.lib; controller AD24/AD25 and DRAM J3/H3 are CK/CK#; controller AB17/AB23 are CKE/CS",
+    "net_aliases": {
+      "Net-(U100-PadAD24)": "/ddr/DRAM_SDCLK0_P",
+      "Net-(U100-PadAD25)": "/ddr/DRAM_SDCLK0_N",
+      "Net-(R204-Pad1)": "/ddr/DRAM_SDCKE0",
+      "Net-(U100-PadAB23)": "/ddr/DRAM_CS0"
+    }
+  },
+  "70_AT91SAM9G25-Mobile_4L_BGA-DDR2_KiCad": {
+    "source": "Frozen schematic-derived pad functions on U1 and U200, DQS0/LDQS and DQS1/UDQS",
+    "single_ended_dqs": {
+      "/memory/ddr-dqs0": ["U1.A11", "U200.F7"],
+      "/memory/ddr-dqs1": ["U1.A9", "U200.B7"]
+    }
+  }
+}

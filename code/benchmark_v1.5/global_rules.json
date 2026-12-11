@@ -1,0 +1,118 @@
+{
+  "profile": "hsbench_v2.1",
+  "description": "Fixed-layout benchmark defaults. Lengths in mm, time in ps, rates in percent. Board-specific native width and spacing rules take precedence.",
+  "serial_data_pattern": "TX(?!RTUNE|RBIAS|RREF|REXT)|RX(?!RTUNE|RBIAS|RREF|REXT)|PET|PER[0-9_.+-]|LANE|DATA|TMDS|SERDES|XFI|XAUI|10GB|25GB",
+  "bga": {
+    "min_pads": 36,
+    "max_pitch_mm": 1.0,
+    "minimum_grid_occupancy": 0.35,
+    "pad_margin_mm": 1.0,
+    "escape_percent": 100,
+    "neck_max_mm": 3.8
+  },
+  "reference": {
+    "spc_max": 0,
+    "gap_max_mm": 0,
+    "via_radius_mm": 1.5,
+    "rvr_percent": 100,
+    "internal_plane_area_fraction": 0.6
+  },
+  "coupling": {
+    "nominal_width_mm": 0.2,
+    "target_gap_mm": 0.2,
+    "width_multiple": 3,
+    "space_multiple": 3,
+    "angle_deg": 15,
+    "xt_max_mm": 5.0,
+    "bol_max_mm": 0,
+    "bol_center_distance_mm": 0.2,
+    "gap_tolerance_fraction": 0.15,
+    "ucl_max_mm": 5.0,
+    "meander_width_multiple": 2,
+    "meander_min_parallel_mm": 0.5,
+    "scv_max": 0
+  },
+  "ddr": {
+    "outer_mm_per_ps": 0.165,
+    "inner_mm_per_ps": 0.14,
+    "via_ps": 5,
+    "package_ps": 0,
+    "pair_skew_ps": 2,
+    "dq_window_ps": [
+      -15,
+      15
+    ],
+    "ca_window_ps": [
+      -50,
+      50
+    ],
+    "stub_max_mm": 2.54,
+    "topology_percent": 100
+  },
+  "power": {
+    "ic_proximity_mm": 5,
+    "dec_max_mm": 1.5,
+    "dedicated_via_percent": 100,
+    "min_width_mm": 0.5,
+    "width_violations_max": 0
+  },
+  "via_stub_max_mm": 0.4,
+  "ground_pattern": "^(?:[A-Z0-9_]*GND(?:[0-9_][A-Z0-9_]*|[ADPS]|PWR|ADC|REF)?|VSS[A-Z0-9_]*|0V|EARTH)$",
+  "power_pattern": "^(?!.*(?:LED|KEY|ENABLE|(?:^|[_-])(?:EN|PGD?|MON|SCL|SDA|JTAG|TCK|TDI|TDO|TMS|UART[0-9]*[_-](?:TX|RX)|TXD|RXD)(?:$|[_-])|SENSE|GOOD|FAULT|ALERT|DATA|_D[+-]))(?:[+-]?[0-9]+(?:[.][0-9]+)?V[0-9]*(?:[_-][A-Z0-9_]+)?|P[0-9]+V[0-9]*(?:[_-][A-Z0-9_]+)?|[A-Z0-9_.-]+_(?:[A-Z]?VDD|[A-Z]?VCC|[0-9]+V[0-9]+)|(?:[A-Z]?VCC|[A-Z]?VDD|VIN|VBUS|VBAT|VCORE|VPP|VTT)[A-Z0-9_.-]*|PWR_(?:IO|DRAM|SYSTEM|CORE|CPU|GPU|DDR|MAIN|IN|OUT|[0-9]+V[0-9]*))$",
+  "fast_serial_pattern": "USB[_. /-]?(?:3|SS)|SUPERSPEED|SATA[_. /-]?(?:3|III|6G)|(?:PCI[E]?|PEX).*GEN[2-6]|THUNDERBOLT|XFI|XAUI10G|(?:10|25|40|50|100)G(?:B|E|_|/|$)|(?:[5-9]|[1-9][0-9]+)GBP",
+  "serial_pattern": "PCI[E]?|SATA|SAS_|USB[ _.-]?(?:3|SS)|SUPERSPEED|MGT|GT[HXYP]|SFP|SERDES|THUNDERBOLT|DISPLAYPORT|HDMI|TMDS|MIPI|LVDS|XFI|XAUI|10GB|25GB",
+  "v2_1": {
+    "coverage_min_pct": 80,
+    "antipad_extra_mm": 0.15,
+    "pad_fanin_mm": 0.5,
+    "new_ddr_skew_ps": 2,
+    "other_ddr_skew_ps": 5,
+    "unmodeled_dq_window_ps": [
+      -30,
+      30
+    ]
+  },
+  "benchmark_version": "1.1",
+  "micro_gap_max_mm": 1.0,
+  "manufacturing_floors_mm": {
+    "width": 0.075,
+    "spacing": 0.075,
+    "drill": 0.1,
+    "annulus": 0.05,
+    "via_diameter": 0.25,
+    "copper_edge_clearance": 0.15,
+    "micro_drill": 0.075,
+    "micro_diameter": 0.15,
+    "hole_clearance": 0.09,
+    "hole_to_hole": 0.15
+  },
+  "no_waivers": [
+    "shorting_items",
+    "unconnected_items"
+  ],
+  "selection": [
+    "Tier1-Gold",
+    "Tier2-Silver",
+    "Quarantine"
+  ],
+  "core_metrics": [
+    "BOL",
+    "CA-Mar",
+    "DQ-Mar",
+    "Pair-Skew",
+    "Stub-L",
+    "V-Stub"
+  ],
+  "blank_blocker": "native shorting_items in either frozen view",
+  "budget_s": 1800,
+  "admission": {
+    "min_human_rout_percent": 100.0,
+    "quarantine_native_disconnected_high_speed_nets": true,
+    "quarantine_human_electrical_shorts": true,
+    "quarantine_human_severe_drc": true,
+    "quarantine_legacy_pro_rules": true,
+    "tier2_silver_max_human_copper_drv": 10
+  },
+  "package_version": "1.5",
+  "timing_model_scope": "pcb_only_no_package_table"
+}

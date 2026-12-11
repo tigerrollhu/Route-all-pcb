@@ -1,0 +1,49 @@
+{
+  "subset": "dev",
+  "version": "1.5",
+  "description": "Official 18-board lightweight Dev/Quick validation subset: 6 Easy / 6 Medium / 6 Hard, 100% Tier1-Gold, 18 distinct single-board families (0 family overlap with Test), covering BGA+DDR/BGA-only/General-HS, 4L-12L, DDR2/DDR3/DDR4/LPDDR4/DDR5, and 3 V-Stub boards.",
+  "count": 18,
+  "family_count": 18,
+  "difficulty_counts": {
+    "Easy": 6,
+    "Medium": 6,
+    "Hard": 6
+  },
+  "archetype_counts": {
+    "BGA+DDR": 15,
+    "BGA-only": 2,
+    "General-HS": 1
+  },
+  "layer_counts": {
+    "4": 3,
+    "6": 5,
+    "8": 5,
+    "10": 3,
+    "12": 2
+  },
+  "vstub_boards": [
+    "H43_Antmicro-Kria-K26-Devboard_8L_KiCad",
+    "114_LCSC_TaishanPi_RK3566",
+    "H07_Antmicro-OSM-L-BMC-SoM_10L_KiCad"
+  ],
+  "boards": [
+    "11_WiFiWart-Compute_4L_BGA-DDR3L_KiCad",
+    "70_AT91SAM9G25-Mobile_4L_BGA-DDR2_KiCad",
+    "35_Antmicro-LPDDR4-Testbed_6L_BGA-LPDDR4_KiCad",
+    "36_Antmicro-DDR5-Testbed_6L_BGA-DDR5_KiCad",
+    "H25_Cynthion_6L_KiCad",
+    "H43_Antmicro-Kria-K26-Devboard_8L_KiCad",
+    "03_Icepi-SBC_4L_BGA-DDR3_KiCad",
+    "18_Meko_6L_BGA-DDR3L_KiCad",
+    "114_LCSC_TaishanPi_RK3566",
+    "100_ddr4_udimm_16gb_1rx8",
+    "43_elasticAI-Artix-Digital-v1_8L_BGA-DDR3_KiCad",
+    "H38_Haasoscope-Pro-ADC-FPGA_10L_KiCad",
+    "46_Agilex-5-Control-Card-V2_8L_BGA-LPDDR4_KiCad",
+    "123_zynq_card",
+    "H07_Antmicro-OSM-L-BMC-SoM_10L_KiCad",
+    "01_WREN-Ie-V2-0_10L_BGA-DDR4_KiCad",
+    "07_CIAA-ACC_12L_BGA-DDR3_KiCad",
+    "H03_Antmicro-RDIMM-DDR4-Tester_12L_KiCad"
+  ]
+}

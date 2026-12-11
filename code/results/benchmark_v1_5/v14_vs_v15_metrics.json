@@ -1,0 +1,2975 @@
+{
+  "v14plus_132": {
+    "n_boards": 132,
+    "cp_pass": 127,
+    "cp_pct": 96.21,
+    "core_hs_pass": 20,
+    "core_hs_pass_pct": 15.15,
+    "core_complete_pass": null,
+    "core_complete_pass_pct": null,
+    "strict_hs_pass": 0,
+    "strict_hs_pass_pct": 0.0,
+    "core_cov_n": 129,
+    "core_cov_mean": 84.75,
+    "core_cov_median": 93.62,
+    "strict_cov_n": 132,
+    "strict_cov_mean": 91.16,
+    "strict_cov_median": 92.56,
+    "low_core_cov_count": 42,
+    "low_core_cov_boards": [
+      [
+        "01_WREN-Ie-V2-0_10L_BGA-DDR4_KiCad",
+        71.13
+      ],
+      [
+        "02_ScopeFun-V2_6L_BGA-DDR3_KiCad",
+        58.52
+      ],
+      [
+        "03_Icepi-SBC_4L_BGA-DDR3_KiCad",
+        68.37
+      ],
+      [
+        "05_WREN-VME-V2-0_12L_BGA-DDR4_KiCad",
+        67.97
+      ],
+      [
+        "07_CIAA-ACC_12L_BGA-DDR3_KiCad",
+        64.75
+      ],
+      [
+        "12_qsbc-zero_4L_BGA-DDR3L_KiCad",
+        72.22
+      ],
+      [
+        "18_Meko_6L_BGA-DDR3L_KiCad",
+        70.53
+      ],
+      [
+        "29_Artix7-Logic-Analyzer_6L_BGA-DDR3L_KiCad",
+        69.41
+      ],
+      [
+        "34_Numato-Opsis_10L_BGA-DDR3_KiCad",
+        52.33
+      ],
+      [
+        "37_iMX6-BareBones_6L_BGA-DDR3L_KiCad",
+        61.05
+      ],
+      [
+        "38_iMX6-Demo-Board_6L_BGA-DDR3L_KiCad",
+        55.42
+      ],
+      [
+        "40_Archer_4L_BGA-DDR3_KiCad",
+        61.82
+      ],
+      [
+        "41_Open-Ephys-ECP5U85-BSE-USB_6L_BGA-DDR3L_KiCad",
+        71.74
+      ],
+      [
+        "49_Antmicro-SDI-to-MIPI_8L_BGA-DDR3L_KiCad",
+        70.97
+      ],
+      [
+        "H01_CERN-VME-WREN-KiCad9_12L_KiCad",
+        67.97
+      ],
+      [
+        "H02_Antmicro-Kintex-410T-Devboard_10L_KiCad",
+        64.93
+      ],
+      [
+        "H27_Antmicro-LPDDR5-Testbed_6L_KiCad",
+        37.96
+      ],
+      [
+        "H32_Allwinner-H616-DDR3-Devboard_4L_KiCad",
+        69.61
+      ],
+      [
+        "63_FuzzyDuck_6L_BGA-DDR3L_KiCad",
+        31.34
+      ],
+      [
+        "68_IIsiA7-Mini_6L_BGA-DDR2_KiCad",
+        79.35
+      ],
+      [
+        "70_AT91SAM9G25-Mobile_4L_BGA-DDR2_KiCad",
+        77.78
+      ],
+      [
+        "73_Oscope-Compute-Module_6L_BGA-DDR3L_KiCad",
+        72.63
+      ],
+      [
+        "74_Arctic-Video_8L_BGA-DDR3L_KiCad",
+        71.79
+      ],
+      [
+        "75_Accel2D-FPGA_6L_BGA-DDR3L_KiCad",
+        51.09
+      ],
+      [
+        "79_Zynqinator_8L_BGA-DDR3L_KiCad",
+        53.15
+      ],
+      [
+        "83_Mega-Videl_10L_BGA-DDR3L_KiCad",
+        59.86
+      ],
+      [
+        "84_iMX6ULL-Tryout_4L_BGA-DDR3L_KiCad",
+        65.22
+      ],
+      [
+        "90_FishPi-H3_4L_BGA-DDR3_KiCad",
+        70.3
+      ],
+      [
+        "114_LCSC_TaishanPi_RK3566",
+        60.71
+      ],
+      [
+        "116_armory",
+        54.22
+      ],
+      [
+        "118_AMSAT_SDR",
+        61.11
+      ],
+      [
+        "137_module",
+        51.65
+      ],
+      [
+        "143_gc3",
+        51.52
+      ],
+      [
+        "145_Wii_PCB",
+        68.33
+      ],
+      [
+        "146_sam_board",
+        50.7
+      ],
+      [
+        "149_armory",
+        53.66
+      ],
+      [
+        "154_tessel-v2",
+        52.33
+      ],
+      [
+        "155_slimarm_carambola",
+        78.82
+      ],
+      [
+        "158_mailbox",
+        51.11
+      ],
+      [
+        "159_pcb",
+        66.67
+      ],
+      [
+        "160_rprp_STmpu_devB_qY-7F",
+        71.28
+      ],
+      [
+        "161_a13board",
+        50.55
+      ]
+    ],
+    "dec_unverified_ends": 2977,
+    "dec_unverified_boards": 109,
+    "core_rpr_board_mean": null,
+    "core_rpr_family_macro": null,
+    "all_rpr_board_mean": null,
+    "all_rpr_family_macro": null,
+    "core_hs_score_board_mean": null,
+    "core_hs_score_family_macro": null,
+    "hs_quality_board_mean": null,
+    "hs_quality_family_macro": null,
+    "cp_gated_board_mean": null,
+    "cp_gated_family_macro": null,
+    "core_hs_pass_family_macro": null,
+    "per_metric": {
+      "Esc-k": {
+        "board_pass": 127,
+        "board_app": 130,
+        "board_pass_pct": 97.69,
+        "obj_pass": 1653,
+        "obj_tot": 1670,
+        "obj_pass_pct": 98.98,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Neck-L": {
+        "board_pass": 51,
+        "board_app": 130,
+        "board_pass_pct": 39.23,
+        "obj_pass": 19340,
+        "obj_tot": 22105,
+        "obj_pass_pct": 87.49,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "SPC": {
+        "board_pass": 0,
+        "board_app": 132,
+        "board_pass_pct": 0.0,
+        "obj_pass": 8119,
+        "obj_tot": 17627,
+        "obj_pass_pct": 46.06,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Ref-Max": {
+        "board_pass": 0,
+        "board_app": 132,
+        "board_pass_pct": 0.0,
+        "obj_pass": 8119,
+        "obj_tot": 17627,
+        "obj_pass_pct": 46.06,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "RVR": {
+        "board_pass": 1,
+        "board_app": 121,
+        "board_pass_pct": 0.83,
+        "obj_pass": 3785,
+        "obj_tot": 9713,
+        "obj_pass_pct": 38.97,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "XT-L": {
+        "board_pass": 5,
+        "board_app": 132,
+        "board_pass_pct": 3.79,
+        "obj_pass": 5,
+        "obj_tot": 132,
+        "obj_pass_pct": 3.79,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "BOL": {
+        "board_pass": 42,
+        "board_app": 71,
+        "board_pass_pct": 59.15,
+        "obj_pass": 42,
+        "obj_tot": 71,
+        "obj_pass_pct": 59.15,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "UCL-Max": {
+        "board_pass": 19,
+        "board_app": 132,
+        "board_pass_pct": 14.39,
+        "obj_pass": 2574,
+        "obj_tot": 3895,
+        "obj_pass_pct": 66.08,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "SCV": {
+        "board_pass": 27,
+        "board_app": 132,
+        "board_pass_pct": 20.45,
+        "obj_pass": 15857,
+        "obj_tot": 17627,
+        "obj_pass_pct": 89.96,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Pair-Skew": {
+        "board_pass": 81,
+        "board_app": 120,
+        "board_pass_pct": 67.5,
+        "obj_pass": 403,
+        "obj_tot": 512,
+        "obj_pass_pct": 78.71,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "DQ-Mar": {
+        "board_pass": 64,
+        "board_app": 110,
+        "board_pass_pct": 58.18,
+        "obj_pass": 2527,
+        "obj_tot": 2928,
+        "obj_pass_pct": 86.3,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "CA-Mar": {
+        "board_pass": 48,
+        "board_app": 83,
+        "board_pass_pct": 57.83,
+        "obj_pass": 1789,
+        "obj_tot": 2104,
+        "obj_pass_pct": 85.03,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Topo-Pass": {
+        "board_pass": 24,
+        "board_app": 124,
+        "board_pass_pct": 19.35,
+        "obj_pass": 5696,
+        "obj_tot": 6560,
+        "obj_pass_pct": 86.83,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Stub-L": {
+        "board_pass": 83,
+        "board_app": 124,
+        "board_pass_pct": 66.94,
+        "obj_pass": 6428,
+        "obj_tot": 6560,
+        "obj_pass_pct": 97.99,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "V-Stub": {
+        "board_pass": 3,
+        "board_app": 7,
+        "board_pass_pct": 42.86,
+        "obj_pass": 16,
+        "obj_tot": 48,
+        "obj_pass_pct": 33.33,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Dec-L": {
+        "board_pass": 5,
+        "board_app": 129,
+        "board_pass_pct": 3.88,
+        "obj_pass": 5,
+        "obj_tot": 129,
+        "obj_pass_pct": 3.88,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Dec-Via": {
+        "board_pass": 6,
+        "board_app": 129,
+        "board_pass_pct": 4.65,
+        "obj_pass": 6,
+        "obj_tot": 129,
+        "obj_pass_pct": 4.65,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Pwr-W": {
+        "board_pass": 11,
+        "board_app": 132,
+        "board_pass_pct": 8.33,
+        "obj_pass": 900,
+        "obj_tot": 1684,
+        "obj_pass_pct": 53.44,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      }
+    }
+  },
+  "v15_128": {
+    "n_boards": 128,
+    "cp_pass": 127,
+    "cp_pct": 99.22,
+    "core_hs_pass": 28,
+    "core_hs_pass_pct": 21.88,
+    "core_complete_pass": 20,
+    "core_complete_pass_pct": 15.62,
+    "strict_hs_pass": 0,
+    "strict_hs_pass_pct": 0.0,
+    "core_cov_n": 125,
+    "core_cov_mean": 94.43,
+    "core_cov_median": 100.0,
+    "strict_cov_n": 128,
+    "strict_cov_mean": 96.84,
+    "strict_cov_median": 97.99,
+    "low_core_cov_count": 9,
+    "low_core_cov_boards": [
+      [
+        "02_ScopeFun-V2_6L_BGA-DDR3_KiCad",
+        65.93
+      ],
+      [
+        "03_Icepi-SBC_4L_BGA-DDR3_KiCad",
+        69.39
+      ],
+      [
+        "H27_Antmicro-LPDDR5-Testbed_6L_KiCad",
+        43.85
+      ],
+      [
+        "118_AMSAT_SDR",
+        58.71
+      ],
+      [
+        "137_module",
+        51.65
+      ],
+      [
+        "143_gc3",
+        48.73
+      ],
+      [
+        "158_mailbox",
+        49.44
+      ],
+      [
+        "160_rprp_STmpu_devB_qY-7F",
+        72.04
+      ],
+      [
+        "161_a13board",
+        37.91
+      ]
+    ],
+    "dec_unverified_ends": 817,
+    "dec_unverified_boards": 105,
+    "core_rpr_board_mean": 80.7,
+    "core_rpr_family_macro": 80.23,
+    "all_rpr_board_mean": 71.59,
+    "all_rpr_family_macro": 71.56,
+    "core_hs_score_board_mean": 82.48,
+    "core_hs_score_family_macro": 81.8,
+    "hs_quality_board_mean": 69.72,
+    "hs_quality_family_macro": 69.57,
+    "cp_gated_board_mean": 69.22,
+    "cp_gated_family_macro": 69.01,
+    "core_hs_pass_family_macro": 20.16,
+    "per_metric": {
+      "Esc-k": {
+        "board_pass": 126,
+        "board_app": 126,
+        "board_pass_pct": 100.0,
+        "obj_pass": 1590,
+        "obj_tot": 1590,
+        "obj_pass_pct": 100.0,
+        "scored_boards": 126,
+        "mean_RPR": 100.0,
+        "mean_Score": 100.0
+      },
+      "Neck-L": {
+        "board_pass": 44,
+        "board_app": 126,
+        "board_pass_pct": 34.92,
+        "obj_pass": 21975,
+        "obj_tot": 25114,
+        "obj_pass_pct": 87.5,
+        "scored_boards": 126,
+        "mean_RPR": 85.9,
+        "mean_Score": 88.88
+      },
+      "SPC": {
+        "board_pass": 13,
+        "board_app": 128,
+        "board_pass_pct": 10.16,
+        "obj_pass": 12906,
+        "obj_tot": 18779,
+        "obj_pass_pct": 68.73,
+        "scored_boards": 128,
+        "mean_RPR": 65.45,
+        "mean_Score": 71.2
+      },
+      "Ref-Max": {
+        "board_pass": 13,
+        "board_app": 128,
+        "board_pass_pct": 10.16,
+        "obj_pass": 12906,
+        "obj_tot": 18779,
+        "obj_pass_pct": 68.73,
+        "scored_boards": 128,
+        "mean_RPR": 65.45,
+        "mean_Score": 74.63
+      },
+      "RVR": {
+        "board_pass": 1,
+        "board_app": 103,
+        "board_pass_pct": 0.97,
+        "obj_pass": 4279,
+        "obj_tot": 9327,
+        "obj_pass_pct": 45.88,
+        "scored_boards": 103,
+        "mean_RPR": 46.33,
+        "mean_Score": 42.47
+      },
+      "XT-L": {
+        "board_pass": 2,
+        "board_app": 128,
+        "board_pass_pct": 1.56,
+        "obj_pass": 2,
+        "obj_tot": 128,
+        "obj_pass_pct": 1.56,
+        "scored_boards": 128,
+        "mean_RPR": 52.86,
+        "mean_Score": 35.02
+      },
+      "BOL": {
+        "board_pass": 26,
+        "board_app": 47,
+        "board_pass_pct": 55.32,
+        "obj_pass": 26,
+        "obj_tot": 47,
+        "obj_pass_pct": 55.32,
+        "scored_boards": 47,
+        "mean_RPR": 68.01,
+        "mean_Score": 61.98
+      },
+      "UCL-Max": {
+        "board_pass": 19,
+        "board_app": 128,
+        "board_pass_pct": 14.84,
+        "obj_pass": 2576,
+        "obj_tot": 3725,
+        "obj_pass_pct": 69.15,
+        "scored_boards": 128,
+        "mean_RPR": 54.46,
+        "mean_Score": 60.7
+      },
+      "SCV": {
+        "board_pass": 22,
+        "board_app": 128,
+        "board_pass_pct": 17.19,
+        "obj_pass": 16854,
+        "obj_tot": 18779,
+        "obj_pass_pct": 89.75,
+        "scored_boards": 128,
+        "mean_RPR": 87.91,
+        "mean_Score": 90.01
+      },
+      "Pair-Skew": {
+        "board_pass": 72,
+        "board_app": 117,
+        "board_pass_pct": 61.54,
+        "obj_pass": 416,
+        "obj_tot": 539,
+        "obj_pass_pct": 77.18,
+        "scored_boards": 121,
+        "mean_RPR": 78.4,
+        "mean_Score": 82.49
+      },
+      "DQ-Mar": {
+        "board_pass": 71,
+        "board_app": 117,
+        "board_pass_pct": 60.68,
+        "obj_pass": 2777,
+        "obj_tot": 3180,
+        "obj_pass_pct": 87.33,
+        "scored_boards": 121,
+        "mean_RPR": 84.12,
+        "mean_Score": 86.67
+      },
+      "CA-Mar": {
+        "board_pass": 56,
+        "board_app": 106,
+        "board_pass_pct": 52.83,
+        "obj_pass": 2460,
+        "obj_tot": 2932,
+        "obj_pass_pct": 83.9,
+        "scored_boards": 118,
+        "mean_RPR": 72.87,
+        "mean_Score": 75.51
+      },
+      "Topo-Pass": {
+        "board_pass": 43,
+        "board_app": 121,
+        "board_pass_pct": 35.54,
+        "obj_pass": 6365,
+        "obj_tot": 6935,
+        "obj_pass_pct": 91.78,
+        "scored_boards": 121,
+        "mean_RPR": 89.37,
+        "mean_Score": 89.39
+      },
+      "Stub-L": {
+        "board_pass": 76,
+        "board_app": 121,
+        "board_pass_pct": 62.81,
+        "obj_pass": 6780,
+        "obj_tot": 6935,
+        "obj_pass_pct": 97.76,
+        "scored_boards": 121,
+        "mean_RPR": 95.37,
+        "mean_Score": 95.7
+      },
+      "V-Stub": {
+        "board_pass": 3,
+        "board_app": 7,
+        "board_pass_pct": 42.86,
+        "obj_pass": 16,
+        "obj_tot": 48,
+        "obj_pass_pct": 33.33,
+        "scored_boards": 7,
+        "mean_RPR": 47.62,
+        "mean_Score": 52.27
+      },
+      "Dec-L": {
+        "board_pass": 4,
+        "board_app": 128,
+        "board_pass_pct": 3.12,
+        "obj_pass": 4,
+        "obj_tot": 128,
+        "obj_pass_pct": 3.12,
+        "scored_boards": 128,
+        "mean_RPR": 58.29,
+        "mean_Score": 31.49
+      },
+      "Dec-Via": {
+        "board_pass": 6,
+        "board_app": 128,
+        "board_pass_pct": 4.69,
+        "obj_pass": 6,
+        "obj_tot": 128,
+        "obj_pass_pct": 4.69,
+        "scored_boards": 128,
+        "mean_RPR": 54.41,
+        "mean_Score": 33.31
+      },
+      "Pwr-W": {
+        "board_pass": 9,
+        "board_app": 128,
+        "board_pass_pct": 7.03,
+        "obj_pass": 1193,
+        "obj_tot": 1973,
+        "obj_pass_pct": 60.47,
+        "scored_boards": 128,
+        "mean_RPR": 55.83,
+        "mean_Score": 62.23
+      }
+    }
+  },
+  "v15_dev_18": {
+    "n_boards": 18,
+    "cp_pass": 18,
+    "cp_pct": 100.0,
+    "core_hs_pass": 8,
+    "core_hs_pass_pct": 44.44,
+    "core_complete_pass": 4,
+    "core_complete_pass_pct": 22.22,
+    "strict_hs_pass": 0,
+    "strict_hs_pass_pct": 0.0,
+    "core_cov_n": 16,
+    "core_cov_mean": 95.51,
+    "core_cov_median": 99.17,
+    "strict_cov_n": 18,
+    "strict_cov_mean": 97.95,
+    "strict_cov_median": 98.38,
+    "low_core_cov_count": 1,
+    "low_core_cov_boards": [
+      [
+        "03_Icepi-SBC_4L_BGA-DDR3_KiCad",
+        69.39
+      ]
+    ],
+    "dec_unverified_ends": 104,
+    "dec_unverified_boards": 12,
+    "core_rpr_board_mean": 82.96,
+    "core_rpr_family_macro": 82.96,
+    "all_rpr_board_mean": 75.46,
+    "all_rpr_family_macro": 75.46,
+    "core_hs_score_board_mean": 84.62,
+    "core_hs_score_family_macro": 84.62,
+    "hs_quality_board_mean": 73.32,
+    "hs_quality_family_macro": 73.32,
+    "cp_gated_board_mean": 73.32,
+    "cp_gated_family_macro": 73.32,
+    "core_hs_pass_family_macro": 44.44,
+    "per_metric": {
+      "Esc-k": {
+        "board_pass": 17,
+        "board_app": 17,
+        "board_pass_pct": 100.0,
+        "obj_pass": 206,
+        "obj_tot": 206,
+        "obj_pass_pct": 100.0,
+        "scored_boards": 17,
+        "mean_RPR": 100.0,
+        "mean_Score": 100.0
+      },
+      "Neck-L": {
+        "board_pass": 7,
+        "board_app": 17,
+        "board_pass_pct": 41.18,
+        "obj_pass": 4099,
+        "obj_tot": 4574,
+        "obj_pass_pct": 89.62,
+        "scored_boards": 17,
+        "mean_RPR": 84.92,
+        "mean_Score": 88.47
+      },
+      "SPC": {
+        "board_pass": 3,
+        "board_app": 18,
+        "board_pass_pct": 16.67,
+        "obj_pass": 1968,
+        "obj_tot": 2591,
+        "obj_pass_pct": 75.96,
+        "scored_boards": 18,
+        "mean_RPR": 74.27,
+        "mean_Score": 78.71
+      },
+      "Ref-Max": {
+        "board_pass": 3,
+        "board_app": 18,
+        "board_pass_pct": 16.67,
+        "obj_pass": 1968,
+        "obj_tot": 2591,
+        "obj_pass_pct": 75.96,
+        "scored_boards": 18,
+        "mean_RPR": 74.27,
+        "mean_Score": 82.74
+      },
+      "RVR": {
+        "board_pass": 1,
+        "board_app": 15,
+        "board_pass_pct": 6.67,
+        "obj_pass": 716,
+        "obj_tot": 1346,
+        "obj_pass_pct": 53.19,
+        "scored_boards": 15,
+        "mean_RPR": 63.85,
+        "mean_Score": 60.71
+      },
+      "XT-L": {
+        "board_pass": 1,
+        "board_app": 18,
+        "board_pass_pct": 5.56,
+        "obj_pass": 1,
+        "obj_tot": 18,
+        "obj_pass_pct": 5.56,
+        "scored_boards": 18,
+        "mean_RPR": 64.25,
+        "mean_Score": 43.99
+      },
+      "BOL": {
+        "board_pass": 6,
+        "board_app": 9,
+        "board_pass_pct": 66.67,
+        "obj_pass": 6,
+        "obj_tot": 9,
+        "obj_pass_pct": 66.67,
+        "scored_boards": 9,
+        "mean_RPR": 72.95,
+        "mean_Score": 69.81
+      },
+      "UCL-Max": {
+        "board_pass": 2,
+        "board_app": 18,
+        "board_pass_pct": 11.11,
+        "obj_pass": 291,
+        "obj_tot": 573,
+        "obj_pass_pct": 50.79,
+        "scored_boards": 18,
+        "mean_RPR": 47.17,
+        "mean_Score": 55.7
+      },
+      "SCV": {
+        "board_pass": 3,
+        "board_app": 18,
+        "board_pass_pct": 16.67,
+        "obj_pass": 2465,
+        "obj_tot": 2591,
+        "obj_pass_pct": 95.14,
+        "scored_boards": 18,
+        "mean_RPR": 92.81,
+        "mean_Score": 94.06
+      },
+      "Pair-Skew": {
+        "board_pass": 8,
+        "board_app": 15,
+        "board_pass_pct": 53.33,
+        "obj_pass": 55,
+        "obj_tot": 89,
+        "obj_pass_pct": 61.8,
+        "scored_boards": 15,
+        "mean_RPR": 77.42,
+        "mean_Score": 83.53
+      },
+      "DQ-Mar": {
+        "board_pass": 9,
+        "board_app": 15,
+        "board_pass_pct": 60.0,
+        "obj_pass": 419,
+        "obj_tot": 460,
+        "obj_pass_pct": 91.09,
+        "scored_boards": 15,
+        "mean_RPR": 93.62,
+        "mean_Score": 95.53
+      },
+      "CA-Mar": {
+        "board_pass": 8,
+        "board_app": 13,
+        "board_pass_pct": 61.54,
+        "obj_pass": 425,
+        "obj_tot": 465,
+        "obj_pass_pct": 91.4,
+        "scored_boards": 15,
+        "mean_RPR": 77.34,
+        "mean_Score": 77.61
+      },
+      "Topo-Pass": {
+        "board_pass": 7,
+        "board_app": 15,
+        "board_pass_pct": 46.67,
+        "obj_pass": 837,
+        "obj_tot": 870,
+        "obj_pass_pct": 96.21,
+        "scored_boards": 15,
+        "mean_RPR": 94.1,
+        "mean_Score": 94.11
+      },
+      "Stub-L": {
+        "board_pass": 13,
+        "board_app": 15,
+        "board_pass_pct": 86.67,
+        "obj_pass": 866,
+        "obj_tot": 870,
+        "obj_pass_pct": 99.54,
+        "scored_boards": 15,
+        "mean_RPR": 96.93,
+        "mean_Score": 97.01
+      },
+      "V-Stub": {
+        "board_pass": 2,
+        "board_app": 3,
+        "board_pass_pct": 66.67,
+        "obj_pass": 8,
+        "obj_tot": 12,
+        "obj_pass_pct": 66.67,
+        "scored_boards": 3,
+        "mean_RPR": 66.67,
+        "mean_Score": 69.57
+      },
+      "Dec-L": {
+        "board_pass": 2,
+        "board_app": 18,
+        "board_pass_pct": 11.11,
+        "obj_pass": 2,
+        "obj_tot": 18,
+        "obj_pass_pct": 11.11,
+        "scored_boards": 18,
+        "mean_RPR": 68.89,
+        "mean_Score": 41.03
+      },
+      "Dec-Via": {
+        "board_pass": 3,
+        "board_app": 18,
+        "board_pass_pct": 16.67,
+        "obj_pass": 3,
+        "obj_tot": 18,
+        "obj_pass_pct": 16.67,
+        "scored_boards": 18,
+        "mean_RPR": 64.11,
+        "mean_Score": 44.1
+      },
+      "Pwr-W": {
+        "board_pass": 1,
+        "board_app": 18,
+        "board_pass_pct": 5.56,
+        "obj_pass": 148,
+        "obj_tot": 254,
+        "obj_pass_pct": 58.27,
+        "scored_boards": 18,
+        "mean_RPR": 50.52,
+        "mean_Score": 58.88
+      }
+    }
+  },
+  "v15_by_difficulty": {
+    "Easy": {
+      "n_boards": 43,
+      "cp_pass": 43,
+      "cp_pct": 100.0,
+      "core_hs_pass": 10,
+      "core_hs_pass_pct": 23.26,
+      "core_complete_pass": 6,
+      "core_complete_pass_pct": 13.95,
+      "strict_hs_pass": 0,
+      "strict_hs_pass_pct": 0.0,
+      "core_cov_n": 42,
+      "core_cov_mean": 93.12,
+      "core_cov_median": 100.0,
+      "strict_cov_n": 43,
+      "strict_cov_mean": 96.56,
+      "strict_cov_median": 98.32,
+      "low_core_cov_count": 4,
+      "low_core_cov_boards": [
+        [
+          "137_module",
+          51.65
+        ],
+        [
+          "143_gc3",
+          48.73
+        ],
+        [
+          "158_mailbox",
+          49.44
+        ],
+        [
+          "161_a13board",
+          37.91
+        ]
+      ],
+      "dec_unverified_ends": 174,
+      "dec_unverified_boards": 32,
+      "core_rpr_board_mean": 75.41,
+      "core_rpr_family_macro": 73.94,
+      "all_rpr_board_mean": 70.97,
+      "all_rpr_family_macro": 71.44,
+      "core_hs_score_board_mean": 77.2,
+      "core_hs_score_family_macro": 75.51,
+      "hs_quality_board_mean": 69.43,
+      "hs_quality_family_macro": 69.55,
+      "cp_gated_board_mean": 69.43,
+      "cp_gated_family_macro": 69.55,
+      "core_hs_pass_family_macro": 21.71,
+      "per_metric": {
+        "Esc-k": {
+          "board_pass": 41,
+          "board_app": 41,
+          "board_pass_pct": 100.0,
+          "obj_pass": 331,
+          "obj_tot": 331,
+          "obj_pass_pct": 100.0,
+          "scored_boards": 41,
+          "mean_RPR": 100.0,
+          "mean_Score": 100.0
+        },
+        "Neck-L": {
+          "board_pass": 21,
+          "board_app": 41,
+          "board_pass_pct": 51.22,
+          "obj_pass": 4125,
+          "obj_tot": 4477,
+          "obj_pass_pct": 92.14,
+          "scored_boards": 41,
+          "mean_RPR": 90.23,
+          "mean_Score": 92.51
+        },
+        "SPC": {
+          "board_pass": 4,
+          "board_app": 43,
+          "board_pass_pct": 9.3,
+          "obj_pass": 2311,
+          "obj_tot": 3972,
+          "obj_pass_pct": 58.18,
+          "scored_boards": 43,
+          "mean_RPR": 61.11,
+          "mean_Score": 67.62
+        },
+        "Ref-Max": {
+          "board_pass": 4,
+          "board_app": 43,
+          "board_pass_pct": 9.3,
+          "obj_pass": 2311,
+          "obj_tot": 3972,
+          "obj_pass_pct": 58.18,
+          "scored_boards": 43,
+          "mean_RPR": 61.11,
+          "mean_Score": 71.78
+        },
+        "RVR": {
+          "board_pass": 1,
+          "board_app": 23,
+          "board_pass_pct": 4.35,
+          "obj_pass": 556,
+          "obj_tot": 1102,
+          "obj_pass_pct": 50.45,
+          "scored_boards": 23,
+          "mean_RPR": 32.82,
+          "mean_Score": 29.4
+        },
+        "XT-L": {
+          "board_pass": 1,
+          "board_app": 43,
+          "board_pass_pct": 2.33,
+          "obj_pass": 1,
+          "obj_tot": 43,
+          "obj_pass_pct": 2.33,
+          "scored_boards": 43,
+          "mean_RPR": 58.54,
+          "mean_Score": 40.16
+        },
+        "BOL": {
+          "board_pass": 14,
+          "board_app": 22,
+          "board_pass_pct": 63.64,
+          "obj_pass": 14,
+          "obj_tot": 22,
+          "obj_pass_pct": 63.64,
+          "scored_boards": 22,
+          "mean_RPR": 76.45,
+          "mean_Score": 70.46
+        },
+        "UCL-Max": {
+          "board_pass": 13,
+          "board_app": 43,
+          "board_pass_pct": 30.23,
+          "obj_pass": 500,
+          "obj_tot": 606,
+          "obj_pass_pct": 82.51,
+          "scored_boards": 43,
+          "mean_RPR": 59.77,
+          "mean_Score": 65.24
+        },
+        "SCV": {
+          "board_pass": 10,
+          "board_app": 43,
+          "board_pass_pct": 23.26,
+          "obj_pass": 3478,
+          "obj_tot": 3972,
+          "obj_pass_pct": 87.56,
+          "scored_boards": 43,
+          "mean_RPR": 84.68,
+          "mean_Score": 87.65
+        },
+        "Pair-Skew": {
+          "board_pass": 26,
+          "board_app": 35,
+          "board_pass_pct": 74.29,
+          "obj_pass": 84,
+          "obj_tot": 100,
+          "obj_pass_pct": 84.0,
+          "scored_boards": 39,
+          "mean_RPR": 76.07,
+          "mean_Score": 79.13
+        },
+        "DQ-Mar": {
+          "board_pass": 19,
+          "board_app": 35,
+          "board_pass_pct": 54.29,
+          "obj_pass": 549,
+          "obj_tot": 645,
+          "obj_pass_pct": 85.12,
+          "scored_boards": 39,
+          "mean_RPR": 75.64,
+          "mean_Score": 78.49
+        },
+        "CA-Mar": {
+          "board_pass": 18,
+          "board_app": 34,
+          "board_pass_pct": 52.94,
+          "obj_pass": 596,
+          "obj_tot": 783,
+          "obj_pass_pct": 76.12,
+          "scored_boards": 39,
+          "mean_RPR": 69.37,
+          "mean_Score": 73.1
+        },
+        "Topo-Pass": {
+          "board_pass": 14,
+          "board_app": 39,
+          "board_pass_pct": 35.9,
+          "obj_pass": 1747,
+          "obj_tot": 1927,
+          "obj_pass_pct": 90.66,
+          "scored_boards": 39,
+          "mean_RPR": 88.63,
+          "mean_Score": 88.66
+        },
+        "Stub-L": {
+          "board_pass": 26,
+          "board_app": 39,
+          "board_pass_pct": 66.67,
+          "obj_pass": 1906,
+          "obj_tot": 1927,
+          "obj_pass_pct": 98.91,
+          "scored_boards": 39,
+          "mean_RPR": 97.22,
+          "mean_Score": 97.42
+        },
+        "V-Stub": {
+          "board_pass": 0,
+          "board_app": 3,
+          "board_pass_pct": 0.0,
+          "obj_pass": 2,
+          "obj_tot": 24,
+          "obj_pass_pct": 8.33,
+          "scored_boards": 3,
+          "mean_RPR": 5.56,
+          "mean_Score": 14.05
+        },
+        "Dec-L": {
+          "board_pass": 3,
+          "board_app": 43,
+          "board_pass_pct": 6.98,
+          "obj_pass": 3,
+          "obj_tot": 43,
+          "obj_pass_pct": 6.98,
+          "scored_boards": 43,
+          "mean_RPR": 56.0,
+          "mean_Score": 32.51
+        },
+        "Dec-Via": {
+          "board_pass": 3,
+          "board_app": 43,
+          "board_pass_pct": 6.98,
+          "obj_pass": 3,
+          "obj_tot": 43,
+          "obj_pass_pct": 6.98,
+          "scored_boards": 43,
+          "mean_RPR": 52.54,
+          "mean_Score": 32.94
+        },
+        "Pwr-W": {
+          "board_pass": 6,
+          "board_app": 43,
+          "board_pass_pct": 13.95,
+          "obj_pass": 341,
+          "obj_tot": 497,
+          "obj_pass_pct": 68.61,
+          "scored_boards": 43,
+          "mean_RPR": 63.59,
+          "mean_Score": 69.88
+        }
+      }
+    },
+    "Medium": {
+      "n_boards": 42,
+      "cp_pass": 42,
+      "cp_pct": 100.0,
+      "core_hs_pass": 12,
+      "core_hs_pass_pct": 28.57,
+      "core_complete_pass": 10,
+      "core_complete_pass_pct": 23.81,
+      "strict_hs_pass": 0,
+      "strict_hs_pass_pct": 0.0,
+      "core_cov_n": 40,
+      "core_cov_mean": 95.26,
+      "core_cov_median": 100.0,
+      "strict_cov_n": 42,
+      "strict_cov_mean": 96.42,
+      "strict_cov_median": 96.74,
+      "low_core_cov_count": 4,
+      "low_core_cov_boards": [
+        [
+          "02_ScopeFun-V2_6L_BGA-DDR3_KiCad",
+          65.93
+        ],
+        [
+          "03_Icepi-SBC_4L_BGA-DDR3_KiCad",
+          69.39
+        ],
+        [
+          "H27_Antmicro-LPDDR5-Testbed_6L_KiCad",
+          43.85
+        ],
+        [
+          "160_rprp_STmpu_devB_qY-7F",
+          72.04
+        ]
+      ],
+      "dec_unverified_ends": 385,
+      "dec_unverified_boards": 34,
+      "core_rpr_board_mean": 85.67,
+      "core_rpr_family_macro": 84.87,
+      "all_rpr_board_mean": 70.87,
+      "all_rpr_family_macro": 71.0,
+      "core_hs_score_board_mean": 87.09,
+      "core_hs_score_family_macro": 86.3,
+      "hs_quality_board_mean": 69.17,
+      "hs_quality_family_macro": 69.17,
+      "cp_gated_board_mean": 69.17,
+      "cp_gated_family_macro": 69.17,
+      "core_hs_pass_family_macro": 26.32,
+      "per_metric": {
+        "Esc-k": {
+          "board_pass": 42,
+          "board_app": 42,
+          "board_pass_pct": 100.0,
+          "obj_pass": 508,
+          "obj_tot": 508,
+          "obj_pass_pct": 100.0,
+          "scored_boards": 42,
+          "mean_RPR": 100.0,
+          "mean_Score": 100.0
+        },
+        "Neck-L": {
+          "board_pass": 13,
+          "board_app": 42,
+          "board_pass_pct": 30.95,
+          "obj_pass": 6918,
+          "obj_tot": 8019,
+          "obj_pass_pct": 86.27,
+          "scored_boards": 42,
+          "mean_RPR": 82.61,
+          "mean_Score": 86.09
+        },
+        "SPC": {
+          "board_pass": 7,
+          "board_app": 42,
+          "board_pass_pct": 16.67,
+          "obj_pass": 3341,
+          "obj_tot": 4771,
+          "obj_pass_pct": 70.03,
+          "scored_boards": 42,
+          "mean_RPR": 67.25,
+          "mean_Score": 72.37
+        },
+        "Ref-Max": {
+          "board_pass": 7,
+          "board_app": 42,
+          "board_pass_pct": 16.67,
+          "obj_pass": 3341,
+          "obj_tot": 4771,
+          "obj_pass_pct": 70.03,
+          "scored_boards": 42,
+          "mean_RPR": 67.25,
+          "mean_Score": 75.09
+        },
+        "RVR": {
+          "board_pass": 0,
+          "board_app": 38,
+          "board_pass_pct": 0.0,
+          "obj_pass": 750,
+          "obj_tot": 2287,
+          "obj_pass_pct": 32.79,
+          "scored_boards": 38,
+          "mean_RPR": 42.37,
+          "mean_Score": 37.93
+        },
+        "XT-L": {
+          "board_pass": 1,
+          "board_app": 42,
+          "board_pass_pct": 2.38,
+          "obj_pass": 1,
+          "obj_tot": 42,
+          "obj_pass_pct": 2.38,
+          "scored_boards": 42,
+          "mean_RPR": 59.96,
+          "mean_Score": 40.74
+        },
+        "BOL": {
+          "board_pass": 8,
+          "board_app": 13,
+          "board_pass_pct": 61.54,
+          "obj_pass": 8,
+          "obj_tot": 13,
+          "obj_pass_pct": 61.54,
+          "scored_boards": 13,
+          "mean_RPR": 72.31,
+          "mean_Score": 67.16
+        },
+        "UCL-Max": {
+          "board_pass": 4,
+          "board_app": 42,
+          "board_pass_pct": 9.52,
+          "obj_pass": 482,
+          "obj_tot": 860,
+          "obj_pass_pct": 56.05,
+          "scored_boards": 42,
+          "mean_RPR": 42.75,
+          "mean_Score": 50.51
+        },
+        "SCV": {
+          "board_pass": 6,
+          "board_app": 42,
+          "board_pass_pct": 14.29,
+          "obj_pass": 4317,
+          "obj_tot": 4771,
+          "obj_pass_pct": 90.48,
+          "scored_boards": 42,
+          "mean_RPR": 88.75,
+          "mean_Score": 90.55
+        },
+        "Pair-Skew": {
+          "board_pass": 24,
+          "board_app": 39,
+          "board_pass_pct": 61.54,
+          "obj_pass": 106,
+          "obj_tot": 140,
+          "obj_pass_pct": 75.71,
+          "scored_boards": 39,
+          "mean_RPR": 80.29,
+          "mean_Score": 83.98
+        },
+        "DQ-Mar": {
+          "board_pass": 29,
+          "board_app": 39,
+          "board_pass_pct": 74.36,
+          "obj_pass": 777,
+          "obj_tot": 870,
+          "obj_pass_pct": 89.31,
+          "scored_boards": 39,
+          "mean_RPR": 89.65,
+          "mean_Score": 91.29
+        },
+        "CA-Mar": {
+          "board_pass": 19,
+          "board_app": 38,
+          "board_pass_pct": 50.0,
+          "obj_pass": 839,
+          "obj_tot": 1004,
+          "obj_pass_pct": 83.57,
+          "scored_boards": 39,
+          "mean_RPR": 77.76,
+          "mean_Score": 80.21
+        },
+        "Topo-Pass": {
+          "board_pass": 12,
+          "board_app": 39,
+          "board_pass_pct": 30.77,
+          "obj_pass": 1758,
+          "obj_tot": 1923,
+          "obj_pass_pct": 91.42,
+          "scored_boards": 39,
+          "mean_RPR": 88.42,
+          "mean_Score": 88.45
+        },
+        "Stub-L": {
+          "board_pass": 22,
+          "board_app": 39,
+          "board_pass_pct": 56.41,
+          "obj_pass": 1856,
+          "obj_tot": 1923,
+          "obj_pass_pct": 96.52,
+          "scored_boards": 39,
+          "mean_RPR": 94.38,
+          "mean_Score": 94.76
+        },
+        "V-Stub": {
+          "board_pass": 2,
+          "board_app": 2,
+          "board_pass_pct": 100.0,
+          "obj_pass": 8,
+          "obj_tot": 8,
+          "obj_pass_pct": 100.0,
+          "scored_boards": 2,
+          "mean_RPR": 100.0,
+          "mean_Score": 100.0
+        },
+        "Dec-L": {
+          "board_pass": 1,
+          "board_app": 42,
+          "board_pass_pct": 2.38,
+          "obj_pass": 1,
+          "obj_tot": 42,
+          "obj_pass_pct": 2.38,
+          "scored_boards": 42,
+          "mean_RPR": 53.85,
+          "mean_Score": 29.39
+        },
+        "Dec-Via": {
+          "board_pass": 3,
+          "board_app": 42,
+          "board_pass_pct": 7.14,
+          "obj_pass": 3,
+          "obj_tot": 42,
+          "obj_pass_pct": 7.14,
+          "scored_boards": 42,
+          "mean_RPR": 50.47,
+          "mean_Score": 32.49
+        },
+        "Pwr-W": {
+          "board_pass": 2,
+          "board_app": 42,
+          "board_pass_pct": 4.76,
+          "obj_pass": 361,
+          "obj_tot": 628,
+          "obj_pass_pct": 57.48,
+          "scored_boards": 42,
+          "mean_RPR": 48.78,
+          "mean_Score": 55.92
+        }
+      }
+    },
+    "Hard": {
+      "n_boards": 43,
+      "cp_pass": 42,
+      "cp_pct": 97.67,
+      "core_hs_pass": 6,
+      "core_hs_pass_pct": 13.95,
+      "core_complete_pass": 4,
+      "core_complete_pass_pct": 9.3,
+      "strict_hs_pass": 0,
+      "strict_hs_pass_pct": 0.0,
+      "core_cov_n": 43,
+      "core_cov_mean": 94.94,
+      "core_cov_median": 98.95,
+      "strict_cov_n": 43,
+      "strict_cov_mean": 97.52,
+      "strict_cov_median": 98.01,
+      "low_core_cov_count": 1,
+      "low_core_cov_boards": [
+        [
+          "118_AMSAT_SDR",
+          58.71
+        ]
+      ],
+      "dec_unverified_ends": 258,
+      "dec_unverified_boards": 39,
+      "core_rpr_board_mean": 81.23,
+      "core_rpr_family_macro": 82.21,
+      "all_rpr_board_mean": 72.9,
+      "all_rpr_family_macro": 72.71,
+      "core_hs_score_board_mean": 83.36,
+      "core_hs_score_family_macro": 83.97,
+      "hs_quality_board_mean": 70.55,
+      "hs_quality_family_macro": 70.45,
+      "cp_gated_board_mean": 69.07,
+      "cp_gated_family_macro": 68.78,
+      "core_hs_pass_family_macro": 14.04,
+      "per_metric": {
+        "Esc-k": {
+          "board_pass": 43,
+          "board_app": 43,
+          "board_pass_pct": 100.0,
+          "obj_pass": 751,
+          "obj_tot": 751,
+          "obj_pass_pct": 100.0,
+          "scored_boards": 43,
+          "mean_RPR": 100.0,
+          "mean_Score": 100.0
+        },
+        "Neck-L": {
+          "board_pass": 10,
+          "board_app": 43,
+          "board_pass_pct": 23.26,
+          "obj_pass": 10932,
+          "obj_tot": 12618,
+          "obj_pass_pct": 86.64,
+          "scored_boards": 43,
+          "mean_RPR": 84.98,
+          "mean_Score": 88.15
+        },
+        "SPC": {
+          "board_pass": 2,
+          "board_app": 43,
+          "board_pass_pct": 4.65,
+          "obj_pass": 7254,
+          "obj_tot": 10036,
+          "obj_pass_pct": 72.28,
+          "scored_boards": 43,
+          "mean_RPR": 68.04,
+          "mean_Score": 73.64
+        },
+        "Ref-Max": {
+          "board_pass": 2,
+          "board_app": 43,
+          "board_pass_pct": 4.65,
+          "obj_pass": 7254,
+          "obj_tot": 10036,
+          "obj_pass_pct": 72.28,
+          "scored_boards": 43,
+          "mean_RPR": 68.04,
+          "mean_Score": 77.04
+        },
+        "RVR": {
+          "board_pass": 0,
+          "board_app": 42,
+          "board_pass_pct": 0.0,
+          "obj_pass": 2973,
+          "obj_tot": 5938,
+          "obj_pass_pct": 50.07,
+          "scored_boards": 42,
+          "mean_RPR": 57.3,
+          "mean_Score": 53.75
+        },
+        "XT-L": {
+          "board_pass": 0,
+          "board_app": 43,
+          "board_pass_pct": 0.0,
+          "obj_pass": 0,
+          "obj_tot": 43,
+          "obj_pass_pct": 0.0,
+          "scored_boards": 43,
+          "mean_RPR": 40.25,
+          "mean_Score": 24.29
+        },
+        "BOL": {
+          "board_pass": 4,
+          "board_app": 12,
+          "board_pass_pct": 33.33,
+          "obj_pass": 4,
+          "obj_tot": 12,
+          "obj_pass_pct": 33.33,
+          "scored_boards": 12,
+          "mean_RPR": 47.89,
+          "mean_Score": 40.81
+        },
+        "UCL-Max": {
+          "board_pass": 2,
+          "board_app": 43,
+          "board_pass_pct": 4.65,
+          "obj_pass": 1594,
+          "obj_tot": 2259,
+          "obj_pass_pct": 70.56,
+          "scored_boards": 43,
+          "mean_RPR": 60.59,
+          "mean_Score": 66.11
+        },
+        "SCV": {
+          "board_pass": 6,
+          "board_app": 43,
+          "board_pass_pct": 13.95,
+          "obj_pass": 9059,
+          "obj_tot": 10036,
+          "obj_pass_pct": 90.27,
+          "scored_boards": 43,
+          "mean_RPR": 90.31,
+          "mean_Score": 91.84
+        },
+        "Pair-Skew": {
+          "board_pass": 22,
+          "board_app": 43,
+          "board_pass_pct": 51.16,
+          "obj_pass": 226,
+          "obj_tot": 299,
+          "obj_pass_pct": 75.59,
+          "scored_boards": 43,
+          "mean_RPR": 78.79,
+          "mean_Score": 84.18
+        },
+        "DQ-Mar": {
+          "board_pass": 23,
+          "board_app": 43,
+          "board_pass_pct": 53.49,
+          "obj_pass": 1451,
+          "obj_tot": 1665,
+          "obj_pass_pct": 87.15,
+          "scored_boards": 43,
+          "mean_RPR": 86.79,
+          "mean_Score": 89.89
+        },
+        "CA-Mar": {
+          "board_pass": 19,
+          "board_app": 34,
+          "board_pass_pct": 55.88,
+          "obj_pass": 1025,
+          "obj_tot": 1145,
+          "obj_pass_pct": 89.52,
+          "scored_boards": 40,
+          "mean_RPR": 71.54,
+          "mean_Score": 73.27
+        },
+        "Topo-Pass": {
+          "board_pass": 17,
+          "board_app": 43,
+          "board_pass_pct": 39.53,
+          "obj_pass": 2860,
+          "obj_tot": 3085,
+          "obj_pass_pct": 92.71,
+          "scored_boards": 43,
+          "mean_RPR": 90.89,
+          "mean_Score": 90.91
+        },
+        "Stub-L": {
+          "board_pass": 28,
+          "board_app": 43,
+          "board_pass_pct": 65.12,
+          "obj_pass": 3018,
+          "obj_tot": 3085,
+          "obj_pass_pct": 97.83,
+          "scored_boards": 43,
+          "mean_RPR": 94.59,
+          "mean_Score": 94.98
+        },
+        "V-Stub": {
+          "board_pass": 1,
+          "board_app": 2,
+          "board_pass_pct": 50.0,
+          "obj_pass": 6,
+          "obj_tot": 16,
+          "obj_pass_pct": 37.5,
+          "scored_boards": 2,
+          "mean_RPR": 58.33,
+          "mean_Score": 61.88
+        },
+        "Dec-L": {
+          "board_pass": 0,
+          "board_app": 43,
+          "board_pass_pct": 0.0,
+          "obj_pass": 0,
+          "obj_tot": 43,
+          "obj_pass_pct": 0.0,
+          "scored_boards": 43,
+          "mean_RPR": 64.92,
+          "mean_Score": 32.52
+        },
+        "Dec-Via": {
+          "board_pass": 0,
+          "board_app": 43,
+          "board_pass_pct": 0.0,
+          "obj_pass": 0,
+          "obj_tot": 43,
+          "obj_pass_pct": 0.0,
+          "scored_boards": 43,
+          "mean_RPR": 60.14,
+          "mean_Score": 34.49
+        },
+        "Pwr-W": {
+          "board_pass": 1,
+          "board_app": 43,
+          "board_pass_pct": 2.33,
+          "obj_pass": 491,
+          "obj_tot": 848,
+          "obj_pass_pct": 57.9,
+          "scored_boards": 43,
+          "mean_RPR": 54.97,
+          "mean_Score": 60.76
+        }
+      }
+    }
+  },
+  "v14plus_on_v15_common_128": {
+    "n_boards": 128,
+    "cp_pass": 127,
+    "cp_pct": 99.22,
+    "core_hs_pass": 20,
+    "core_hs_pass_pct": 15.62,
+    "core_complete_pass": null,
+    "core_complete_pass_pct": null,
+    "strict_hs_pass": 0,
+    "strict_hs_pass_pct": 0.0,
+    "core_cov_n": 126,
+    "core_cov_mean": 84.7,
+    "core_cov_median": 93.6,
+    "strict_cov_n": 128,
+    "strict_cov_mean": 91.15,
+    "strict_cov_median": 92.56,
+    "low_core_cov_count": 41,
+    "low_core_cov_boards": [
+      [
+        "01_WREN-Ie-V2-0_10L_BGA-DDR4_KiCad",
+        71.13
+      ],
+      [
+        "02_ScopeFun-V2_6L_BGA-DDR3_KiCad",
+        58.52
+      ],
+      [
+        "03_Icepi-SBC_4L_BGA-DDR3_KiCad",
+        68.37
+      ],
+      [
+        "05_WREN-VME-V2-0_12L_BGA-DDR4_KiCad",
+        67.97
+      ],
+      [
+        "07_CIAA-ACC_12L_BGA-DDR3_KiCad",
+        64.75
+      ],
+      [
+        "12_qsbc-zero_4L_BGA-DDR3L_KiCad",
+        72.22
+      ],
+      [
+        "18_Meko_6L_BGA-DDR3L_KiCad",
+        70.53
+      ],
+      [
+        "34_Numato-Opsis_10L_BGA-DDR3_KiCad",
+        52.33
+      ],
+      [
+        "37_iMX6-BareBones_6L_BGA-DDR3L_KiCad",
+        61.05
+      ],
+      [
+        "38_iMX6-Demo-Board_6L_BGA-DDR3L_KiCad",
+        55.42
+      ],
+      [
+        "40_Archer_4L_BGA-DDR3_KiCad",
+        61.82
+      ],
+      [
+        "41_Open-Ephys-ECP5U85-BSE-USB_6L_BGA-DDR3L_KiCad",
+        71.74
+      ],
+      [
+        "49_Antmicro-SDI-to-MIPI_8L_BGA-DDR3L_KiCad",
+        70.97
+      ],
+      [
+        "H01_CERN-VME-WREN-KiCad9_12L_KiCad",
+        67.97
+      ],
+      [
+        "H02_Antmicro-Kintex-410T-Devboard_10L_KiCad",
+        64.93
+      ],
+      [
+        "H27_Antmicro-LPDDR5-Testbed_6L_KiCad",
+        37.96
+      ],
+      [
+        "H32_Allwinner-H616-DDR3-Devboard_4L_KiCad",
+        69.61
+      ],
+      [
+        "63_FuzzyDuck_6L_BGA-DDR3L_KiCad",
+        31.34
+      ],
+      [
+        "68_IIsiA7-Mini_6L_BGA-DDR2_KiCad",
+        79.35
+      ],
+      [
+        "70_AT91SAM9G25-Mobile_4L_BGA-DDR2_KiCad",
+        77.78
+      ],
+      [
+        "73_Oscope-Compute-Module_6L_BGA-DDR3L_KiCad",
+        72.63
+      ],
+      [
+        "74_Arctic-Video_8L_BGA-DDR3L_KiCad",
+        71.79
+      ],
+      [
+        "75_Accel2D-FPGA_6L_BGA-DDR3L_KiCad",
+        51.09
+      ],
+      [
+        "79_Zynqinator_8L_BGA-DDR3L_KiCad",
+        53.15
+      ],
+      [
+        "83_Mega-Videl_10L_BGA-DDR3L_KiCad",
+        59.86
+      ],
+      [
+        "84_iMX6ULL-Tryout_4L_BGA-DDR3L_KiCad",
+        65.22
+      ],
+      [
+        "90_FishPi-H3_4L_BGA-DDR3_KiCad",
+        70.3
+      ],
+      [
+        "114_LCSC_TaishanPi_RK3566",
+        60.71
+      ],
+      [
+        "116_armory",
+        54.22
+      ],
+      [
+        "118_AMSAT_SDR",
+        61.11
+      ],
+      [
+        "137_module",
+        51.65
+      ],
+      [
+        "143_gc3",
+        51.52
+      ],
+      [
+        "145_Wii_PCB",
+        68.33
+      ],
+      [
+        "146_sam_board",
+        50.7
+      ],
+      [
+        "149_armory",
+        53.66
+      ],
+      [
+        "154_tessel-v2",
+        52.33
+      ],
+      [
+        "155_slimarm_carambola",
+        78.82
+      ],
+      [
+        "158_mailbox",
+        51.11
+      ],
+      [
+        "159_pcb",
+        66.67
+      ],
+      [
+        "160_rprp_STmpu_devB_qY-7F",
+        71.28
+      ],
+      [
+        "161_a13board",
+        50.55
+      ]
+    ],
+    "dec_unverified_ends": 2894,
+    "dec_unverified_boards": 105,
+    "core_rpr_board_mean": null,
+    "core_rpr_family_macro": null,
+    "all_rpr_board_mean": null,
+    "all_rpr_family_macro": null,
+    "core_hs_score_board_mean": null,
+    "core_hs_score_family_macro": null,
+    "hs_quality_board_mean": null,
+    "hs_quality_family_macro": null,
+    "cp_gated_board_mean": null,
+    "cp_gated_family_macro": null,
+    "core_hs_pass_family_macro": null,
+    "per_metric": {
+      "Esc-k": {
+        "board_pass": 126,
+        "board_app": 126,
+        "board_pass_pct": 100.0,
+        "obj_pass": 1627,
+        "obj_tot": 1627,
+        "obj_pass_pct": 100.0,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Neck-L": {
+        "board_pass": 48,
+        "board_app": 126,
+        "board_pass_pct": 38.1,
+        "obj_pass": 18986,
+        "obj_tot": 21749,
+        "obj_pass_pct": 87.3,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "SPC": {
+        "board_pass": 0,
+        "board_app": 128,
+        "board_pass_pct": 0.0,
+        "obj_pass": 7961,
+        "obj_tot": 17250,
+        "obj_pass_pct": 46.15,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Ref-Max": {
+        "board_pass": 0,
+        "board_app": 128,
+        "board_pass_pct": 0.0,
+        "obj_pass": 7961,
+        "obj_tot": 17250,
+        "obj_pass_pct": 46.15,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "RVR": {
+        "board_pass": 1,
+        "board_app": 117,
+        "board_pass_pct": 0.85,
+        "obj_pass": 3751,
+        "obj_tot": 9533,
+        "obj_pass_pct": 39.35,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "XT-L": {
+        "board_pass": 5,
+        "board_app": 128,
+        "board_pass_pct": 3.91,
+        "obj_pass": 5,
+        "obj_tot": 128,
+        "obj_pass_pct": 3.91,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "BOL": {
+        "board_pass": 41,
+        "board_app": 70,
+        "board_pass_pct": 58.57,
+        "obj_pass": 41,
+        "obj_tot": 70,
+        "obj_pass_pct": 58.57,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "UCL-Max": {
+        "board_pass": 18,
+        "board_app": 128,
+        "board_pass_pct": 14.06,
+        "obj_pass": 2539,
+        "obj_tot": 3837,
+        "obj_pass_pct": 66.17,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "SCV": {
+        "board_pass": 26,
+        "board_app": 128,
+        "board_pass_pct": 20.31,
+        "obj_pass": 15501,
+        "obj_tot": 17250,
+        "obj_pass_pct": 89.86,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Pair-Skew": {
+        "board_pass": 78,
+        "board_app": 117,
+        "board_pass_pct": 66.67,
+        "obj_pass": 395,
+        "obj_tot": 504,
+        "obj_pass_pct": 78.37,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "DQ-Mar": {
+        "board_pass": 63,
+        "board_app": 107,
+        "board_pass_pct": 58.88,
+        "obj_pass": 2477,
+        "obj_tot": 2874,
+        "obj_pass_pct": 86.19,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "CA-Mar": {
+        "board_pass": 47,
+        "board_app": 81,
+        "board_pass_pct": 58.02,
+        "obj_pass": 1753,
+        "obj_tot": 2062,
+        "obj_pass_pct": 85.01,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Topo-Pass": {
+        "board_pass": 24,
+        "board_app": 121,
+        "board_pass_pct": 19.83,
+        "obj_pass": 5615,
+        "obj_tot": 6447,
+        "obj_pass_pct": 87.09,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Stub-L": {
+        "board_pass": 82,
+        "board_app": 121,
+        "board_pass_pct": 67.77,
+        "obj_pass": 6321,
+        "obj_tot": 6447,
+        "obj_pass_pct": 98.05,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "V-Stub": {
+        "board_pass": 3,
+        "board_app": 7,
+        "board_pass_pct": 42.86,
+        "obj_pass": 16,
+        "obj_tot": 48,
+        "obj_pass_pct": 33.33,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Dec-L": {
+        "board_pass": 5,
+        "board_app": 125,
+        "board_pass_pct": 4.0,
+        "obj_pass": 5,
+        "obj_tot": 125,
+        "obj_pass_pct": 4.0,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Dec-Via": {
+        "board_pass": 6,
+        "board_app": 125,
+        "board_pass_pct": 4.8,
+        "obj_pass": 6,
+        "obj_tot": 125,
+        "obj_pass_pct": 4.8,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      },
+      "Pwr-W": {
+        "board_pass": 11,
+        "board_app": 128,
+        "board_pass_pct": 8.59,
+        "obj_pass": 853,
+        "obj_tot": 1606,
+        "obj_pass_pct": 53.11,
+        "scored_boards": 0,
+        "mean_RPR": null,
+        "mean_Score": null
+      }
+    }
+  },
+  "v14plus_counts": {
+    "Tier1-Gold": 127,
+    "Tier3-OpenReal": 3,
+    "Tier2-Silver": 2,
+    "Quarantine": 25,
+    "PendingConfirmation": 6
+  },
+  "v15_counts": {
+    "Tier1-Gold": 127,
+    "Tier2-Silver": 1,
+    "Quarantine": 35,
+    "PendingConfirmation": 0
+  },
+  "reconciliation": {
+    "v14plus_manifest_replays": 132,
+    "v15_manifest_replays": 128,
+    "matched_human_source_sha256_on_common_boards": 128,
+    "v14plus_extra_replay_ids_excluded": [
+      "57_Allwinner-H616-LPDDR4_4L_BGA-LPDDR4_KiCad",
+      "98_EBAZ4205-Zynq_4L_BGA-DDR3_KiCad",
+      "H37_ThunderScope-Rev5.3_6L_KiCad"
+    ],
+    "v14plus": {
+      "csv_board_field_differences": [
+        [
+          "01_WREN-Ie-V2-0_10L_BGA-DDR4_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "02_ScopeFun-V2_6L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "03_Icepi-SBC_4L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "05_WREN-VME-V2-0_12L_BGA-DDR4_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "06_USB-armory-MkII-LAN_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "07_CIAA-ACC_12L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "08_HPM6880-DDR2-CORE-Rev-A_4L_BGA-DDR2_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "09_HPM6880-DDR3-CORE-Rev-B_4L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "11_WiFiWart-Compute_4L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "12_qsbc-zero_4L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "13_Nanoberry_4L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "15_STM32MP1-TestBoard-Rev-B_4L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "18_Meko_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "22_Glider_4L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "24_ePass-EL-Rev1_4L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "25_Scope-Backend_4L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "28_Bellss-ECP5-Core_6L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "29_Artix7-Logic-Analyzer_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "31_BerkeleyLab-Marble-Mini_8L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "32_Pixieboard-SoM_8L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "33_Efinix-Ti135-Control-Card_8L_BGA-LPDDR4_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "34_Numato-Opsis_10L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "35_Antmicro-LPDDR4-Testbed_6L_BGA-LPDDR4_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "36_Antmicro-DDR5-Testbed_6L_BGA-DDR5_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "37_iMX6-BareBones_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "38_iMX6-Demo-Board_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "39_qsbc_8L_BGA-LPDDR4_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "40_Archer_4L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "41_Open-Ephys-ECP5U85-BSE-USB_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "42_M2-FPGA-Accelerator_6L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "43_elasticAI-Artix-Digital-v1_8L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "44_LZajmi-Artix7-Dev-Board_8L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "45_AbdulAjadi-FPGA-Board_8L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "46_Agilex-5-Control-Card-V2_8L_BGA-LPDDR4_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "47_MNT-Reform-RKX7_8L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "49_Antmicro-SDI-to-MIPI_8L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "50_NASR-M_10L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "51_BeagleBone-AI-Rev-A2_12L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "52_BerkeleyLab-Marble_12L_BGA-DDR3-SODIMM_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "endeavour2",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "stm32mp135_test_board",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "zynq_a9_mb__zynq_test",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H01_CERN-VME-WREN-KiCad9_12L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H02_Antmicro-Kintex-410T-Devboard_10L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H03_Antmicro-RDIMM-DDR4-Tester_12L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H04_Antmicro-RDIMM-DDR5-Tester_12L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H05_Antmicro-SODIMM-DDR5-Tester_12L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H06_Antmicro-PolarFire-SoM_14L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H07_Antmicro-OSM-L-BMC-SoM_10L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H08_Antmicro-ECP5-DC-SCM_8L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H09_Antmicro-Artix7-DC-SCM_8L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H10_Antmicro-LPDDR4-Test-Board_8L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H12_Antmicro-STM32H7-HDMI_8L_KiCad",
+          "Esc-k",
+          null,
+          "67.66169154228855"
+        ],
+        [
+          "H13_Zynq7020-SoM_8L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H15_Olimex-iMX8MP-SOM-Rev-B_6L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H18_Logicbone-ECP5_8L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H22_OrangeCrab-r0.2.1_6L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H25_Cynthion_6L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H27_Antmicro-LPDDR5-Testbed_6L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H32_Allwinner-H616-DDR3-Devboard_4L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H38_Haasoscope-Pro-ADC-FPGA_10L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H39_Antmicro-COM-Express-7-Baseboard_8L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H41_Antmicro-OCuLink-10GbE_8L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "H42_Antmicro-Thunderbolt-10GbE_8L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "53_Nov4ou-ZYNQ-SoM_6L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "55_CHENG-iMX6ULL-DEV-Core_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "56_Kintex7-PCIe-Test-Board_8L_BGA-DDR2_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "58_BerkeleyLab-Obsidian_8L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "59_Zynq7035-SoM_8L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "61_Zenith-RK3328_6L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "63_FuzzyDuck_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "64_GK-PCBv4-STM32MP255_6L_BGA-LPDDR4_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "66_Sitina1-Sensorboard_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "98.5781990521327"
+        ],
+        [
+          "67_Decktrix-MPU_8L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "97.23756906077348"
+        ],
+        [
+          "68_IIsiA7-Mini_6L_BGA-DDR2_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "70_AT91SAM9G25-Mobile_4L_BGA-DDR2_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "71_OptiLogic-16-Pro_8L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "73_Oscope-Compute-Module_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "74_Arctic-Video_8L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "75_Accel2D-FPGA_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "77_AURA-FPGA_10L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "78_Kimchi-Micro_8L_BGA-LPDDR4_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "79_Zynqinator_8L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "83_Mega-Videl_10L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "84_iMX6ULL-Tryout_4L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "89_Sharket-Mainboard_4L_BGA-LPDDR4_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "90_FishPi-H3_4L_BGA-DDR3_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "91_iMX6-Industrial-REX_6L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "92_Zynq-SoC-Board-V1_10L_BGA-DDR3L_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "95_Radianite-Avaota-A1_8L_BGA-LPDDR4_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "96_StarshipRaider-Maxwell_8L_BGA-DDR3-SODIMM_KiCad",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "100_ddr4_udimm_16gb_1rx8",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "103_Controller",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "104_fpga_candelabra",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "106_udimm-ddr5-tester",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "111_kopflos",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "114_LCSC_TaishanPi_RK3566",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "116_armory",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "118_AMSAT_SDR",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "123_zynq_card",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "124_mx2",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "127_rr_card",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "129_ml2",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "130_HarleyGhostRider",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "134_Artificer_A1_Board_Rev_0.1",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "137_module",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "138_nf_tpu",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "139_DBSTM32MP1",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "140_mdw",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "141_VoltaStreamZERO",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "142_ecp5_mainboard",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "143_gc3",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "144_bebop",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "145_Wii_PCB",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "146_sam_board",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "147_S7_Min",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "148_mainboard",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "149_armory",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "150_ProDocument_ZYNQ7020_V1_2024-04-10",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "151_tinycom-a20",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "152_digitizer2",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "153_armory",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "154_tessel-v2",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "155_slimarm_carambola",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "156_slimarm_hypericum",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "157_tinycom-a13",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "158_mailbox",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "159_pcb",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "160_rprp_STmpu_devB_qY-7F",
+          "Esc-k",
+          null,
+          "100.0"
+        ],
+        [
+          "161_a13board",
+          "Esc-k",
+          null,
+          "100.0"
+        ]
+      ],
+      "missing_run_json": [
+        "05_WREN-VME-V2-0_12L_BGA-DDR4_KiCad"
+      ],
+      "differing_run_task_rules": []
+    },
+    "v15": {
+      "csv_board_field_differences": [],
+      "missing_run_json": [],
+      "differing_run_task_rules": []
+    },
+    "v15_case_audit_verified_board_count": 128,
+    "v15_boards_without_core_coverage": [
+      "H25_Cynthion_6L_KiCad",
+      "H38_Haasoscope-Pro-ADC-FPGA_10L_KiCad",
+      "H41_Antmicro-OCuLink-10GbE_8L_KiCad"
+    ],
+    "rule_mean_scope": "Equal board weight over replay results with this rule in per_metric_scores. A rule with no applicable result on a board does not enter its mean. Missing applicable checks encoded by the engine contribute zero.",
+    "object_pass_scope": "Pass among metric.objects entries, excluding only not_enabled and not_applicable. Some objects represent a group or path. The continuous score can use a different denominator."
+  },
+  "wren_01_zone_area_fix": {
+    "board_id": "01_WREN-Ie-V2-0_10L_BGA-DDR4_KiCad",
+    "reconstructed_task_sha256": "d9d484c5305e85fb6fa6e8843a9eb431820b9606bb01229ca316e6e6c262c003",
+    "sealed_task_sha256": "91ded6d9515ead31774d95764a04301fbbef2566185e6b3c35f6e7485e70c9e1",
+    "pillar1_task_sha256": "0a82f083063d4cd6bad22a178543522e48f649f93d94984acf1ea97642dbdc63",
+    "same_reference_map_as_retained_pillar1": true,
+    "current_generator_reproduced_sealed_task": true,
+    "before_reference": {
+      "net": "PSADC_AGND",
+      "layer": "In2.Cu GND"
+    },
+    "after_reference": {
+      "net": "GND",
+      "layer": "In2.Cu GND"
+    },
+    "retained_v15_before_per_board_csv": {
+      "original_csv_sha256": "5aec4037975c2a091584bd4829982b9d2b5b568d5c18e9286d2808a7579e34f1",
+      "row": {
+        "baseline": "Human_Reference",
+        "board_id": "01_WREN-Ie-V2-0_10L_BGA-DDR4_KiCad",
+        "difficulty": "Hard",
+        "CP": "100",
+        "Rout": "100.0",
+        "DRV": "0",
+        "Core-HS-Pass": "0",
+        "Strict-HS-Pass": "0",
+        "Core-RPR (%)": "84.47368421052632",
+        "All-RPR (%)": "67.79504771610044",
+        "Core-HS-Score": "88.44903578422279",
+        "HS-Quality": "65.70904496569267",
+        "CP-Gated-HS-Score": "65.70904496569267",
+        "Pwr-W": "682",
+        "UCL-Max": "26.94954568676466",
+        "RVR": "0.0",
+        "SPC": "297",
+        "Ref-Max": "128.8065617505091"
+      }
+    },
+    "method": "Captured the human-reference row of the actual pre-fix v1.5 discrimination CSV before it was refreshed. Reconstructed the pre-fix task in memory to confirm the reference map, and independently compared it to the retained Pillar 1 task. The post-fix result is the sealed v1.5 reference replay.",
+    "archived_v14plus": {
+      "board_sha256": "81161a4df0487b8979b57c476d747c1c50f0139db77f5b5bbec6c959525157a0",
+      "scores_json_sha256": "11ad738059177ad433fcc677972a0cb20c81efd65ea257e52667b200d9a101fa",
+      "rules": {
+        "SPC": {
+          "value": 153,
+          "unit": "count",
+          "status": "fail",
+          "object_passed": 95,
+          "object_total": 161,
+          "continuous": null
+        },
+        "Ref-Max": {
+          "value": 1.4833140000000125,
+          "unit": "mm",
+          "status": "fail",
+          "object_passed": 95,
+          "object_total": 161,
+          "continuous": null
+        }
+      },
+      "human_source_sha256": "ecdb2b3e3638ef6ffb5110bc0f79b99d4ceedba6ab0df46664259794491c0eba"
+    },
+    "v15_after_zone_fix": {
+      "board_sha256": "f42e269b195849131a8059da5469fd8d5a4d4b6f22d31170f0a480a219f716fa",
+      "scores_json_sha256": "0c4a956d9a0148c0b676fad9d3fb11c1732bfc001cfd0911f6eb6bea793dd631",
+      "rules": {
+        "SPC": {
+          "value": 8,
+          "unit": "count",
+          "status": "fail",
+          "object_passed": 155,
+          "object_total": 161,
+          "continuous": {
+            "rpr_pct": 96.27329192546584,
+            "score": 97.25524270844517,
+            "passed": 155,
+            "total": 161
+          }
+        },
+        "Ref-Max": {
+          "value": 1.4833140000000125,
+          "unit": "mm",
+          "status": "fail",
+          "object_passed": 155,
+          "object_total": 161,
+          "continuous": {
+            "rpr_pct": 96.27329192546584,
+            "score": 97.34232393208244,
+            "passed": 155,
+            "total": 161
+          }
+        }
+      },
+      "human_source_sha256": "ecdb2b3e3638ef6ffb5110bc0f79b99d4ceedba6ab0df46664259794491c0eba"
+    },
+    "v15_before_zone_fix": {
+      "rules": {
+        "SPC": {
+          "value": 297,
+          "unit": "count"
+        },
+        "Ref-Max": {
+          "value": 128.8065617505091,
+          "unit": "mm"
+        }
+      }
+    }
+  }
+}
