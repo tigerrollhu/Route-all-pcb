@@ -1,0 +1,14 @@
+[
+  {
+    "id": "codex_demo",
+    "channel": "subscription",
+    "model": "example-model",
+    "reasoning": "high",
+    "controls_confirmed": false,
+    "connection": {
+      "type": "codex_app_server",
+      "exe": "C:/path/to/codex.exe",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "model_a",
+    "model": "replace-with-exact-model-id",
+    "channel": "api",
+    "reasoning": "default",
+    "controls_confirmed": false,
+    "connection": {
+      "type": "chat_completions",
+      "url": "https://api.example.invalid/v1/chat/completions",
+      "api_key_env": "CORE30_MODEL_KEY"
+    }
+  }
+]

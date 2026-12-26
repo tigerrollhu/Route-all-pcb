@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+/runtime/
+/runtimes.local.json
+/models*.json
+!/models.example.json
+!/models.codex.example.json
+*.log
+*.jsonl
+.env
+.env.*
