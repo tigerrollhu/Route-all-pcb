@@ -1,6 +1,6 @@
 """Per-attempt, fail-closed Windows tools for the Core30 model loop.
 
-Run under the v1.7.3 controller's Job. Only the two KiCad runtimes and the
+Run under the v1.7.4 controller's Job. Only the two KiCad runtimes and the
 reviewed adapter sources are used from older work, never an old answer or DSN.
 """
 from contextlib import closing

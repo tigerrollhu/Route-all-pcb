@@ -1,0 +1,12 @@
+{
+  "cases":["examples/compiled"],
+  "seeds":[7],
+  "methods":[
+    {"name":"direct","command":["python","-B","{root}/examples/router_demo.py","{exam}","{output}","{seed}","direct"]},
+    {"name":"spaced","command":["python","-B","{root}/examples/router_demo.py","{exam}","{output}","{seed}","spaced"]},
+    {"name":"open","command":["python","-B","{root}/examples/router_demo.py","{exam}","{output}","{seed}","omit"]},
+    {"name":"moved","command":["python","-B","{root}/examples/router_demo.py","{exam}","{output}","{seed}","move"]},
+    {"name":"foreign","command":["python","-B","{root}/examples/router_demo.py","{exam}","{output}","{seed}","foreign"]},
+    {"name":"absent","command":["python","-B","{root}/examples/router_demo.py","{exam}","{output}","{seed}","omit"]}
+  ]
+}

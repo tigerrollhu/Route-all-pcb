@@ -1,4 +1,4 @@
-"""Read-only view of v1.7.3 decisions and Core30 worker telemetry.
+"""Read-only view of v1.7.4 decisions and Core30 worker telemetry.
 
 The tournament owns verification, results and pairwise decisions. This module
 does not load signing keys, run a scorer, or promote a checkpoint to a submission.
@@ -15,7 +15,9 @@ METRICS = ("Pair-Skew", "UCL-Max", "DQ-Mar", "CA-Mar", "Ref-Max", "XT-L")
 TOKENS = ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_tokens")
 TELEMETRY = ("turns", "tool_calls", "model_s", "tools_s", "fr_calls", "fr_returned",
              "python_calls", "drc_calls", "format_errors", "usage_partial")
-TERMINAL = {"SCORED", "TIMEOUT", "MISSING", "ROUTER_FAILURE", "EXECUTION_ERROR"}
+# A submission that breaks the rules (moved part, foreign copper) is a finished attempt worth 0. It does not stop the batch.
+TERMINAL = {"SCORED", "TIMEOUT", "MISSING", "ROUTER_FAILURE", "EXECUTION_ERROR", "REJECTED_SUBMISSION"}
+MAIN = ("cp", "Rout", "HS-Pot.", "HS-Upper", "WL", "Via", "WL_Via_boards")
 
 
 def _read(path):
@@ -67,7 +69,7 @@ def _attempt(run_dir, model, phase, board, seed, family):
         if row["state"] not in TERMINAL:
             return row
         if row["state"] != "SCORED":
-            row.update(success=0, **{"HS-Pot.": 0, "HS-Upper": 0})
+            row.update(success=0, **{"Rout": 0, "HS-Pot.": 0, "HS-Upper": 0})
             return row
         score = _read(folder / "score" / "result.json")
         if (score["id"], score["task_sha"], score["sample"], score["family_id"]) != (
@@ -105,7 +107,7 @@ def _ranking(folder, attempts):
         if (not slot or row["plan_sha"] != rank["plan_sha"] or
                 (slot["attempt"], slot["cp"], slot["family"]) !=
                 (row["state"], row["success"], row["family"]) or
-                any(key in slot and slot[key] != row[key] for key in ("HS-Pot.", "HS-Upper"))):
+                any(key in slot and slot[key] != row[key] for key in ("Rout", "HS-Pot.", "HS-Upper"))):
             raise ValueError(f"{path} 与逐题记录不一致，请复核后重新生成官方排名")
     return rank
 
@@ -125,7 +127,8 @@ def _leaders(main, rank):
                       scored=sum(row["state"] == "SCORED" for row in rows),
                       passed=sum(row["success"] for row in ended),
                       timeout=sum(row["state"] == "TIMEOUT" for row in rows),
-                      **{key: summary.get(key) for key in ("cp", "HS-Pot.", "HS-Upper")})
+                      rejected=sum(row["state"] == "REJECTED_SUBMISSION" for row in rows),
+                      **{key: summary.get(key) for key in MAIN})
         # Missing and lower-bound values are not cash costs or complete totals.
         for key in ("elapsed_s", "model_s", "tools_s", "tool_calls", "turns",
                     "fr_calls", "fr_returned", *TOKENS):
@@ -192,6 +195,15 @@ def _stability(rows):
                    hs_pot_stdev=stdev(scores) if consistent and None not in scores else None)
 
 
+def _details(rows):
+    """The six high-speed metrics of every scored attempt, complete or not. They stay out of the main table."""
+    for row in rows:
+        for metric in METRICS:
+            if row.get(metric + "_lo") is not None:
+                yield dict(phase=row["phase"], method=row["method"], board=row["board"], family=row["family"], seed=row["seed"],
+                           cp=row["success"], metric=metric, lo=row[metric + "_lo"], hi=row[metric + "_hi"])
+
+
 def _fmt(number, spec=".2f"):
     return "—" if number is None else format(number, spec)
 
@@ -215,6 +227,9 @@ def write_report(run_dir: Path, plan: dict) -> Path:
                         main[model["id"]].append(row)
     rank = _ranking(run_dir / "main", [r for r in rows if r["phase"] == "main"])
     leaders = list(_leaders(main, rank))
+    if rank:
+        # Best first by the one score that also decides the pairs; equal scores keep the order of the configuration.
+        leaders.sort(key=lambda r: -(r["HS-Pot."] if r["HS-Pot."] is not None else -1))
     pairs, metrics = _paired(main, rank)
     stability = list(_stability(rows))
     _csv(target / "attempts.csv", rows)
@@ -223,6 +238,7 @@ def write_report(run_dir: Path, plan: dict) -> Path:
          "left right planned finished both left_only right_only neither order deciding_stage".split())
     _csv(target / "common_metrics.csv", metrics,
          "left right metric slots boards families left_lo left_hi right_lo right_hi".split())
+    _csv(target / "metrics_detail.csv", _details(rows), "phase method board family seed cp metric lo hi".split())
     _csv(target / "stability.csv", stability,
          "method board family planned finished passed pass_rate any_pass all_pass hs_pot_stdev".split())
     report = [
@@ -231,15 +247,16 @@ def write_report(run_dir: Path, plan: dict) -> Path:
           if plan.get("demo") else []),
         *(["**真实模型接入验证。使用合成练习板，不计入正式成绩。**", ""]
           if plan.get("exercise") else []),
-        ("主表引用[控制器判决](../main/ranking.json)，按配置顺序列出。胜负见[同板对照](pairs.csv)。"
+        ("主表引用[控制器判决](../main/ranking.json)，按 HS-Pot. 从高到低排列，没布通的板按 0 分计。胜负见[同板对照](pairs.csv)，判定用同一个分数。"
          if rank else "**仅展示进度。** 主测未全部结束、存在待复核记录或尚无官方排名。"), "",
-        "| 模型 ID | 型号 | 接入 | 推理 | 已结束 / 计划 | 已评分 | 通过 | 家族等权 CP | HS-Pot. | HS-Upper |",
-        "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| 模型 ID | 型号 | 接入 | 推理 | 已结束 / 计划 | 通过 | CP | Rout | HS-Pot. | HS-Upper | WL（只算布通的板） | Via（只算布通的板） |",
+        "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in leaders:
         report.append(f"| {row['method']} | {row['model']} | {row['channel']} | {row['reasoning']} | "
-                      f"{row['finished']} / {row['planned']} | {row['scored']} | {row['passed']} | "
-                      f"{_fmt(row['cp'], '.2%')} | {_fmt(row['HS-Pot.'])} | {_fmt(row['HS-Upper'])} |")
+                      f"{row['finished']} / {row['planned']} | {row['passed']} | "
+                      f"{_fmt(row['cp'], '.2%')} | {_fmt(row['Rout'])} | {_fmt(row['HS-Pot.'])} | {_fmt(row['HS-Upper'])} | "
+                      f"{_fmt(row['WL'])} | {_fmt(row['Via'])} |")
     report.extend(["", "## 重复运行", ""])
     if stability:
         for method in main:
@@ -259,6 +276,11 @@ def write_report(run_dir: Path, plan: dict) -> Path:
         "- [主表和资源](leaderboard.csv) 仅使用 main。追加复测不替换原成绩。"
         "资源列为已结束试次的观测合计，_n 为可用次数。缺失留空，partial_usage_n 标记用量不完整的次数。"
         "缓存和推理 Token 不重复相加，用量不能直接视为账单。",
+        "- CP 是家族等权完成率，Rout 是家族等权连通率（%），Rout 只展示，不参与排名。"
+        "WL 是每个网络的平均线长（mm），Via 是每个网络的平均过孔数，两项只在布通的板上取平均，"
+        "各方法布通的板不同，不能直接比大小，板数见主表 CSV 的 WL_Via_boards。",
+        "- REJECTED_SUBMISSION 是违规答卷（动了元件或给无关网络加铜），只有这一次计 0 分，不影响其他试次。",
+        "- [六项指标明细](metrics_detail.csv) 逐板列出高速六项的信用上下界，含没布通的板，不进主表。",
         "- [同板对照](pairs.csv) 只统计两方都已结束的主测试次。"
         "[六项指标](common_metrics.csv) 在双方同板同次合法完成、该项均适用时按家族等权统计信用上下界。"
         "没有共同样本时不比较质量。进度阶段的明细仅供诊断。",

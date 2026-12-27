@@ -1,19 +1,19 @@
 # Route-all-pcb
 
-**Track 1 · 高速 PCB 固定布局布线基准 v1.7.3**
+**Track 1 · 高速 PCB 固定布局布线基准 v1.7.4**
 
 给定 KiCad 空板、器件布局和工程规则，布线器需为每道题提交一份布线后的 `.kicad_pcb`。评测端独立检查设计是否保持不变、网络连通性、铜违规和制造线宽，并计算高速布线质量区间。
 
-[评分器与安装步骤](for_score/benchmark_v1.7.3/README.md) · [题库与配套数据](https://github.com/tigerrollhu/Route-all-pcb/releases) · [评分协议](for_score/benchmark_v1.7.3/PROTOCOL.md) · [DQ-Mar 时延模型](for_score/benchmark_v1.7.3/TOF.md)
+[评分器与安装步骤](for_score/benchmark_v1.7.4/README.md) · [题库与配套数据](https://github.com/tigerrollhu/Route-all-pcb/releases) · [评分协议](for_score/benchmark_v1.7.4/PROTOCOL.md) · [DQ-Mar 时延模型](for_score/benchmark_v1.7.4/TOF.md)
 
 ## 选择输入
 
-| 用途 | v1.7.3 附件 | 内容 |
+| 用途 | v1.7.4 附件 | 内容 |
 | --- | --- | --- |
-| 运行布线器 | `Route-all-pcb-v1.7.3-timed-private.zip` | 空板、KiCad 工程、设计规则、题面与索引 |
-| 本地评分 | 另需 `benchmark-v1.7.3-scoring-data.zip` | 固定评分底板、豁免规则和任务摘要 |
+| 运行布线器 | `Route-all-pcb-v1.7.4-timed-private.zip` | 空板、KiCad 工程、设计规则、题面与索引 |
+| 本地评分 | 另需 `benchmark-v1.7.4-scoring-data.zip` | 固定评分底板、豁免规则和任务摘要 |
 
-每个 ZIP 附有独立的 SHA-256 校验文件。只运行布线器时，解压第一份 ZIP，按 `cases.csv` 选择题号，保留前导零。每次仅将对应的 `catalog/<id>/exam/` 提供给布线器。评分时保留两个 ZIP，在 [v1.7.3 目录](for_score/benchmark_v1.7.3/) 按说明安装并运行。合成样例可在下载题库前单独运行。
+每个 ZIP 附有独立的 SHA-256 校验文件。只运行布线器时，解压第一份 ZIP，按 `cases.csv` 选择题号，保留前导零。每次仅将对应的 `catalog/<id>/exam/` 提供给布线器。评分时保留两个 ZIP，在 [v1.7.4 目录](for_score/benchmark_v1.7.4/) 按说明安装并运行。合成样例可在下载题库前单独运行。
 
 ## 评测范围
 

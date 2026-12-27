@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "filename": "exercise.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {
+      "meta": {
+        "version": 2
+      },
+      "rules": {
+        "min_clearance": 0.1,
+        "min_track_width": 0.1,
+        "min_copper_edge_clearance": 0.3,
+        "min_through_hole_diameter": 0.2,
+        "min_via_diameter": 0.4
+      },
+      "rule_severities": {
+        "track_width": "error",
+        "shorting_items": "error",
+        "unconnected_items": "error",
+        "clearance": "error"
+      }
+    }
+  },
+  "net_settings": {
+    "meta": {
+      "version": 3
+    },
+    "classes": [
+      {
+        "name": "Default",
+        "priority": 2147483647,
+        "clearance": 0.12,
+        "track_width": 0.2,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.2,
+        "via_diameter": 0.5,
+        "via_drill": 0.25
+      }
+    ]
+  }
+}

@@ -52,7 +52,7 @@ class ReportTest(unittest.TestCase):
         save(self.root / "main" / "ranking.json", {"record": {
             "plan_sha": "main",
             "slots": {"m": [dict(attempt="SCORED", id="03", family="f1", seed=1, cp=1)]},
-            "summary": [{"method": "m", "cp": 1, "HS-Pot.": 60, "HS-Upper": 90}],
+            "summary": [{"method": "m", "cp": 1, "Rout": 100, "HS-Pot.": 60, "HS-Upper": 90, "WL": 31.5, "Via": 1.2, "WL_Via_boards": 1}],
             "pairs": []}})
 
     def test_early_and_late_outcomes(self):
@@ -110,6 +110,26 @@ class ReportTest(unittest.TestCase):
         self.attempt("b", "03", cp=0)
         write_report(self.root, self.plan)
         self.assertEqual(self.rows("pairs")[0]["left_only"], "1")
+
+    def test_rejected_submission_is_final_and_ranked(self):
+        self.plan["main"]["boards"] = ["03", "99"]
+        self.attempt()
+        self.attempt(board="99", state="REJECTED_SUBMISSION")
+        save(self.root / "main" / "ranking.json", {"record": {
+            "plan_sha": "main",
+            "slots": {"m": [dict(attempt="SCORED", id="03", family="f1", seed=1, cp=1),
+                            dict(attempt="REJECTED_SUBMISSION", id="99", family="f2", seed=1, cp=0, Rout=0.0)]},
+            "summary": [{"method": "m", "cp": .5, "Rout": 50, "HS-Pot.": 30, "HS-Upper": 45, "WL": 31.5, "Via": 1.2, "WL_Via_boards": 1}],
+            "pairs": []}})
+        text = write_report(self.root, self.plan).read_text(encoding="utf-8")
+        self.assertNotIn("仅展示进度", text)
+        self.assertIn("50.00% | 50.00 | 30.00 | 45.00 | 31.50 | 1.20", text)
+        leader, = self.rows("leaderboard")
+        self.assertEqual((leader["finished"], leader["review"], leader["rejected"], leader["Rout"], leader["WL_Via_boards"]),
+                         ("2", "0", "1", "50", "1"))
+        detail = self.rows("metrics_detail")
+        self.assertEqual([(r["board"], r["metric"], r["lo"]) for r in detail], [("03", "DQ-Mar", "60")])
+        self.assertFalse(set(METRICS) & set(leader))
 
     def test_stale_rank_is_refused(self):
         self.attempt(cp=0)
