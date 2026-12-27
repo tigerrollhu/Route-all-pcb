@@ -11,7 +11,7 @@ from common17 import (BASE, CAT, DB, VERSION, digest, dump, engine_sha,
 
 ENGINE = "6515d0cac23ba413c1cd6d5bb3f5d1ad7ffebe6483e72008b292cd881aae73d5"
 DEMO = "d195519c35ffa7860a48153361567078f9a027d9fdf590c73c4bebad0ca3164d"
-EXAMS = "b209e8d2044317b703a516023563c2a2d211f2f851a399b84e5119608866c91b"
+EXAMS = "a9fa73f5aecd5a79985b056ea7247ac2f96c652bf0b18904ff78377e168d4720"
 FIXED = "1f954927e56ada44b6073b79259e7eb4afa9c0aefa1fbadcac44f11f95e5fd2d"
 EXAMPLE = BASE / "examples/compiled"
 PROJECT = ("input.kicad_pcb", "input.kicad_pro", "input.kicad_dru")

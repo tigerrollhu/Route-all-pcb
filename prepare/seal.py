@@ -68,8 +68,24 @@ def pack(path, members):
                             out.write(chunk)
 
 
+def papers(build, cases):
+    """What the task archive holds besides the tasks: the guides, the index and the checksums, the last two made from the tasks."""
+    here = Path(__file__).resolve().parent / "package"
+    index, sums = ["id,split,family_id,difficulty,dq_method,budget_s,memory_limit_mib,exam"], []
+    for c in cases:
+        s = read(build / c / "exam/challenge.json")
+        row = [c, s["split"], s["family_id"], s["difficulty"], s["dq_mar"]["method"], str(s["budget_s"]), "8192", f"catalog/{c}/exam/"]
+        assert s["id"] == c and not any("," in x or '"' in x for x in row), c
+        index.append(",".join(row))
+        sums += [f"{sha(build / c / 'exam' / n)}  catalog/{c}/exam/{n}" for n in sorted((*PROJECT, "challenge.json"))]
+    lines = lambda x: ("\n".join(x) + "\n").encode()  # noqa: E731
+    return [(".gitattributes", b"catalog/** -text -diff -merge\n*.md text eol=lf\n*.csv text eol=lf\nSHA256SUMS text eol=lf\n"),
+            ("README.md", (here / "README.md").read_bytes()), ("USAGE.md", (here / "USAGE.md").read_bytes()),
+            ("cases.csv", lines(index)), ("SHA256SUMS", lines(sums))]
+
+
 def tasks(build, out):
-    cases = sorted(p.name for p in build.iterdir() if (p / "exam/challenge.json").is_file())
+    cases =sorted(p.name for p in build.iterdir() if (p / "exam/challenge.json").is_file())
     assert len(cases) == 127, len(cases)
     index = {}
     for c in cases:
@@ -78,7 +94,9 @@ def tasks(build, out):
         assert sha(build / c / "exam/input.kicad_pcb") == sha(build / c / "fixed/input.kicad_pcb"), ("exam and graded board differ", c)
         index[c] = dict(human_sha=None, task_sha=record_sha(build / c))
     out.mkdir(parents=True, exist_ok=True)
-    pack(out / TASKS, ((f"Route-all-pcb-v1.7.4/catalog/{c}/exam/{n}", build / c / "exam" / n) for c in cases for n in (*PROJECT, "challenge.json")))
+    top = "Route-all-pcb-v1.7.4/"
+    pack(out / TASKS, [*((top + n, data) for n, data in papers(build, cases)),
+                       *((f"{top}catalog/{c}/exam/{n}", build / c / "exam" / n) for c in cases for n in (*PROJECT, "challenge.json"))])
     pack(out / SCORING, [("tasks.json", json.dumps(index, sort_keys=True).encode()),
                          *((f"catalog/{c}/fixed/{n}", build / c / "fixed" / n) for c in cases for n in (*PROJECT, "waivers.json"))])
     set_constant("EXAMS", sha(out / TASKS))
