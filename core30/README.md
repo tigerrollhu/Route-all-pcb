@@ -1,6 +1,6 @@
 # Core30 高速 PCB 大模型测试框架
 
-Core30 在 [v1.7.3 固定布局题库](../for_score/benchmark_v1.7.3/README.md) 上运行多模型评测。调度器按板交错执行模型，记录独立试次。模型可使用隔离 Python、KiCad DRC 和 Freerouting，并须显式提交 PCB。评分与排名由 v1.7.3 控制器完成。
+Core30 在 [v1.7.4 固定布局题库](../for_score/benchmark_v1.7.4/README.md) 上运行多模型评测。调度器按板交错执行模型，记录独立试次。模型可使用隔离 Python、KiCad DRC 和 Freerouting，并须显式提交 PCB。评分与排名由 v1.7.4 控制器完成。
 
 入口是 [run.py](run.py)。[30 板清单](boards_core30.txt) 中的前 12 题构成[首批清单](boards_wave1.txt)。每道题都使用同一份[英文提示词](prompt.txt)，框架自动附加公开题面摘要。这里提供代码和清单，不含账号、模型会话、答卷或实测成绩。
 
@@ -11,11 +11,11 @@ Core30 在 [v1.7.3 固定布局题库](../for_score/benchmark_v1.7.3/README.md) 
 | Core30 | 30 | 30 | 3 | 27 |
 | 首批 | 12 | 12 | 2 | 10 |
 
-按 v1.7.3 的 `cases.csv` 划分，70、H38 和 03 属于开发集，其中 70 和 H38 在首批中。报告结果时注明所用清单。首批包含在 Core30 中，两者的板数不能相加。
+按 v1.7.4 的 `cases.csv` 划分，70、H38 和 03 属于开发集，其中 70 和 H38 在首批中。报告结果时注明所用清单。首批包含在 Core30 中，两者的板数不能相加。
 
 ## 离线预览
 
-使用 Windows x64、Python 3.12。先按[评分器安装说明](../for_score/benchmark_v1.7.3/README.md)安装两份 v1.7.3 ZIP，运行 `init_cases.py --verify`。再回到仓库根目录执行以下 PowerShell 命令。预览不接入模型，不需要单独的隔离运行库。
+使用 Windows x64、Python 3.12。先按[评分器安装说明](../for_score/benchmark_v1.7.4/README.md)安装两份 v1.7.4 ZIP，运行 `init_cases.py --verify`。再回到仓库根目录执行以下 PowerShell 命令。预览不接入模型，不需要单独的隔离运行库。
 
 ~~~powershell
 python -B -X utf8 core30/run.py preview 03
@@ -72,18 +72,19 @@ python -B -X utf8 core30/run.py analyze trial01
 python -B -X utf8 core30/run.py analyze trial01 --rescore
 ~~~
 
-输出根目录为 for_score/benchmark_v1.7.3/runs/c30_批次名/。冻结控制器要求每个计划的所有板共用重复编号，因此主测和复测分开签发。
+输出根目录为 for_score/benchmark_v1.7.4/runs/c30_批次名/。冻结控制器要求每个计划的所有板共用重复编号，因此主测和复测分开签发。
 
 | 路径 | 内容 |
 | --- | --- |
 | experiment.json、prompt.txt | 实际模型配置、题单、重复编号、源码摘要及当次提示词副本 |
 | main/、repeat/ | 独立签发的计划、收件、评分与官方裁决。没有追加测试时不创建 repeat |
 | report/README.md、leaderboard.csv | 主测结果、渠道、用量和耗时。未完成时显示进度 |
-| report/attempts.csv、pairs.csv、common_metrics.csv | 每次状态、同板胜负及共同合法完工的六项高速指标 |
+| report/attempts.csv、pairs.csv | 每次状态、同板胜负 |
+| report/metrics_detail.csv、common_metrics.csv | 副表。逐板六项高速指标，以及两两共同布通的板上的六项均值 |
 | report/stability.csv | 同板合并主测与追加结果。主榜不使用追加结果，不择优 |
 | diagnostics/stages.csv、changes.csv | 可选阶段核对、开路和违规变化、原线段及过孔按对象数精确保留比例 |
 
-report 调用冻结评分器的排名和复核流程。主表按模型配置顺序展示，正式两两判决见 pairs.csv。先比较家族等权完工率，再按官方规则比较高速质量区间。超时及未交保留在分母，未实测的原始量留空。模型用量缺项不估为零，费用以服务商账单为准。
+report 调用冻结评分器的排名和复核流程。主表按 HS-Pot. 从高到低展示，含 CP、Rout、HS-Pot.、HS-Upper、WL、Via 六项。正式两两判决见 pairs.csv，与主表用同一个分数，没布通的板按 0 分计。Rout 只展示，不参与排名。违规答卷记为 REJECTED_SUBMISSION，只有那一次计 0 分，批次继续。超时及未交保留在分母，未实测的原始量留空。模型用量缺项不估为零，费用以服务商账单为准。
 
 analyze 默认只读现存快照和检查数据。--rescore 会对有留档且需要独立核对的中间稿执行本机几何检查，可能耗时并占用额外磁盘，不接入模型、不授予正式 CP、不更换终稿。线段精确保留比例不等于旧实验按导线长度计算的重叠率。
 
