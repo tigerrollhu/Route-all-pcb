@@ -1,10 +1,10 @@
 # Core30 的 Windows 隔离运行库
 
-离线预览和 `plan --dry-run` 读取已安装的 v1.7.4 题库即可。`demo`、`start` 和隔离集成测试还需要两套独立的本地运行库。仓库提供适配源码，不分发 KiCad、Java、Freerouting 或 Python 依赖的二进制文件。
+离线预览和 `plan --dry-run` 读取已安装的 v1.7.5 题库即可。`demo`、`start` 和隔离集成测试还需要两套独立的本地运行库。仓库提供适配源码，不分发 KiCad、Java、Freerouting 或 Python 依赖的二进制文件。
 
 ## 目录与版本
 
-主控使用 Windows x64、Python 3.12 和 pywin32。按[评分器说明](../for_score/benchmark_v1.7.4/README.md)准备 KiCad 10.0.6 并设置 `KPY`。评分器自己的 Python 环境与下面两套工具环境分开配置。
+主控使用 Windows x64、Python 3.12 和 pywin32。按[评分器说明](../for_score/benchmark_v1.7.5/README.md)准备 KiCad 10.0.6 并设置 `KPY`。评分器自己的 Python 环境与下面两套工具环境分开配置。
 
 在 `core30/` 下创建本地文件 `runtimes.local.json`，指向两份专门为隔离执行准备的只读运行库。相对路径从 `core30/` 解析。省略该文件时使用 `runtime/python` 和 `runtime/native`。
 

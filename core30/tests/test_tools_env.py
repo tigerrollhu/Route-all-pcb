@@ -46,7 +46,7 @@ class TestToolChecks(unittest.TestCase):
 @unittest.skipUnless(os.getenv("CORE30_TEST_WINDOWS_TOOLS") == "1", "opt-in Windows AppContainer test")
 class TestOfflineSession(unittest.TestCase):
     def test_demo(self):
-        exam = tools.BASE.parent / "for_score/benchmark_v1.7.4/examples/compiled/exam"
+        exam = tools.BASE.parent / "for_score/benchmark_v1.7.5/examples/compiled/exam"
         before = tools._inputs(exam)
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, CORE30_TEST_API_KEY="dummy"):
             root = Path(tmp) / "tools"

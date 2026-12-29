@@ -12,7 +12,7 @@ from collections import Counter
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-BENCH = Path(__file__).resolve().parents[1] / "for_score/benchmark_v1.7.4"
+BENCH = Path(__file__).resolve().parents[1] / "for_score/benchmark_v1.7.5"
 TOKEN = re.compile(rb'"(?:[^"\\]++|\\.)*+"|[()]|[^()\s"]++')
 
 

@@ -1,4 +1,4 @@
-"""Trusted v1.7.4 method entrypoint. Model actions can only reach ToolSession."""
+"""Trusted v1.7.5 method entrypoint. Model actions can only reach ToolSession."""
 import json
 import os
 import secrets

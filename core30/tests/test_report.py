@@ -52,7 +52,7 @@ class ReportTest(unittest.TestCase):
         save(self.root / "main" / "ranking.json", {"record": {
             "plan_sha": "main",
             "slots": {"m": [dict(attempt="SCORED", id="03", family="f1", seed=1, cp=1)]},
-            "summary": [{"method": "m", "cp": 1, "Rout": 100, "HS-Pot.": 60, "HS-Upper": 90, "WL": 31.5, "Via": 1.2, "WL_Via_boards": 1}],
+            "summary": [{"method": "m", "cp": 1, "Rout": 100, "HS-Score": 60, "HS-Upper": 90, "WL": 31.5, "Via": 1.2, "WL_Via_boards": 1}],
             "pairs": []}})
 
     def test_early_and_late_outcomes(self):
@@ -71,7 +71,7 @@ class ReportTest(unittest.TestCase):
         self.assertEqual((timeout["CP"], timeout["success"], timeout["worker_status"]),
                          ("", "0", "PROVIDER_ERROR"))
         self.assertEqual([x["success"] for x in (review, active, waiting)], ["", "", ""])
-        self.assertEqual((failed["CP"], failed["HS-Pot."]), ("0", "0"))
+        self.assertEqual((failed["CP"], failed["HS-Score"]), ("0", "0"))
         self.assertEqual(self.rows("stability")[0]["pass_rate"], "")
         self.assertEqual(self.rows("pairs"), [])
 
@@ -84,14 +84,14 @@ class ReportTest(unittest.TestCase):
         self.rank()
         self.assertIn("离线合成演示", write_report(self.root, self.plan).read_text(encoding="utf-8"))
         main, = self.rows("leaderboard")
-        self.assertEqual((main["cp"], main["HS-Pot."], main["channel"]), ("1", "60", "offline"))
+        self.assertEqual((main["cp"], main["HS-Score"], main["channel"]), ("1", "60", "offline"))
         self.assertEqual((main["input_tokens_observed"], main["output_tokens_observed"]), ("200", ""))
         stable, = self.rows("stability")
         self.assertEqual((stable["passed"], stable["planned"], stable["all_pass"]), ("2", "3", "0"))
-        self.assertEqual(stable["hs_pot_stdev"], "")
+        self.assertEqual(stable["hs_score_stdev"], "")
         self.attempt(seed=2, phase="repeat", hs=70)
         write_report(self.root, self.plan)
-        self.assertEqual(float(self.rows("stability")[0]["hs_pot_stdev"]), 10)
+        self.assertEqual(float(self.rows("stability")[0]["hs_score_stdev"]), 10)
 
     def test_matched_metrics_and_board_weight(self):
         self.plan["main"]["boards"] = ["03", "H03", "99"]
@@ -119,7 +119,7 @@ class ReportTest(unittest.TestCase):
             "plan_sha": "main",
             "slots": {"m": [dict(attempt="SCORED", id="03", family="f1", seed=1, cp=1),
                             dict(attempt="REJECTED_SUBMISSION", id="99", family="f2", seed=1, cp=0, Rout=0.0)]},
-            "summary": [{"method": "m", "cp": .5, "Rout": 50, "HS-Pot.": 30, "HS-Upper": 45, "WL": 31.5, "Via": 1.2, "WL_Via_boards": 1}],
+            "summary": [{"method": "m", "cp": .5, "Rout": 50, "HS-Score": 30, "HS-Upper": 45, "WL": 31.5, "Via": 1.2, "WL_Via_boards": 1}],
             "pairs": []}})
         text = write_report(self.root, self.plan).read_text(encoding="utf-8")
         self.assertNotIn("仅展示进度", text)

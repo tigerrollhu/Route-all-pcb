@@ -15,7 +15,7 @@ from dialogue import PROMPT, ROOT, board_summary, digest, encode, read_json, sha
 from providers import validate_config
 from worker import live_settings, source_lock
 
-BENCH = ROOT.parent / 'for_score/benchmark_v1.7.4'
+BENCH = ROOT.parent / 'for_score/benchmark_v1.7.5'
 RUNS = BENCH / 'runs'
 DEMO = 'unseen_demo'
 
@@ -28,8 +28,8 @@ def check(test, message):
 def controller():
     sys.path.insert(0, str(BENCH))
     import tournament
-    check(tournament.BASE == BENCH and tournament.VERSION == 'candidate_v1.7.4',
-          '需要工作区原版 candidate_v1.7.4')
+    check(tournament.BASE == BENCH and tournament.VERSION == 'candidate_v1.7.5',
+          '需要工作区原版 candidate_v1.7.5')
     return tournament
 
 
@@ -51,9 +51,9 @@ def positive(value):
 def catalog():
     t = controller()
     manifest = BENCH / 'catalog/manifest.json'
-    check(manifest.is_file(), '请先按 for_score/benchmark_v1.7.4/README.md 安装两个题库 ZIP')
+    check(manifest.is_file(), '请先按 for_score/benchmark_v1.7.5/README.md 安装两个题库 ZIP')
     tasks = t.opened('catalog', t.read(manifest))
-    check(len(tasks) == 127 and '59' not in tasks, '需要 v1.7.4 的 127 题计时目录')
+    check(len(tasks) == 127 and '59' not in tasks, '需要 v1.7.5 的 127 题计时目录')
     index = {}
     for board, info in tasks.items():
         folder = BENCH / 'catalog' / t.safe_id(board)
