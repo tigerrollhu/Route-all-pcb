@@ -17,7 +17,7 @@ import threading
 import time
 import tomllib
 
-from providers import ProviderError
+from providers import ProviderError, Unavailable
 
 ACTION_SCHEMA = {
     'type': 'object', 'additionalProperties': False,
@@ -146,6 +146,7 @@ class Codex:
     def start(self):
         self.temp = tempfile.TemporaryDirectory(prefix='c30_', ignore_cleanup_errors=True)
         self.root = Path(self.temp.name)
+        events = self.events = queue.Queue()
         home = Path(os.environ['USERPROFILE']) / '.codex'
         env = _client_env(self.root, home)
         cmd = [self.exe, 'app-server', '--stdio', '--forced-login-method', 'chatgpt',
@@ -159,11 +160,11 @@ class Codex:
         def read():
             try:
                 for line in self.proc.stdout:
-                    self.events.put(json.loads(line))
+                    events.put(json.loads(line))
             except (OSError, ValueError):
                 pass
             finally:
-                self.events.put(None)
+                events.put(None)
         threading.Thread(target=read, daemon=True).start()
         self.call('initialize', dict(clientInfo=dict(name='core30_pcb', title='Core30 PCB', version='1.0'),
                                      capabilities={'experimentalApi': True}))
@@ -187,7 +188,7 @@ class Codex:
             self.proc.stdin.write((json.dumps(obj, ensure_ascii=False) + '\n').encode('utf8'))
             self.proc.stdin.flush()
         except OSError:
-            raise ProviderError('Codex client disconnected') from None
+            raise Unavailable('Codex client disconnected') from None
 
     def recv(self):
         require(time.monotonic() < self.until, 'Codex deadline reached')
@@ -195,7 +196,8 @@ class Codex:
             event = self.events.get(timeout=max(0, self.until - time.monotonic()))
         except queue.Empty:
             raise ProviderError('Codex response timed out') from None
-        require(event is not None, 'Codex closed its protocol stream')
+        if event is None:
+            raise Unavailable('Codex closed its protocol stream')
         require('method' not in event or 'id' not in event, 'Codex requested a host action')
         require(event.get('method') != 'model/rerouted', 'Model reroute refused')
         if event.get('method') == 'thread/settings/updated':
@@ -248,6 +250,14 @@ class Codex:
                     approvals=info['approvalPolicy'], tier=info.get('serviceTier'))
 
     def ask(self, messages, timeout_s):
+        try:
+            return self._ask(messages, timeout_s)
+        except Unavailable:
+            # The next request starts a new client and checks login, model and quota again.
+            self.close()
+            raise
+
+    def _ask(self, messages, timeout_s):
         self.until = time.monotonic() + timeout_s
         if self.proc is None:
             self.start()
@@ -290,7 +300,8 @@ class Codex:
                 warnings += 1
             elif name == 'turn/completed':
                 require(turn_id and p['turn']['id'] == turn_id, 'Unexpected Codex completion')
-                require(p['turn']['status'] == 'completed', 'Codex model request did not complete')
+                if p['turn']['status'] != 'completed':
+                    raise Unavailable('Codex model request did not complete')
                 break
         require(bool(answer), 'Codex did not return an action')
         self.call('thread/unsubscribe', {'threadId': self.tid})

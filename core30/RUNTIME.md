@@ -1,10 +1,10 @@
 # Core30 的 Windows 隔离运行库
 
-离线预览和 `plan --dry-run` 读取已安装的 v1.7.5 题库即可。`demo`、`start` 和隔离集成测试还需要两套独立的本地运行库。仓库提供适配源码，不分发 KiCad、Java、Freerouting 或 Python 依赖的二进制文件。
+离线预览和 `plan --dry-run` 读取已安装的 v1.7.6 题库即可。`demo`、`start` 和隔离集成测试还需要两套独立的本地运行库。仓库提供适配源码，不分发 KiCad、Java、Freerouting 或 Python 依赖的二进制文件。
 
 ## 目录与版本
 
-主控使用 Windows x64、Python 3.12 和 pywin32。按[评分器说明](../for_score/benchmark_v1.7.5/README.md)准备 KiCad 10.0.6 并设置 `KPY`。评分器自己的 Python 环境与下面两套工具环境分开配置。
+主控使用 Windows x64、Python 3.12 和 pywin32。按[评分器说明](../for_score/benchmark_v1.7.6/README.md)准备 KiCad 10.0.6 并设置 `KPY`。评分器自己的 Python 环境与下面两套工具环境分开配置。
 
 在 `core30/` 下创建本地文件 `runtimes.local.json`，指向两份专门为隔离执行准备的只读运行库。相对路径从 `core30/` 解析。省略该文件时使用 `runtime/python` 和 `runtime/native`。
 
@@ -29,6 +29,29 @@
 | --- | --- |
 | `freerouting-2.6.0.jar` | `a2929fe37767a71d119f52ac99a1615a9aa2b0538742fa514ddafd72a7785729` |
 | `java/bin/java.exe` | `5808527e3dfc4eb285c7664ba356bc267055ef906e83ed4660d9f7976da7349b` |
+
+## 删除 KiCad 自带的示例工程
+
+KiCad 安装包带有布好线的示例板。其中 `vme-wren` 就是 H01 题的成品，另有一块是 05 题的另一版本。Windows 允许所有 AppContainer 读取 `C:\Program Files`，所以两处都要删。
+
+```powershell
+Remove-Item -Recurse 'D:\Core30Runtime\python\share\kicad\demos'
+Remove-Item -Recurse 'C:\Program Files\KiCad\10.0\share\kicad\demos'     # 需要管理员窗口。KiCad 装在别处可跳过
+```
+
+删除不影响 KiCad 和评分器。示例板还在时，框架会拒绝启动并列出位置。
+
+## 开放读取权限
+
+新建的目录默认不对容器开放。对两个运行库各执行一次。`S-1-15-2-1` 是普通 AppContainer，`S-1-15-2-2` 是 LPAC。
+
+```powershell
+$py = 'D:\Core30Runtime\python'; $native = 'D:\Core30Runtime\native'
+foreach ($d in 'bin','deps','etc','share','lab') { icacls "$py\$d" /grant '*S-1-15-2-2:(OI)(CI)(RX)' /T /Q }
+icacls $native /grant '*S-1-15-2-1:(OI)(CI)(RX)' /T /Q
+```
+
+不要给 LPAC 开放原生运行库。
 
 ## 隔离检查
 

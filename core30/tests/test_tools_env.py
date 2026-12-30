@@ -34,6 +34,20 @@ class TestToolChecks(unittest.TestCase):
             with self.assertRaises(tools.IsolationError):
                 tools._inputs(folder)
 
+    def test_finished_demo_boards_must_be_out_of_reach(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            own, shared = tmp / "python/share/kicad/demos", tmp / "Program Files/KiCad/10.0/share/kicad/demos"
+            with (patch.object(tools, "PY_RUNTIME", tmp / "python"),
+                  patch.dict(os.environ, {"ProgramFiles": str(tmp / "Program Files"), "ProgramW6432": "", "ProgramFiles(x86)": ""})):
+                self.assertEqual(tools.demo_boards(), [])
+                for folder in (own, shared):
+                    (folder / "vme-wren").mkdir(parents=True)
+                    self.assertEqual(tools.demo_boards(), [])
+                    (folder / "vme-wren/vme-wren.kicad_pcb").touch()
+                    self.assertEqual(tools.demo_boards(), [folder])
+                    (folder / "vme-wren/vme-wren.kicad_pcb").unlink()
+
     def test_expired_deadline_stops_before_sandbox(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
@@ -46,7 +60,7 @@ class TestToolChecks(unittest.TestCase):
 @unittest.skipUnless(os.getenv("CORE30_TEST_WINDOWS_TOOLS") == "1", "opt-in Windows AppContainer test")
 class TestOfflineSession(unittest.TestCase):
     def test_demo(self):
-        exam = tools.BASE.parent / "for_score/benchmark_v1.7.5/examples/compiled/exam"
+        exam = tools.BASE.parent / "for_score/benchmark_v1.7.6/examples/compiled/exam"
         before = tools._inputs(exam)
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, CORE30_TEST_API_KEY="dummy"):
             root = Path(tmp) / "tools"

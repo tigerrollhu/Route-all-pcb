@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import codex_transport as ct
-from providers import ProviderError, validate_config
+from providers import ProviderError, Unavailable, validate_config
 
 
 class SubscriptionTests(unittest.TestCase):
@@ -71,6 +71,28 @@ class SubscriptionTests(unittest.TestCase):
                 reply = cli.ask(messages, 1)
                 self.assertEqual(reply['usage']['input_tokens'],120)
                 self.assertIsNone(reply['usage']['output_tokens'])
+
+    def test_lost_connection_is_opened_anew(self):
+        with patch.object(ct,'pin',return_value='test'):
+            cli = ct.Codex(self.cfg)
+        starts = []
+        def start():
+            starts.append(1)
+            cli.proc = True
+        def close():
+            cli.proc = None
+        cli.start, cli.close, cli.inventory = start, close, lambda: {}
+        cli.open_thread = lambda x: self.session
+        cli.call = lambda *args: None
+        cli.send = lambda x: None
+        cli.tid = 'test-thread'
+        messages = [dict(role='system',content='s'),dict(role='user',content='u')]
+        with patch.object(ct,'allowed'):
+            for _ in range(2):
+                cli.events.put(None)
+                with self.assertRaises(Unavailable):
+                    cli.ask(messages, 1)
+        self.assertEqual(len(starts), 2)
 
     def test_rerouting_refused(self):
         with patch.object(ct,'pin',return_value='test'):

@@ -1,0 +1,13 @@
+/catalog/
+/private/
+/deps/
+/runs/
+/checks/
+/examples/compiled/identity.json
+/tests/*/
+__pycache__/
+*.pyc
+*.zip
+*.key
+*.kicad_prl
+*.lck

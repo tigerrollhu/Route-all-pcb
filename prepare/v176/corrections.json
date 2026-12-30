@@ -1,0 +1,295 @@
+{
+ "13": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.092,
+   "hole_clearance": 0.122
+  },
+  "source": {
+   "clearance": "designer's board minimum",
+   "hole_clearance": "designer's board minimum"
+  }
+ },
+ "18": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.0762
+  },
+  "source": {
+   "clearance": "designer's board minimum"
+  }
+ },
+ "38": {
+  "why": [
+   "Four nets cannot leave the pins of the memory U10. Tracks may cross pads of U10 that have no net, as on the finished board.",
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.12,
+   "hole_clearance": 0.2
+  },
+  "source": {
+   "clearance": "designer's board minimum",
+   "hole_clearance": "designer's board minimum"
+  },
+  "dru": [
+   "(rule \"unused pins of U10 may be crossed\"",
+   "  (condition \"A.Type == 'Pad' && A.memberOfFootprint('U10') && (A.NetName == 'unconnected-*' || A.NetName == '')\")",
+   "  (constraint clearance (min -1mm))",
+   "  (constraint hole_clearance (min -1mm)))"
+  ]
+ },
+ "50": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.073,
+   "hole_clearance": 0.13
+  },
+  "source": {
+   "clearance": "designer's board minimum",
+   "hole_clearance": "finished board, which goes below the project value"
+  },
+  "pro": [
+   [
+    "/board/design_settings/rules/min_hole_clearance",
+    0.25,
+    0.13
+   ]
+  ]
+ },
+ "51": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.0762,
+   "hole_clearance": 0.0508
+  },
+  "source": {
+   "clearance": "designer's board minimum",
+   "hole_clearance": "designer's board minimum"
+  }
+ },
+ "63": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.09
+  },
+  "source": {
+   "clearance": "designer's board minimum"
+  }
+ },
+ "70": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.1016
+  },
+  "source": {
+   "clearance": "designer's board minimum"
+  }
+ },
+ "75": {
+  "why": [
+   "Nine nets cannot leave the pins of U3 with the stated track width. There, and only there, a track may be 0.076 mm wide, as on the finished board.",
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.087
+  },
+  "source": {
+   "clearance": "designer's board minimum"
+  },
+  "dru": [
+   "(rule \"neck at U3\"",
+   "  (condition \"A.Start_X >= 155.677mm && A.Start_X <= 165.123mm && A.Start_Y >= 96.177mm && A.Start_Y <= 105.623mm && A.End_X >= 155.677mm && A.End_X <= 165.123mm && A.End_Y >= 96.177mm && A.End_Y <= 105.623mm\")",
+   "  (constraint track_width (min 0.076mm)))"
+  ],
+  "task": [
+   [
+    "/scales/manufacturing/exceptions",
+    [],
+    [
+     {
+      "evidence": "finished board: 0.076 mm at U3",
+      "layers": [
+       "F.Cu"
+      ],
+      "min_nm": 76000,
+      "polygon": [
+       [
+        155.677402,
+        96.17740300000001
+       ],
+       [
+        165.12259799999998,
+        96.17740300000001
+       ],
+       [
+        165.12259799999998,
+        105.622599
+       ],
+       [
+        155.677402,
+        105.622599
+       ]
+      ]
+     }
+    ]
+   ]
+  ]
+ },
+ "84": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.09,
+   "hole_clearance": 0.2226
+  },
+  "source": {
+   "clearance": "designer's board minimum",
+   "hole_clearance": "finished board, which goes below the project value"
+  },
+  "pro": [
+   [
+    "/board/design_settings/rules/min_hole_clearance",
+    0.249,
+    0.2226
+   ]
+  ]
+ },
+ "90": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.0889
+  },
+  "source": {
+   "clearance": "designer's board minimum"
+  }
+ },
+ "95": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.084
+  },
+  "source": {
+   "clearance": "finished board, the project names no board minimum"
+  }
+ },
+ "H02": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.1,
+   "hole_clearance": 0.2
+  },
+  "source": {
+   "clearance": "designer's board minimum",
+   "hole_clearance": "designer's board minimum"
+  }
+ },
+ "H06": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.09,
+   "hole_clearance": 0.19
+  },
+  "source": {
+   "clearance": "designer's board minimum",
+   "hole_clearance": "designer's board minimum"
+  }
+ },
+ "H32": {
+  "why": [
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "clearance": 0.08
+  },
+  "source": {
+   "clearance": "finished board, the project names no board minimum"
+  }
+ },
+ "96": {
+  "why": [
+   "The task asked for 0.2 mm, the value KiCad starts with. The designer drew 0.08 to 0.1 mm. Width, class and the limits that follow from them are set back.",
+   "Gaps were only reported as a warning. A gap below the smallest one of this board is an error now. Larger wishes of the designer stay as they were."
+  ],
+  "smallest_gap": {
+   "hole_clearance": 0.2
+  },
+  "source": {
+   "hole_clearance": "finished board, which goes below the project value"
+  },
+  "pro": [
+   [
+    "/board/design_settings/rule_severities/track_width",
+    "warning",
+    "error"
+   ],
+   [
+    "/board/design_settings/rules/min_track_width",
+    0.2,
+    0.08
+   ],
+   [
+    "/net_settings/classes[0]/diff_pair_width",
+    0.2,
+    0.1
+   ],
+   [
+    "/net_settings/classes[0]/track_width",
+    0.2,
+    0.1
+   ],
+   [
+    "/board/design_settings/rules/min_hole_clearance",
+    0.25,
+    0.2
+   ]
+  ],
+  "task": [
+   [
+    "/scales/g",
+    0.3,
+    0.18
+   ],
+   [
+    "/scales/manufacturing/floor_nm",
+    200000,
+    80000
+   ],
+   [
+    "/scales/xt_edge_floor_mm",
+    0.6,
+    0.3
+   ],
+   [
+    "/scales/xt_nominal_mm",
+    0.2,
+    0.1
+   ]
+  ],
+  "scale_k": [
+   0.3,
+   0.18
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "version":"candidate_v1.7.6",
+  "dq_mar":{"model":"TOF-Layer+Via","ps_per_mm":6.5,"missing_stack":"EQ-MM-FALLBACK"},
+  "challenge":"fixed_layout_high_speed",
+  "controlled_floor_mm":0.075,
+  "width_exception_policy":"whole_centerline_in_registered_region",
+  "xt_guard":{"width_factor":3.0,"angle_deg":15.0,"merge_nm":1.0,"scope":"all_routed_copper_segments_and_arcs"},
+  "b_coefficients":{
+    "Pair-Skew":[0.5,2.0],
+    "UCL-Max":[4.0,16.0],
+    "DQ-Mar":[2.0,6.0],
+    "CA-Mar":[3.0,10.0],
+    "Ref-Max":[0.5,8.0],
+    "XT-L":[6.0,20.0],
+    "Neck-L":[1.0,6.0]
+  },
+  "headroom":0.1,
+  "tail_fraction":0.1,
+  "tail_weight":0.2,
+  "domains":{"differential":["Pair-Skew","UCL-Max"],"bus":["DQ-Mar","CA-Mar"],"geometry":["Ref-Max","XT-L"]},
+  "diagnostics":["Esc-k","Neck-L","RVR","BOL","V-Stub","Topo-Pass","Stub-L","DM_DBI"],
+  "removed":["SCV","Dec-L","Dec-Via","Pwr-W"],
+  "required":[],
+  "epsilon_order":1e-8,
+  "observed_test":true
+}

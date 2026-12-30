@@ -1,4 +1,4 @@
-"""Stateless text transports for one Core30 trial. No tool execution or retries."""
+"""Stateless text transports for one Core30 trial. No tool execution. dialogue.solve decides about repeats."""
 
 import json
 import math
@@ -14,6 +14,17 @@ from http.client import HTTPException
 
 class ProviderError(RuntimeError):
     """Safe to report without including the provider's response body or credentials."""
+
+
+class Unavailable(ProviderError):
+    """The service did not answer this time. The same request may be sent again, after wait_s if the service named a time."""
+    def __init__(self, message, wait_s=0.):
+        super().__init__(message)
+        self.wait_s = wait_s
+
+
+# Overload, gateway and proxy errors. Refusals such as 400, 401, 403 and 404 are final.
+AGAIN = {408, 425, 429, 500, 502, 503, 504, *range(520, 530)}
 
 
 def _require(condition, message):
@@ -111,16 +122,22 @@ def _api(conn, model, reasoning, messages, timeout_s):
         with urllib.request.build_opener(_NoRedirect()).open(request, timeout=timeout_s) as response:
             raw = response.read()
     except urllib.error.HTTPError as exc:
+        named = (exc.headers or {}).get("Retry-After") or ""
         exc.close()
-        raise ProviderError(f"API request failed (HTTP {exc.code})") from None
+        message = f"API request failed (HTTP {exc.code})"
+        if exc.code in AGAIN:
+            raise Unavailable(message, float(named) if re.fullmatch(r"\d{1,6}", named.strip()) else 0.) from None
+        raise ProviderError(message) from None
     except urllib.error.URLError as exc:
         if isinstance(exc.reason, TimeoutError):
             raise ProviderError("API request timed out") from None
-        raise ProviderError("API connection failed") from None
+        raise Unavailable("API connection failed") from None
     except TimeoutError:
         raise ProviderError("API request timed out") from None
-    except (OSError, ValueError, HTTPException):
+    except ValueError:
         raise ProviderError("API transport failed") from None
+    except (OSError, HTTPException):
+        raise Unavailable("API transport failed") from None
     return raw
 
 
@@ -140,7 +157,8 @@ def _command(conn, model, reasoning, messages, timeout_s):
         raise ProviderError("Subscription bridge timed out") from None
     except (OSError, ValueError):
         raise ProviderError("Subscription bridge transport failed") from None
-    _require(result.returncode == 0, f"Subscription bridge failed (exit {result.returncode})")
+    if result.returncode:
+        raise Unavailable(f"Subscription bridge failed (exit {result.returncode})")
     return result.stdout
 
 
@@ -168,7 +186,8 @@ def _decode(raw, model, channel):
             text = reply["text"]
     except (ValueError, AttributeError, TypeError, KeyError, IndexError, RecursionError):
         raise ProviderError("Invalid provider JSON or response schema") from None
-    _require(isinstance(text, str) and text.strip(), "Provider returned no assistant text")
+    if not isinstance(text, str) or not text.strip():
+        raise Unavailable("Provider returned no assistant text")
     tokens = {}
     for field in ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_tokens"):
         count = usage.get(field)

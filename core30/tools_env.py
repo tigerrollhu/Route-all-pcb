@@ -1,6 +1,6 @@
 """Per-attempt, fail-closed Windows tools for the Core30 model loop.
 
-Run under the v1.7.5 controller's Job. Only the two KiCad runtimes and the
+Run under the v1.7.6 controller's Job. Only the two KiCad runtimes and the
 reviewed adapter sources are used from older work, never an old answer or DSN.
 """
 from contextlib import closing
@@ -22,10 +22,11 @@ _local = BASE / "runtimes.local.json"
 _paths = json.loads(_local.read_text(encoding="utf-8-sig")) if _local.exists() else {}
 PY_RUNTIME = (BASE / _paths.get("python", "runtime/python")).resolve()
 NATIVE_RUNTIME = (BASE / _paths.get("native", "runtime/native")).resolve()
+DRC_CALL_S = 600
 INPUTS = {"input.kicad_pcb", "input.kicad_pro", "input.kicad_dru", "challenge.json"}
 ADAPTER_SHA = {
     "entry.py": "49d02a55f08e0c628b45fed43d507891798a49a1553215776f23b73363eadca7",
-    "boardio.py": "3525fad0372badea9ef8533df67ace94e01b356a38a50c380f8152897a4c859e",
+    "boardio.py": "38f4b67c1e685bd518d45a9a78ba5bfd1abefa33862a32c3b74942ad8a547681",
     "fr_pipeline.py": "4ee59f3b99975d875943575ae4799f9ebb626eaa0b49e679992367d77f019513",
     "specctra_export.py": "099fad3d62150b57093f56b99dd31253d154fb2a6fd81267cec7d8a987110130",
     "public_geometry.py": "61c5b06b906f0f68d7e524e489820e2aafa700a123e0c493904356f011f6fd94",
@@ -59,6 +60,19 @@ def check_runtime():
     for source, target in _HELPERS.items():
         if not target.is_file() or _sha(target) != _sha(source):
             raise IsolationError(f"Missing or changed runtime helper: {target}")
+    found = demo_boards()
+    if found:
+        raise IsolationError("KiCad's finished demo boards are readable from the sandbox, and one of them answers task H01. "
+                             "Delete these folders: " + "; ".join(sorted({str(p) for p in found})))
+
+
+def demo_boards():
+    """Demo folders with boards where model code can read: its own runtime, and Program Files, which Windows opens to every AppContainer."""
+    places = [PY_RUNTIME / "share/kicad/demos"]
+    for name in ("ProgramFiles", "ProgramW6432", "ProgramFiles(x86)"):
+        if os.environ.get(name):
+            places += (Path(os.environ[name]) / "KiCad").glob("*/share/kicad/demos")
+    return [p for p in places if p.is_dir() and next(p.rglob("*.kicad_pcb"), None)]
 
 
 def _sha(path):
@@ -192,7 +206,7 @@ class ToolSession:
                 raise IsolationError("Input changed")
 
     def _probe(self):
-        denied = dict(self._blocked, router=str(PY_RUNTIME / "freerouting-2.6.0.jar"),
+        denied = dict(self._blocked, router=str(NATIVE_RUNTIME / "freerouting-2.6.0.jar"),
                       native=str(NATIVE_RUNTIME / "bin/python.exe"))
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
@@ -301,7 +315,7 @@ class ToolSession:
             cmd = [NATIVE_RUNTIME / "bin/python.exe", "-I", "-B", "-X", "utf8", "-u",
                    code / "native.py", action, str(self.seed)]
             with self.win.short_path(NATIVE_RUNTIME) as home, self.win.short_path(work) as temp:
-                info = box.run(cmd, self._job_budget(180 if src else self._remaining()), 3,
+                info = box.run(cmd, self._job_budget(DRC_CALL_S if src else self._remaining()), 3,
                                {"B2_RUNTIME": home, "B2_TEMP": temp})
             _save(folder / "job.json", info)
         self._remaining()

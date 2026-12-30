@@ -1,4 +1,4 @@
-# Adapted from phase9c_ai_agent_pilot/src/cage.py. The outer v1.7.5 Job caps the whole worker.
+# Adapted from phase9c_ai_agent_pilot/src/cage.py. The outer v1.7.6 Job caps the whole worker.
 """Windows AppContainer, per-attempt SID, no inherited handles or network capabilities.
 The restricted Python job opts out of ALL APPLICATION PACKAGES and uses registryRead.
 Organizer limits the whole tree in one Job from suspended creation to checkout."""

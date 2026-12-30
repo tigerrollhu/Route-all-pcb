@@ -7,7 +7,7 @@ import shutil
 import time
 from pathlib import Path
 
-from providers import ProviderError
+from providers import ProviderError, Unavailable
 from tools_env import valid_pcb_name
 
 ROOT = Path(__file__).resolve().parent
@@ -16,6 +16,8 @@ METRICS = ('Pair-Skew', 'UCL-Max', 'DQ-Mar', 'CA-Mar', 'Ref-Max', 'XT-L')
 USAGE = ('input_tokens', 'output_tokens', 'cached_input_tokens', 'reasoning_tokens')
 MAX_FEEDBACK = 12000
 HISTORY_CHARS = 64000
+# Pauses before the same request is sent again. They run on the attempt's own clock.
+RETRY_S = (2, 5, 15, 30, 60, 60)
 
 
 def read_json(path):
@@ -113,7 +115,7 @@ def feedback(messages, answer, result, left, fr_left):
         del messages[2:4]
 
 
-def solve(provider, tools, exam, output, deadline, prompt, *, clock=time.monotonic):
+def solve(provider, tools, exam, output, deadline, prompt, *, clock=time.monotonic, sleep=time.sleep):
     """Only the trusted caller can transfer an explicitly selected file to the judge."""
     worker = output.parent
     start = clock()
@@ -122,7 +124,7 @@ def solve(provider, tools, exam, output, deadline, prompt, *, clock=time.monoton
     messages = [{'role': 'system', 'content': prompt}, {'role': 'user', 'content': encode(initial)}]
     write_json(worker / 'board_summary.json', summary)
     stats = dict(status='RUNNING', turns=0, tool_calls=0, model_s=0., tools_s=0.,
-                 python_calls=0, drc_calls=0, fr_calls=0, fr_returned=False,
+                 python_calls=0, drc_calls=0, fr_calls=0, fr_returned=False, retries=0,
                  usage={k: None for k in USAGE}, usage_partial=False, format_errors=0,
                  prompt_sha256=hashlib.sha256(prompt.encode('utf-8')).hexdigest())
 
@@ -141,7 +143,20 @@ def solve(provider, tools, exam, output, deadline, prompt, *, clock=time.monoton
         t = clock()
         record(event='request', messages_sha256=digest(messages))
         try:
-            response = provider.ask(messages, max(0.01, deadline - clock()))
+            for pause in (*RETRY_S, None):
+                try:
+                    response = provider.ask(messages, max(0.01, deadline - clock()))
+                    break
+                except Unavailable as exc:
+                    pause = pause and max(pause, exc.wait_s)
+                    if pause is None or clock() + pause >= deadline:
+                        raise
+                    # The lost answer may have been charged, so the token count is a lower bound from here on.
+                    stats['retries'] += 1
+                    stats['usage_partial'] = True
+                    record(event='request_retry', error=str(exc), pause_s=pause)
+                    print('Model request failed, trying again:', exc, flush=True)
+                    sleep(pause)
         except ProviderError as exc:
             stats['model_s'] += clock() - t
             stats['usage_partial'] = True

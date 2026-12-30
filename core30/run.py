@@ -15,9 +15,11 @@ from dialogue import PROMPT, ROOT, board_summary, digest, encode, read_json, sha
 from providers import validate_config
 from worker import live_settings, source_lock
 
-BENCH = ROOT.parent / 'for_score/benchmark_v1.7.5'
+BENCH = ROOT.parent / 'for_score/benchmark_v1.7.6'
 RUNS = BENCH / 'runs'
 DEMO = 'unseen_demo'
+# Started, but without a verdict: the scorer failed, or the PC stopped in between.
+OPEN = ('NO_OUTCOME', 'INVALID_OR_EVALUATION_ERROR')
 
 
 def check(test, message):
@@ -28,8 +30,8 @@ def check(test, message):
 def controller():
     sys.path.insert(0, str(BENCH))
     import tournament
-    check(tournament.BASE == BENCH and tournament.VERSION == 'candidate_v1.7.5',
-          '需要工作区原版 candidate_v1.7.5')
+    check(tournament.BASE == BENCH and tournament.VERSION == 'candidate_v1.7.6',
+          '需要工作区原版 candidate_v1.7.6')
     return tournament
 
 
@@ -51,9 +53,9 @@ def positive(value):
 def catalog():
     t = controller()
     manifest = BENCH / 'catalog/manifest.json'
-    check(manifest.is_file(), '请先按 for_score/benchmark_v1.7.5/README.md 安装两个题库 ZIP')
+    check(manifest.is_file(), '请先按 for_score/benchmark_v1.7.6/README.md 安装两个题库 ZIP')
     tasks = t.opened('catalog', t.read(manifest))
-    check(len(tasks) == 127 and '59' not in tasks, '需要 v1.7.5 的 127 题计时目录')
+    check(len(tasks) == 127 and '59' not in tasks, '需要 v1.7.6 的 127 题计时目录')
     index = {}
     for board, info in tasks.items():
         folder = BENCH / 'catalog' / t.safe_id(board)
@@ -231,7 +233,7 @@ def report(t, folder, plan):
         states = Counter(status_of(t.slot(where, m['id'], b, s))
                          for p, m, b, s in schedule(plan) if p == phase)
         print(phase, dict(states), flush=True)
-        if not any(states[k] for k in ('NO_OUTCOME','NOT_STARTED','INVALID_OR_EVALUATION_ERROR')):
+        if not any(states[k] for k in ('NOT_STARTED', *OPEN)):
             t.rank(where)
     return write_report(folder, plan)
 
@@ -249,6 +251,42 @@ def awake():
             kernel.SetThreadExecutionState(previous)
 
 
+@contextmanager
+def only_writer(folder):
+    # Keep one writer per experiment. OS releases the lock even on interruption.
+    import msvcrt
+    with (folder / 'run.lock').open('a+b') as f:
+        f.seek(0)
+        msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        yield
+
+
+def settle(folder, close=None):
+    """Judge the received files of open slots again. Never asks a model and never replaces a final state."""
+    t = controller()
+    plan = load_plan(t, folder)
+    with only_writer(folder), awake():
+        left = 0
+        for phase, model, b, seed in schedule(plan):
+            where = t.slot(folder / phase, model['id'], b, seed)
+            if status_of(where) not in OPEN:
+                continue
+            tag = f"{phase} {model['id']} {b} #{seed}"
+            received = (where / 'clock.json').is_file()
+            if close is None and not received:
+                print(tag, '没有收到答卷，无法重判。确认后可用 --close 记为未完成', flush=True)
+                left += 1
+                continue
+            try:
+                result = t.rescore(folder / phase, model['id'], b, seed, close)
+            except ValueError as exc:
+                result = f'未处理：{exc}'
+            print(tag, result, flush=True)
+            left += status_of(where) in OPEN
+        print(report(t, folder, plan))
+        check(not left, f'还有 {left} 个位置没有判完，排名暂不生成')
+
+
 def execute(folder, *, limit=None):
     t = controller()
     plan = load_plan(t, folder)
@@ -258,19 +296,15 @@ def execute(folder, *, limit=None):
     if not plan['demo']:
         for m in plan['models']:
             validate_config(m, require_ready=True)
-    # Keep one writer per experiment. OS releases the lock even on interruption.
-    import msvcrt
-    with (folder / 'run.lock').open('a+b') as f, awake():
-        f.seek(0)
-        msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+    with only_writer(folder), awake():
         count = 0
         paused = False
         for phase, model, b, seed in schedule(plan):
             dest = folder / phase
             where = t.slot(dest, model['id'], b, seed)
             state = status_of(where)
-            check(state not in ('NO_OUTCOME', 'INVALID_OR_EVALUATION_ERROR'),
-                  f'{where} 存在未决异常，需人工核查。不会覆盖历史记录')
+            if state in OPEN:
+                print(f"{phase} {model['id']} {b} #{seed} 尚未判完（{state}），先跑后面的。事后用 rescore 处理", flush=True)
             if state != 'NOT_STARTED':
                 continue
             if limit is not None and count >= limit:
@@ -341,6 +375,9 @@ def main():
     cmd = cmds.add_parser('start', help='启动或继续指定计划，会实际调用模型')
     cmd.add_argument('name')
     cmd.add_argument('--limit', type=positive, help='本次最多新启动多少次独立运行')
+    cmd = cmds.add_parser('rescore', help='重判裁判中断或出错的位置，不请求模型')
+    cmd.add_argument('name')
+    cmd.add_argument('--close', metavar='原因', help='把没收到答卷、或重判仍失败的位置记为未完成（0 分）')
     cmd = cmds.add_parser('report', help='核对结果并重新汇总，不请求模型')
     cmd.add_argument('name')
     cmd = cmds.add_parser('analyze', help='读取已保存的阶段证据，不请求模型')
@@ -358,6 +395,8 @@ def main():
         execute(register(args, demo=True))
     elif args.cmd == 'start':
         execute(run_dir(args.name), limit=args.limit)
+    elif args.cmd == 'rescore':
+        settle(run_dir(args.name), args.close)
     elif args.cmd == 'report':
         folder, t = run_dir(args.name), controller()
         print(report(t, folder, load_plan(t, folder)))

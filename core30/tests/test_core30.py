@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import dialogue as d
 import run
 import worker
-from providers import ProviderError
+from providers import ProviderError, Unavailable
 
 
 def act(op, arg):
@@ -89,6 +89,24 @@ class Protocol(unittest.TestCase):
         self.assertEqual(self.solve(model), 'PROVIDER_ERROR')
         self.assertFalse(self.output.exists())
         self.assertTrue(d.read_json(self.dir/'summary.json')['usage_partial'])
+
+    def test_short_outage_is_bridged(self):
+        pauses = []
+        model = Scripted(act('python','pass'), Unavailable('HTTP 429', 20), Unavailable('HTTP 502'), act('submit','valid.kicad_pcb'))
+        self.assertEqual(self.solve(model, deadline=time.monotonic()+500, sleep=pauses.append), 'SUBMITTED')
+        self.assertEqual(pauses, [20, 5])                       # the service's own waiting time wins when it is longer
+        self.assertEqual(model.sent[1], model.sent[3])          # exactly the same request again
+        summary = d.read_json(self.dir/'summary.json')
+        self.assertEqual((summary['retries'], summary['turns'], summary['usage_partial']), (2, 2, True))
+
+    def test_long_outage_ends_the_attempt(self):
+        pauses = []
+        model = Scripted(*[Unavailable('offline') for _ in range(9)])
+        self.assertEqual(self.solve(model, deadline=time.monotonic()+5000, sleep=pauses.append), 'PROVIDER_ERROR')
+        self.assertEqual(tuple(pauses), d.RETRY_S)
+        # No pause may run past the deadline.
+        model = Scripted(Unavailable('busy', 90), act('submit','valid.kicad_pcb'))
+        self.assertEqual(self.solve(model, deadline=time.monotonic()+60, sleep=self.fail), 'PROVIDER_ERROR')
 
     def test_no_late_or_implicit_submission(self):
         model = Scripted(act('submit','valid.kicad_pcb'))
