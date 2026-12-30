@@ -22,11 +22,11 @@ _local = BASE / "runtimes.local.json"
 _paths = json.loads(_local.read_text(encoding="utf-8-sig")) if _local.exists() else {}
 PY_RUNTIME = (BASE / _paths.get("python", "runtime/python")).resolve()
 NATIVE_RUNTIME = (BASE / _paths.get("native", "runtime/native")).resolve()
-DRC_CALL_S = 600
+DRC_CALL_S = 1200
 INPUTS = {"input.kicad_pcb", "input.kicad_pro", "input.kicad_dru", "challenge.json"}
 ADAPTER_SHA = {
     "entry.py": "49d02a55f08e0c628b45fed43d507891798a49a1553215776f23b73363eadca7",
-    "boardio.py": "38f4b67c1e685bd518d45a9a78ba5bfd1abefa33862a32c3b74942ad8a547681",
+    "boardio.py": "f43f238db035bf9a8e2b2340f4aad3fe1c7dfc4b715c696b165bc732d06efb42",
     "fr_pipeline.py": "4ee59f3b99975d875943575ae4799f9ebb626eaa0b49e679992367d77f019513",
     "specctra_export.py": "099fad3d62150b57093f56b99dd31253d154fb2a6fd81267cec7d8a987110130",
     "public_geometry.py": "61c5b06b906f0f68d7e524e489820e2aafa700a123e0c493904356f011f6fd94",

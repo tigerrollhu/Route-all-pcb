@@ -39,8 +39,8 @@ def stats(board,spec):
     miss=sum(len(g)-1 for g in opens.values())
     return dict(tracks=tracks,vias=vias,unmet=miss,open_nets=sorted(opens),net_count=len(nets),pad_count=pads,link_progress=(1-miss/(pads-len(nets)))if pads>len(nets)else None,
         geometry=digest(sorted(geometry)),net_geometry={n:digest(sorted(q)) for n,q in per.items()},planar_mm=dict(length),WL_mm=sum(length.values()))
-# The largest finished boards need about 150 s on one core. tools_env allows 600 s for the whole call.
-DRC_S=400
+# The largest finished boards need 150 to 300 s on one core. This limit only ends a KiCad that hangs. tools_env allows 1200 s for the whole call.
+DRC_S=900
 REQ=0
 def check(board,spec,name):
     global REQ
