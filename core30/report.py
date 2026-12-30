@@ -1,4 +1,4 @@
-"""Read-only view of v1.7.5 decisions and Core30 worker telemetry.
+"""Read-only view of v1.7.6 decisions and Core30 worker telemetry.
 
 The tournament owns verification, results and pairwise decisions. This module
 does not load signing keys, run a scorer, or promote a checkpoint to a submission.
@@ -14,9 +14,10 @@ from statistics import mean, stdev
 METRICS = ("Pair-Skew", "UCL-Max", "DQ-Mar", "CA-Mar", "Ref-Max", "XT-L")
 TOKENS = ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_tokens")
 TELEMETRY = ("turns", "tool_calls", "model_s", "tools_s", "fr_calls", "fr_returned",
-             "python_calls", "drc_calls", "format_errors", "usage_partial")
+             "python_calls", "drc_calls", "format_errors", "retries", "usage_partial")
 # A submission that breaks the rules (moved part, foreign copper) is a finished attempt worth 0. It does not stop the batch.
-TERMINAL = {"SCORED", "TIMEOUT", "MISSING", "ROUTER_FAILURE", "EXECUTION_ERROR", "REJECTED_SUBMISSION"}
+# UNSCORABLE and INTERRUPTED are set by the organiser with a written reason, see run.py rescore --close.
+TERMINAL = {"SCORED", "TIMEOUT", "MISSING", "ROUTER_FAILURE", "EXECUTION_ERROR", "REJECTED_SUBMISSION", "UNSCORABLE", "INTERRUPTED"}
 MAIN = ("cp", "Rout", "HS-Score", "HS-Upper", "WL", "Via", "WL_Via_boards")
 
 
@@ -280,6 +281,7 @@ def write_report(run_dir: Path, plan: dict) -> Path:
         "WL 是每个网络的平均线长（mm），Via 是每个网络的平均过孔数，两项只在布通的板上取平均，"
         "各方法布通的板不同，不能直接比大小，板数见主表 CSV 的 WL_Via_boards。",
         "- REJECTED_SUBMISSION 是违规答卷（动了元件或给无关网络加铜），只有这一次计 0 分，不影响其他试次。",
+        "- UNSCORABLE 是评分器至少失败两次、INTERRUPTED 是没有收到答卷就中断的试次，由组织者写明原因后关闭，计 0 分。",
         "- [六项指标明细](metrics_detail.csv) 逐板列出高速六项的信用上下界，含没布通的板，不进主表。",
         "- [同板对照](pairs.csv) 只统计两方都已结束的主测试次。"
         "[六项指标](common_metrics.csv) 在双方同板同次合法完成、该项均适用时按家族等权统计信用上下界。"

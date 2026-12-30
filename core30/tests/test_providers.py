@@ -113,6 +113,18 @@ class ProviderTests(unittest.TestCase):
             providers.make_provider(api_config()).ask(MESSAGES, 2)
         self.assertNotIn(SECRET, str(caught.exception))
         self.open.assert_called_once()
+        # Overload may be tried again, a refusal may not.
+        self.assertIsInstance(caught.exception, providers.Unavailable)
+        for code, named, again, wait in ((429, "17", True, 17), (503, "Wed, 21 Oct 2026 07:28:00 GMT", True, 0), (401, "5", False, None)):
+            self.open.side_effect = urllib.error.HTTPError("https://example.invalid", code, SECRET, {"Retry-After": named}, None)
+            with self.subTest(code=code), self.assertRaises(providers.ProviderError) as caught:
+                providers.make_provider(api_config()).ask(MESSAGES, 2)
+            self.assertEqual(isinstance(caught.exception, providers.Unavailable), again)
+            if again:
+                self.assertEqual(caught.exception.wait_s, wait)
+        self.open.side_effect = ConnectionResetError()
+        with self.assertRaises(providers.Unavailable):
+            providers.make_provider(api_config()).ask(MESSAGES, 2)
         with self.assertRaisesRegex(providers.ProviderError, "redirect"):
             providers._NoRedirect().redirect_request(None, None, 307, None, {}, "https://example.invalid")
 

@@ -1,6 +1,6 @@
 # Core30 高速 PCB 大模型测试框架
 
-Core30 在 [v1.7.5 固定布局题库](../for_score/benchmark_v1.7.5/README.md) 上运行多模型评测。调度器按板交错执行模型，记录独立试次。模型可使用隔离 Python、KiCad DRC 和 Freerouting，并须显式提交 PCB。评分与排名由 v1.7.5 控制器完成。
+Core30 在 [v1.7.6 固定布局题库](../for_score/benchmark_v1.7.6/README.md) 上运行多模型评测。调度器按板交错执行模型，记录独立试次。模型可使用隔离 Python、KiCad DRC 和 Freerouting，并须显式提交 PCB。评分与排名由 v1.7.6 控制器完成。
 
 入口是 [run.py](run.py)。[30 板清单](boards_core30.txt) 中的前 12 题构成[首批清单](boards_wave1.txt)。每道题都使用同一份[英文提示词](prompt.txt)，框架自动附加公开题面摘要。这里提供代码和清单，不含账号、模型会话、答卷或实测成绩。
 
@@ -11,11 +11,11 @@ Core30 在 [v1.7.5 固定布局题库](../for_score/benchmark_v1.7.5/README.md) 
 | Core30 | 30 | 30 | 3 | 27 |
 | 首批 | 12 | 12 | 2 | 10 |
 
-按 v1.7.5 的 `cases.csv` 划分，70、H38 和 03 属于开发集，其中 70 和 H38 在首批中。报告结果时注明所用清单。首批包含在 Core30 中，两者的板数不能相加。
+按 v1.7.6 的 `cases.csv` 划分，70、H38 和 03 属于开发集，其中 70 和 H38 在首批中。报告结果时注明所用清单。首批包含在 Core30 中，两者的板数不能相加。
 
 ## 离线预览
 
-使用 Windows x64、Python 3.12。先按[评分器安装说明](../for_score/benchmark_v1.7.5/README.md)安装两份 v1.7.5 ZIP，运行 `init_cases.py --verify`。再回到仓库根目录执行以下 PowerShell 命令。预览不接入模型，不需要单独的隔离运行库。
+使用 Windows x64、Python 3.12。先按[评分器安装说明](../for_score/benchmark_v1.7.6/README.md)安装两份 v1.7.6 ZIP，运行 `init_cases.py --verify`。再回到仓库根目录执行以下 PowerShell 命令。预览不接入模型，不需要单独的隔离运行库。
 
 ~~~powershell
 python -B -X utf8 core30/run.py preview 03
@@ -62,7 +62,18 @@ python -B -X utf8 core30/run.py start trial01
 
 --limit 1 只新启动一次，算作正式计划内的一次，不是免费探测。再次 start 跳过已有终态的记录。批次按板交错模型，串行计时。每次独立运行重新建立会话和工作区，每次有 3,600 秒；合成练习板用题面自带的短时限。计时从复制题面至收件，模型调用、格式转换、工具、自检均计入。控制器以 Windows Job 限制整棵进程树合计 8 GiB。模型每轮只能发一个动作，必须明确 submit 并完成签收。没有自动补交。
 
-若服务或执行环境报错，查看对应试次的 router.log、outcome.json 和 worker/summary.json。运行失败会保留，程序因服务或执行异常暂停后可继续未启动的试次。已启动但没有终态，或裁判报错时须先人工核对。不要删除记录重跑。改动了冻结的提示词、模型参数或执行代码后，另取批次名重新登记。框架不自动切换渠道，也不对状态未知的请求自动重发。
+若服务或执行环境报错，查看对应试次的 router.log、outcome.json 和 worker/summary.json。运行失败会保留，程序因服务或执行异常暂停后可继续未启动的试次。不要删除记录重跑。改动了冻结的提示词、模型参数或执行代码后，另取批次名重新登记。框架不自动切换渠道。
+
+**模型服务短时不可用。** 限流、过载、网关错误（HTTP 408、425、429、500、502 至 504、520 至 529）、断线或空回复时，框架把同一份请求再发一次，每轮最多补发 6 次，间隔 2、5、15、30、60、60 秒；服务给出 Retry-After 时取两者中较长的。等待算在本次 3,600 秒内，对所有模型相同。拒绝类错误（400、401、403、404）、模型不符和订阅额度用尽不重发。补发次数见 summary.json 的 retries。丢失的回复可能已经计费，因此有补发的试次用量标为下限。
+
+**裁判出错或电脑中途关机。** 这样的试次记为未判完，批次继续跑后面的，排名要等它们处理完。
+
+~~~powershell
+python -B -X utf8 core30/run.py rescore trial01
+python -B -X utf8 core30/run.py rescore trial01 --close "电脑断电"
+~~~
+
+第一条重判已收下的答卷，不请求模型。第二条把没有收到答卷、或评分器已失败至少两次的试次记为未完成（0 分）并写明原因。
 
 ## 查看结果
 
@@ -72,7 +83,7 @@ python -B -X utf8 core30/run.py analyze trial01
 python -B -X utf8 core30/run.py analyze trial01 --rescore
 ~~~
 
-输出根目录为 for_score/benchmark_v1.7.5/runs/c30_批次名/。冻结控制器要求每个计划的所有板共用重复编号，因此主测和复测分开签发。
+输出根目录为 for_score/benchmark_v1.7.6/runs/c30_批次名/。冻结控制器要求每个计划的所有板共用重复编号，因此主测和复测分开签发。
 
 | 路径 | 内容 |
 | --- | --- |

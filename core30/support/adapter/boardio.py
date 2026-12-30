@@ -39,6 +39,8 @@ def stats(board,spec):
     miss=sum(len(g)-1 for g in opens.values())
     return dict(tracks=tracks,vias=vias,unmet=miss,open_nets=sorted(opens),net_count=len(nets),pad_count=pads,link_progress=(1-miss/(pads-len(nets)))if pads>len(nets)else None,
         geometry=digest(sorted(geometry)),net_geometry={n:digest(sorted(q)) for n,q in per.items()},planar_mm=dict(length),WL_mm=sum(length.values()))
+# The largest finished boards need 150 to 300 s on one core. This limit only ends a KiCad that hangs. tools_env allows 1200 s for the whole call.
+DRC_S=900
 REQ=0
 def check(board,spec,name):
     global REQ
@@ -50,13 +52,16 @@ def check(board,spec,name):
         root=Path(os.environ['B2_RUNTIME']);temp=Path(os.environ['B2_TEMP'])
         assert root.samefile(D)and temp.samefile(WORK) and ac()
         for name0 in ['tmp','home']:(WORK/name0).mkdir(exist_ok=True)
+        # The model reads this report. Same language on every PC.
+        conf=WORK/'cfg/10.0/kicad_common.json';conf.parent.mkdir(parents=True,exist_ok=True)
+        settings=read(conf) if conf.exists() else {};settings.setdefault('system',{})['language']='English';save(conf,settings)
         env=dict(os.environ)
         env.update(PATH=';'.join([str(root/'bin'),str(Path(os.environ['SystemRoot'])/'System32')]),TEMP=str(temp/'tmp'),TMP=str(temp/'tmp'),TMPDIR=str(temp/'tmp'),
            KICAD_CONFIG_HOME=str(temp/'cfg'),HOME=str(temp/'home'),HOMEDRIVE=temp.drive,HOMEPATH='\\home',
            USERPROFILE=str(temp/'home'),APPDATA=str(temp/'roaming'),LOCALAPPDATA=str(temp/'local'),KICAD_THREADS='1',NUMBER_OF_PROCESSORS='1')
         start=time.monotonic();out=WORK/(tag+'.drc.json')
         log('native_start',index=n,name=name,submitted=sha(material))
-        run(tag,[root/'bin/kicad-cli.exe','pcb','drc','--refill-zones','--severity-all','--format','json','--units','mm','-o',out.name,material.name],115,env,crash_retry=True,cwd=temp)
+        run(tag,[root/'bin/kicad-cli.exe','pcb','drc','--refill-zones','--severity-all','--format','json','--units','mm','-o',out.name,material.name],DRC_S,env,crash_retry=True,cwd=temp)
         report=read(out);zz=report['violations'];missing=len(report['unconnected_items'])
         z.update(issues=dict(Counter(q['type']for q in zz)),error_types=dict(Counter(q['type']for q in zz if q['severity']=='error')),
           report_sha=sha(out),native_count=len(zz),native_open=missing,query=n,check_s=time.monotonic()-start)

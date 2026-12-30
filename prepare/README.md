@@ -1,5 +1,16 @@
 # 题库清洗与封版
 
+各版的做法不同。v1.7.4 从原题清洗得到，见下文。v1.7.5 只换版本，见 [v175](v175/seal.py)。v1.7.6 从已安装的 v1.7.5 生成，只按 [corrections.json](v176/corrections.json) 改 15 题：
+
+```powershell
+python -B prepare/v176/seal.py source                                          # 登记打分器指纹
+python -B prepare/v176/seal.py from175 ...\benchmark_v1.7.5\catalog release    # 套用改正、打成两个 ZIP 并登记摘要
+```
+
+清单写明每题的间距底线、出处，以及其他改动的位置、旧值和新值。旧值对不上就停下。空板、底板和豁免清单逐字节不变。
+
+## v1.7.4
+
 从已安装的 v1.7.3 题库生成 v1.7.4。127 题走同一套流程，没有按板写的特例。v1.7.3 目录只读。
 
 ```powershell
