@@ -1,0 +1,6 @@
+*.jar
+*.zip
+organizer.key
+__pycache__/
+.runs/
+docker/images.json
