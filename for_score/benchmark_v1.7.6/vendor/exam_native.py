@@ -6,8 +6,8 @@ from pathlib import Path
 EXTS=(".kicad_pro",".kicad_dru")
 import shutil
 import subprocess
-import sys
 import tempfile
+from common17 import find_kicad_cli
 
 def read(p):return json.loads(p.read_text(encoding="utf-8-sig"))
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -42,7 +42,7 @@ def item_roles(board,k):
 
 
 def native_report(src,rulebase,out,cli=None,include_warnings=False):
-    CLI=Path(cli or Path(sys.executable).with_name("kicad-cli.exe"))
+    CLI=find_kicad_cli(cli)
     import pcbnew as k
     from legacy_ids import normalize
     out.mkdir(exist_ok=True,parents=True)

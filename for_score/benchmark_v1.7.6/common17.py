@@ -13,8 +13,22 @@ HOME=BASE.parents[2]
 PARENT=BASE.parent
 CAT=BASE/'catalog'
 DB=BASE/'private'
-KPY=Path(os.environ.get('KPY','E:/KiCad/bin/python.exe'))
+KPY=Path(os.environ.get('KPY') or ('E:/KiCad/bin/python.exe' if os.name=='nt' else shutil.which('python3') or sys.executable))
 DEPS=Path(os.environ.get('HSBENCH_DEPS',BASE/'deps'))
+LINUX_LOCK_HINT='Run generate_linux_lock.py inside the Linux KiCad 10.0.6 container.'
+def platform_tag():
+    return 'windows' if os.name=='nt' else 'linux'
+def environment_lock_path():
+    return BASE/('environment_lock.json' if platform_tag()=='windows' else 'environment_lock.linux.json')
+def find_kicad_cli(cli=None):
+    if cli is not None:return Path(cli)
+    if os.environ.get('KICAD_CLI'):return Path(os.environ['KICAD_CLI'])
+    if os.name=='nt':return Path(sys.executable).with_name('kicad-cli.exe')
+    found=shutil.which('kicad-cli')
+    if found:return Path(found)
+    sibling=Path(sys.executable).with_name('kicad-cli')
+    if sibling.is_file() and os.access(sibling,os.X_OK):return sibling
+    raise ValueError('kicad-cli not found. Set KICAD_CLI or add KiCad 10.0.6 to PATH.')
 CORE=('Pair-Skew','UCL-Max','DQ-Mar','CA-Mar','Ref-Max','XT-L')
 DOMAINS={'differential':CORE[:2],'bus':CORE[2:4],'geometry':CORE[4:]}
 STATUSES=('PASS','FAIL','UNKNOWN','NOT_APPLICABLE')
@@ -108,8 +122,14 @@ def opened(what,obj):
             hmac.compare_digest(sign(what,obj['record']),obj['signature']),'invalid '+what+' signature')
     return obj['record']
 def engine_sha():
-    src=[BASE/p for p in ['common17.py','tof_dq.py','design17.py','protocol.py','geometry.py','multipath.py','coupling.py','disclosure.py','evaluate17.py','native17.py','config.json','environment_lock.json','human_gap.py','tournament.py','bench.py','newcase.py','adoption.py']]
-    return digest({p.relative_to(BASE).as_posix():sha(p) for p in [*src,*sorted(VENDOR.glob('*.py'))]})
+    lock=environment_lock_path()
+    if platform_tag()=='linux':
+        require(lock.is_file(),f'Missing {lock.name}. {LINUX_LOCK_HINT}')
+    # engine_locks.json stores the expected digest and cannot itself be part of it.
+    src=[BASE/p for p in ['common17.py','tof_dq.py','design17.py','protocol.py','geometry.py','multipath.py','coupling.py','disclosure.py',
+                         'evaluate17.py','native17.py','config.json','human_gap.py','tournament.py','bench.py','newcase.py','adoption.py',
+                         'init_cases.py','generate_linux_lock.py']]
+    return digest({p.relative_to(BASE).as_posix():sha(p) for p in [*src,lock,*sorted(VENDOR.glob('*.py'))]})
 def task_files(p):
     return {f.relative_to(p).as_posix():sha(f)for s in ['exam','fixed'] for f in sorted((p/s).rglob('*')) if f.is_file()}
 def freeze_task(p,board_id,human_sha=None,hold=False):
@@ -126,10 +146,11 @@ def verify_task(folder):
 def configure(work):
     folder=dest(Path(work)/'runtime'/'tmpdir').parent
     folder.mkdir(exist_ok=True)
-    # The waiver check reads KiCad's report texts. Fix their language here, so that the Windows region does not matter.
+    # Waiver parsing requires English KiCad reports regardless of the host locale.
     dump(folder/'10.0/kicad_common.json',{'system':{'language':KICAD_LANGUAGE}})
     os.environ.update(KICAD_CONFIG_HOME=str(folder),TEMP=str(folder),TMP=str(folder),TMPDIR=str(folder),OPENBLAS_NUM_THREADS='1',
-                      OMP_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1')
+                      OMP_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',
+                      LC_ALL='C.UTF-8',LANG='C.UTF-8',LANGUAGE='en_US:en')
     import tempfile
     tempfile.tempdir=str(folder)
     sys.path.insert(0,str(DEPS))

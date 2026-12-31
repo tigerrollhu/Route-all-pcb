@@ -162,7 +162,7 @@ def uncoupled_probe(folder,job,spec,b):
         temp=Path(td)/'input.kicad_pcb'
         shutil.copyfile(src,temp);shutil.copyfile(pro,temp.with_suffix('.kicad_pro'))
         temp.with_suffix('.kicad_dru').write_text(changed,encoding='utf-8')
-        cli=Path(sys.executable).with_name('kicad-cli.exe')
+        cli=find_kicad_cli()
         with (job/'native/uncoupled.log').open('wb') as log:
             subprocess.run([str(cli),'pcb','drc','--refill-zones','--format','json','--severity-all','--units','mm','-o',str(dest),str(temp)],
                            cwd=td,check=True,stdout=log,stderr=log,timeout=3600)

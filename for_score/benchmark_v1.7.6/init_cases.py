@@ -5,16 +5,27 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-from common17 import (BASE, CAT, DB, VERSION, digest, dump, engine_sha,
+from common17 import (BASE, CAT, DB, LINUX_LOCK_HINT, VERSION, digest, dump, engine_sha,
                       freeze_task, opened, parse, private_key, read, require,
-                      safe_id, seal, sha, task_files, verify_task)
+                      platform_tag, safe_id, seal, sha, task_files, verify_task)
 
-ENGINE = "56307365a2899ffd155950dcd9b321791b58c6a104b94f1612fa4970a9a84506"
+ENGINE_LOCKS = BASE / "engine_locks.json"
 DEMO = "7a655da724eff8f1182d853c06b76420b23c1db22b6d88bdcb7434be71991171"
 EXAMS = "75419263af1195da1144438c2c8cc629309f2acaba9ff80e70cb3974fb321492"
 FIXED = "1ee54d9bdf54cb1d97b393c4c6996821f8a2548dab5a408806d53fb128e2f696"
 EXAMPLE = BASE / "examples/compiled"
 PROJECT = ("input.kicad_pcb", "input.kicad_pro", "input.kicad_dru")
+
+
+def verify_engine():
+    actual = engine_sha()
+    platform = platform_tag()
+    expected = read(ENGINE_LOCKS).get(platform) if ENGINE_LOCKS.is_file() else None
+    if platform == "linux":
+        require(expected, f"Linux engine hash is unset. {LINUX_LOCK_HINT}")
+        require(actual == expected, f"Linux engine hash mismatch. Check source and lock files. {LINUX_LOCK_HINT}")
+    else:
+        require(actual == expected, "Scoring source changed. Check line endings and version.")
 
 
 def register(folder, human_sha, task_sha):
@@ -66,7 +77,7 @@ if __name__ == "__main__":
     mode.add_argument("--install", nargs=2, type=Path, metavar=("TASKS_ZIP", "SCORING_ZIP"))
     mode.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    require(engine_sha() == ENGINE, "Scoring source changed. Check line endings and version.")
+    verify_engine()
     if args.verify:
         require(verify_task(EXAMPLE)[2] == DEMO, "Example mismatch")
     else:
