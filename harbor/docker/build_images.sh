@@ -57,7 +57,7 @@ cp -r "$v/wheels" "$a/"
 fetch 9aa8e9d2298ab68c600bd6fb86a6c13bce11a4eca1ba9b39d79fa021755d7c37 \
     https://nodejs.org/dist/v22.22.0/node-v22.22.0-linux-x64.tar.xz "$a/node.tar.xz"
 cp "$jar" "$a/freerouting-2.6.0.jar"
-cp harbor/tools/{pcb_drc,pcb_freerouting,pcb_time}.py "$a/tools/"
+cp harbor/tools/{pcb_drc,pcb_freerouting,pcb_time,gateway_bridge}.py "$a/tools/"
 cp harbor/pi_extension/{submit_pcb.ts,client.mjs,submit-pcb} "$a/pi_extension/"
 s=for_score/benchmark_v1.7.6
 cp "$s"/*.py "$s"/{config,engine_locks,environment_lock}.json "$v/scorer/"

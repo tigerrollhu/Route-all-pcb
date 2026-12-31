@@ -89,6 +89,8 @@ class Intake:
             receipt = dict(**self.start, end_ns=end, elapsed_s=delta / 1e9, submitted_sha=sha.hexdigest())
             publish(self.slot / "clock.json", c.seal("timed_authorization", receipt))
             self.receipt = receipt
+            if self.on_submitted:
+                self.on_submitted(receipt)
             return 200, {k: receipt[k] for k in ("attempt_id", "submitted_sha", "elapsed_s")}
         finally:
             tmp.unlink(missing_ok=True)
@@ -138,11 +140,7 @@ class Handler(BaseHTTPRequestHandler):
         except (OSError, ValueError):
             self.reply(500, {"error": "organizer intake failure"})
             raise
-        try:
-            self.reply(code, body)
-        finally:
-            if code == 200 and intake.on_submitted:
-                intake.on_submitted(intake.receipt)
+        self.reply(code, body)
 
 
 def listen(intake, address):

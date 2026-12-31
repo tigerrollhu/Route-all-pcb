@@ -1,4 +1,51 @@
-# WP2 离线验收与运行约定
+# PCB Benchmark v1.8 · Harbor 试跑
+
+## WP3 端到端验收
+
+在 WSL2 Ubuntu 仓库根目录使用 Harbor 0.32.0 所在虚拟环境。两个镜像均须已按下文构建，构建生成的 `harbor/docker/images.json` 是本机摘要清单。将两个原始 ZIP 放入 `harbor/.runs/downloads/`，也可显式传入 `--exams`、`--fixed`。合成题不依赖 ZIP。以下前两组命令离线运行。
+
+```bash
+P="$HOME/.local/share/uv/tools/harbor/bin/python"
+"$P" -B harbor/tests/test_wp3.py -v
+"$P" -B harbor/tests/pi_transports.py
+
+"$P" -B harbor/build_tasks.py --subset wave1 --output harbor/.runs/public-wave1
+```
+
+构建器支持 `synthetic`、`wave1`、`core30`、`full127`，用 `--case 70` 等参数限制到集合内的一题。真实题先检查归档 SHA-256、127 个字符串 ID 和成员摘要，再由可信裁判内原有的 `init_cases.register` 核对所选题的完整 task_sha。合成题只修改测试副本的时间预算并重新签名。每次运行创建新目录和新计划，禁止覆盖已有计划。以下探测和两次试跑都消耗订阅额度。
+
+```bash
+"$P" -B harbor/gateway/server.py --probe gpt-6.2-sol
+"$P" -B harbor/run_trial.py --subset synthetic --run harbor/.runs/wp3-live/synthetic
+"$P" -B harbor/run_trial.py --subset wave1 --case 70 --run harbor/.runs/wp3-live/board70
+"$P" -B harbor/reconcile.py harbor/.runs/wp3-live/board70
+```
+
+直接使用 Harbor 的 `Trial.create` 和 `Trial.run`。任务声明独立裁判镜像和内置测试脚本。需用本控制器提供签名计划、试次及只读挂载，通用的 `harbor run -p` 缺少这些组织端输入。Harbor 默认 Docker 网络策略可使用辅助容器，本适配环境用 Docker 的 `--network=none`，按摘要启动镜像，校验实际网络、cgroup 上限和交换空间。仅将空题面目录和两个独立 socket 只读挂入作答容器。计时开始后才复制四份公开文件。Linux 共享内存临时存放 Unix socket，退出时清理。每个任务从空会话开始，关闭 Pi 自动压缩和自动重试。每个计划使用一个种子，默认 7，按题串行。
+
+订阅模式默认 `--mode openai-codex --model gpt-6.2-sol --effort medium`。宿主机网关独占读取 Windows 用户的 Codex 登录文件，沿用宿主机 HTTPS 代理。遇到 401 才尝试一次 OAuth 刷新，刷新结果仅保存在内存中，不写回登录文件。Pi 端使用 Responses 客户端加临时 bearer，网关将初始系统消息转换成 Codex instructions。只允许登记的模型，`--alias` 映射到同一个上游 ID，`--snapshot` 登记可接受的返回 ID。禁止上游搜索、外部文件和转发地址。TCP 监听仅供隔离网络部署调用 `gateway.server.listen(gateway, (host, port))`，主流程使用 Unix socket。
+
+| 其他模式 | 仅宿主机读取的环境变量 |
+| --- | --- |
+| `openai-responses`、`openai-completions` | `OPENAI_API_KEY` |
+| `anthropic-messages` | `ANTHROPIC_API_KEY` |
+| `google-generative-ai` | `GEMINI_API_KEY` |
+
+使用其他模式时需明确选用支持该协议和推理设置的型号。离线传输测试只检查 Pi 实际请求是否能通过网关校验，不代表对应服务商完成了实付推理。上游事件逐条检查后整轮返回，未知用量保留 null。输入包含缓存读取，输出包含推理，不重复相加。订阅缺少价格时保留 Harbor 的空费用。工具和 Pi 目前共享容器用户，不能据此证明同用户脚本绝无额外请求。审计与 Pi 调用数、型号或用量不符时停止入榜。
+
+| 试跑目录内的路径 | 内容 |
+| --- | --- |
+| `frozen.json`、`plan/plan.json` | 题面和镜像摘要、预算、模型配置、绑定配置摘要的签名计划 |
+| `tasks/<id>/`、`catalog/<id>/` | Harbor 公开任务和组织端独立签名的评分题目 |
+| `control/<id>/` | 审计日志、签名的实际镜像与资源记录、计时后提供的公开题面 |
+| `trials/pcb-<id>/agent/` | prompt.md、pi.txt、pi/sessions/session.jsonl、官方 ATIF-v1.7 trajectory.json |
+| `trials/pcb-<id>/` | Harbor config、lock、result 和 verifier/reward.json。完整 reward 保留状态和答卷摘要，Harbor 结果只接收数值字段 |
+| `plan/attempts/pi/<id>/<seed>/` | start.json、clock.json、intake.kicad_pcb、outcome.json、evaluation.log 及 score/ 完整证据 |
+| `plan/`、`reconciliation.json` | 原程序生成的 paper.csv、leaderboard.csv、pairs.csv、ranking.json 和独立签名对账结果 |
+
+单方法计划没有成对比较。原 paper.csv 是聚合表，按签名计划、排名槽位和原程序的 vector、macro 核对，不向原表添加哈希列。发生异常时保留原目录，先排查网关和裁判证据。已签收的稿件只能原稿重判，不能再从草稿目录选稿。不要公开整个运行目录，其中包含组织端签名材料及私有评分题目。
+
+## WP2 离线验收与运行约定
 
 在 WSL2 Ubuntu 的仓库根目录运行。需要 Linux Docker Engine、BuildKit、cgroup v2、Python 3.11+、curl 和本地 Freerouting 2.6.0 JAR。构建会下载依赖，验收阶段不调用模型。
 
