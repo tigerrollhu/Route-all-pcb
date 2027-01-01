@@ -1,0 +1,8 @@
+#!/usr/bin/env node
+import("./client.mjs").then(async ({ submit }) => {
+  if (process.argv.length !== 3) throw new Error("Usage: submit-pcb /work/answer.kicad_pcb");
+  console.log(JSON.stringify(await submit(process.argv[2])));
+}).catch((error) => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

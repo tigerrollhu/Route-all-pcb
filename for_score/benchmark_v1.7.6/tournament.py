@@ -1,7 +1,8 @@
 """Trusted organiser plans, supervised local runner and one HS-Score leaderboard."""
 from __future__ import annotations
 from common17 import *
-import subprocess,itertools,uuid
+import signal,subprocess,itertools,uuid
+from contextlib import suppress
 from evaluate17 import verify
 from protocol import temporal
 from design17 import scored_a
@@ -41,6 +42,24 @@ def plan_data(folder):
 def slot(folder,m,i,seed):
     return folder/'attempts'/safe_id(m)/safe_id(i)/str(seed)
 def run_router(cmd,work,env,log,timeout,memory_mib):
+    if os.name=='nt':
+        return _run_router_windows(cmd,work,env,log,timeout,memory_mib)
+    # Linux memory limits belong to the container cgroup. Reserve a session for timeout cleanup.
+    p=subprocess.Popen(cmd,cwd=str(work),env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True)
+    try:
+        return p.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        with suppress(ProcessLookupError):
+            os.killpg(p.pid,signal.SIGTERM)
+        with suppress(subprocess.TimeoutExpired):
+            p.wait(timeout=5)
+        # The leader may have exited while a descendant ignored SIGTERM.
+        with suppress(ProcessLookupError):
+            os.killpg(p.pid,signal.SIGKILL)
+        p.wait()
+        raise
+
+def _run_router_windows(cmd,work,env,log,timeout,memory_mib):
     """Start suspended so descendants cannot escape the slot's Windows Job limit."""
     import pywintypes
     import msvcrt,win32job as job,win32process as proc,win32event,win32api,win32con
@@ -100,7 +119,11 @@ def run_slot(folder,method,case_id,seed):
     target=work/'output.kicad_pcb'
     cmd=[s.replace('{exam}',str(work/'exam/input.kicad_pcb')).replace('{task}',str(work/'exam/challenge.json'))
          .replace('{output}',str(target)).replace('{seed}',str(seed)).replace('{root}',str(BASE)) for s in method['command']]
-    env={k:v for k,v in os.environ.items() if k.upper() in {'PATH','SYSTEMROOT','WINDIR','PATHEXT','COMSPEC','LOCALAPPDATA','USERPROFILE'}}
+    if os.name=='nt':
+        env={k:v for k,v in os.environ.items() if k.upper() in {'PATH','SYSTEMROOT','WINDIR','PATHEXT','COMSPEC','LOCALAPPDATA','USERPROFILE'}}
+    else:
+        allowed={'PATH','HOME','LANG','LC_ALL','LD_LIBRARY_PATH','DISPLAY','XDG_RUNTIME_DIR','KICAD_CLI','KPY','HSBENCH_DEPS'}
+        env={k:v for k,v in os.environ.items() if k in allowed}
     env.update(TMP=str(work),TEMP=str(work),KICAD_CONFIG_HOME=str(work/'config'),PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
     info=dict(id=case_id,board_id=board['board_id'],task_sha=board['task_sha'],attempt_id=uuid.uuid4().hex,plan_sha=digest(plan),
               method=method['name'],seed=seed,budget_s=board['budget_s'],memory_limit_mib=board['memory_limit_mib'],kind='timed',origin='controller',rankable=True,

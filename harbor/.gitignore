@@ -1,0 +1,8 @@
+*.jar
+*.zip
+*.key
+*.pem
+auth.json
+__pycache__/
+.runs/
+docker/images.json

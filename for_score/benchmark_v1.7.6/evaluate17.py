@@ -26,7 +26,7 @@ def execute(folder,pcb,job,ticket):
     source_version=engine_sha()
     from native17 import drc_and_board
     from runtime_id import runtime_lock
-    require(runtime_lock()==read(BASE/'environment_lock.json'),'unapproved KiCad runtime')
+    require(runtime_lock()==read(environment_lock_path()),'unapproved KiCad runtime')
     from geometry import calculate
     b,l1,errors=drc_and_board(Path(folder).resolve(),saved,job,spec,ticket['kind'])
     middle=time.monotonic()
