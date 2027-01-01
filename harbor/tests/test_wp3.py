@@ -1,9 +1,11 @@
 """No subscriptions, credentials, internet or Docker needed."""
+import base64
 import copy
 import hashlib
 import http.client
 import json
 from pathlib import Path
+import struct
 import sys
 import tempfile
 import threading
@@ -12,11 +14,12 @@ import tomllib
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
+import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_tasks as builder
 from gateway import server as gw
-from reconcile import calls
+from reconcile import calls, check_calls
 
 CONFIG = dict(mode="openai-codex", model="test-model", effort="medium", snapshots=["test-snapshot"],
               context=40960, max_output=16384, compaction=gw.COMPACTION,
@@ -132,7 +135,10 @@ class GatewayTests(unittest.TestCase):
     def test_search_remote_tools_and_files(self):
         for tool in ("web_search", "web_search_preview", "mcp", "file_search", "code_interpreter"):
             self.assertEqual(self.send(dict(BODY, tools=BODY["tools"] + [{"type": tool}])), 400)
-        self.assertEqual(self.send(dict(BODY, input=[{"image_url": "https://example.invalid"}])), 400)
+        for ref in ({"image_url": "https://example.invalid"}, {"image_url": "http://example.invalid"},
+                    {"file_id": "file-test"}, {"file_url": "https://example.invalid"}):
+            self.assertEqual(self.send(dict(BODY, input=[{"role": "user", "content": [ref]}])), 400)
+            self.assertEqual(self.audit()[-1]["blocked_reason"], "remote")
         self.assertEqual(self.send(dict(BODY, previous_response_id="external")), 400)
         self.assertIsNone(self.fake.forwarded)
 
@@ -264,6 +270,61 @@ class GatewayTests(unittest.TestCase):
                 raw.setdefault("tools", []).append({"type": "web_search"})
                 with self.assertRaises(ValueError):
                     gw.prepare(raw, cfg, "session")
+
+    def test_check_calls_scans_binary_images(self):
+        def chunk(kind, data):
+            return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+        def png(comment):
+            return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 0, 0, 0, 0))
+                    + chunk(b"tEXt", b"Comment\0" + comment) + chunk(b"IDAT", zlib.compress(b"\0\0"))
+                    + chunk(b"IEND", b""))
+
+        root = self.folder
+        control, trial = root / "control/70", root / "trials/pcb-70"
+        agent = trial / "agent"
+        for folder in (control, agent / "pi/sessions", agent / "images", root / "tasks/70"):
+            folder.mkdir(parents=True)
+        self.enterContext(patch.object(builder.c, "DB", root))
+        (root / "organizer.key").write_bytes(bytes(32))
+        self.gateway.audit = control / "gateway_audit.jsonl"
+        self.assertEqual(self.send(), 200)
+        runtime = dict(audit_sha=builder.c.sha(self.gateway.audit), revoked=True)
+        (control / "runtime.json").write_text(json.dumps(builder.c.seal("runtime", runtime)))
+        (agent / "prompt.md").write_text("test")
+        (root / "tasks/70/instruction.md").write_text("test")
+        image = agent / "images/pi_image_1.png"
+        image.write_bytes(png(b"board view"))
+        usage = dict(input=2, output=2, cacheRead=3, cacheWrite=0, totalTokens=7)
+        messages = [dict(role="system", content="test system", sections={}, toolsAdded=BODY["tools"]),
+                    BODY["input"][1],
+                    dict(role="assistant", model="test-model", provider="harbor-endpoint", thinkingLevel="medium",
+                         content=[dict(type="toolCall", name="read")], usage=usage),
+                    dict(role="toolResult", toolName="read", content=[dict(type="image", mimeType="image/png",
+                         data=base64.b64encode(image.read_bytes()).decode())])]
+        session = [dict(type="model_change", modelId="test-model"), dict(type="thinking_level_change", thinkingLevel="medium")]
+        session.extend(dict(type="message", id=str(i), message=m) for i, m in enumerate(messages))
+        (agent / "pi/sessions/session.jsonl").write_text("\n".join(map(json.dumps, session)))
+        (agent / "pi.txt").write_text("\n".join(json.dumps(dict(type="message_end", message=m)) for m in messages))
+        part = dict(type="image", source=dict(media_type="image/png", path="images/pi_image_1.png"))
+        step = dict(source="agent", model_name="harbor-endpoint/test-model", llm_call_count=1,
+                    extra=dict(pi_event_id="2"), tool_calls=[dict(function_name="read")],
+                    observation=dict(results=[dict(content=[part])]),
+                    metrics=dict(prompt_tokens=5, completion_tokens=2, cached_tokens=3,
+                                 extra=dict(cache_write_tokens=0, reasoning_tokens=0, pi_total_tokens=7)))
+        trace = dict(schema_version="ATIF-v1.7", agent=dict(version="1.3.0"), steps=[step],
+                     final_metrics=dict(total_prompt_tokens=5, total_completion_tokens=2, total_cached_tokens=3))
+        (agent / "trajectory.json").write_text(json.dumps(trace))
+        result = dict(exception_info=None, verifier_environment_mode="separate", agent_info=dict(version="1.3.0"),
+                      agent_result=dict(n_input_tokens=5, n_output_tokens=2, n_cache_tokens=3))
+        (trial / "result.json").write_text(json.dumps(result))
+
+        self.assertEqual(check_calls(root, "70", CONFIG, submitted=False)["used"], ["read"])
+        for secret in (b"\xffsk-fixture", b"Bearer fixture", b"access_token=fixture"):
+            with self.subTest(secret=secret):
+                image.write_bytes(png(secret))
+                with self.assertRaisesRegex(ValueError, "sensitive log content"):
+                    check_calls(root, "70", CONFIG, submitted=False)
 
     def test_call_reconciliation_and_drift(self):
         for body in (BODY, SUMMARY, BODY):

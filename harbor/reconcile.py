@@ -135,7 +135,12 @@ def check_calls(root, case, cfg, submitted=True):
     c.require(runtime["audit_sha"] == c.sha(audit) and runtime["revoked"], "invalid gateway evidence")
     for path in [audit, *trial.rglob("*")]:
         if path.is_file():
-            data = path.read_text(encoding="utf8").replace('"apiKey": "$PCB_GATEWAY_TOKEN"', "")
+            raw = path.read_bytes()
+            try:
+                data = raw.decode("utf8").replace('"apiKey": "$PCB_GATEWAY_TOKEN"', "")
+            except UnicodeDecodeError:
+                # Scan binary artifacts too. Preserve high bytes as non-word boundaries for ASCII tokens.
+                data = raw.decode("ascii", errors="surrogateescape")
             c.require(redact(data) == data, "sensitive log content")
     agent = trial / "agent"
     trajectory = c.read(agent / "trajectory.json")
