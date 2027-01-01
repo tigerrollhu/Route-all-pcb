@@ -6,7 +6,7 @@ from harbor.agents.installed.pi import Pi, _PI_LOG_FILTER
 from harbor.verifier.verifier import Verifier
 
 from attempt import c
-from gateway.server import TOOLS
+from gateway.server import COMPACTION, TOOLS, validate_context
 
 FLAGS = ("--offline --no-extensions --no-mcp --no-skills --no-prompt-templates --no-context-files "
          "-e /opt/pcb-tools/pi_extensions/submit_pcb.ts --tools " + ",".join(TOOLS))
@@ -14,6 +14,7 @@ CONFIG = "/tmp/harbor-pi-agent"
 
 
 def models(config):
+    validate_context(config["context"])
     # The built-in Codex client extracts a real account claim from the bearer.
     # Use the wire-compatible Responses client with a disposable bearer instead.
     mode = config["mode"]
@@ -43,6 +44,8 @@ class PcbPi(Pi):
         cfg = slot.config
         c.require(self.model_name == "harbor-endpoint/" + cfg["model"]
                   and self.options.reasoning_effort == cfg["effort"], "agent config drift")
+        c.require(cfg["compaction"] == COMPACTION and cfg["retry"] is False, "Pi settings drift")
+        settings = {"retry": {"enabled": False}, "compaction": cfg["compaction"]}
         (self.logs_dir / "prompt.md").write_text(instruction, encoding="utf8")
         session = self.environment_logs_dir / self._SESSIONS_DIRECTORY
         log = self.environment_logs_dir / self._OUTPUT_FILENAME
@@ -51,7 +54,7 @@ test ! -e {CONFIG}
 mkdir -m 700 {CONFIG}
 mkdir -p {session}
 printf %s {shlex.quote(json.dumps(models(cfg)))} > {CONFIG}/models.json
-printf %s '{{"retry":{{"enabled":false}},"compaction":{{"enabled":false}}}}' > {CONFIG}/settings.json
+printf %s {shlex.quote(json.dumps(settings))} > {CONFIG}/settings.json
 test "$(ls /sys/class/net)" = lo
 test ! -w /exam
 test -z "$(ls -A /exam)"

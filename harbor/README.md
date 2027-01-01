@@ -12,16 +12,20 @@ P="$HOME/.local/share/uv/tools/harbor/bin/python"
 "$P" -B harbor/build_tasks.py --subset wave1 --output harbor/.runs/public-wave1
 ```
 
+`pi_transports.py` 先检查五种 Pi 传输，再用本地模拟上游、真实 Pi 容器和独立裁判跑两次合成题，分别验证阈值压缩和 HTTP 400 恢复。证据保存在 `harbor/.runs/pi-smoke-*/trial/`。测试不读取订阅登录文件，模拟用量只用于验证记账。
+
 构建器支持 `synthetic`、`wave1`、`core30`、`full127`，用 `--case 70` 等参数限制到集合内的一题。真实题先检查归档 SHA-256、127 个字符串 ID 和成员摘要，再由可信裁判内原有的 `init_cases.register` 核对所选题的完整 task_sha。合成题只修改测试副本的时间预算并重新签名。每次运行创建新目录和新计划，禁止覆盖已有计划。以下探测和两次试跑都消耗订阅额度。
+
+每次启动必须用 `--context` 声明该模型在所选上游的原生上下文长度，最低 40960 tokens。请先按模型规格设置 `NATIVE_CONTEXT`。控制器不猜测窗口大小。所有模型统一启用 Pi 1.3.0 自动压缩，固定 `reserveTokens=16384`、`keepRecentTokens=20000`，关闭自动重试。压缩使用同一被测模型、推理档位和宿主网关，耗时及用量计入同一 3600 秒试次。详见[压缩与对账协议](docs/PCB-Benchmark-v1.8-Harbor-Pi.md)。
 
 ```bash
 "$P" -B harbor/gateway/server.py --probe gpt-6.2-sol
-"$P" -B harbor/run_trial.py --subset synthetic --run harbor/.runs/wp3-live/synthetic
-"$P" -B harbor/run_trial.py --subset wave1 --case 70 --run harbor/.runs/wp3-live/board70
+"$P" -B harbor/run_trial.py --context "${NATIVE_CONTEXT:?set the native model window}" --subset synthetic --run harbor/.runs/wp3-live/synthetic
+"$P" -B harbor/run_trial.py --context "${NATIVE_CONTEXT:?set the native model window}" --subset wave1 --case 70 --run harbor/.runs/wp3-live/board70
 "$P" -B harbor/reconcile.py harbor/.runs/wp3-live/board70
 ```
 
-直接使用 Harbor 的 `Trial.create` 和 `Trial.run`。任务声明独立裁判镜像和内置测试脚本。需用本控制器提供签名计划、试次及只读挂载，通用的 `harbor run -p` 缺少这些组织端输入。Harbor 默认 Docker 网络策略可使用辅助容器，本适配环境用 Docker 的 `--network=none`，按摘要启动镜像，校验实际网络、cgroup 上限和交换空间。仅将空题面目录和两个独立 socket 只读挂入作答容器。计时开始后才复制四份公开文件。Linux 共享内存临时存放 Unix socket，退出时清理。每个任务从空会话开始，关闭 Pi 自动压缩和自动重试。每个计划使用一个种子，默认 7，按题串行。
+直接使用 Harbor 的 `Trial.create` 和 `Trial.run`。任务声明独立裁判镜像和内置测试脚本。需用本控制器提供签名计划、试次及只读挂载，通用的 `harbor run -p` 缺少这些组织端输入。Harbor 默认 Docker 网络策略可使用辅助容器，本适配环境用 Docker 的 `--network=none`，按摘要启动镜像，校验实际网络、cgroup 上限和交换空间。仅将空题面目录和两个独立 socket 只读挂入作答容器。计时开始后才复制四份公开文件。Linux 共享内存临时存放 Unix socket，退出时清理。每个任务从空会话开始。每个计划使用一个种子，默认 7，按题串行。
 
 订阅模式默认 `--mode openai-codex --model gpt-6.2-sol --effort medium`。宿主机网关独占读取 Windows 用户的 Codex 登录文件，沿用宿主机 HTTPS 代理。遇到 401 才尝试一次 OAuth 刷新，刷新结果仅保存在内存中，不写回登录文件。Pi 端使用 Responses 客户端加临时 bearer，网关将初始系统消息转换成 Codex instructions。只允许登记的模型，`--alias` 映射到同一个上游 ID，`--snapshot` 登记可接受的返回 ID。禁止上游搜索、外部文件和转发地址。TCP 监听仅供隔离网络部署调用 `gateway.server.listen(gateway, (host, port))`，主流程使用 Unix socket。
 

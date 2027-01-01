@@ -19,9 +19,38 @@ from gateway import server as gw
 from reconcile import calls
 
 CONFIG = dict(mode="openai-codex", model="test-model", effort="medium", snapshots=["test-snapshot"],
+              context=40960, max_output=16384, compaction=gw.COMPACTION,
               aliases=["test-alias"])
-BODY = dict(model="test-model", input=[dict(role="developer", content="test system")],
+BODY = dict(model="test-model", input=[dict(role="developer", content="test system"),
+                                      dict(role="user", content=[dict(type="input_text", text="test")])],
+            stream=True, store=False, max_output_tokens=16384, reasoning=dict(effort="medium", summary="auto"),
+            include=["reasoning.encrypted_content"], prompt_cache_key="local-key",
             tools=[dict(type="function", name=name, parameters={}) for name in gw.TOOLS])
+SYSTEM = """You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.
+
+Do NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary."""
+PREFIX = """# Conversation
+[User]: Test.
+
+# Instructions
+The messages above are earlier context from an ongoing conversation. Later messages are stored separately and do not need to be reconstructed.
+
+Create a concise checkpoint of the user's request and the progress shown above. This checkpoint will be placed before the later messages so the conversation can continue with the necessary context.
+
+## Original Request
+[What did the user ask for?]
+
+## Progress So Far
+- [Key decisions and work completed in these messages]
+
+## Context Needed to Continue
+- [Information from these messages needed to understand the later work]
+
+Only summarize information explicitly present above. Do not infer or recreate later messages."""
+SUMMARY = dict(model="test-model", stream=True, store=False, max_output_tokens=8192,
+               reasoning=BODY["reasoning"], include=BODY["include"],
+               input=[dict(role="developer", content=SYSTEM),
+                      dict(role="user", content=[dict(type="input_text", text=PREFIX)])])
 
 
 def setUpModule():
@@ -30,10 +59,14 @@ def setUpModule():
 
 class MockResponse:
     status_code = 200
+    tokens = 5
+
+    def iter_bytes(self):
+        yield b'{"error":{"code":"context_length_exceeded","message":"secret-fixture-value"}}'
 
     def iter_lines(self):
         yield "data: " + json.dumps(dict(type="response.completed", response=dict(
-            model=self.model, usage=dict(input_tokens=5, output_tokens=2, input_tokens_details={"cached_tokens": 3}))))
+            model=self.model, usage=dict(input_tokens=self.tokens, output_tokens=2, input_tokens_details={"cached_tokens": 3}))))
         yield ""
 
 
@@ -53,9 +86,10 @@ class Fake:
 
 class GatewayTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.object(gw, "AGENT_SHA", hashlib.sha256(b"test system").hexdigest()))
         self.folder = Path(self.enterContext(tempfile.TemporaryDirectory(dir=builder.RUNS)))
         self.fake = Fake()
-        self.gateway = gw.Gateway(CONFIG, self.folder / "audit", self.fake)
+        self.gateway = gw.Gateway(CONFIG.copy(), self.folder / "audit", self.fake)
         self.gateway.deadline = time.perf_counter_ns() + 30 * 10**9
         self.server = self.enterContext(gw.listen(self.gateway, ("127.0.0.1", 0)))
         threading.Thread(target=self.server.serve_forever, args=(0.01,), daemon=True).start()
@@ -66,6 +100,7 @@ class GatewayTests(unittest.TestCase):
         conn.request("POST", path, json.dumps(body), {"Authorization": "Bearer " + (token or self.gateway.token)})
         response = conn.getresponse()
         data = response.read()
+        self.response = data
         conn.close()
         self.assertNotIn(self.fake.credentials["access_token"].encode(), data)
         return response.status
@@ -113,6 +148,74 @@ class GatewayTests(unittest.TestCase):
         self.assertEqual(row["tools"], list(gw.TOOLS))
         self.assertEqual(row["usage"], dict(input=5, output=2, cached=3, reasoning=None))
         self.assertEqual(row["returned_model"], "test-snapshot")
+        self.assertEqual(row["kind"], "turn")
+        self.assertFalse(row["context_exceeded"])
+        self.assertEqual(self.fake.forwarded["prompt_cache_key"], self.fake.session)
+
+    def test_native_context(self):
+        self.assertEqual(gw.validate_context(40960), 40960)
+        for value in (0, -1, 32768, True, 40959):
+            with self.assertRaises(ValueError):
+                gw.validate_context(value)
+        large = copy.deepcopy(BODY)
+        large["input"][1]["content"][0]["text"] = "x" * (17 * CONFIG["context"])
+        self.assertEqual(self.send(large), 400)
+        self.assertIsNone(self.fake.forwarded)
+        self.assertEqual(self.audit()[0]["blocked_reason"], "context_preflight")
+        with patch.object(MockResponse, "tokens", CONFIG["context"]):
+            self.assertEqual(self.send(), 200)
+        for body in (BODY, SUMMARY):
+            with patch.object(MockResponse, "tokens", CONFIG["context"] + 1):
+                self.assertEqual(self.send(body), 400)
+            row = self.audit()[-1]
+            self.assertEqual(row["usage"]["input"], CONFIG["context"] + 1)
+            self.assertTrue(row["context_exceeded"])
+            self.assertEqual(row["upstream_status"], 200)
+        with patch.object(MockResponse, "tokens", None):
+            self.assertEqual(self.send(), 502)
+        self.assertEqual(self.audit()[-1]["blocked_reason"], "missing_usage")
+
+    def test_redacted_overflow(self):
+        with patch.object(MockResponse, "status_code", 400):
+            self.assertEqual(self.send(), 400)
+        self.assertIn(b"context_length_exceeded", self.response)
+        row, = self.audit()
+        self.assertEqual(row["blocked_reason"], "upstream_context_overflow")
+        self.assertFalse(row["context_exceeded"])
+        self.assertIsNone(row["usage"]["input"])
+        with patch.object(MockResponse, "status_code", 400), patch.object(
+                MockResponse, "iter_bytes", return_value=[b"secret-fixture-value"]):
+            self.assertEqual(self.send(), 400)
+        self.assertEqual(self.audit()[-1]["blocked_reason"], "upstream")
+        self.assertNotIn(b"context_length_exceeded", self.response)
+
+    def test_only_frozen_compaction(self):
+        for disabled in (False, dict(gw.COMPACTION, enabled=False)):
+            self.gateway.config["compaction"] = disabled
+            self.assertEqual(self.send(SUMMARY), 400)
+        self.gateway.config["compaction"] = gw.COMPACTION
+        for bad in (dict(BODY, tools=[]), dict(SUMMARY, model="other"), dict(SUMMARY, store=True),
+                    dict(SUMMARY, tools=None), dict(SUMMARY, tools=BODY["tools"]),
+                    dict(SUMMARY, tools=[dict(type="function", name="foreign")]),
+                    dict(SUMMARY, tools=[dict(type="web_search")]), dict(SUMMARY, prompt_cache_key="spoof"),
+                    dict(SUMMARY, max_output_tokens=8193), dict(SUMMARY, reasoning={"effort": "high"}),
+                    dict(SUMMARY, reasoning={}), dict(SUMMARY, arbitrary_field={"connector_id": "x"}),
+                    dict(SUMMARY, previous_response_id="x"), dict(SUMMARY, remote={"url": "x"}),
+                    dict(SUMMARY, input=SUMMARY["input"] + [dict(type="input_file", file_id="x")]),
+                    dict(SUMMARY, input=[SUMMARY["input"][0], BODY["input"][1]]),
+                    dict(BODY, input=SUMMARY["input"]), dict(BODY, reasoning={}),
+                    dict(BODY, input=BODY["input"] + [dict(type="function_call", name="web_search")]),
+                    dict(BODY, input=BODY["input"] + [BODY["input"][0]])):
+            self.assertEqual(self.send(bad), 400)
+        self.assertIsNone(self.fake.forwarded)
+        for body in (SUMMARY, dict(SUMMARY, tools=[])):
+            self.assertEqual(self.send(body), 200)
+            row = self.audit()[-1]
+            self.assertEqual((row["kind"], row["tools"], row["system_sha256"]), ("compaction", [], gw.SUMMARY_SHA))
+            self.assertFalse(self.fake.forwarded["store"])
+            self.assertFalse({"tools", "tool_choice", "prompt_cache_key"} & self.fake.forwarded.keys())
+        self.fake.model = "foreign"
+        self.assertEqual(self.send(SUMMARY), 502)
 
     def test_redaction(self):
         for key in ("access_token", "refresh_token", "account_id", "id_token", "apiKey"):
@@ -124,39 +227,100 @@ class GatewayTests(unittest.TestCase):
 
     def test_standard_modes(self):
         for mode in gw.ROUTES:
-            raw = copy.deepcopy(BODY)
-            raw["system"] = raw["systemInstruction"] = "system"
-            raw["messages"] = raw["input"]
-            if mode == "openai-completions":
-                raw["tools"] = [dict(type="function", function={"name": n}) for n in gw.TOOLS]
-            if mode == "anthropic-messages":
-                raw["tools"] = [dict(name=n, input_schema={}) for n in gw.TOOLS]
-            if mode == "google-generative-ai":
-                raw["tools"] = [dict(functionDeclarations=[{"name": n} for n in gw.TOOLS])]
-            body, names, _ = gw.prepare(raw, dict(CONFIG, mode=mode), "session")
-            self.assertEqual(names, list(gw.TOOLS))
-            self.assertNotIn("headers", body)
-            raw["tools"].append({"type": "web_search"})
-            with self.assertRaises(ValueError):
-                gw.prepare(raw, dict(CONFIG, mode=mode), "session")
+            for summary in (False, True):
+                cfg = dict(CONFIG, mode=mode)
+                system, text, cap = (SYSTEM, PREFIX, 8192) if summary else ("test system", "test", 16384)
+                raw = copy.deepcopy(SUMMARY if summary else BODY)
+                messages = [dict(role="user", content=[dict(type="text", text=text)])]
+                if mode == "openai-completions":
+                    raw = dict(model=cfg["model"], stream=True, store=False, stream_options={"include_usage": True},
+                               max_completion_tokens=cap, reasoning_effort="medium",
+                               messages=[dict(role="developer", content=system), *messages])
+                    if not summary:
+                        raw["tools"] = [dict(type="function", function={"name": n}) for n in gw.TOOLS]
+                elif mode == "anthropic-messages":
+                    raw = dict(model=cfg["model"], stream=True, max_tokens=16384, messages=messages,
+                               system=[dict(type="text", text=system)],
+                               thinking=dict(type="enabled", budget_tokens=8192, display="summarized"))
+                    if not summary:
+                        raw["system"][0]["cache_control"] = {"type": "ephemeral"}
+                        raw["tools"] = [dict(name=n, input_schema={}) for n in gw.TOOLS]
+                elif mode == "google-generative-ai":
+                    cfg["model"] = "gemini-2.5-pro"
+                    raw = dict(systemInstruction=dict(role="user", parts=[dict(text=system)]),
+                               contents=[dict(role="user", parts=[dict(text=text)])],
+                               generationConfig=dict(maxOutputTokens=cap, thinkingConfig=dict(
+                                   includeThoughts=True, thinkingBudget=8192)))
+                    if not summary:
+                        raw["tools"] = [dict(functionDeclarations=[{"name": n} for n in gw.TOOLS])]
+                body, names, _, kind = gw.prepare(raw, cfg, "session")
+                self.assertEqual(names, [] if summary else list(gw.TOOLS))
+                self.assertEqual(kind, "compaction" if summary else "turn")
+                self.assertNotIn("headers", body)
+                if mode == "openai-responses":
+                    self.assertEqual(body["max_output_tokens"], cap)
+                with self.assertRaises(ValueError):
+                    gw.prepare(raw, dict(cfg, effort="high"), "session")
+                raw.setdefault("tools", []).append({"type": "web_search"})
+                with self.assertRaises(ValueError):
+                    gw.prepare(raw, cfg, "session")
 
     def test_call_reconciliation_and_drift(self):
-        self.assertEqual(self.send(), 200)
+        for body in (BODY, SUMMARY, BODY):
+            self.assertEqual(self.send(body), 200)
         rows = self.audit()
-        step = dict(source="agent", model_name="harbor-endpoint/test-model",
-                    tool_calls=[{"function_name": "submit_pcb"}],
-                    metrics=dict(prompt_tokens=5, completion_tokens=2, cached_tokens=3))
-        trace = dict(schema_version="ATIF-v1.7", agent=dict(version="1.3.0"), steps=[step])
-        self.assertEqual(calls(rows, trace, CONFIG)["requests"], 1)
+        usage = dict(input=2, output=2, cacheRead=3, cacheWrite=0, reasoning=0, totalTokens=7)
+        metrics = dict(prompt_tokens=5, completion_tokens=2, cached_tokens=3,
+                       extra=dict(cache_write_tokens=0, reasoning_tokens=0, pi_total_tokens=7))
+        steps, session = [], []
+        for i, name in enumerate(("bash", None, "submit_pcb")):
+            step = dict(source="agent", model_name="harbor-endpoint/test-model", llm_call_count=1,
+                        metrics=metrics, extra=dict(pi_event_id=str(i)))
+            if name:
+                step["tool_calls"] = [dict(function_name=name)]
+                message = dict(role="assistant", model="test-model", provider="harbor-endpoint",
+                               thinkingLevel="medium", content=[dict(type="toolCall", name=name)], usage=usage)
+                session.append(dict(type="message", id=str(i), message=message))
+            else:
+                result = dict(summary="Checkpoint", firstKeptEntryId="0", tokensBefore=26100, usage=usage, details={})
+                session.append(dict(type="compaction", id=str(i), fromHook=False, **result))
+                step["message"] = result["summary"]
+                step["extra"].update(pi_event_type="compaction", from_hook=False, tokens_before=26100)
+            steps.append(step)
+        events = [dict(type="compaction_start", reason="threshold"),
+                  dict(type="compaction_end", reason="threshold", aborted=False, willRetry=False, result=result)]
+        trace = dict(schema_version="ATIF-v1.7", agent=dict(version="1.3.0"), steps=steps)
+
+        def audit(data, entries=session, log=events):
+            return calls(data, trace, CONFIG, session=entries, events=log)
+
+        report = audit(rows)
+        self.assertEqual((report["requests"], report["compactions"], report["usage"]["input"]), (3, 1, 15))
         for change in (dict(blocked_reason="auth"), dict(requested_model="other"), dict(returned_model="other"),
-                       dict(tools=["read"]), dict(seq=7), dict(system_sha256="bad")):
+                       dict(tools=["read"]), dict(seq=7), dict(system_sha256="bad"), dict(kind="other"),
+                       dict(context_exceeded=True), dict(usage=dict(rows[1]["usage"], input=None))):
             with self.assertRaises(ValueError):
-                calls([dict(rows[0], **change)], trace, CONFIG)
+                audit([rows[0], dict(rows[1], **change), rows[2]])
+        for i in range(3):
+            data = copy.deepcopy(rows)
+            data[i]["usage"]["input"] = CONFIG["context"] + 1
+            with self.assertRaisesRegex(ValueError, "context window"):
+                audit(data)
+        with self.assertRaisesRegex(ValueError, "unexplained"):
+            audit(rows, session[::2])
         with self.assertRaises(ValueError):
-            calls(rows * 2, trace, CONFIG)
-        step["metrics"]["prompt_tokens"] = 4
+            audit(rows, log=[])
         with self.assertRaises(ValueError):
-            calls(rows, trace, CONFIG)
+            audit(rows * 2)
+        with self.assertRaises(ValueError):
+            audit([rows[1], rows[0], rows[2]])
+        drift = copy.deepcopy(session)
+        drift[1]["usage"]["input"] += 1
+        with self.assertRaises(ValueError):
+            audit(rows, drift)
+        steps[0]["metrics"]["prompt_tokens"] = 4
+        with self.assertRaises(ValueError):
+            audit(rows)
 
 
 class BuilderTests(unittest.TestCase):

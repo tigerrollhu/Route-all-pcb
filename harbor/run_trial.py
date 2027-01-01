@@ -39,6 +39,7 @@ create_plan(read('run/design.json'), BASE / 'run/plan')
 
 
 def initialize(root, args):
+    gateway.validate_context(args.context)
     c.require(version("harbor") == "0.32.0", "use the pinned Harbor tool Python")
     c.require(root.is_relative_to(RUNS.resolve()) and root != RUNS.resolve(), "choose a new .runs subdirectory")
     root.mkdir(mode=0o700, parents=True)
@@ -53,7 +54,8 @@ def initialize(root, args):
     cfg = dict(harbor="0.32.0", pi="1.3.0", flags=FLAGS, tools=list(gateway.TOOLS), mode=args.mode,
                model=args.model, snapshots=args.snapshot, aliases=args.alias, effort=args.effort, context=args.context,
                max_output=16384, images=images, files=files, budget_s=3600, memory=MEMORY, swap=0,
-               network="none", retry=False, compaction=False, subset=args.subset,
+               network="none", retry=False, compaction=gateway.COMPACTION.copy(), subset=args.subset,
+               system_sha256=gateway.AGENT_SHA, compaction_system_sha256=gateway.SUMMARY_SHA,
                archives=[frozen.EXAMS, frozen.FIXED] if tasks else [])
     publish(root / "frozen.json", cfg)
     design = dict(cases=["catalog/" + i for i in cases], seeds=[args.seed],
@@ -183,7 +185,7 @@ async def run(args):
     print(c.jdump(reconcile(root)))
 
 
-if __name__ == "__main__":
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--subset", required=True, choices=SUBSETS)
@@ -196,5 +198,15 @@ if __name__ == "__main__":
     parser.add_argument("--snapshot", action="append", default=[])
     parser.add_argument("--alias", action="append", default=[])
     parser.add_argument("--effort", choices=["medium", "high"], default="medium")
-    parser.add_argument("--context", type=int, default=128000)
-    asyncio.run(run(parser.parse_args()))
+    parser.add_argument("--context", type=int, required=True,
+                        help="Native model context window in tokens (minimum 40960)")
+    args = parser.parse_args(argv)
+    try:
+        gateway.validate_context(args.context)
+    except ValueError as exc:
+        parser.error(str(exc))
+    return args
+
+
+if __name__ == "__main__":
+    asyncio.run(run(parse_args()))
