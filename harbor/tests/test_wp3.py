@@ -330,6 +330,10 @@ class BuilderTests(unittest.TestCase):
     def test_synthetic(self):
         self.assertEqual(builder.build(self.root, "synthetic"), ["unseen_demo"])
         task = self.root / "unseen_demo"
+        prompt = (task / "instruction.md").read_bytes()
+        self.assertEqual(prompt, builder.instruction().encode("utf8"))
+        self.assertEqual(hashlib.sha256(prompt).hexdigest(),
+                         "feeb9c5cdd64494aab8f0c0d2a1579bd1d6670ea3a268d953987032728257b8b")
         cfg = tomllib.loads((task / "task.toml").read_text(encoding="utf8"))
         self.assertEqual(cfg["verifier"]["environment_mode"], "separate")
         self.assertEqual(cfg["environment"]["network_mode"], "no-network")
